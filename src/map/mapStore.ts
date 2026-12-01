@@ -547,27 +547,35 @@ export function vehicleAutonomyKm(vehicle: Vehicle): number {
   return vehicle.battery_capacity_kwh / vehicle.consumption_kwh_per_km;
 }
 
+type ConsumoDelResultado = Pick<CompareRoutesResult, "consumo_propio_kwh_km" | "clima">;
+
 /**
  * El auto tal como se usó para calcular `result`: con el consumo propio del
- * viaje si se puso uno. Lo que muestra o sigue una ruta ya calculada (km del
- * resumen, batería del viaje en vivo) tiene que salir del mismo consumo que
- * el cálculo: con el de la ficha, 36 kWh a 0,12 se mostrarían como 200 km en
- * vez de 300, y el viaje en vivo descontaría batería de más.
+ * viaje si se puso uno, o con el corregido por el clima. Lo que muestra o
+ * sigue una ruta ya calculada (km del resumen, batería del viaje en vivo)
+ * tiene que salir del mismo consumo que el cálculo: con el de la ficha, 36 kWh
+ * a 0,12 se mostrarían como 200 km en vez de 300, y el viaje en vivo
+ * descontaría batería de más.
  */
-export function vehicleForResult(
-  vehicle: Vehicle,
-  result: Pick<CompareRoutesResult, "consumo_propio_kwh_km">
-): Vehicle;
+export function vehicleForResult(vehicle: Vehicle, result: ConsumoDelResultado): Vehicle;
 export function vehicleForResult(
   vehicle: Vehicle | null,
-  result: Pick<CompareRoutesResult, "consumo_propio_kwh_km">
+  result: ConsumoDelResultado
 ): Vehicle | null;
 export function vehicleForResult(
   vehicle: Vehicle | null,
-  result: Pick<CompareRoutesResult, "consumo_propio_kwh_km">
+  result: ConsumoDelResultado
 ): Vehicle | null {
-  if (!vehicle || result.consumo_propio_kwh_km == null) return vehicle;
-  return { ...vehicle, consumption_kwh_per_km: result.consumo_propio_kwh_km };
+  if (!vehicle) return vehicle;
+  if (result.consumo_propio_kwh_km != null) {
+    return { ...vehicle, consumption_kwh_per_km: result.consumo_propio_kwh_km };
+  }
+  // Con clima, la API planeó con el consumo corregido: el resumen y el viaje en
+  // vivo tienen que contar con el mismo número, no con el de la ficha.
+  if (result.clima?.aplicado) {
+    return { ...vehicle, consumption_kwh_per_km: result.clima.consumo_kwh_km };
+  }
+  return vehicle;
 }
 
 /** Los mismos límites que acepta la API (y que el alta del auto, desde 0,01). */

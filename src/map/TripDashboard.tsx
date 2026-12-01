@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { EstacionPoi } from "../api/route";
+import type { Clima, EstacionPoi } from "../api/route";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { consumoTexto } from "../profile/numbers";
 import { Checkbox } from "../shared/Checkbox";
@@ -299,6 +299,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
               {result.consumo_propio_kwh_km != null && (
                 <p className={ui.muted}>{td.ownConsumption(consumoTexto(num, result.consumo_propio_kwh_km))}</p>
               )}
+              {result.clima?.aplicado && <ClimaEnRuta clima={result.clima} num={num} />}
             </div>
           )}
         </div>
@@ -808,5 +809,35 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * El clima que la API usó para corregir el consumo: viento de frente o de cola
+ * promedio sobre la ruta, temperatura y cuánto cambió el consumo. Lleva la
+ * fuente con link porque la licencia de Open-Meteo (CC BY 4.0) pide citarla.
+ */
+function ClimaEnRuta({
+  clima,
+  num,
+}: {
+  clima: Extract<Clima, { aplicado: true }>;
+  num: (n: number, decimals?: number) => string;
+}) {
+  const { t } = useTranslation();
+  const w = t.map.tripDashboard.weather;
+  // Menos de 5 km/h de frente o de cola no mueve nada que valga la pena decir.
+  const frente = clima.viento_frente_kmh;
+  const viento =
+    frente >= 5 ? w.headwind(num(frente)) : frente <= -5 ? w.tailwind(num(-frente)) : w.calm;
+  const pct = Math.round(clima.total_pct);
+  const cambio = pct >= 1 ? w.more(num(pct)) : pct <= -1 ? w.less(num(-pct)) : w.same;
+  return (
+    <p className={ui.muted} data-testid="clima-en-ruta">
+      {w.line(viento, w.temp(num(clima.temperatura_c)), cambio)}{" "}
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+        {w.source}
+      </a>
+    </p>
   );
 }

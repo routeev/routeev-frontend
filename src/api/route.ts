@@ -214,6 +214,9 @@ export interface CompareRoutesResult {
   // para el viaje. Ausente cuando se usó el del auto, y en un replay del
   // historial.
   consumo_propio_kwh_km?: number;
+  // El clima del pronóstico que entró en el consumo del cálculo (ver Clima).
+  // Ausente contra una API vieja y en un replay del historial.
+  clima?: Clima;
   dijkstra: RouteResult | null;
   astar: RouteResult;
 }
@@ -252,6 +255,8 @@ export interface RoutePlanPayload {
   cargador_en_destino?: boolean;
   modo?: RouteModo;
   comparar?: boolean;
+  /** false para calcular sin el clima. La API lo aplica por defecto. */
+  clima?: boolean;
 }
 
 /** Una parada de carga con la ficha completa (ver estaciones.estacion_a_dict en la API) -- lo que reemplaza a route/node_coords en v2. */
@@ -280,6 +285,34 @@ interface RouteResultV2 {
   breakdown: RouteBreakdown;
 }
 
+/**
+ * El clima sobre la ruta que la API usó para corregir el consumo (ver
+ * app/clima.py en routeev-backend): pronóstico por hora de Open-Meteo para la
+ * hora en que se pasa por cada punto. Con `aplicado: false` no se usó, y
+ * `motivo` dice por qué ("consumo_propio", "desactivado", "sin_datos",
+ * "deshabilitado").
+ */
+export type Clima =
+  | { aplicado: false; motivo: string | null }
+  | {
+      aplicado: true;
+      fuente: string;
+      consumo_base_kwh_km: number;
+      consumo_kwh_km: number;
+      km: number;
+      /** Promedio sobre el corredor, en km/h. Positivo = de frente, negativo = de cola. */
+      viento_frente_kmh: number;
+      viento_kmh: number;
+      temperatura_c: number;
+      temperatura_min_c: number;
+      temperatura_max_c: number;
+      lluvia_mm: number;
+      /** Cuánto cambia el consumo por cada cosa, en % del consumo de la ficha. */
+      viento_pct: number;
+      temperatura_pct: number;
+      total_pct: number;
+    };
+
 export interface CompareRoutesResultV2 {
   /**
    * El plan que la API guardó de esta ruta, para que `logTrip()` pueda
@@ -299,6 +332,8 @@ export interface CompareRoutesResultV2 {
   conector?: string;
   /** false si se calculó sin contar con los postes que no traen cable. Opcional: una API vieja no lo manda. */
   cable_tipo2?: boolean;
+  /** El clima que entró en `consumo_kwh_km`. Opcional: una API vieja no lo manda. */
+  clima?: Clima;
   bateria?: RouteBattery;
   cargador_destino?: CargadorDestino | null;
   respaldo_paradas?: { cubierto: boolean; paradas: RespaldoParada[] };
@@ -411,6 +446,7 @@ export function toCompareRoutesResult(
     modo: v2.modo,
     conector: v2.conector,
     cable_tipo2: v2.cable_tipo2,
+    ...(v2.clima ? { clima: v2.clima } : {}),
     astar: toRouteResult(v2.astar, true),
     dijkstra: v2.dijkstra ? toRouteResult(v2.dijkstra, false) : null,
   };

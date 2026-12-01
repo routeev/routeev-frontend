@@ -147,6 +147,53 @@ describe("Datos del viaje -- consumo propio", () => {
     expect(screen.queryByText(/el consumo que pusiste/)).toBeNull();
     expect(screen.getByText("50")).toBeInTheDocument();
   });
+
+  const CLIMA = {
+    aplicado: true as const,
+    fuente: "open-meteo",
+    consumo_base_kwh_km: 0.2,
+    consumo_kwh_km: 0.25,
+    km: 200,
+    viento_frente_kmh: 22.4,
+    viento_kmh: 30,
+    temperatura_c: 12.3,
+    temperatura_min_c: 10,
+    temperatura_max_c: 14,
+    lluvia_mm: 0,
+    viento_pct: 20,
+    temperatura_pct: 5,
+    total_pct: 25,
+  };
+
+  it("con clima dice el viento y cuánto subió el consumo, y los km salen del consumo con clima", () => {
+    useMapStore.setState({ vehicles: [AUTO], selectedVehicleId: AUTO.id });
+    renderDashboard({ ...resultado("eficiente"), clima: CLIMA });
+
+    expect(screen.getByTestId("clima-en-ruta")).toHaveTextContent(
+      "Clima en la ruta: viento en contra de 22 km/h · 12 °C. Calculado con 25 % más de consumo."
+    );
+    expect(screen.getByRole("link", { name: "Pronóstico de Open-Meteo" })).toHaveAttribute(
+      "href",
+      "https://open-meteo.com/"
+    );
+    // 10 kWh del desglose a 0,25 kWh/km son 40 km (con el del auto, 50).
+    expect(screen.getByText("40")).toBeInTheDocument();
+  });
+
+  it("viento de cola y clima no aplicado", () => {
+    useMapStore.setState({ vehicles: [AUTO], selectedVehicleId: AUTO.id });
+    const { unmount } = renderDashboard({
+      ...resultado("eficiente"),
+      clima: { ...CLIMA, viento_frente_kmh: -18, total_pct: -5, consumo_kwh_km: 0.19 },
+    });
+    expect(screen.getByTestId("clima-en-ruta")).toHaveTextContent(
+      "viento a favor de 18 km/h · 12 °C. Calculado con 5 % menos de consumo."
+    );
+    unmount();
+    renderDashboard({ ...resultado("eficiente"), clima: { aplicado: false, motivo: "sin_datos" } });
+    expect(screen.queryByTestId("clima-en-ruta")).toBeNull();
+    expect(screen.getByText("50")).toBeInTheDocument();
+  });
 });
 
 describe("Datos del viaje -- ida y vuelta", () => {
