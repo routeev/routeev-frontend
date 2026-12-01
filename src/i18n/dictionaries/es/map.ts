@@ -43,6 +43,18 @@ export const map = {
     },
     ownConsumption: (cons: string) =>
       `Calculado con ${cons} kWh/100 km, el consumo que pusiste para este viaje.`,
+    weather: {
+      line: (wind: string, temp: string, change: string) =>
+        `Clima en la ruta: ${wind} · ${temp}. ${change}`,
+      headwind: (kmh: string) => `viento en contra de ${kmh} km/h`,
+      tailwind: (kmh: string) => `viento a favor de ${kmh} km/h`,
+      calm: "casi sin viento",
+      temp: (c: string) => `${c} °C`,
+      more: (pct: string) => `Calculado con ${pct} % más de consumo.`,
+      less: (pct: string) => `Calculado con ${pct} % menos de consumo.`,
+      same: "No cambia el consumo.",
+      source: "Pronóstico de Open-Meteo",
+    },
     margin: {
       noPlanFallback:
         " No hay plan de cargas que respete ese margen en este viaje: se muestra la mejor ruta posible.",

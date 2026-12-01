@@ -261,6 +261,11 @@ describe("consumo propio del viaje", () => {
     expect(vehicleForResult(AUTO, { consumo_propio_kwh_km: 0.12 }).consumption_kwh_per_km).toBe(0.12);
     expect(vehicleForResult(AUTO, {})).toBe(AUTO);
     expect(vehicleForResult(null, { consumo_propio_kwh_km: 0.12 })).toBeNull();
+    const clima = { aplicado: true, consumo_kwh_km: 0.22 } as CompareRoutesResult["clima"];
+    expect(vehicleForResult(AUTO, { clima }).consumption_kwh_per_km).toBe(0.22);
+    // El consumo propio manda: con él la API no aplica clima.
+    expect(vehicleForResult(AUTO, { clima, consumo_propio_kwh_km: 0.12 }).consumption_kwh_per_km).toBe(0.12);
+    expect(vehicleForResult(AUTO, { clima: { aplicado: false, motivo: "sin_datos" } })).toBe(AUTO);
   });
 });
 
