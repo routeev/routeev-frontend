@@ -1,10 +1,14 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  CONSUMPTION_PERIODS,
+  getConsumption,
   getHistory,
   getMonthlyStats,
   getVehicleStats,
+  type ConsumptionPeriod,
+  type ConsumptionTrip,
   type HistoryEntry,
   type MonthlyStat,
   type VehicleStat,
@@ -21,13 +25,9 @@ import { LoadError } from "./parts";
 import { IconMap, IconNoRoute } from "./profileIcons";
 import styles from "./TripsSection.module.css";
 import ui from "./ui.module.css";
+import seg from "../map/panel.module.css";
 
 const HISTORY_PAGE = 10;
-
-/** "2026-10" del mes en curso, en la hora local. */
-function currentMonthKey(now = new Date()) {
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-}
 
 export function TripsSection() {
   const { t } = useTranslation();
@@ -80,13 +80,11 @@ export function TripsSection() {
         </div>
       ) : (
         <>
+          <Consumption history={history.data ?? []} vehicles={vehicles.data ?? []} />
           <div className={styles.stats}>
             <Months stats={monthly.data ?? []} />
             {(byCar.data?.length ?? 0) >= 2 && <ByCar stats={byCar.data!} />}
           </div>
-          {(history.data?.length ?? 0) > 0 && (
-            <History entries={history.data!} vehicles={vehicles.data ?? []} />
-          )}
         </>
       )}
     </section>
@@ -101,64 +99,22 @@ function monthName(t: ReturnType<typeof useTranslation>["t"], key: string) {
 const orDash = (value: number | null | undefined, show: (v: number) => string) =>
   value == null ? "—" : show(value);
 
-/** El mes en curso con sus tres cifras grandes y, abajo, los anteriores para desplegar. */
+/** Un renglón por mes calendario, para desplegar. El consumo de un período está arriba, en Consumption. */
 function Months({ stats }: { stats: MonthlyStat[] }) {
-  const { t, lang } = useTranslation();
+  const { t } = useTranslation();
   const tr = t.profile.trips;
   const f = useFormat();
-  const key = currentMonthKey();
   const sorted = [...stats].sort((a, b) => b.month.localeCompare(a.month));
-  const current = sorted.find((m) => m.month === key);
-  const previous = sorted.filter((m) => m.month !== key);
-  const label = monthName(t, key);
+  if (!sorted.length) return null;
 
   return (
     <div className={styles.monthCard}>
-      <div className={styles.monthNow}>
-        <p className={ui.eyebrow}>
-          <span className={ui.eyebrowDot} aria-hidden="true" />
-          {tr.thisMonth} · {lang === "es" ? label.toLowerCase() : label}
-        </p>
-        <div className={styles.bigFigures}>
-          <div className={styles.bigFigure}>
-            <span className={styles.bigValue}>{f.n(current?.trip_count ?? 0)}</span>
-            <span className={styles.bigLabel}>{tr.tripsCount(current?.trip_count ?? 0)}</span>
-          </div>
-          <div className={styles.bigFigure}>
-            <span className={styles.bigValue}>
-              {f.n(Math.round(current?.total_distance_km ?? 0))}
-              <span className={ui.unitSmall}>km</span>
-            </span>
-            <span className={styles.bigLabel}>{tr.traveled}</span>
-          </div>
-          <div className={styles.bigFigure}>
-            <span className={styles.bigValue}>
-              <span className={ui.unitBefore}>$U</span>
-              {f.n(Math.round(current?.total_cost_uyu ?? 0))}
-            </span>
-            <span className={styles.bigLabel}>{tr.spent}</span>
-          </div>
-        </div>
-        <p className={styles.monthLine}>
-          {current
-            ? tr.monthLine(
-                f.n(current.total_energy_kwh ?? 0, 1),
-                tr.stops(current.total_recharges),
-                f.n(Math.round(current.avg_distance_km ?? 0)),
-                f.n(Math.round(current.avg_cost_uyu ?? 0))
-              )
-            : tr.thisMonthEmpty}
-        </p>
+      <div className={styles.previous}>
+        <h3 className={`${styles.cardTitle} ${styles.previousHeading}`}>{tr.byMonth}</h3>
+        {sorted.map((m) => (
+          <PreviousMonth key={m.month} stat={m} label={monthName(t, m.month)} f={f} />
+        ))}
       </div>
-
-      {previous.length > 0 && (
-        <div className={styles.previous}>
-          <span className={styles.previousTitle}>{tr.previous}</span>
-          {previous.map((m) => (
-            <PreviousMonth key={m.month} stat={m} label={monthName(t, m.month)} f={f} />
-          ))}
-        </div>
-      )}
     </div>
   );
 }
@@ -257,39 +213,160 @@ function ByCar({ stats }: { stats: VehicleStat[] }) {
   );
 }
 
-function History({ entries, vehicles }: { entries: HistoryEntry[]; vehicles: Vehicle[] }) {
+/**
+ * Consumo de un período (24 h, semana, mes, año, todo): cuatro cifras grandes
+ * y los viajes de ese período. Las ventanas son móviles hacia atrás desde
+ * ahora ("Mes" son los últimos 30 días); el mes calendario está en Months.
+ */
+function Consumption({ history, vehicles }: { history: HistoryEntry[]; vehicles: Vehicle[] }) {
   const { t } = useTranslation();
   const tr = t.profile.trips;
+  const f = useFormat();
+  const labelId = useId();
+  const [period, setPeriod] = useState<ConsumptionPeriod>("30d");
   const [all, setAll] = useState(false);
-  const sorted = [...entries].sort((a, b) => b.created_at.localeCompare(a.created_at));
-  const shown = all ? sorted : sorted.slice(0, HISTORY_PAGE);
+  const q = useQuery({
+    queryKey: ["consumption", period],
+    queryFn: () => getConsumption(period),
+    // Al cambiar de período quedan las cifras anteriores hasta que llegan las
+    // nuevas, en vez de un salto a vacío y de vuelta.
+    placeholderData: keepPreviousData,
+  });
+
+  // /history trae el resultado completo de los últimos 20: con eso esos
+  // viajes muestran su curva de batería. Los más viejos van sin ella.
+  const full = new Map(history.map((h) => [h.id, h]));
+  const trips = (q.data?.viajes ?? []).map((v) => full.get(v.id) ?? asHistoryEntry(v));
+  const shown = all ? trips : trips.slice(0, HISTORY_PAGE);
+  const tot = q.data?.totales;
 
   return (
-    <div className={styles.history}>
-      <div className={styles.historyHead}>
-        <h3 className={styles.cardTitle}>{tr.history}</h3>
-        <span className={styles.historyCount}>{tr.historyCount(entries.length)}</span>
-      </div>
-      <ul className={styles.historyList}>
-        {shown.map((entry, i) => (
-          <Trip
-            key={entry.id ?? i}
-            entry={entry}
-            vehicle={vehicles.find((v) => v.id === entry.vehicle_id)}
-          />
-        ))}
-      </ul>
-      {!all && sorted.length > HISTORY_PAGE && (
-        <button
-          type="button"
-          className={`${ui.outline} ${ui.small} ${styles.more}`}
-          onClick={() => setAll(true)}
+    <div className={styles.consumption}>
+      <div className={styles.consumptionHead}>
+        <h3 className={styles.cardTitle} id={labelId}>
+          {tr.consumption}
+        </h3>
+        <div
+          role="radiogroup"
+          aria-labelledby={labelId}
+          className={`${seg.segmented} ${styles.periods}`}
         >
-          {tr.showMore}
-        </button>
+          {CONSUMPTION_PERIODS.map((p) => (
+            <button
+              key={p}
+              type="button"
+              role="radio"
+              aria-checked={period === p}
+              className={seg.segOption}
+              onClick={() => {
+                setPeriod(p);
+                setAll(false);
+              }}
+            >
+              {tr.periods[p]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {q.isError ? (
+        <LoadError title={tr.error} onRetry={() => void q.refetch()} />
+      ) : !tot ? (
+        <div
+          className={`${ui.skeleton} ${styles.skeletonBig}`}
+          role="status"
+          aria-label={tr.loading}
+        />
+      ) : (
+        <>
+          <div className={styles.bigFigures4} aria-busy={q.isPlaceholderData}>
+            <div className={styles.bigFigure}>
+              <span className={styles.bigValue}>{f.n(tot.viajes)}</span>
+              <span className={styles.bigLabel}>{tr.tripsCount(tot.viajes)}</span>
+            </div>
+            <div className={styles.bigFigure}>
+              <span className={styles.bigValue}>
+                {f.n(Math.round(tot.km))}
+                <span className={ui.unitSmall}>km</span>
+              </span>
+              <span className={styles.bigLabel}>{tr.traveled}</span>
+            </div>
+            <div className={styles.bigFigure}>
+              <span className={styles.bigValue}>
+                {f.n(tot.kwh, tot.kwh < 100 ? 1 : 0)}
+                <span className={ui.unitSmall}>kWh</span>
+              </span>
+              <span className={styles.bigLabel}>{tr.energy}</span>
+            </div>
+            <div className={styles.bigFigure}>
+              <span className={styles.bigValue}>
+                <span className={ui.unitBefore}>$U</span>
+                {f.n(Math.round(tot.costo_uyu))}
+              </span>
+              <span className={styles.bigLabel}>{tr.spent}</span>
+            </div>
+          </div>
+          <p className={styles.monthLine}>
+            {tot.viajes === 0
+              ? tr.periodEmpty(tr.periodsLong[period])
+              : tr.efficiency(
+                  orDash(tot.kwh_100km, (v) => f.n(v, 1)),
+                  orDash(tot.costo_uyu_km, (v) => f.n(v, 2)),
+                  tr.stops(tot.recargas)
+                )}
+          </p>
+          {tot.viajes > 0 && <p className={styles.estimated}>{tr.estimated}</p>}
+
+          {trips.length > 0 && (
+            <div className={styles.history}>
+              <div className={styles.historyHead}>
+                <span className={styles.historyCount}>{tr.historyCount(tot.viajes)}</span>
+              </div>
+              <ul className={styles.historyList}>
+                {shown.map((entry) => (
+                  <Trip
+                    key={entry.id}
+                    entry={entry}
+                    vehicle={vehicles.find((v) => v.id === entry.vehicle_id)}
+                  />
+                ))}
+              </ul>
+              {!all && trips.length > HISTORY_PAGE && (
+                <button
+                  type="button"
+                  className={`${ui.outline} ${ui.small} ${styles.more}`}
+                  onClick={() => setAll(true)}
+                >
+                  {tr.showMore}
+                </button>
+              )}
+              {(all || trips.length <= HISTORY_PAGE) && q.data!.mas_viajes && (
+                <p className={styles.estimated}>{tr.moreTrips(trips.length)}</p>
+              )}
+            </div>
+          )}
+        </>
       )}
     </div>
   );
+}
+
+/** Un viaje de la lista de consumo con la forma que espera Trip (sin `result`: va sin curva). */
+function asHistoryEntry(v: ConsumptionTrip): HistoryEntry {
+  return {
+    id: v.id,
+    created_at: v.created_at,
+    vehicle_id: v.vehicle_id,
+    origin_name: v.origin_name ?? undefined,
+    destination_name: v.destination_name ?? undefined,
+    arrived: v.arrived,
+    start_battery_kwh: v.start_battery_kwh ?? undefined,
+    distance_km: v.distance_km,
+    energy_kwh: v.energy_kwh,
+    trip_time_min: v.trip_time_min,
+    costo_uyu_total: v.costo_uyu_total,
+    recharge_count: v.recharge_count,
+  };
 }
 
 function Trip({ entry, vehicle }: { entry: HistoryEntry; vehicle: Vehicle | undefined }) {

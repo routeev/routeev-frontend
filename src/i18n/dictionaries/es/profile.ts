@@ -138,6 +138,28 @@ export const profile = {
     emptyBody:
       "Cuando calcules y hagas uno en el mapa, acá vas a ver cuánto anduviste y cuánto gastaste.",
     goMap: "Ir al mapa",
+    consumption: "Tu consumo",
+    periods: {
+      "24h": "24 h",
+      "7d": "Semana",
+      "30d": "Mes",
+      "365d": "Año",
+      todo: "Todo",
+    } as Record<"24h" | "7d" | "30d" | "365d" | "todo", string>,
+    periodsLong: {
+      "24h": "las últimas 24 horas",
+      "7d": "los últimos 7 días",
+      "30d": "los últimos 30 días",
+      "365d": "los últimos 365 días",
+      todo: "todos tus viajes",
+    } as Record<"24h" | "7d" | "30d" | "365d" | "todo", string>,
+    periodEmpty: (period: string) => `No hiciste viajes en ${period}.`,
+    energy: "de energía",
+    efficiency: (kwh100: string, perKm: string, stops: string) =>
+      `${kwh100} kWh cada 100 km · $U ${perKm} por km · ${stops}`,
+    estimated: "Estimado con el consumo con el que planeaste cada viaje.",
+    moreTrips: (n: number) => `Mostramos los últimos ${n} viajes. Los totales cuentan todos.`,
+    byMonth: "Por mes",
     thisMonth: "Este mes",
     thisMonthEmpty: "Todavía no hiciste viajes este mes.",
     traveled: "recorridos",

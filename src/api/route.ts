@@ -350,7 +350,10 @@ export function planRoute(payload: RoutePlanPayload): Promise<CompareRoutesResul
  * Un viaje de varios tramos (POST /api/route/plan-multiple): hoy, la ida y la vuelta. Cada
  * tramo es un plan como el de planRoute(), y sale con la batería con la que llegó el anterior.
  */
-export interface RoutePlanMultiplePayload extends Omit<RoutePlanPayload, "origen" | "destino" | "comparar"> {
+export interface RoutePlanMultiplePayload extends Omit<
+  RoutePlanPayload,
+  "origen" | "destino" | "comparar"
+> {
   /** Origen, paradas intermedias y destino, en orden (de 2 a 6). */
   puntos: { lat: number; lon: number }[];
   /** De vuelta por los mismos puntos, al revés. */
@@ -399,7 +402,10 @@ export interface PlanMultipleResult {
 }
 
 export function planRouteMultiple(payload: RoutePlanMultiplePayload): Promise<PlanMultipleResult> {
-  return apiFetch<PlanMultipleResult>("/api/route/plan-multiple", { method: "POST", body: payload });
+  return apiFetch<PlanMultipleResult>("/api/route/plan-multiple", {
+    method: "POST",
+    body: payload,
+  });
 }
 
 /**
@@ -545,6 +551,63 @@ export function logTrip(payload: TripLogPayload): Promise<TripLogResult> {
 
 export function getHistory(): Promise<HistoryEntry[]> {
   return apiFetch<HistoryEntry[]>("/api/route/history");
+}
+
+/** Un viaje del historial con su resultado completo, aunque no esté entre los últimos 20 de `/history`. */
+export function getHistoryEntry(id: number): Promise<HistoryEntry> {
+  return apiFetch<HistoryEntry>(`/api/route/history/${id}`);
+}
+
+/**
+ * Ventanas móviles hacia atrás desde ahora: "30d" son los últimos 30 días, no
+ * el mes calendario (ese sigue en `/monthly-stats`).
+ */
+export const CONSUMPTION_PERIODS = ["24h", "7d", "30d", "365d", "todo"] as const;
+export type ConsumptionPeriod = (typeof CONSUMPTION_PERIODS)[number];
+
+/** Un viaje en la lista de `GET /api/route/consumption`: sin la polilínea (`result`). */
+export interface ConsumptionTrip {
+  id: number;
+  created_at: string;
+  vehicle_id: number;
+  vehicle_name: string;
+  origin_name: string | null;
+  destination_name: string | null;
+  arrived: boolean | null;
+  distance_km: number;
+  energy_kwh: number | null;
+  costo_uyu_total: number | null;
+  trip_time_min: number | null;
+  recharge_count: number;
+  start_battery_kwh: number | null;
+}
+
+/**
+ * Respuesta de `GET /api/route/consumption`. Un viaje es uno hecho con
+ * seguimiento en vivo; los kWh y los pesos son estimados con el consumo del
+ * plan, no medidos.
+ */
+export interface ConsumptionSummary {
+  periodo: ConsumptionPeriod;
+  desde: string | null;
+  hasta: string;
+  totales: {
+    viajes: number;
+    km: number;
+    kwh: number;
+    costo_uyu: number;
+    recargas: number;
+    tiempo_min: number;
+    kwh_100km: number | null;
+    costo_uyu_km: number | null;
+  };
+  viajes: ConsumptionTrip[];
+  /** true cuando el período tiene más viajes de los que trae la lista (los totales sí los cuentan todos). */
+  mas_viajes: boolean;
+}
+
+export function getConsumption(periodo: ConsumptionPeriod): Promise<ConsumptionSummary> {
+  return apiFetch<ConsumptionSummary>(`/api/route/consumption?periodo=${periodo}`);
 }
 
 export function getMonthlyStats(): Promise<MonthlyStat[]> {

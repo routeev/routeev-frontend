@@ -137,6 +137,54 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---- Consumo por período ---- */
+
+.consumption {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg-panel);
+}
+
+.consumptionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.periods {
+  flex: 0 1 420px;
+}
+
+.bigFigures4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bigFigures4[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.estimated {
+  margin: -8px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.consumption .history {
+  margin-top: 4px;
+}
+
+.previousHeading {
+  padding: 8px 12px 4px;
+}
+
 .previous {
   display: flex;
   flex-direction: column;
@@ -484,6 +532,15 @@
 @media (max-width: 899.98px) {
   .stats {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bigFigures4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .periods {
+    flex-basis: 100%;
   }
 
   .trip {
