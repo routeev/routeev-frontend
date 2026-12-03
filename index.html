@@ -2,6 +2,11 @@
 <html lang="es-UY">
   <head>
     <meta charset="UTF-8" />
+    <!-- La conexión con la API se abre mientras todavía baja el JavaScript:
+         el primer pedido no paga DNS, TCP y TLS (unos 0,1 s). "crossorigin"
+         porque los pedidos van por CORS sin cookies. Mismo host que
+         src/api/config.ts. -->
+    <link rel="preconnect" href="https://api.routeev.uy" crossorigin />
     <!-- Sincrónico y lo más arriba posible a propósito: fija data-theme antes
          de que se aplique cualquier CSS, para que quien eligió "claro" no
          vea un parpadeo en oscuro (el default de toda la vida) al entrar
