@@ -11,6 +11,7 @@ import { useReplayFromHistory } from "./useReplayFromHistory";
 vi.mock("../api/route", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../api/route")>()),
   getHistory: vi.fn(),
+  getHistoryEntry: vi.fn(),
 }));
 
 const TRIP = {
@@ -58,6 +59,15 @@ describe("useReplayFromHistory", () => {
     renderHook(() => useReplayFromHistory(true), { wrapper: wrapper("/app?viaje=7") });
     await waitFor(() => expect(useMapStore.getState().lastResult).not.toBeNull());
     expect(useMapStore.getState().lastResult?.origin.name).toBe("Montevideo");
+    expect(useMapStore.getState().destinationNode?.name).toBe("Rivera");
+  });
+
+  it("un viaje que no está entre los últimos del historial se pide por id", async () => {
+    vi.mocked(route.getHistory).mockResolvedValue([]);
+    vi.mocked(route.getHistoryEntry).mockResolvedValue(TRIP);
+    renderHook(() => useReplayFromHistory(true), { wrapper: wrapper("/app?viaje=7") });
+    await waitFor(() => expect(useMapStore.getState().lastResult).not.toBeNull());
+    expect(route.getHistoryEntry).toHaveBeenCalledWith(7);
     expect(useMapStore.getState().destinationNode?.name).toBe("Rivera");
   });
 

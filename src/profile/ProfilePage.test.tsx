@@ -25,6 +25,7 @@ vi.mock("../api/vehicles", () => ({
 vi.mock("../api/route", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../api/route")>()),
   getHistory: vi.fn(),
+  getConsumption: vi.fn(),
   getMonthlyStats: vi.fn(),
   getVehicleStats: vi.fn(),
 }));
@@ -136,6 +137,74 @@ describe("ProfilePage", () => {
         recharge_count: 1,
       },
     ] as route.HistoryEntry[]);
+    vi.mocked(route.getConsumption).mockImplementation(async (periodo) =>
+      periodo === "24h"
+        ? {
+            periodo,
+            desde: "2026-10-12T00:00:00Z",
+            hasta: "2026-10-13T00:00:00Z",
+            totales: {
+              viajes: 0,
+              km: 0,
+              kwh: 0,
+              costo_uyu: 0,
+              recargas: 0,
+              tiempo_min: 0,
+              kwh_100km: null,
+              costo_uyu_km: null,
+            },
+            viajes: [],
+            mas_viajes: false,
+          }
+        : {
+            periodo,
+            desde: null,
+            hasta: "2026-10-13T00:00:00Z",
+            totales: {
+              viajes: 2,
+              km: 632.1,
+              kwh: 106.9,
+              costo_uyu: 916,
+              recargas: 1,
+              tiempo_min: 500,
+              kwh_100km: 16.9,
+              costo_uyu_km: 1.449,
+            },
+            viajes: [
+              {
+                id: 2,
+                created_at: "2026-10-12T18:20:00Z",
+                vehicle_id: 1,
+                vehicle_name: "BYD Dolphin",
+                origin_name: "Montevideo",
+                destination_name: "Rivera",
+                arrived: true,
+                distance_km: 497.3,
+                energy_kwh: 84.1,
+                costo_uyu_total: 740,
+                trip_time_min: 375,
+                recharge_count: 1,
+                start_battery_kwh: 44.9,
+              },
+              {
+                id: 7,
+                created_at: "2025-01-05T10:00:00Z",
+                vehicle_id: 1,
+                vehicle_name: "BYD Dolphin",
+                origin_name: "Colonia",
+                destination_name: "Carmelo",
+                arrived: true,
+                distance_km: 134.8,
+                energy_kwh: 22.8,
+                costo_uyu_total: 176,
+                trip_time_min: 125,
+                recharge_count: 0,
+                start_battery_kwh: 40,
+              },
+            ],
+            mas_viajes: false,
+          }
+    );
     vi.mocked(route.getMonthlyStats).mockResolvedValue([
       {
         month: thisMonth,
@@ -419,9 +488,7 @@ describe("ProfilePage", () => {
     fireEvent.keyDown(search, { key: "ArrowDown" });
     fireEvent.keyDown(search, { key: "Enter" });
 
-    expect(
-      within(dialog).getByRole("radio", { name: /^CCS2/ })
-    ).toBeChecked();
+    expect(within(dialog).getByRole("radio", { name: /^CCS2/ })).toBeChecked();
     fireEvent.click(within(dialog).getByRole("radio", { name: /GB\/T, con adaptador a CCS2/ }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Agregar a mis autos" }));
 
@@ -465,7 +532,9 @@ describe("ProfilePage", () => {
       vi.mocked(vehicles.updateVehicle).mockResolvedValue(DOLPHIN as vehicles.Vehicle);
       const dialog = await abrirEdicion();
       fireEvent.click(within(dialog).getByRole("checkbox", { name: /Llevo un cable Tipo 2/ }));
-      expect(within(dialog).getByRole("checkbox", { name: /Llevo un cable Tipo 2/ })).not.toBeChecked();
+      expect(
+        within(dialog).getByRole("checkbox", { name: /Llevo un cable Tipo 2/ })
+      ).not.toBeChecked();
 
       fireEvent.click(within(dialog).getByRole("button", { name: "Guardar cambios" }));
       await waitFor(() =>
@@ -569,22 +638,43 @@ describe("ProfilePage", () => {
     expect(vehicles.createVehicle).not.toHaveBeenCalled();
   });
 
-  it("viajes y gasto sin tablas: este mes, el costo por km con dos decimales y el viaje sin ruta", async () => {
+  it("consumo por período: cifras del mes por defecto, la lista del período y el cambio a 24 h", async () => {
     renderProfile();
-    expect(await screen.findByText(/^Este mes ·/)).toBeInTheDocument();
-    expect(screen.getAllByText("632")).toHaveLength(2);
-    expect(screen.getByText(/\$U 1,45 por km/)).toBeInTheDocument();
+    const periods = await screen.findByRole("radiogroup", { name: "Tu consumo" });
+    expect(within(periods).getByRole("radio", { name: "Mes" })).toHaveAttribute(
+      "aria-checked",
+      "true"
+    );
+    expect(route.getConsumption).toHaveBeenCalledWith("30d");
+    expect(await screen.findByText("107")).toBeInTheDocument();
+    expect(
+      screen.getByText(/16,9 kWh cada 100 km · \$U 1,45 por km · 1 recarga/)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Ver en el mapa el viaje de Montevideo a Rivera" })
+    ).toHaveAttribute("href", "/app?viaje=2");
+    // Un viaje que no está entre los últimos de /history igual se lista y se abre por id.
+    expect(
+      screen.getByRole("link", { name: "Ver en el mapa el viaje de Colonia a Carmelo" })
+    ).toHaveAttribute("href", "/app?viaje=7");
+
+    fireEvent.click(within(periods).getByRole("radio", { name: "24 h" }));
+    expect(
+      await screen.findByText("No hiciste viajes en las últimas 24 horas.")
+    ).toBeInTheDocument();
+    expect(route.getConsumption).toHaveBeenCalledWith("24h");
+    expect(screen.queryByRole("link", { name: /Colonia a Carmelo/ })).not.toBeInTheDocument();
+  });
+
+  it("por mes y por auto: el costo por km con dos decimales", async () => {
+    renderProfile();
+    expect(await screen.findByText(/\$U 1,45 por km/)).toBeInTheDocument();
 
     const previous = screen.getByRole("button", { name: /Septiembre 2020/ });
     expect(previous).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(previous);
     expect(screen.getByText("Costo por km")).toBeInTheDocument();
     expect(screen.getByText("$U 1,30")).toBeInTheDocument();
-
-    expect(screen.getByText("Sin ruta")).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Ver en el mapa el viaje de Montevideo a Rivera" })
-    ).toHaveAttribute("href", "/app?viaje=2");
   });
 
   it("cambiar el correo es en dos pasos y el código llega al correo nuevo", async () => {

@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getHistory, type HistoryEntry } from "../api/route";
+import { getHistory, getHistoryEntry, type HistoryEntry } from "../api/route";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { formatDate } from "../shared/format";
 import { useMapStore } from "./mapStore";
@@ -33,8 +33,10 @@ export function useReplayFromHistory(ready: boolean) {
     // veces, y la que llega primero es la que dibuja (ver `done`).
     void queryClient
       .fetchQuery({ queryKey: ["history"], queryFn: getHistory, staleTime: 60_000 })
-      .then((entries) => {
-        const h = entries.find((e) => e.id === id);
+      // /history trae los últimos 20. Un viaje más viejo (se abre desde el
+      // consumo por período, que llega hasta "todo") se pide por id.
+      .then((entries) => entries.find((e) => e.id === id) ?? getHistoryEntry(id))
+      .then((h) => {
         if (!h || done.current) return;
         done.current = true;
         replay(h);
