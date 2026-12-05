@@ -1,6 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
+import { iniciarPosthog } from "./analytics/posthog.ts";
+import { getToken } from "./api/session.ts";
 import { setupStaleChunkReload } from "./shared/reloadOnStaleChunk.ts";
 import "./styles/tokens.css";
 import "./styles/base.css";
@@ -8,6 +10,7 @@ import "./styles/base.css";
 import "./styles/season-halloween.css";
 
 setupStaleChunkReload();
+iniciarPosthog(getToken());
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

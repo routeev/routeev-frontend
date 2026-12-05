@@ -1,8 +1,11 @@
+import posthog from "@posthog/rollup-plugin";
 import react from "@vitejs/plugin-react";
 // defineConfig sale de "vitest/config" y ya no de "vite": es el mismo helper
 // con la clave `test` tipada, y reemplaza al `/// <reference types="vitest/config" />`
 // que habia arriba (con un import del mismo modulo, la directiva triple-slash
 // pasa a ser redundante y eslint la marca).
+import { readdir, rm } from "node:fs/promises";
+import path from "node:path";
 import type { Plugin } from "vite";
 import { configDefaults, defineConfig } from "vitest/config";
 
@@ -93,11 +96,83 @@ function preloadPlugin(): Plugin {
   };
 }
 
+/**
+ * Sube los source maps a PostHog (Error Tracking) en el build, para que los
+ * stack traces de la web lleguen con el codigo fuente y no con el bundle
+ * minificado. Ver src/analytics/posthog.ts.
+ *
+ * Solo corre si el build tiene POSTHOG_PERSONAL_API_KEY (una personal API key
+ * con permiso de escritura en Error Tracking; va en las variables de entorno
+ * de Vercel, NO con prefijo VITE_ porque no tiene que llegar al navegador).
+ * Sin la clave el build queda exactamente como antes: sin source maps.
+ *
+ * Los mapas se generan "hidden" (sin el comentario sourceMappingURL), se
+ * suben y se borran de dist/ antes del deploy: el codigo fuente no queda
+ * publicado.
+ *
+ * Si la subida falla (PostHog caido, clave vencida) el deploy NO se cae: se
+ * avisa en el log del build, se borran los mapas igual y la web sale con
+ * stack traces minificados. Un deploy frenado por una herramienta de
+ * diagnostico seria peor que el problema que mide.
+ */
+function posthogSourcemaps(): Plugin[] {
+  const personalApiKey = process.env.POSTHOG_PERSONAL_API_KEY?.trim();
+  if (!personalApiKey) return [];
+  const plugin = posthog({
+    personalApiKey,
+    projectId: process.env.POSTHOG_PROJECT_ID?.trim() || "710001",
+    host: process.env.POSTHOG_HOST?.trim() || "https://us.i.posthog.com",
+    sourcemaps: {
+      releaseName: "routeev-web",
+      // Vercel pone el commit del deploy: cada issue dice de que version es.
+      releaseVersion: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) || undefined,
+      deleteAfterUpload: true,
+      // "symbol-set": la version viaja con los mapas al subirlos, no se
+      // consulta a PostHog mientras se arma el bundle. Asi la UNICA llamada
+      // de red es la subida del final, que es la que se ataja abajo.
+      releaseMode: "symbol-set",
+    },
+  }) as Plugin;
+
+  const subir = plugin.writeBundle as
+    { handler: (...args: unknown[]) => Promise<void> } | undefined;
+  if (subir && typeof subir === "object" && "handler" in subir) {
+    const original = subir.handler;
+    subir.handler = async function (this: unknown, ...args: unknown[]) {
+      try {
+        await original.apply(this, args);
+      } catch (error) {
+        console.warn(
+          `[posthog] no se pudieron subir los source maps, el build sigue igual: ${String(error)}`
+        );
+        const [options, bundle] = args as [{ dir?: string }, Record<string, unknown>];
+        if (options.dir) {
+          await Promise.all(
+            Object.keys(bundle)
+              .filter((nombre) => nombre.endsWith(".map"))
+              .map((nombre) => rm(path.join(options.dir!, nombre), { force: true }))
+          );
+          // Los .map "hidden" no estan en el bundle con su nombre: se borran
+          // todos los que haya en dist/assets por las dudas.
+          const assets = path.join(options.dir, "assets");
+          const archivos = await readdir(assets).catch(() => [] as string[]);
+          await Promise.all(
+            archivos
+              .filter((a) => a.endsWith(".map"))
+              .map((a) => rm(path.join(assets, a), { force: true }))
+          );
+        }
+      }
+    };
+  }
+  return [plugin];
+}
+
 const ROUTEEV_API_PRODUCCION = "https://api.routeev.uy";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), preloadPlugin()],
+  plugins: [react(), preloadPlugin(), ...posthogSourcemaps()],
   server: {
     // La API de produccion no tiene http://localhost:5173 en su
     // CORS_ALLOW_ORIGINS (routeev-api es otro repo, no se toca desde acá).
