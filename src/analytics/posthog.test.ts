@@ -1,3 +1,4 @@
+import { describe, expect, it } from "vitest";
 import { subDelJwt } from "./posthog";
 
 // El distinct_id de PostHog sale de aca y tiene que ser el mismo que usa el
