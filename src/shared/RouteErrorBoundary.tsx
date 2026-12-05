@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
+import { capturarError } from "../analytics/posthog";
 import { useTranslation } from "../i18n/LanguageProvider";
 import styles from "./RouteErrorBoundary.module.css";
 
@@ -21,12 +23,26 @@ export function RouteErrorBoundary() {
   const error = useRouteError();
   const staleChunk = !isRouteErrorResponse(error) && isStaleChunkError(error);
 
+  // Lo que cae aca react-router lo ataja antes de window.onerror, asi que el
+  // autocapture de PostHog no lo ve: se manda a mano. Un 404 de ruta
+  // (isRouteErrorResponse) no es un error de la app y no se manda.
+  useEffect(() => {
+    if (isRouteErrorResponse(error)) return;
+    capturarError(error, { pantalla_de_error: true, chunk_viejo: staleChunk });
+  }, [error, staleChunk]);
+
   return (
     <div className={styles.wrap}>
       <p className={styles.eyebrow}>RouteEV</p>
-      <h1>{staleChunk ? t.shared.routeErrorBoundary.staleChunkTitle : t.shared.routeErrorBoundary.genericTitle}</h1>
+      <h1>
+        {staleChunk
+          ? t.shared.routeErrorBoundary.staleChunkTitle
+          : t.shared.routeErrorBoundary.genericTitle}
+      </h1>
       <p className={styles.body}>
-        {staleChunk ? t.shared.routeErrorBoundary.staleChunkBody : t.shared.routeErrorBoundary.genericBody}
+        {staleChunk
+          ? t.shared.routeErrorBoundary.staleChunkBody
+          : t.shared.routeErrorBoundary.genericBody}
       </p>
       <button type="button" className="primary" onClick={() => window.location.reload()}>
         {t.shared.routeErrorBoundary.reload}
