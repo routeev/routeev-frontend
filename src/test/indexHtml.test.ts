@@ -77,6 +77,25 @@ describe("index.html", () => {
     }
   });
 
+  // El nombre que Google muestra arriba de cada resultado ("RouteEV" en vez de
+  // "routeev.uy") sale de este bloque. Va acá, en el HTML crudo, y sin
+  // data-fallback: App.tsx saca lo marcado así al montar, y este tiene que
+  // quedarse también en la página ya armada.
+  it("declara el nombre del sitio (WebSite) en el <head>", () => {
+    const bloques = Array.from(doc.querySelectorAll('script[type="application/ld+json"]'));
+    expect(bloques).toHaveLength(1);
+    const bloque = bloques[0]!;
+    expect(bloque.parentElement?.tagName).toBe("HEAD");
+    expect(bloque.hasAttribute("data-fallback")).toBe(false);
+    expect(JSON.parse(bloque.textContent ?? "")).toEqual({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "RouteEV",
+      alternateName: ["Route EV", "routeev.uy"],
+      url: "https://routeev.uy/",
+    });
+  });
+
   // El <body> es el punto de montaje de React y el script de entrada (que
   // Vite mueve al <head> al construir). Fuera de #root, texto suelto no puede
   // venir de otro lado que un comentario roto -- y se ve en pantalla. Lo de
