@@ -139,6 +139,19 @@
       document.documentElement.classList.add("js");
     </script>
     <title>RouteEV — Planificá viajes en auto eléctrico por Uruguay</title>
+    <!-- El nombre que Google muestra arriba de cada resultado ("RouteEV" en
+         vez de "routeev.uy"). Antes lo ponía solo la landing con Helmet, o sea
+         recién cuando corría el JavaScript. Sin data-fallback a propósito: no
+         hay otra copia, así que se tiene que quedar. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RouteEV",
+        "alternateName": ["Route EV", "routeev.uy"],
+        "url": "https://routeev.uy/"
+      }
+    </script>
   </head>
   <body>
     <!-- El contenido de #root es para quien NO ejecuta JS: buscadores y los
