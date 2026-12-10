@@ -55,9 +55,8 @@ export const landing = {
   data: {
     title: "Hecho con datos reales",
     body: "Nada de promedios: el cálculo usa la red vial y los cargadores que existen.",
-    intersections: "intersecciones reales de OpenStreetMap",
     departments: "departamentos, todo el país",
-    stations: "estaciones de carga de UTE y privadas",
+    operators: "operadores de carga, UTE y privados",
     models: "modelos de auto eléctrico precargados",
   },
   battery: {
