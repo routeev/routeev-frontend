@@ -49,10 +49,14 @@ export function LandingPage() {
   }, []);
 
   const stats = [
-    { value: numberFormat.format(63800), plus: true, label: l.data.intersections },
+    // Cifras a mano, contadas en routeev-backend (data/) el 10/12/2026. Los
+    // modelos van redondeados hacia abajo (604 versiones -> "600+") para no
+    // tener que tocarlos con cada auto nuevo. Los operadores con nombre son 7
+    // (UTE Mueve, eONE, DISA EVE Move, Evergo, DMC Mobility, Mobility
+    // Recharge, UMT): sin "+", que es el número justo.
     { value: "19", plus: false, label: l.data.departments },
-    { value: "261", plus: false, label: l.data.stations },
-    { value: "328", plus: false, label: l.data.models },
+    { value: "7", plus: false, label: l.data.operators },
+    { value: numberFormat.format(600), plus: true, label: l.data.models },
   ];
 
   return (

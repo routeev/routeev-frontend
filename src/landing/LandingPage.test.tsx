@@ -98,10 +98,10 @@ describe("LandingPage", () => {
     expect(screen.queryByRole("link", { name: /crear cuenta/i })).not.toBeInTheDocument();
   });
 
-  it("muestra las cuatro cifras reales", () => {
+  it("muestra las tres cifras reales", () => {
     renderLanding();
     const data = screen.getByRole("region", { name: "Hecho con datos reales" });
-    for (const value of ["63.800", "19", "261", "328"]) {
+    for (const value of ["19", "7", "600"]) {
       expect(within(data).getByText(value)).toBeInTheDocument();
     }
   });

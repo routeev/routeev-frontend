@@ -227,19 +227,19 @@
   text-wrap: pretty;
 }
 
-/* 4 columnas o 2x2, nunca 3 + 1 suelta. */
+/* 3 columnas, o una debajo de la otra en el celular: nunca 2 + 1 suelta. */
 .stats {
   display: grid;
-  flex: 999 1 560px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex: 999 1 480px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px 24px;
   min-width: 0;
   margin: 0;
 }
 
-@media (max-width: 1179.98px) {
+@media (max-width: 559.98px) {
   .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

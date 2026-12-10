@@ -55,9 +55,8 @@ export const landing = {
   data: {
     title: "Built on real data",
     body: "No averages: the calculation uses the road network and chargers that actually exist.",
-    intersections: "real intersections from OpenStreetMap",
     departments: "departments, the whole country",
-    stations: "UTE and private charging stations",
+    operators: "charging operators, UTE and private",
     models: "electric car models preloaded",
   },
   battery: {
