@@ -73,6 +73,8 @@ export const map = {
     },
     stopCard: {
       occupationValue: (price: string, min: number) => `$ ${price}/min after ${min} min`,
+      horarioCaroValue: (barato: string) =>
+        `Pricier at this hour — $ ${barato}/kWh in another time slot`,
       backupValue: (name: string, km: number, tooFar: boolean, porRuta = false) =>
         `${name} at ${km} km${porRuta ? " by road" : ""}${tooFar ? " — no backup nearby" : ""}`,
       avisos: {
@@ -200,6 +202,7 @@ export const map = {
       charger: "Charger",
       notice: "Heads-up",
       fee: "Idle fee",
+      hora: "Time of day",
       backup: "Backup",
       nearby: "Walkable",
       noStops: "No charging stops needed on this trip.",

@@ -693,6 +693,19 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                                 </dd>
                               </div>
                             )}
+                          {/* Franja horaria (UMT): si llegás en la franja cara,
+                              avisarlo con cuánto saldría en la más barata. */}
+                          {rcTarifa?.tarifa_en_franja_cara &&
+                            rcTarifa.tarifa_franja_min_uyu_kwh != null && (
+                              <div>
+                                <dt>{pt.hora}</dt>
+                                <dd className={ui.textWarn}>
+                                  {td.stopCard.horarioCaroValue(
+                                    precioUnitario(rcTarifa.tarifa_franja_min_uyu_kwh)
+                                  )}
+                                </dd>
+                              </div>
+                            )}
                           {/* Si este cargador no funciona, ¿a dónde se va? Para
                               cuando estás ahí es tarde para decidirlo. */}
                           {respaldo && (
