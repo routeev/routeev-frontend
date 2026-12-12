@@ -502,6 +502,7 @@ export const map = {
     },
     stationsLayer: {
       detailInMenu: "Full details and reviews in the menu.",
+      abroadUnverified: "Unverified",
     },
   },
 };
