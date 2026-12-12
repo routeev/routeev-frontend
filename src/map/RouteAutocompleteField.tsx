@@ -166,6 +166,13 @@ export function RouteAutocompleteField({
     setResult({ text: ra.searching, kind: "" });
     try {
       const res = await geocode(label);
+      if (res.node === null) {
+        // Argentina o Brasil (viajes por los corredores): no hay cruce del grafo de
+        // Uruguay, se usa la coordenada que encontró la API.
+        chooseNode({ id: `geocode-${res.lat},${res.lon}`, name: res.matched_address, lat: res.lat, lon: res.lon });
+        setResult({ text: ra.addressFoundAbroad(res.matched_address, res.pais ?? ""), kind: "" });
+        return;
+      }
       chooseNode(res.node);
       let msg = ra.addressFound(res.matched_address);
       let kind: "warn" | "" = "";

@@ -196,6 +196,13 @@ export const map = {
         tolls: "Peajes",
       },
       withoutTariff: (n: number) => `${n} ${n === 1 ? "recarga" : "recargas"} sin tarifario`,
+      // Viajes a Argentina o Brasil: el total sigue en pesos y se muestra también allá.
+      otherCurrency: { ARS: "En pesos argentinos", BRL: "En reales" } as Record<string, string>,
+      otherCurrencyValue: (monto: string, fecha: string) => `≈ ${monto} (BCU, ${fecha})`,
+      otherCurrencyNoData: "Sin dato de cotización",
+      otherCurrencyPartial: "Sin las cargas y peajes de afuera, que no tienen tarifa conocida.",
+      abroadSource: "Fuente",
+      abroadUnverified: "Sin verificar",
       distance: "Distancia",
       avgSpeed: "Vel. promedio",
       batteryUsed: "Batería usada",
@@ -350,6 +357,8 @@ export const map = {
     departmentChosen: (capital: string) =>
       `Se usa el centro de ${capital}, la capital del departamento.`,
     addressFound: (address: string) => `Encontrado: ${address}`,
+    addressFoundAbroad: (address: string, pais: string) =>
+      `Encontrado: ${address}${pais === "BR" ? ", Brasil" : pais === "AR" ? ", Argentina" : ""}`,
     addressImprecise: (km: string) =>
       ` (a ${km} km de la calle más cercana del grafo cubierto -- puede no ser precisa)`,
     addressSearchError: "No se pudo buscar esa dirección.",

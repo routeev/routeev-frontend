@@ -56,9 +56,17 @@ export interface Station {
 }
 
 export interface GeocodeResult {
-  node: GraphNode;
+  /**
+   * El cruce del grafo de Uruguay más cercano. null para un punto de Argentina o
+   * Brasil (viajes por los corredores): ahí se usa la coordenada, y `pais` dice
+   * de qué país es.
+   */
+  node: GraphNode | null;
   matched_address: string;
   distance_to_node_km: number;
+  lat: number;
+  lon: number;
+  pais?: "AR" | "BR";
 }
 
 export function getStations(): Promise<Station[]> {

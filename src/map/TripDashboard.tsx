@@ -3,7 +3,7 @@ import type { Clima, EstacionPoi } from "../api/route";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { consumoTexto } from "../profile/numbers";
 import { Checkbox } from "../shared/Checkbox";
-import { formatDuration, formatUyu } from "../shared/format";
+import { formatDiaMes, formatDuration, formatMoneda, formatUyu } from "../shared/format";
 import { AUTO_LOCATE_ZOOM } from "./mapConstants";
 import { ComoLlegar } from "./ComoLlegar";
 import { NavegarRutaCompleta } from "./NavegarRutaCompleta";
@@ -518,6 +518,32 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                   ))}
                 </dl>
                 {sinTarifa > 0 && <p className={styles.partsNote}>{pt.withoutTariff(sinTarifa)}</p>}
+                {/* Viaje a Argentina o Brasil: el total en la moneda de allá. Ausente
+                    (undefined) en un viaje de Uruguay; null si no hay cotización. */}
+                {bd.costo_otra_moneda !== undefined && (
+                  <>
+                    <dl className={styles.parts}>
+                      <div className={styles.partRow}>
+                        <dt>
+                          {bd.costo_otra_moneda
+                            ? (pt.otherCurrency[bd.costo_otra_moneda.moneda] ?? bd.costo_otra_moneda.moneda)
+                            : pt.otherCurrencyNoData}
+                        </dt>
+                        <dd>
+                          {bd.costo_otra_moneda
+                            ? pt.otherCurrencyValue(
+                                formatMoneda(bd.costo_otra_moneda.monto, bd.costo_otra_moneda.moneda),
+                                formatDiaMes(bd.costo_otra_moneda.fecha)
+                              )
+                            : "—"}
+                        </dd>
+                      </div>
+                    </dl>
+                    {(sinTarifa > 0 || (bd.peajes_sin_tarifa ?? 0) > 0) && (
+                      <p className={styles.partsNote}>{pt.otherCurrencyPartial}</p>
+                    )}
+                  </>
+                )}
               </details>
             </div>
 
@@ -665,6 +691,24 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                               <dt>{pt.charger}</dt>
                               <dd>
                                 {detail.potencia_kw} kW · {detail.tipo_conector}
+                              </dd>
+                            </div>
+                          )}
+                          {/* Estación de Argentina o Brasil: la fuente se muestra
+                              siempre (Open Charge Map pide atribución visible) y se
+                              dice que nadie la verificó. */}
+                          {rc.afuera && (
+                            <div>
+                              <dt>{pt.abroadSource}</dt>
+                              <dd>
+                                {rc.afuera.fuente_url ? (
+                                  <a href={rc.afuera.fuente_url} target="_blank" rel="noopener noreferrer">
+                                    {rc.afuera.atribucion ?? rc.afuera.fuente}
+                                  </a>
+                                ) : (
+                                  (rc.afuera.atribucion ?? rc.afuera.fuente)
+                                )}
+                                {!rc.afuera.verificada && <span className={ui.textWarn}> · {pt.abroadUnverified}</span>}
                               </dd>
                             </div>
                           )}

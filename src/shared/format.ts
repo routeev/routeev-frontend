@@ -16,6 +16,21 @@ export function formatUyu(value: number): string {
   }).format(Math.max(0, value));
 }
 
+/** Un monto en ARS o BRL (equivalente de un viaje regional), sin decimales. */
+export function formatMoneda(value: number, moneda: string): string {
+  return new Intl.NumberFormat("es-UY", {
+    style: "currency",
+    currency: moneda,
+    maximumFractionDigits: 0,
+  }).format(Math.max(0, value));
+}
+
+/** "2026-12-10" -> "10/12". Sin pasar por Date: una fecha sola no tiene zona horaria. */
+export function formatDiaMes(fechaIso: string): string {
+  const [, mes, dia] = fechaIso.split("-");
+  return dia && mes ? `${dia}/${mes}` : fechaIso;
+}
+
 export function formatDate(isoString: string): string {
   const d = new Date(isoString);
   return d.toLocaleString("es-UY", {

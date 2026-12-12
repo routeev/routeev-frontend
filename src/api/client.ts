@@ -62,6 +62,9 @@ export function setOnSessionExpired(handler: () => void): void {
   onSessionExpired = handler;
 }
 
+/** Capacidades que se declaran en cada pedido (cabecera X-RouteEV-Capacidades). */
+export const CAPACIDADES = "region";
+
 export async function apiFetch<T = unknown>(
   path: string,
   options: ApiFetchOptions = {}
@@ -79,6 +82,10 @@ export async function apiFetch<T = unknown>(
 
   const token = getToken();
   if (token) headers.set("Authorization", `Bearer ${token}`);
+  // Lo que esta web sabe mostrar (ver app/capacidades.py en routeev-backend):
+  // con "region", la API sirve viajes y búsquedas fuera de Uruguay; sin ella
+  // contesta "Actualizá la app para viajar fuera de Uruguay".
+  headers.set("X-RouteEV-Capacidades", CAPACIDADES);
 
   let res: Response;
   try {
