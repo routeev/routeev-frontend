@@ -123,10 +123,57 @@ export function StationsLayer() {
     return ids;
   }, [inViewIds, lastResult, selectedStationId, stationFilter, query.data]);
 
-  if (!query.data || visibleIds.size === 0) return null;
+  // Paradas del plan que no estan en el catalogo de estaciones (las de Argentina y
+  // Brasil de un viaje regional: getStations trae solo las de Uruguay). Sin esto el
+  // panel las lista pero el mapa no las dibuja. Van con su lat/lon del plan.
+  const paradasDeAfuera = useMemo(() => {
+    if (!lastResult) return [];
+    const primary = lastResult.astar.found
+      ? lastResult.astar
+      : (lastResult.dijkstra ?? lastResult.astar);
+    const enCatalogo = new Set<NodeId>((query.data ?? []).map((st) => st.node_id));
+    return primary.recharges.flatMap((rc) =>
+      !enCatalogo.has(rc.node_id) && rc.lat != null && rc.lon != null
+        ? [
+            {
+              node_id: rc.node_id,
+              nombre: rc.station_name,
+              lat: rc.lat,
+              lon: rc.lon,
+              afuera: rc.afuera,
+            },
+          ]
+        : []
+    );
+  }, [lastResult, query.data]);
+
+  if (!query.data || (visibleIds.size === 0 && paradasDeAfuera.length === 0)) return null;
 
   return (
     <>
+      {paradasDeAfuera.map((p) => (
+        <Marker
+          key={`afuera-${p.node_id}-${picking ? "picking" : "idle"}`}
+          position={[p.lat, p.lon]}
+          icon={stationIcon(true)}
+          opacity={picking ? 0.3 : 1}
+          interactive={!picking}
+        >
+          <Popup minWidth={200} maxWidth={260}>
+            <div className={styles.teaser}>
+              <b className={styles.teaserName}>{p.nombre}</b>
+              {p.afuera && (
+                <div className={styles.teaserMeta}>
+                  <span>{p.afuera.atribucion ?? p.afuera.fuente}</span>
+                  {!p.afuera.verificada && (
+                    <span>{t.map.layers.stationsLayer.abroadUnverified}</span>
+                  )}
+                </div>
+              )}
+            </div>
+          </Popup>
+        </Marker>
+      ))}
       {query.data
         .filter((st) => visibleIds.has(st.node_id))
         .map((st) => (

@@ -513,6 +513,7 @@ export const map = {
     },
     stationsLayer: {
       detailInMenu: "Detalle completo y reseñas en el menú.",
+      abroadUnverified: "Sin verificar",
     },
   },
 };
