@@ -73,6 +73,9 @@ export const map = {
     },
     stopCard: {
       occupationValue: (price: string, min: number) => `$ ${price}/min pasados ${min} min`,
+      // Operador con franja horaria (UMT) y la llegada cae en la franja cara.
+      horarioCaroValue: (barato: string) =>
+        `A esta hora sale más caro — $ ${barato}/kWh en otra franja`,
       backupValue: (name: string, km: number, tooFar: boolean, porRuta = false) =>
         `${name} a ${km} km${porRuta ? " por ruta" : ""}${tooFar ? " — sin respaldo cerca" : ""}`,
       // Un texto por código de aviso de la API (breakdown.recargas_avisos). Los
@@ -208,6 +211,7 @@ export const map = {
       charger: "Cargador",
       notice: "Ojo",
       fee: "Ocupación",
+      hora: "Horario",
       backup: "Respaldo",
       nearby: "Cerca a pie",
       noStops: "No necesitás parar a cargar en este viaje.",

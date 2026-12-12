@@ -88,6 +88,12 @@ export interface TarifaRecarga {
   // Cargos de operadores privados (UMT); también informativos.
   estacionamiento_uyu_min: number | null;
   reserva_uyu: number | null;
+  // Operadores con franja horaria (UMT): si la hora de llegada cae en la
+  // franja cara y cuánto saldría el kWh en la más barata. Para avisar
+  // "a esta hora sale más caro". Backend viejo no los manda (opcionales).
+  tarifa_por_horario?: boolean;
+  tarifa_en_franja_cara?: boolean;
+  tarifa_franja_min_uyu_kwh?: number | null;
 }
 
 export interface ChargeCurveRow {
