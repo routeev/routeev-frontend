@@ -87,3 +87,15 @@ describe("apiFetch ante una respuesta ilegible", () => {
     await expect(apiFetch("/api/users/me/photo", { method: "DELETE" })).resolves.toBeNull();
   });
 });
+
+describe("apiFetch declara lo que la web sabe mostrar", () => {
+  it("manda X-RouteEV-Capacidades: region en cada pedido (viajes fuera de Uruguay)", async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(new Response("{}", { status: 200 })));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await apiFetch("/api/graph/geocode?q=Florian%C3%B3polis");
+
+    const init = (fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1];
+    expect(new Headers(init.headers).get("X-RouteEV-Capacidades")).toBe("region");
+  });
+});

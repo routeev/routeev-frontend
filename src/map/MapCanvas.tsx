@@ -32,12 +32,13 @@ const URUGUAY_BOUNDS: [[number, number], [number, number]] = [
 ];
 
 /**
- * Hasta dónde se puede arrastrar el mapa: Uruguay con unos 250 km de margen
- * por lado (alcanza para ver la costa argentina y el sur de Brasil, de donde
- * vienen los viajes que cruzan), pero no para perderse en el océano o en otro
- * continente, donde la app no tiene nada que mostrar.
+ * Hasta dónde se puede arrastrar el mapa: Uruguay y los dos corredores de afuera
+ * (Buenos Aires al oeste, Florianópolis al noreste), con margen, pero no para
+ * perderse en el océano o en otro continente, donde la app no tiene nada que
+ * mostrar. Antes terminaba en -50,5 de longitud y Florianópolis (-48,5) quedaba
+ * afuera: el viaje no se podía encuadrar entero.
  */
-const LIMITE_ARRASTRE = L.latLngBounds([-37.5, -61], [-27.5, -50.5]);
+const LIMITE_ARRASTRE = L.latLngBounds([-37.5, -61], [-26, -46.5]);
 
 /**
  * El zoom mínimo coherente: un nivel menos que el que encuadra Uruguay entero

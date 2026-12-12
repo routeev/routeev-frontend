@@ -55,6 +55,12 @@ export interface RouteBreakdown {
    * `recargas_sin_tarifa`.
    */
   peajes_sin_tarifa?: number;
+  /**
+   * Solo en viajes a Argentina o Brasil: el total (que sigue en pesos uruguayos) en
+   * la moneda de allá, con la cotización del BCU y su fecha. null = sin cotización
+   * vigente. Ausente en un viaje de Uruguay.
+   */
+  costo_otra_moneda?: CostoOtraMoneda | null;
   // Alineado 1 a 1 con `recharges` (mismo orden); trae node_id por si los
   // largos no coinciden y hay que caer a matchear por estación.
   recargas_costos?: ({ node_id: string } & TarifaRecarga)[];
@@ -83,6 +89,26 @@ export interface EstacionPoi {
   dist_m: number;
 }
 
+export interface CostoOtraMoneda {
+  moneda: "ARS" | "BRL";
+  monto: number;
+  uyu_por_unidad: number;
+  /** AAAA-MM-DD */
+  fecha: string;
+  tipo: string | null;
+  fuente: string | null;
+  fuente_url: string | null;
+}
+
+/** De dónde sale una estación de afuera (Open Charge Map u OpenStreetMap), que hay que mostrar. */
+export interface FuenteDeAfuera {
+  pais: "AR" | "BR";
+  verificada: boolean;
+  fuente: string | null;
+  fuente_url: string | null;
+  atribucion: string | null;
+}
+
 export interface Recharge {
   node_id: NodeId;
   added_kwh: number;
@@ -96,6 +122,8 @@ export interface Recharge {
   // funcionando igual que siempre.
   lat?: number;
   lon?: number;
+  /** Solo en una parada de Argentina o Brasil. */
+  afuera?: FuenteDeAfuera;
 }
 
 export interface RouteResult {
@@ -273,6 +301,12 @@ export interface ParadaV2 {
   lon: number;
   added_kwh: number;
   time_min: number;
+  // Solo en una estación de Argentina o Brasil (viajes por los corredores).
+  pais?: "AR" | "BR";
+  verificada?: boolean;
+  fuente?: string | null;
+  fuente_url?: string | null;
+  atribucion?: string | null;
 }
 
 interface RouteResultV2 {
@@ -434,6 +468,17 @@ export function toCompareRoutesResult(
     station_name: p.nombre,
     lat: p.lat,
     lon: p.lon,
+    ...(p.pais
+      ? {
+          afuera: {
+            pais: p.pais,
+            verificada: p.verificada ?? false,
+            fuente: p.fuente ?? null,
+            fuente_url: p.fuente_url ?? null,
+            atribucion: p.atribucion ?? null,
+          },
+        }
+      : {}),
   }));
   const toRouteResult = (r: RouteResultV2, withRecharges: boolean): RouteResult => ({
     found: r.found,

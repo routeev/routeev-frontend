@@ -187,6 +187,12 @@ export const map = {
       timeParts: { driving: "Driving", traffic: "Traffic", charging: "Charging" },
       costParts: { home: "Home energy", energy: "Energy", recharges: "Charging", tolls: "Tolls" },
       withoutTariff: (n: number) => `${n} ${n === 1 ? "stop" : "stops"} without a rate`,
+      otherCurrency: { ARS: "In Argentine pesos", BRL: "In Brazilian reais" } as Record<string, string>,
+      otherCurrencyValue: (monto: string, fecha: string) => `≈ ${monto} (BCU, ${fecha})`,
+      otherCurrencyNoData: "No exchange rate available",
+      otherCurrencyPartial: "Excludes charging and tolls abroad, which have no known rate.",
+      abroadSource: "Source",
+      abroadUnverified: "Unverified",
       distance: "Distance",
       avgSpeed: "Avg. speed",
       batteryUsed: "Battery used",
@@ -340,6 +346,8 @@ export const map = {
     departmentChosen: (capital: string) =>
       `Using the center of ${capital}, the department's capital.`,
     addressFound: (address: string) => `Found: ${address}`,
+    addressFoundAbroad: (address: string, pais: string) =>
+      `Found: ${address}${pais === "BR" ? ", Brazil" : pais === "AR" ? ", Argentina" : ""}`,
     addressImprecise: (km: string) =>
       ` (${km} km from the nearest street in our covered map -- may not be accurate)`,
     addressSearchError: "Couldn't search for that address.",
