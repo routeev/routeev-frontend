@@ -32,8 +32,10 @@
   border-radius: 4px;
 }
 
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--text-faint);
+@media (hover: hover) and (pointer: fine) {
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--text-faint);
+  }
 }
 
 html,
@@ -107,8 +109,10 @@ button {
     transform 0.08s ease;
 }
 
-button:hover {
-  border-color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+  button:hover {
+    border-color: var(--brand);
+  }
 }
 
 button:active {
@@ -121,8 +125,10 @@ button.primary {
   color: var(--on-brand);
 }
 
-button.primary:hover {
-  background: var(--brand-hover);
+@media (hover: hover) and (pointer: fine) {
+  button.primary:hover {
+    background: var(--brand-hover);
+  }
 }
 
 button.primary:disabled {
@@ -142,9 +148,11 @@ select {
   transition: border-color 0.16s ease;
 }
 
-input:hover,
-select:hover {
-  border-color: var(--text-faint);
+@media (hover: hover) and (pointer: fine) {
+  input:hover,
+  select:hover {
+    border-color: var(--text-faint);
+  }
 }
 
 /* iOS Safari zoomea la pagina entera al enfocar un input/select con
@@ -239,6 +247,8 @@ label {
   color: var(--text-faint) !important;
 }
 
-.leaflet-popup-close-button:hover {
-  color: var(--text) !important;
+@media (hover: hover) and (pointer: fine) {
+  .leaflet-popup-close-button:hover {
+    color: var(--text) !important;
+  }
 }

@@ -36,8 +36,10 @@
   color: var(--text);
 }
 
-.input:hover {
-  border-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .input:hover {
+    border-color: transparent;
+  }
 }
 
 .input:focus-visible {
@@ -74,10 +76,12 @@
   color: var(--text-muted);
 }
 
-.iconBtn:hover {
-  border-color: transparent;
-  background: var(--overlay-hover);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .iconBtn:hover {
+    border-color: transparent;
+    background: var(--overlay-hover);
+    color: var(--text);
+  }
 }
 
 .pinActive,

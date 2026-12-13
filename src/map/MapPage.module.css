@@ -149,9 +149,11 @@
   color: var(--text-muted);
 }
 
-.pickCancel:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .pickCancel:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
 }
 
 /* ---- Pantalla angosta: el panel es una hoja inferior ---- */

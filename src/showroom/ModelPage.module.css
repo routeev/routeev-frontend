@@ -80,8 +80,10 @@
   text-underline-offset: 3px;
 }
 
-.creditLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .creditLink:hover {
+    color: var(--text);
+  }
 }
 
 /* ---- Datos ---- */
@@ -110,8 +112,10 @@
   text-decoration: none;
 }
 
-.brandLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .brandLink:hover {
+    color: var(--text);
+  }
 }
 
 .title {
@@ -161,9 +165,11 @@
   text-align: left;
 }
 
-.version:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-sunken);
+@media (hover: hover) and (pointer: fine) {
+  .version:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-sunken);
+  }
 }
 
 .version[aria-checked="true"] {
@@ -325,9 +331,11 @@
   color: var(--text);
 }
 
-.metricsRetry:hover {
-  background: transparent;
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .metricsRetry:hover {
+    background: transparent;
+    color: var(--brand-text);
+  }
 }
 
 /* ---- Llamadas a la acción ---- */
@@ -363,8 +371,10 @@
   color: var(--on-brand);
 }
 
-.ctaSim:hover {
-  background: var(--brand-hover);
+@media (hover: hover) and (pointer: fine) {
+  .ctaSim:hover {
+    background: var(--brand-hover);
+  }
 }
 
 .ctaApp {
@@ -375,9 +385,11 @@
   color: var(--text);
 }
 
-.ctaApp:hover {
-  border-color: var(--brand);
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .ctaApp:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .source {

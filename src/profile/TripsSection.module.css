@@ -219,8 +219,10 @@
   cursor: pointer;
 }
 
-.monthToggle:hover {
-  background: var(--overlay-hover);
+@media (hover: hover) and (pointer: fine) {
+  .monthToggle:hover {
+    background: var(--overlay-hover);
+  }
 }
 
 .monthToggle > svg {

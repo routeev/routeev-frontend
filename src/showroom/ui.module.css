@@ -30,10 +30,12 @@
   color: var(--on-brand);
 }
 
-.btnPrimary:hover {
-  border-color: var(--brand-hover);
-  background: var(--brand-hover);
-  color: var(--on-brand);
+@media (hover: hover) and (pointer: fine) {
+  .btnPrimary:hover {
+    border-color: var(--brand-hover);
+    background: var(--brand-hover);
+    color: var(--on-brand);
+  }
 }
 
 .btnPrimary:disabled {
@@ -49,9 +51,11 @@
   color: var(--text);
 }
 
-.btnOutline:hover {
-  border-color: var(--brand);
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .btnOutline:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .btnSmall {

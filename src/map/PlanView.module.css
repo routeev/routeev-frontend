@@ -108,9 +108,11 @@
   place-items: center;
 }
 
-.swap:hover {
-  border-color: var(--text-muted);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .swap:hover {
+    border-color: var(--text-muted);
+    color: var(--text);
+  }
 }
 
 .swap:disabled {
@@ -239,8 +241,10 @@
   cursor: pointer;
 }
 
-.vehicleRow:hover {
-  background: var(--overlay-hover);
+@media (hover: hover) and (pointer: fine) {
+  .vehicleRow:hover {
+    background: var(--overlay-hover);
+  }
 }
 
 /* El <select> es invisible: el foco del teclado se marca en la fila. */
@@ -323,8 +327,10 @@
   place-items: center;
 }
 
-.stepBtn:hover {
-  border-color: var(--text-muted);
+@media (hover: hover) and (pointer: fine) {
+  .stepBtn:hover {
+    border-color: var(--text-muted);
+  }
 }
 
 .stepBtn:disabled {
@@ -369,8 +375,10 @@
   margin: 0;
 }
 
-.batteryInput:hover {
-  border-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .batteryInput:hover {
+    border-color: transparent;
+  }
 }
 
 @media (max-width: 640px) {

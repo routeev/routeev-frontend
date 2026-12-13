@@ -106,9 +106,11 @@
     color 0.15s;
 }
 
-.sectionLink:hover {
-  background: var(--overlay-hover);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .sectionLink:hover {
+    background: var(--overlay-hover);
+    color: var(--text);
+  }
 }
 
 .sectionLink[aria-current="true"] {
@@ -171,8 +173,10 @@
   text-decoration: none;
 }
 
-.footerNav a:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .footerNav a:hover {
+    color: var(--text);
+  }
 }
 
 /* ---- Celular ---- */

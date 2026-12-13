@@ -94,8 +94,10 @@
   transition: color 0.15s;
 }
 
-.homeLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .homeLink:hover {
+    color: var(--text);
+  }
 }
 
 .homeShort {
@@ -188,8 +190,10 @@
     color 0.15s;
 }
 
-.segItem:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .segItem:hover {
+    color: var(--text);
+  }
 }
 
 .segItem[aria-current="page"] {
@@ -215,8 +219,10 @@
   cursor: pointer;
 }
 
-.back:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .back:hover {
+    color: var(--text);
+  }
 }
 
 .stepHead {
@@ -372,8 +378,10 @@
   scroll-margin-bottom: 120px;
 }
 
-.input:hover {
-  border-color: var(--text-muted);
+@media (hover: hover) and (pointer: fine) {
+  .input:hover {
+    border-color: var(--text-muted);
+  }
 }
 
 /* El foco es un contorno aparte: el borde no cambia, así un campo con error
@@ -419,8 +427,10 @@
   cursor: pointer;
 }
 
-.eye:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .eye:hover {
+    color: var(--text);
+  }
 }
 
 .eye:focus-visible {
@@ -469,8 +479,10 @@
   cursor: pointer;
 }
 
-.forgot:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .forgot:hover {
+    text-decoration: underline;
+  }
 }
 
 /* ---- Botones ---- */
@@ -500,8 +512,10 @@
   transition: background 0.15s;
 }
 
-.primary:hover {
-  background: var(--brand-hover);
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--brand-hover);
+  }
 }
 
 .primary:disabled {
@@ -559,9 +573,11 @@
     color 0.15s;
 }
 
-.secondary:hover:not(:disabled) {
-  border-color: var(--brand);
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover:not(:disabled) {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .secondary:disabled {
@@ -585,8 +601,10 @@
   text-underline-offset: 3px;
 }
 
-.terms a:hover {
-  text-decoration-color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .terms a:hover {
+    text-decoration-color: var(--text);
+  }
 }
 
 /* ---- Google (solo si el backend lo tiene configurado) ---- */
@@ -641,8 +659,10 @@
   text-decoration: none;
 }
 
-.footer a:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .footer a:hover {
+    color: var(--text);
+  }
 }
 
 /* El interruptor de temporada: en el header en escritorio, en el pie en el

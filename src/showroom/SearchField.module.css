@@ -56,8 +56,10 @@
   font-size: 14px;
 }
 
-.input:hover {
-  border-color: var(--text-muted);
+@media (hover: hover) and (pointer: fine) {
+  .input:hover {
+    border-color: var(--text-muted);
+  }
 }
 
 .input:focus,
@@ -85,9 +87,11 @@
   color: var(--text-muted);
 }
 
-.clear:hover {
-  background: transparent;
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .clear:hover {
+    background: transparent;
+    color: var(--text);
+  }
 }
 
 .bar .clear {

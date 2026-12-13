@@ -52,8 +52,10 @@
   transition: background 0.15s;
 }
 
-.ctaPrimary:hover {
-  background: var(--brand-hover);
+@media (hover: hover) and (pointer: fine) {
+  .ctaPrimary:hover {
+    background: var(--brand-hover);
+  }
 }
 
 .underlineLink {
@@ -68,8 +70,10 @@
   transition: color 0.15s;
 }
 
-.underlineLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .underlineLink:hover {
+    color: var(--text);
+  }
 }
 
 /* ---- Hero ---- */
@@ -183,8 +187,10 @@
   transition: color 0.15s;
 }
 
-.appLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .appLink:hover {
+    color: var(--text);
+  }
 }
 
 /* ---- Datos reales ---- */

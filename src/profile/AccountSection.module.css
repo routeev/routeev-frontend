@@ -135,9 +135,11 @@
   cursor: pointer;
 }
 
-.removeButton:hover {
-  border-color: transparent;
-  color: var(--danger-text);
+@media (hover: hover) and (pointer: fine) {
+  .removeButton:hover {
+    border-color: transparent;
+    color: var(--danger-text);
+  }
 }
 
 /* ---- Formulario en el lugar ---- */

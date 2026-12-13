@@ -145,9 +145,11 @@
     background 0.15s;
 }
 
-.brandCard:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-panel-raised);
+@media (hover: hover) and (pointer: fine) {
+  .brandCard:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-panel-raised);
+  }
 }
 
 .brandName {
@@ -200,8 +202,10 @@
   color: var(--text);
 }
 
-.letter:hover {
-  background: var(--bg-track);
+@media (hover: hover) and (pointer: fine) {
+  .letter:hover {
+    background: var(--bg-track);
+  }
 }
 
 .letter:disabled {
@@ -259,8 +263,10 @@
   text-decoration: none;
 }
 
-.azRow:hover {
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .azRow:hover {
+    color: var(--brand-text);
+  }
 }
 
 .azName {

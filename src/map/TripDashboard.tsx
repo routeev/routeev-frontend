@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Clima, EstacionPoi } from "../api/route";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { consumoTexto } from "../profile/numbers";
-import { Checkbox } from "../shared/Checkbox";
+import { Switch } from "../shared/Switch";
 import { formatDiaMes, formatDuration, formatMoneda, formatUyu } from "../shared/format";
 import { AUTO_LOCATE_ZOOM } from "./mapConstants";
 import { ComoLlegar } from "./ComoLlegar";
@@ -358,7 +358,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                       styles.liveFill,
                       live.statusKind === "charging" ? styles.liveFillCharging : "",
                     ].join(" ")}
-                    style={{ width: `${progressPct}%` }}
+                    style={{ transform: `scaleX(${progressPct / 100})` }}
                   />
                 </div>
                 <div className={styles.liveGrid}>
@@ -857,7 +857,9 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
           )}
           {/* Vive acá (antes de arrancar y durante el viaje) en vez de en una
               pantalla de ajustes: es la única preferencia del viaje en vivo. */}
-          <Checkbox
+          {/* Interruptor y no casilla: es una preferencia que vale en el
+              momento (sistema: «Switch»). */}
+          <Switch
             className={styles.radarToggle}
             checked={radarVibrationEnabled}
             onChange={(checked) => {

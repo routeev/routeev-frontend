@@ -54,8 +54,10 @@
   cursor: grab;
 }
 
-.handle:hover {
-  border-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .handle:hover {
+    border-color: transparent;
+  }
 }
 
 .handle:active {
@@ -105,9 +107,11 @@
   color: var(--text-muted);
 }
 
-.tab:hover {
-  border-color: transparent;
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover {
+    border-color: transparent;
+    color: var(--text);
+  }
 }
 
 .tab[aria-selected="true"] {

@@ -120,7 +120,7 @@ export function SimulationResult({
             <div
               className={styles.fill}
               data-tone={tone}
-              style={{ width: `${Math.max(0, Math.min(100, pct))}%` }}
+              style={{ transform: `scaleX(${Math.max(0, Math.min(100, pct)) / 100})` }}
             />
           </div>
           <p className={styles.message} data-tone={tone}>

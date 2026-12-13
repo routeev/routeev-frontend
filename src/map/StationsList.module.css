@@ -46,8 +46,10 @@
   color: var(--text);
 }
 
-.searchInput:hover {
-  border-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .searchInput:hover {
+    border-color: transparent;
+  }
 }
 
 .searchInput:focus-visible {
@@ -79,8 +81,10 @@
   align-items: center;
 }
 
-.filterBtn:hover {
-  border-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .filterBtn:hover {
+    border-color: transparent;
+  }
 }
 
 .filterPill {
@@ -95,8 +99,10 @@
   color: var(--text);
 }
 
-.filterBtn:hover .filterPill {
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .filterBtn:hover .filterPill {
+    border-color: var(--border-strong);
+  }
 }
 
 .filterBtn[aria-pressed="true"] .filterPill {
@@ -140,9 +146,11 @@
   color: var(--text);
 }
 
-.row:hover {
-  border-color: transparent;
-  background: var(--overlay-hover);
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    border-color: transparent;
+    background: var(--overlay-hover);
+  }
 }
 
 .rowIcon {

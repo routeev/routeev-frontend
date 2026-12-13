@@ -84,9 +84,11 @@
   text-align: center;
 }
 
-.addTile:hover {
-  color: var(--text);
-  border-color: var(--text-muted);
+@media (hover: hover) and (pointer: fine) {
+  .addTile:hover {
+    color: var(--text);
+    border-color: var(--text-muted);
+  }
 }
 
 .addTile[aria-disabled="true"] {
