@@ -186,7 +186,7 @@ export function StationsLayer() {
             // comiéndose el toque destinado al mapa.
             key={`${st.node_id}-${picking ? "picking" : "idle"}`}
             position={[st.lat, st.lon]}
-            icon={stationIcon(esPrivada(st.operador))}
+            icon={stationIcon(esPrivada(st.operador), estadoDe(st.node_id)?.estado ?? null)}
             // Mientras se está marcando origen/destino, las ~200 chinchetas de
             // carga son estorbo puro: tapan la calle que la persona quiere
             // tocar y se llevan el click. Se atenúan (no se ocultan: siguen
