@@ -107,5 +107,6 @@
 }
 
 .coords {
-  font: 500 13px/1.45 var(--font-mono);
+  font: 500 13px/1.45 var(--font-body);
+  font-variant-numeric: tabular-nums;
 }

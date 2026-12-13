@@ -78,7 +78,6 @@
   --dest-soft: rgba(177, 140, 242, 0.14);
 
   --font-display: "Space Grotesk", "Inter", system-ui, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
 
   --radius: 12px;
@@ -93,8 +92,8 @@
   --text-display-m: 600 22px/1.25 var(--font-display);
   --text-body-l: 400 17px/1.5 var(--font-body);
   --text-body: 400 14px/1.5 var(--font-body);
-  --text-mono-data: 500 14px/1.4 var(--font-mono);
-  --text-eyebrow: 500 11px/1.4 var(--font-mono);
+  --text-mono-data: 500 14px/1.4 var(--font-body);
+  --text-eyebrow: 500 11px/1.4 var(--font-body);
 
   /* Escala de espaciado, grid de 4px (front2.md 3.2) */
   --space-1: 4px;

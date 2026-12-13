@@ -134,7 +134,7 @@ export const legal = {
       part2: ", bajo licencia ODbL, y los mapas base de",
       basemapLabel: "OpenFreeMap",
       part3:
-        "; ambos están acreditados en cada mapa de la aplicación. Las tipografías Inter y JetBrains Mono se usan bajo sus licencias libres.",
+        "; ambos están acreditados en cada mapa de la aplicación. Las tipografías Inter y Space Grotesk se usan bajo sus licencias libres.",
     },
     accounts: {
       heading: "Cuentas y baja",

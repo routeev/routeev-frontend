@@ -113,7 +113,8 @@
   background: #ffffff;
   border: 2.5px solid #d13f3f;
   border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 9px;
   font-weight: 700;
   line-height: 1;
