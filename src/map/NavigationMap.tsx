@@ -6,13 +6,10 @@ import { useEffect, useRef } from "react";
 // solo lugar, compartido con los mapas de Leaflet: con importar algo de ese
 // modulo el worker ya queda registrado (ver basemap.ts).
 import { useActiveTheme } from "../theme/useActiveTheme";
+import type { Theme } from "../theme/theme";
 import { basemapStyleForTheme, completarImagenesFaltantes } from "./basemap";
+import { MAP_ROUTE_COLORS } from "./mapColors";
 import styles from "./NavigationMap.module.css";
-
-// Mismo par que RouteLayers.tsx (COLOR_ASTAR): ninguna de las dos librerías
-// de mapa puede leer var() en runtime, así que el color queda hardcodeado
-// acá también.
-const ROUTE_COLOR = "#34e3a8";
 
 const NAV_ZOOM = 17;
 const NAV_PITCH = 60;
@@ -49,7 +46,7 @@ function routeToGeoJSON(coords: [number, number][]): GeoJSON.Feature<GeoJSON.Lin
  * tanto en el "load" inicial como despues de cada cambio de tema (ver el
  * efecto del tema en el componente).
  */
-function addRouteLine(map: maplibregl.Map, coords: [number, number][]) {
+function addRouteLine(map: maplibregl.Map, coords: [number, number][], theme: Theme) {
   if (map.getSource("route")) return;
   map.addSource("route", { type: "geojson", data: routeToGeoJSON(coords) });
   map.addLayer({
@@ -57,7 +54,7 @@ function addRouteLine(map: maplibregl.Map, coords: [number, number][]) {
     type: "line",
     source: "route",
     layout: { "line-join": "round", "line-cap": "round" },
-    paint: { "line-color": ROUTE_COLOR, "line-width": 5, "line-opacity": 0.9 },
+    paint: { "line-color": MAP_ROUTE_COLORS[theme].route, "line-width": 5, "line-opacity": 0.9 },
   });
 }
 
@@ -184,7 +181,7 @@ export function NavigationMap({ position, heading, routeCoords, chargeStops, rad
 
     map.on("load", () => {
       loadedRef.current = true;
-      addRouteLine(map, routeCoordsRef.current);
+      addRouteLine(map, routeCoordsRef.current, appliedThemeRef.current);
     });
 
     return () => {
@@ -210,7 +207,7 @@ export function NavigationMap({ position, heading, routeCoords, chargeStops, rad
     if (!map || appliedThemeRef.current === theme) return;
     appliedThemeRef.current = theme;
     map.setStyle(basemapStyleForTheme(theme));
-    map.once("style.load", () => addRouteLine(map, latestRouteCoordsRef.current));
+    map.once("style.load", () => addRouteLine(map, latestRouteCoordsRef.current, theme));
   }, [theme]);
 
   // Paradas de carga y radares del plan: los mismos simbolos que la persona
