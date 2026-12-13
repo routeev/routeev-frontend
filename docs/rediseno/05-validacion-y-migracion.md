@@ -136,3 +136,15 @@ Entre paréntesis, los usos actuales de cada una.
   - Capturas reales de OpenFreeMap para presentar.
 - **Decisiones:** pines por forma con insignia; chip en la parada del viaje; reporte comunitario debajo del oficial y «En uso» también en el móvil; banner sin conexión en naranja o neutro; cifras del sitio leídas del backend (328 / 600+ / 604; 261 / 301).
 - **Limitaciones de Figma:** las sombras no cambian con el tema (el valor para claro está en la descripción del estilo).
+
+## 7. Decisiones tomadas después de la validación (13/12)
+
+| Tema | Decisión |
+|---|---|
+| Pines de estaciones | **Forma + insignia.** Pin neutro: círculo para UTE y cuadrado para las privadas. El estado en vivo va en una insignia chica, solo cuando hay dato. Reemplaza el color por red en la web y los 4 colores por operador en el móvil. En el mapa general del móvil se mantiene sin insignias. |
+| Chip en la parada del viaje | **Sí.** Chip de 26 px con su fuente y hora, en el resultado de la web y del móvil, solo cuando hay dato. Nunca bloquea el viaje. |
+| Oficial y comunidad | **El oficial arriba, la comunidad abajo.** El chip muestra siempre el estado oficial; el reporte de la comunidad va aparte, con su hora, y dura 6 h. El móvil se alinea a la web. |
+| Banner sin conexión (móvil) | **Aviso naranja**, con el componente Aviso. |
+| Cifras del sitio | **Redondeo fijo:** «600+» modelos y «300+» estaciones en todos los textos. Se actualizan a mano cuando cambie el orden de magnitud. |
+
+Con estas decisiones, los componentes marcados *(propuesta)* en Figma (Pin de estación, chip de 26 y Reporte de la comunidad) pasan a ser el diseño acordado.
