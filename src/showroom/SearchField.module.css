@@ -62,7 +62,7 @@
 
 .input:focus,
 .input:focus-visible {
-  border-color: var(--accent-astar);
+  border-color: var(--brand);
   outline: none;
 }
 

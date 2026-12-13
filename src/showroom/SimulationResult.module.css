@@ -65,7 +65,7 @@
 }
 
 .tone[data-tone="ok"] {
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 .tone[data-tone="low"] {
@@ -104,7 +104,7 @@
 }
 
 .fill[data-tone="ok"] {
-  background: var(--accent-astar);
+  background: var(--positive);
 }
 
 .fill[data-tone="low"] {
@@ -124,8 +124,8 @@
 }
 
 .message[data-tone="ok"] {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--positive-soft);
+  color: var(--positive-text);
 }
 
 .message[data-tone="low"] {
@@ -177,7 +177,7 @@
   left: 10px;
   height: 3px;
   border-radius: 2px;
-  background: var(--accent-astar);
+  background: var(--brand);
 }
 
 .stripOrigin {

@@ -67,8 +67,8 @@
   height: 28px;
   padding: 0 12px;
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--brand-soft);
+  color: var(--brand-text);
   font: 600 13px/1 var(--font-body);
 }
 
@@ -251,8 +251,8 @@
 }
 
 .adviceOk {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--positive-soft);
+  color: var(--positive-text);
 }
 
 .adviceLow {

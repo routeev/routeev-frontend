@@ -166,7 +166,7 @@
   left: 10px;
   height: 3px;
   border-radius: 2px;
-  background: var(--accent-astar);
+  background: var(--brand);
 }
 
 .stripOrigin {
@@ -261,7 +261,7 @@
 }
 
 .toneOk {
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 .toneLow {
@@ -297,7 +297,7 @@
 }
 
 .fillOk {
-  background: var(--accent-astar);
+  background: var(--positive);
 }
 
 .fillLow {
@@ -322,8 +322,8 @@
 }
 
 .messageOk {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--positive-soft);
+  color: var(--positive-text);
 }
 
 .messageLow {

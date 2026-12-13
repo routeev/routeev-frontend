@@ -27,13 +27,13 @@
 }
 
 .disponible {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--positive-soft);
+  color: var(--positive-text);
 }
 
 .disponible .icon {
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--positive);
+  color: var(--on-positive);
 }
 
 .ocupado {

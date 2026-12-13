@@ -46,7 +46,7 @@
 
 /* El foco del teclado se marca en la fila entera, no en un input sin borde. */
 .row:has(.input:focus-visible) {
-  box-shadow: inset 0 -2px 0 var(--accent-astar);
+  box-shadow: inset 0 -2px 0 var(--brand);
 }
 
 .input::placeholder {
@@ -82,8 +82,8 @@
 
 .pinActive,
 .pinActive:hover {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--brand-soft);
+  color: var(--brand-text);
 }
 
 /* ---- Sugerencias ---- */
@@ -138,12 +138,12 @@
   margin-top: 4px;
   border-top: 1px solid var(--border);
   border-radius: 0 0 10px 10px;
-  color: var(--accent-text);
+  color: var(--brand-text);
   font-size: 14px;
 }
 
 .itemGeocode .itemIcon {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .itemEmpty {
@@ -197,8 +197,8 @@
 }
 
 .kindDepartment {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  color: var(--brand-text);
 }
 
 .kindCity,

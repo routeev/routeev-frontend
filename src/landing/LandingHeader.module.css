@@ -45,7 +45,7 @@
 }
 
 .accent {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 /* ---- Escritorio ---- */
@@ -101,7 +101,7 @@
   left: 12px;
   height: 2px;
   border-radius: 2px;
-  background: var(--accent-astar);
+  background: var(--brand);
 }
 
 .textLink {
@@ -109,7 +109,7 @@
 }
 
 .textLink:hover {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .actions {
@@ -202,17 +202,17 @@
 }
 
 .outline:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  color: var(--brand-text);
 }
 
 .primary {
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .primary:hover {
-  background: var(--button-primary-hover);
+  background: var(--brand-hover);
 }
 
 .menuToggle {
@@ -269,7 +269,7 @@
   left: 12px;
   height: 2px;
   border-radius: 2px;
-  background: var(--accent-astar);
+  background: var(--brand);
 }
 
 .accountName {
@@ -359,7 +359,7 @@
 
 .accountItem[aria-current="page"],
 .accountItem[aria-current="page"] svg {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 /* ---- Celular ---- */
@@ -455,7 +455,7 @@
   min-height: 56px;
   border-bottom: 1px solid var(--border-soft);
   font: 600 20px/1.2 var(--font-display);
-  color: var(--accent-text);
+  color: var(--brand-text);
   text-decoration: none;
 }
 
@@ -469,7 +469,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent-astar);
+  background: var(--brand);
 }
 
 .menuHere {
@@ -547,7 +547,7 @@
 }
 
 .menuOutline:hover {
-  border-color: var(--accent-astar);
+  border-color: var(--brand);
 }
 
 /* Quién tiene la sesión abierta, arriba de "Cerrar sesión". */
@@ -575,7 +575,7 @@
 }
 
 .menuPrimary {
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
   font-weight: 600;
 }

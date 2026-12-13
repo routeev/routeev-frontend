@@ -100,9 +100,9 @@
 }
 
 .filterBtn[aria-pressed="true"] .filterPill {
-  border-color: var(--accent-astar);
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-text);
   font-weight: 600;
 }
 

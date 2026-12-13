@@ -296,8 +296,8 @@
 }
 
 .addTile button:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  color: var(--brand-text);
 }
 
 /* ---- Fila (celular) ---- */

@@ -38,7 +38,7 @@
 }
 
 .ok .icon {
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 .error {

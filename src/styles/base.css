@@ -58,7 +58,7 @@ body {
 }
 
 a {
-  color: var(--accent-astar);
+  color: var(--brand);
 }
 
 button,
@@ -73,7 +73,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -108,7 +108,7 @@ button {
 }
 
 button:hover {
-  border-color: var(--accent-astar);
+  border-color: var(--brand);
 }
 
 button:active {
@@ -116,13 +116,13 @@ button:active {
 }
 
 button.primary {
-  background: var(--accent-astar);
-  border-color: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
 }
 
 button.primary:hover {
-  background: var(--button-primary-hover);
+  background: var(--brand-hover);
 }
 
 button.primary:disabled {
@@ -182,7 +182,7 @@ label {
 
 .info-banner {
   background: rgba(52, 227, 168, 0.12);
-  border: 1px solid var(--accent-astar);
+  border: 1px solid var(--brand);
   color: var(--text);
   border-radius: var(--radius-sm);
   padding: 10px 12px;

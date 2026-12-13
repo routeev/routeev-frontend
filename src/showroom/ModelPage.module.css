@@ -167,8 +167,8 @@
 }
 
 .version[aria-checked="true"] {
-  border-color: var(--accent-astar);
-  background: var(--accent-soft);
+  border-color: var(--brand);
+  background: var(--brand-soft);
 }
 
 .version:active {
@@ -185,7 +185,7 @@
 }
 
 .versionName svg {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .versionSub {
@@ -327,7 +327,7 @@
 
 .metricsRetry:hover {
   background: transparent;
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 /* ---- Llamadas a la acción ---- */
@@ -358,13 +358,13 @@
 .ctaSim {
   flex: 1 1 260px;
   padding: 0 24px;
-  background: var(--accent-astar);
+  background: var(--brand);
   font-size: 16px;
-  color: var(--button-primary-text);
+  color: var(--on-brand);
 }
 
 .ctaSim:hover {
-  background: var(--button-primary-hover);
+  background: var(--brand-hover);
 }
 
 .ctaApp {
@@ -376,8 +376,8 @@
 }
 
 .ctaApp:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  color: var(--brand-text);
 }
 
 .source {
@@ -467,11 +467,11 @@
   height: 28px;
   padding: 0 10px;
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
+  background: var(--positive-soft);
   font: 600 14px/1 var(--font-body);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 .chargingBody {

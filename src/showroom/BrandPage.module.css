@@ -55,7 +55,7 @@
 }
 
 .switchButton:hover {
-  border-color: var(--accent-astar);
+  border-color: var(--brand);
   background: var(--bg-panel);
 }
 
@@ -94,7 +94,7 @@
 
 .popoverInput:focus,
 .popoverInput:focus-visible {
-  border-color: var(--accent-astar);
+  border-color: var(--brand);
   outline: none;
 }
 
@@ -123,7 +123,7 @@
 
 .popoverItemCurrent {
   font-weight: 600;
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .popoverItem:hover,
@@ -237,12 +237,12 @@
   height: 22px;
   border: 1.5px solid var(--chevron);
   border-radius: 6px;
-  color: var(--button-primary-text);
+  color: var(--on-brand);
 }
 
 .fast[aria-checked="true"] .fastBox {
-  border-color: var(--accent-astar);
-  background: var(--accent-astar);
+  border-color: var(--brand);
+  background: var(--brand);
 }
 
 .count {
