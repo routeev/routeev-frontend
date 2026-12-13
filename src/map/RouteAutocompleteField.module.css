@@ -97,7 +97,7 @@
   right: 0;
   z-index: 20;
   margin: 0;
-  padding: 4px;
+  padding: var(--space-1);
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -113,7 +113,7 @@
 .item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 48px;
   padding: 6px 10px;
   border-radius: var(--radius-xs);
@@ -135,7 +135,7 @@
 }
 
 .itemGeocode {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   border-top: 1px solid var(--border);
   border-radius: 0 0 var(--radius-xs) var(--radius-xs);
   color: var(--brand-text);
@@ -164,7 +164,7 @@
 .itemMain {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -187,7 +187,7 @@
   flex-shrink: 0;
   margin-left: auto;
   height: 20px;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--border-strong);
@@ -211,7 +211,7 @@
 .result {
   grid-column: 1 / -1;
   margin: 0;
-  padding: 8px 4px 6px;
+  padding: var(--space-2) var(--space-1) 6px;
   border-top: 1px solid var(--border);
   font: 400 13px/1.45 var(--font-body);
   color: var(--text-muted);

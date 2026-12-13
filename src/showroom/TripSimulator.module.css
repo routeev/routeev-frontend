@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 380px minmax(0, 1fr);
   align-items: start;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 /* ---- Formulario ---- */
@@ -10,8 +10,8 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 20px;
+  gap: var(--space-5);
+  padding: var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius-dialog);
   background: var(--bg-panel);
@@ -31,7 +31,7 @@
 .odRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   padding: 6px 60px 6px 14px;
 }
 
@@ -139,14 +139,14 @@
 .battery {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .batteryHead {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .batteryLabel {
@@ -165,7 +165,7 @@
 .stepper {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .stepButton {
@@ -200,7 +200,7 @@
   flex: 1;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   border-radius: var(--radius-control);
 }
 
@@ -240,7 +240,7 @@
 .roundTrip {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 52px;
   padding: 0;
   border: 0;
@@ -312,7 +312,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-top: 4px;
+  padding-top: var(--space-1);
   border-top: 1px solid var(--border-soft);
 }
 
@@ -349,7 +349,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 12px;
+  gap: var(--space-1) var(--space-3);
   margin: 0;
   font-size: 13px;
   line-height: 1.45;
@@ -378,7 +378,7 @@
 .output {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -387,7 +387,7 @@
   display: grid;
   place-items: center;
   min-height: 360px;
-  padding: 32px;
+  padding: var(--space-8);
   overflow: hidden;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-dialog);
@@ -414,7 +414,7 @@
 .pending {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .pendingMap {
@@ -440,8 +440,8 @@
   left: 16px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: var(--space-3);
+  padding: 14px var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--bg-panel);
@@ -472,7 +472,7 @@
 .pendingFigures {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .pendingFigures div {
@@ -486,8 +486,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  padding: 24px;
+  gap: var(--space-3);
+  padding: var(--space-6);
   border: 1px solid var(--danger-line);
   border-radius: var(--radius-dialog);
   background: var(--danger-soft);
@@ -517,9 +517,9 @@
 .errorRetry {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   height: 44px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   border: 1px solid var(--danger-line);
   border-radius: var(--radius-control);
   background: var(--bg-panel);
@@ -535,7 +535,7 @@
 .stale {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 10px 14px;
   border-radius: var(--radius-control);
   background: var(--bg-track);
@@ -550,11 +550,11 @@
 @media (max-width: 899.98px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: var(--space-4);
   }
 
   .form {
-    padding: 16px;
+    padding: var(--space-4);
   }
 
   .idle {

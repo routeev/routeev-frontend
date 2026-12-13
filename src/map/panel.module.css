@@ -16,10 +16,10 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 16px;
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .foot {
@@ -31,20 +31,20 @@
   background: var(--bg-panel);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .sectionHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .sectionTitle {
@@ -77,8 +77,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
+  gap: var(--space-3);
+  padding: var(--space-4);
   border-radius: var(--radius-control);
   border: 1.5px dashed var(--border-strong);
 }
@@ -105,8 +105,8 @@
 
 .segmented {
   display: flex;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--space-1);
+  padding: var(--space-1);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border-control);
@@ -116,7 +116,7 @@
   flex: 1 1 0;
   min-width: 0;
   min-height: 44px;
-  padding: 6px 8px;
+  padding: 6px var(--space-2);
   border-radius: var(--radius-xs);
   border: 1px solid transparent;
   background: transparent;
@@ -145,7 +145,7 @@
 .question {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .questionLabel {
@@ -159,7 +159,7 @@
 .btnPrimary {
   width: 100%;
   min-height: 56px;
-  padding: 8px 16px;
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-control);
   border: 0;
   display: flex;
@@ -189,9 +189,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   border-radius: var(--radius-control);
   border: 1px solid var(--border-control);
   background: transparent;
@@ -243,7 +243,7 @@
 .btnDanger {
   width: 100%;
   min-height: 56px;
-  padding: 8px 16px;
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-control);
   border: 1.5px solid var(--danger);
   background: var(--danger-soft);
@@ -251,7 +251,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   font: 600 16px/1.2 var(--font-body);
 }
 
@@ -310,8 +310,8 @@
 .alertDanger {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 12px 12px 12px 14px;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) 14px;
   border-radius: var(--radius-control);
   background: var(--danger-soft);
   border: 1px solid var(--danger-line);
@@ -334,7 +334,7 @@
 .alertAction {
   flex: none;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-control);
   border: 1px solid var(--danger-line);
   background: transparent;
@@ -352,7 +352,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   border-radius: var(--radius-control);
   background: var(--warn-soft);
   color: var(--warn-text);
@@ -369,7 +369,7 @@
 .alertActionWarn {
   flex: none;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-control);
   border: 1px solid var(--warning);
   background: transparent;
@@ -397,7 +397,7 @@
 .metrics3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-2);
   font-variant-numeric: tabular-nums;
 }
 

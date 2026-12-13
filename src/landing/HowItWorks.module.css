@@ -15,7 +15,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px 40px;
+  gap: var(--space-5) 40px;
 }
 
 .title {
@@ -38,7 +38,7 @@
 .steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -59,8 +59,8 @@
 .step {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px 16px 22px;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-4) 22px;
   border-radius: var(--radius-dialog);
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -71,7 +71,7 @@
   flex-direction: column;
   justify-content: center;
   height: 128px;
-  padding: 16px 18px;
+  padding: var(--space-4) 18px;
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border-soft);
@@ -81,7 +81,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 0 4px;
+  padding: 0 var(--space-1);
 }
 
 .stepNum {
@@ -113,7 +113,7 @@
 .searchVisual {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0 -2px;
   font-size: 14px;
 }
@@ -123,7 +123,7 @@
   align-items: center;
   gap: 10px;
   height: 40px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-control);
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -148,7 +148,7 @@
   align-items: center;
   gap: 10px;
   height: 40px;
-  padding: 0 4px;
+  padding: 0 var(--space-1);
 }
 
 .carTile {
@@ -277,7 +277,7 @@
 .routeMeta {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
   font: 500 14px/1.2 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
@@ -294,7 +294,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .arriveValue {

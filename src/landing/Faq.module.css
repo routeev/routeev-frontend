@@ -26,7 +26,7 @@
   grid-area: head;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .title {
@@ -62,9 +62,9 @@
 .summary {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   min-height: 72px;
-  padding: 14px 24px;
+  padding: 14px var(--space-6);
   cursor: pointer;
   list-style: none;
 }
@@ -141,7 +141,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: var(--space-1);
   padding: 0 76px 22px 62px;
   font-size: 15px;
   line-height: 1.55;
@@ -169,7 +169,7 @@
   grid-area: contact;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-5);
   padding: clamp(20px, 2.4vw, 28px);
   border-radius: var(--radius-dialog);
   background: var(--bg-panel);
@@ -208,7 +208,7 @@
 .topics {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -237,15 +237,15 @@
 .channels {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .email {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 52px;
-  padding: 0 4px 0 16px;
+  padding: 0 var(--space-1) 0 var(--space-4);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border-soft);
@@ -328,11 +328,11 @@
       "list"
       "contact";
     grid-template-rows: none;
-    gap: 24px;
+    gap: var(--space-6);
   }
 
   .head {
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .title {
@@ -344,8 +344,8 @@
   }
 
   .summary {
-    gap: 12px;
-    padding: 14px 16px;
+    gap: var(--space-3);
+    padding: 14px var(--space-4);
   }
 
   .question {
@@ -353,7 +353,7 @@
   }
 
   .answer {
-    padding: 0 16px 20px 50px;
+    padding: 0 var(--space-4) var(--space-5) 50px;
   }
 
   .contact {

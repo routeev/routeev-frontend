@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
+  padding: var(--space-8);
   background: var(--overlay);
 }
 
@@ -29,8 +29,8 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: 12px;
-  padding: 16px 16px 16px 24px;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
   border-bottom: 1px solid var(--border);
 }
 
@@ -38,7 +38,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .step {
@@ -57,10 +57,10 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
   min-height: 0;
   overflow: auto;
-  padding: 24px;
+  padding: var(--space-6);
 }
 
 .form {
@@ -71,7 +71,7 @@
 }
 
 .form .body {
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 /* ---- Paso 1 ---- */
@@ -115,7 +115,7 @@
 .result {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 60px;
   padding: 10px 14px;
   background: var(--bg-panel);
@@ -193,7 +193,7 @@
 .other {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .otherTitle {
@@ -205,14 +205,14 @@
 .ways {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .way {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
+  gap: var(--space-3);
+  padding: var(--space-4);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
   background: var(--bg-panel);
@@ -234,7 +234,7 @@
 .wayText {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .wayTitle {
@@ -285,7 +285,7 @@
 .iaBusyTitle {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: 15px;
   font-weight: 600;
 }
@@ -298,7 +298,7 @@
 .iaError {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .iaErrorActions {
@@ -356,8 +356,8 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: var(--space-3);
+  padding: 14px var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
@@ -381,7 +381,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   border: 0;
@@ -393,7 +393,7 @@
 }
 
 .connectorHint {
-  margin: 0 0 4px;
+  margin: 0 0 var(--space-1);
   font-size: 13px;
   line-height: 1.45;
   color: var(--text-muted);
@@ -402,8 +402,8 @@
 .connectorOption {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: var(--space-3);
+  padding: var(--space-3) 14px;
   border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
@@ -437,8 +437,8 @@
 .cable.cable {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
+  gap: var(--space-3);
+  padding: var(--space-3) 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
@@ -502,12 +502,12 @@
   }
 
   .body {
-    padding: 20px;
+    padding: var(--space-5);
   }
 
   .foot {
-    padding-right: 20px;
-    padding-left: 20px;
+    padding-right: var(--space-5);
+    padding-left: var(--space-5);
   }
 
   .foot > * {

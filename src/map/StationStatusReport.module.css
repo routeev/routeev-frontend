@@ -1,7 +1,7 @@
 .wrap {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .head {
@@ -17,7 +17,7 @@
 /* Los reportes vigentes, más nuevo primero: una línea por reporte con un
    punto del color del estado (el texto ya dice cuál es). */
 .lista {
-  margin: 4px 0 0;
+  margin: var(--space-1) 0 0;
   padding: 0;
   list-style: none;
   display: flex;
@@ -28,7 +28,7 @@
 .item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font: 400 13px/1.4 var(--font-body);
   color: var(--text-muted);
 }
