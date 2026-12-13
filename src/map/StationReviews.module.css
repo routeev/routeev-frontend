@@ -109,14 +109,14 @@
   resize: vertical;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   background: var(--bg-sunken);
   font: 400 14px/1.5 var(--font-body);
   color: var(--text);
 }
 
 .textarea:hover {
-  border-color: var(--border-strong);
+  border-color: var(--text-muted);
 }
 
 .textarea::placeholder {

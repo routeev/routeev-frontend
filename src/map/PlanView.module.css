@@ -101,7 +101,7 @@
   height: 44px;
   padding: 0;
   border-radius: 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   background: var(--bg-panel);
   color: var(--text-muted);
   display: grid;
@@ -109,7 +109,7 @@
 }
 
 .swap:hover {
-  border-color: var(--border-strong);
+  border-color: var(--text-muted);
   color: var(--text);
 }
 
@@ -316,7 +316,7 @@
   height: 44px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   background: var(--bg-panel);
   color: var(--text);
   display: grid;
@@ -324,7 +324,7 @@
 }
 
 .stepBtn:hover {
-  border-color: var(--border-strong);
+  border-color: var(--text-muted);
 }
 
 .stepBtn:disabled {
@@ -416,7 +416,7 @@
   width: 8ch;
   min-height: 44px;
   padding: 0 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 12px;
   background: var(--bg-sunken);
   color: var(--text);

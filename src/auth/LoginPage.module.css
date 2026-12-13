@@ -105,7 +105,7 @@
   display: flex;
   height: 44px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 12px;
   background: rgba(var(--bg-rgb), 0.6);
 }
@@ -166,7 +166,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 4px;
   padding: 4px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 14px;
   background: var(--bg-sunken);
 }
@@ -359,7 +359,7 @@
   width: 100%;
   height: 48px;
   padding: 0 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 12px;
   background: var(--bg-sunken);
   color: var(--text);
@@ -372,7 +372,7 @@
 }
 
 .input:hover {
-  border-color: var(--border-strong);
+  border-color: var(--text-muted);
 }
 
 /* El foco es un contorno aparte: el borde no cambia, así un campo con error
@@ -546,7 +546,7 @@
   min-height: 48px;
   margin-top: -8px;
   padding: 0 16px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-button);
   background: transparent;
   color: var(--text);

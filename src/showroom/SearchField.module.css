@@ -34,7 +34,7 @@
   height: 56px;
   margin: 0;
   padding: 0 52px 0 50px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: 16px;
   outline: none;
   background: var(--bg-panel);
@@ -51,13 +51,13 @@
 .bar .input {
   height: 44px;
   padding: 0 44px 0 42px;
-  border-color: var(--border);
+  border-color: var(--border-control);
   border-radius: 12px;
   font-size: 14px;
 }
 
 .input:hover {
-  border-color: var(--border-strong);
+  border-color: var(--text-muted);
 }
 
 .input:focus,

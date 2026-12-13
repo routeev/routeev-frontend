@@ -202,7 +202,8 @@
 
   --text: #182029;
   --text-muted: #5b6673;
-  --text-faint: #6b7684;
+  /* #6b7684 daba 4,07:1 sobre --bg claro (no pasa AA); #616c79 da 4,71:1. */
+  --text-faint: #616c79;
 
   /* Los tonos de acento se oscurecen respecto del original: calibrados para
      resaltar sobre --bg casi negro, un verde/naranja/violeta/azul tan

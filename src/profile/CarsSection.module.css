@@ -287,7 +287,7 @@
   justify-content: center;
   gap: 10px;
   min-height: 200px;
-  border: 1px dashed var(--border-strong);
+  border: 1px dashed var(--border-control);
   border-radius: var(--radius-card);
   background: transparent;
   color: var(--text-muted);
