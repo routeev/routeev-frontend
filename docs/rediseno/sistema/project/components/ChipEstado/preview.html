@@ -1,0 +1,17 @@
+<!-- @dsCard group="Estado en vivo" height=190 subtitle="Disponible · En uso · Fuera de servicio, con fuente y hora" -->
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:var(--bg);color:var(--text);font:400 15px/22px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:24px}.cap{font-size:13px;color:var(--text-faint)}</style><style>
+.c{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;border-radius:var(--radius-chip);font:600 14px/1 Inter,sans-serif}
+.i{width:20px;height:20px;border-radius:var(--radius-xs);display:grid;place-items:center}
+.i svg{width:14px;height:14px}
+.ok{background:var(--positive-soft);color:var(--positive-text)}.ok .i{background:var(--positive);color:var(--on-positive)}
+.w{background:var(--warning-soft);color:var(--warning-text)}.w .i{background:var(--warning);color:var(--on-warning)}
+.e{background:var(--danger-soft);color:var(--danger-text)}.e .i{background:var(--danger);color:var(--on-danger)}
+.col{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.src{font-size:13px;color:var(--text-faint)}
+.sm{height:26px;font-size:13px}.sm .i{width:18px;height:18px}
+</style></head><body><div class="row" style="align-items:flex-start;gap:32px">
+<div class="col" role="status"><span class="c ok"><span class="i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Disponible</span><span class="src">según la fuente oficial, hace 2 min</span></div>
+<div class="col" role="status"><span class="c w"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>En uso</span><span class="src">según la fuente oficial, hace 4 min</span></div>
+<div class="col" role="status"><span class="c e"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M6 12h12"/></svg></span>Fuera de servicio</span><span class="src">según la fuente oficial, hace menos de 1 min</span></div>
+<div class="col"><span class="c ok sm"><span class="i"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Disponible</span><span class="src">Chica (26 px): en la parada del viaje · propuesta</span></div>
+</div><p class="cap" style="padding:0 24px">Sin dato: no se dibuja nada. Ejemplo, no datos en vivo.</p></body></html>

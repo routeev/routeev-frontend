@@ -1,0 +1,25 @@
+<!-- @dsCard height=288 -->
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:var(--bg)}
+.c{position:relative;width:960px;height:288px;overflow:hidden;background:var(--bg)}
+svg{position:absolute;left:0;top:0}
+.brand{fill:var(--brand)}.raised{fill:var(--surface-raised)}.pos{fill:var(--positive)}.ink{fill:var(--on-brand)}.ground{fill:var(--bg)}
+.ctl{rx:var(--radius-control)}.xs{rx:var(--radius-xs)}
+.t{position:absolute;left:48px;bottom:40px;max-width:440px}
+h1{margin:0;font:600 96px/.92 "Space Grotesk",sans-serif;letter-spacing:-.03em;color:var(--text)}
+p{margin:12px 0 0;font:400 14px/20px Inter,sans-serif;color:var(--text-muted)}
+</style></head><body><div class="c">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!-- blocks: brand 320×288 (slab, bleeds top/bottom/right), surface-raised 144×192 radius-control, positive 48×48 radius-xs, on-brand 48×48 radius-xs
+     arrangement: one tall slab with satellites, everything right of x=480
+     pattern: literal motif — the boleto perforado (resultado del viaje): a column of discs cut out of the slab edge in --bg, pitch space-6 (24px), r = space-2 (8px)
+     scales: space-6 / space-12 (48) for gaps and sides, radius-control 8, radius-xs 4 -->
+<rect class="raised ctl" x="512" y="48" width="144" height="192"/>
+<rect class="brand" x="672" y="0" width="288" height="288"/>
+<rect class="pos xs" x="560" y="192" width="48" height="48"/>
+<rect class="ink xs" x="864" y="48" width="48" height="48"/>
+<g class="ground"><circle cx="672" cy="12" r="8"/><circle cx="672" cy="36" r="8"/><circle cx="672" cy="60" r="8"/><circle cx="672" cy="84" r="8"/><circle cx="672" cy="108" r="8"/><circle cx="672" cy="132" r="8"/><circle cx="672" cy="156" r="8"/><circle cx="672" cy="180" r="8"/><circle cx="672" cy="204" r="8"/><circle cx="672" cy="228" r="8"/><circle cx="672" cy="252" r="8"/><circle cx="672" cy="276" r="8"/></g>
+</svg>
+<div class="t"><h1>RouteEV</h1><p>Si llegás, dónde cargar y cuánto sale. Colores de siempre, sistema nuevo.</p></div>
+</div></body></html>

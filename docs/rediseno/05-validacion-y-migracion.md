@@ -1,0 +1,138 @@
+# Rediseño de RouteEV · Fase 5: validación y plan de migración
+
+13/12/2026. Figma: https://www.figma.com/design/AAPMr7k5eQ4rKQXTHqqAkh · Sistema (HTML): https://claude.ai/artifact/QfV2u9vaBZDoR6dNwLeuzk · Fuente de tokens: `docs/rediseno/sistema/project/tokens.json`.
+
+No se tocó código de producción ni se hicieron commits.
+
+## 1. Auditoría automática de las pantallas (Figma)
+
+Revisé las 37 pantallas de la página «Pantallas» con un script de solo lectura, que no cambia nada en el archivo.
+
+| Control | Resultado inicial | Corrección | Final |
+|---|---|---|---|
+| Rellenos de color sin variable | 0 | — | 0 |
+| Trazos sin variable | 1 por pantalla de mapa | Es el anillo blanco del punto de tu posición: blanco fijo en los tres temas, a propósito | Documentado |
+| Textos sin estilo | Logotipo «routeev» (16) e iniciales del avatar | Estilos nuevos `Marca/Logotipo` y `Marca/Iniciales` | 0 |
+| Fuente equivocada por plataforma | DM Sans en la landing (web); Inter en la ficha móvil | Variante nueva de Botón «Web grande» (48, Inter); Segmento web en la landing; estilos de texto móviles en el chip | 0 |
+| Áreas táctiles móviles < 44 px | Segmento (40) y botones de texto web (40) en 12 pantallas | Segmento móvil a 48; variante nueva de Botón «Móvil · Texto» (48, DM Sans) | 0, salvo el Switch |
+| Switch móvil | 52 × 32 visual | El área táctil de 48 se resuelve en código con `hitSlop`, como en la app hoy | Documentado |
+
+En el proceso apareció una regresión: al cambiar de variante, 16 botones perdieron su texto. Conecté las variantes nuevas a la propiedad Etiqueta y restauré cada texto. Después lo revisé con capturas.
+
+## 2. Contraste (WCAG 2.1 AA)
+
+Lo medí con script sobre los valores finales en Oscuro, Claro y Noche, y contra los mapas base reales de OpenFreeMap (`#0c0c0c` dark y `#f2f3f0` positron).
+
+- **Texto:** todos los textos pasan 4,5:1 en sus fondos posibles. Los mínimos están en claro: `text-faint` 4,71 y `brand-text` 4,70.
+- **Texto sobre relleno:** `on-brand` 10,0 / 6,7 / 8,3 y `on-danger` 4,62 / 5,48 / 5,1. Chips: «Disponible» 8,5 (oscuro) y 4,6 (claro).
+- **Elementos no textuales (3:1):** `border-control` 3,6 a 3,9; ruta 11,8 / 3,1 / 8,9; ruta alternativa 3,6 / 3,2 / 3,8; destino 7,4 / 4,8 / 6,3.
+- **Ajustes respecto del código de hoy, solo en claro:** `text-faint` (`#6b7684` → `#616c79`, porque hoy da 4,07), ruta `#0f9d72` (el `#12b886` da 2,3 sobre positron) y un borde de controles nuevo (el `--border-strong` de hoy no llega a 3:1).
+- **Advertencia:** en claro, el botón primario `#12b886` contra el panel blanco da 2,6:1. No es obligatorio, porque el texto del botón contrasta 6,7, pero en claro el botón se percibe más débil.
+
+**Lo que no se puede validar en Figma:** el orden de foco real, los anuncios del lector de pantalla y el texto agrandado del sistema. Quedan para la QA en código (sección 5).
+
+## 3. Fidelidad: funciones que había que conservar
+
+| Función (auditoría §5) | Dónde quedó | Estado |
+|---|---|---|
+| 3 modos con su explicación | Opción de modo: planificar web y móvil | ✓ |
+| Paradas intermedias | «+ Agregar una parada» en planificar web | ✓ (falta el estado con paradas cargadas) |
+| Ida y vuelta | Segmento «Solo ida / Ida y vuelta» | ✓ |
+| ¿Tenés dónde cargar en el destino? | Segmento obligatorio con ayuda | ✓ |
+| Margen en 3 tonos con consejo | Boleto: Con margen, Margen bajo y Crítico | ✓ |
+| Desglose de tiempo y costo, peajes | Resultado web | ✓ |
+| Clima en la ruta | Resultado web | ✓ (no está en el resultado móvil) |
+| Avisos de parada (horario caro, 30 kW, sin cable, ocupación) | Fila de parada con aviso | ✓ (diseñado uno: horario caro) |
+| Respaldo y lugares cerca a pie | — | ✗ Falta diseñar |
+| Moneda regional (ARS/BRL) | — | ✗ Falta diseñar |
+| Viaje en vivo (radar, velocidad, desvío, GPS) | Móvil y web | ✓ |
+| Ficha: fotos, reseñas, reporte de la comunidad | Web y móvil (fotos y reseñas en su estado vacío) | ✓ |
+| Reporte encolado sin conexión (móvil) | — | ✗ Falta el estado «Lo enviamos cuando vuelva la conexión.» |
+| Reglas del chip (sin dato no se dibuja, fuente y hora, piso «menos de 1 min») | Chip y Línea de fuente; ficha sin dato | ✓ |
+| La ruta nunca se bloquea por una estación ocupada | Aviso naranja que no bloquea (propuesta) | ✓ como propuesta |
+| Tres paletas del móvil | Variables en 3 modos; viaje en vivo en Noche | ✓ |
+| i18n ES/EN | Solo se diseñó en español | ⚠ Falta probar textos largos en inglés |
+| Estaciones con filtros (pestaña Estaciones) | Pestaña presente | ✗ Falta diseñar la lista con filtros |
+| Showroom: índice de marcas, búsqueda con IA, costos e IMESI | Ficha de modelo parcial | ⚠ Parcial |
+| Perfil web: Viajes y gasto, Mi cuenta | Solo Mis autos | ⚠ Parcial |
+
+No se inventaron funciones: todo lo que no existe está rotulado como *propuesta*. Los datos son reales (backend y documento) o están rotulados como ejemplo.
+
+## 4. Plan de migración al código
+
+### 4.1 Web (`src/styles/tokens.css`): cómo pasar de cada variable de hoy
+
+Entre paréntesis, los usos actuales de cada una.
+
+| Hoy | Pasa a | Cambia el valor | Nota |
+|---|---|---|---|
+| `--bg`, `--text`, `--text-muted` | `bg`, `text`, `text-muted` | No | |
+| `--bg-panel` (95) | `surface` | No | |
+| `--bg-panel-raised` (10) | `surface-raised` | Solo en claro: `#fff` → `#f0f3f6` | Revisar los 10 usos en claro |
+| `--bg-sunken` (55) | `bg-sunken` | No | |
+| `--bg-track` (33) | `bg-sunken` o `border` | No | Según sea pista o línea |
+| `--border` | `border` | No | |
+| `--border-soft` (36) | `border` | Sí, sube un poco | Revisar a la vista |
+| `--border-strong` (85) | `border-control` donde marca un control; `border` donde decora | Sí (3:1) | **El de más riesgo:** clasificar uso por uso |
+| `--text-faint` | `text-faint` | Solo en claro | |
+| `--accent-astar` (111) | `brand` / `positive` según el significado | No (mismo valor) | Clasificar uso por uso; no cambia nada a la vista |
+| `--accent-text` (59) | `brand-text` / `positive-text` | No | Ídem |
+| `--accent-soft` (17), `--accent-astar-dim` (4) | `brand-soft` / `positive-soft` | No | |
+| `--ok` (0) | `positive` | — | Hoy no se usa |
+| `--button-primary-text` (22), `--button-primary-hover` (11) | `on-brand`, `brand-hover` | No | |
+| `--accent-dijkstra` (5), `-dim` (1) | `route-alt` (rutas) / `warning` (avisos) | Sí: las rutas pasan a gris | También en `RouteLayers.tsx` y `NavigationMap.tsx` (hex escritos a mano) |
+| `--warn`, `--warn-text`, `--warn-soft`, `--on-warn` | `warning*` | No | |
+| `--danger` (15), `--danger-fill` (1) | `danger` (relleno) | Solo un ajuste en claro | |
+| `--danger-text`, `--danger-soft`, `--error-text` (12) | `danger-text`, `danger-soft` | No | `--error-text` se une a `danger-text` |
+| `--danger-line` (13), `--live-line` (2) | Se mantienen como tokens de componente | No | Bordes de avisos |
+| `--accent-live`, `--live-text`, `--live-soft` | `live*` | No | |
+| `--point-origin`, `--point-dest`, `--dest-text`, `--dest-soft` | `point-origin`, `point-dest` | No | |
+| `--overlay` (2) | `scrim` | No | |
+| `--overlay-hover` (16) | `hover` | No | |
+| `--radius` (2), `--radius-sm` (6), `--radius-pill` (13) y 10 radios sueltos | `radius-xs/chip/control/dialog/sheet/round` | Sí | Se van las píldoras (excepto avatar y switch) |
+| `--font-mono` (15) | `font-body` con `tabular-nums` | Sí | Sale JetBrains Mono |
+| 835 paddings y gaps sueltos, 23 tamaños de fuente | `space-*` y estilos de texto | Sí | Hacerlo por pantalla, junto con cada rediseño |
+
+### 4.2 Orden propuesto (cada paso es un PR chico y reversible)
+
+1. **Tokens nuevos como alias.** Se agregan a `tokens.css` sin cambiar nada a la vista (`--brand: var(--accent-astar)`, etc.), junto con `border-control` y `hover`.
+2. **Separar marca de positivo.** Se pasan los ~200 usos verdes a `brand*` o `positive*`. No cambia nada a la vista, porque tienen el mismo valor; lo que se gana es el significado.
+3. **Ruta alternativa en gris.** Cambian `RouteLayers.tsx` y `NavigationMap.tsx`, y se definen los colores del mapa (`route`, `route-alt`, `route-casing`) en un solo lugar.
+4. **Ajustes de contraste en claro.** `text-faint`, `border-control`, `route` y `surface-raised`.
+5. **Tipografía y radios:** se saca JetBrains Mono, se aplica la escala de estilos y los radios.
+6. **Pantallas, en el orden de la fase 4,** usando los componentes del sistema.
+7. **Móvil (`src/theme/colors.ts`).** Se agregan `positive*`, `routeAlt`, `borderControl` y `hover`; se separa `accent` de lo que significa «disponible» (`accentInk`), y se unifican los textos del estado en vivo («En uso», la fuente, 6 h). El cambio de pines por operador por forma con insignia queda **pendiente de decidir con Edu**.
+
+### 4.3 Riesgos
+
+- **`--border-strong` (85 usos):** si se cambia de una sola vez, aparecen bordes más fuertes donde eran decorativos. Hay que clasificarlo.
+- **Pruebas que comparan texto:** las de la landing (`LandingPage.test.tsx` busca «600») y las de textos del estado en vivo se rompen si se unifica la copy. Hay que actualizar las pruebas en el mismo PR.
+- **Temporada de Halloween:** pisa `--bg`; hay que revisarla después de cada paso.
+- **Estado en vivo:** hasta que esté habilitado, no se publica en superficies públicas.
+
+## 5. QA en código, para cuando se implemente
+
+- **Teclado:** el orden de foco en el panel de `/app` (pestañas → campos → modos → segmentos → botón) y el anillo de foco visible en todos los controles.
+- **Lector de pantalla:** `role=status` en el chip y en la línea de fuente, `role=meter` en el medidor, `role=radiogroup` en modos y segmentos, `role=switch` en los switches.
+- **Texto grande:** con el texto del sistema al 200 % (móvil) y con zoom del 200 % (web), nada se corta.
+- **Inglés:** los textos son más largos y hay que revisar el boleto, las tarjetas y los segmentos.
+- **Movimiento reducido:** con `prefers-reduced-motion`, sin shimmer ni animaciones de cámara largas.
+
+## 6. Lo que quedó fuera o pendiente
+
+- **Diseños faltantes:**
+  - Lista de estaciones con filtros.
+  - Respaldo y lugares cerca a pie en la parada.
+  - Moneda regional.
+  - Reporte encolado sin conexión.
+  - Índice de marcas y búsqueda con IA del showroom.
+  - Perfil web: Viajes y gasto, y Mi cuenta.
+  - Bloque de costos e IMESI en la ficha del modelo.
+  - Tamaño tablet (768).
+- **Material oficial:**
+  - SVG oficiales de Material Symbols Rounded (los íconos actuales son provisorios).
+  - Botones oficiales de Apple y Google.
+  - Insignias de App Store y Google Play.
+  - Capturas reales de OpenFreeMap para presentar.
+- **Decisiones:** pines por forma con insignia; chip en la parada del viaje; reporte comunitario debajo del oficial y «En uso» también en el móvil; banner sin conexión en naranja o neutro; cifras del sitio leídas del backend (328 / 600+ / 604; 261 / 301).
+- **Limitaciones de Figma:** las sombras no cambian con el tema (el valor para claro está en la descripción del estilo).

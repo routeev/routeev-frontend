@@ -1,0 +1,16 @@
+<!-- @dsCard group="Viaje" height=300 subtitle="Origen, paradas y destino como línea de recorrido" -->
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;background:var(--bg);color:var(--text);font:400 15px/22px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:24px}.cap{font-size:13px;color:var(--text-faint)}</style><style>
+ol{list-style:none;margin:24px;padding:0;width:480px}li{display:grid;grid-template-columns:24px 1fr;column-gap:12px;position:relative;padding-bottom:18px}
+li:not(:last-child):before{content:"";position:absolute;left:11px;top:22px;bottom:-2px;width:2px;background:var(--route)}
+.m{width:24px;height:24px;display:grid;place-items:center}.o{width:12px;height:12px;border-radius:50%;background:var(--point-origin);box-shadow:0 0 0 3px var(--surface),0 0 0 4px var(--point-origin)}
+.n{width:22px;height:22px;border-radius:var(--radius-xs);background:var(--brand);color:var(--on-brand);font:700 13px/22px "Space Grotesk";text-align:center}
+.d{width:13px;height:13px;background:var(--point-dest);transform:rotate(45deg)}
+b{font-weight:600}.s{color:var(--text-muted);font-size:13px}.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 4px;margin-top:8px;border-radius:var(--radius-chip);background:var(--positive-soft);color:var(--positive-text);font:600 13px Inter}
+.chip i{width:18px;height:18px;border-radius:var(--radius-xs);background:var(--positive);color:var(--on-positive);display:grid;place-items:center}.chip svg{width:12px;height:12px}.nw{white-space:nowrap}
+.av{margin-top:8px;padding:8px 10px;border-radius:var(--radius-control);background:var(--warning-soft);color:var(--warning-text);font-size:13px}
+</style></head><body style="background:var(--surface)"><ol>
+<li><span class="m"><span class="o"></span></span><div><b>Montevideo</b><div class="s">Salís con 100 %</div></div></li>
+<li><span class="m"><span class="n">1</span></span><div><b>Paso de los Toros</b><div class="s">Llegás con 31 % · cargás 25 min hasta 80 % · <span class="nw">≈ $U 420</span></div><span class="chip"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i>Disponible</span><div class="s" style="margin-top:4px">según la fuente oficial, hace 2 min · <em>chip en la parada: propuesta</em></div><div class="av">A esta hora sale más caro: $ 9,4/kWh en otra franja</div></div></li>
+<li><span class="m"><span class="d"></span></span><div><b>Rivera</b><div class="s">Llegás con 24 %</div></div></li>
+</ol></body></html>
