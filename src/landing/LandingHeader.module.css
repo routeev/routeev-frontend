@@ -100,7 +100,7 @@
   bottom: -10px;
   left: 12px;
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: var(--brand);
 }
 
@@ -129,7 +129,7 @@
   height: 44px;
   overflow: hidden;
   border: 1px solid var(--border-control);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
 }
 
 .langSeg button {
@@ -185,7 +185,7 @@
   gap: 8px;
   height: 44px;
   padding: 0 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -234,7 +234,7 @@
   height: 44px;
   padding: 0 10px 0 6px;
   border: 1px solid var(--border-control);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text);
   font: 600 14px/1 var(--font-body);
@@ -268,7 +268,7 @@
   bottom: -11px;
   left: 12px;
   height: 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: var(--brand);
 }
 
@@ -300,7 +300,7 @@
   width: 260px;
   padding: 6px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel-raised);
   box-shadow: var(--shadow-float);
 }
@@ -339,7 +339,7 @@
   min-height: 44px;
   padding: 0 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text);
   font: 500 14px/1 var(--font-body);
@@ -403,7 +403,7 @@
     height: 44px;
     padding: 0;
     border: 1px solid var(--border-control);
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     background: var(--bg-panel);
     color: var(--text);
     cursor: pointer;
@@ -494,7 +494,7 @@
   height: 48px;
   padding: 3px;
   border: 1px solid var(--border-control);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
 }
 
@@ -506,7 +506,7 @@
   flex: 1 1 0;
   height: 40px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-muted);
   font: 600 15px/1 var(--font-body);
@@ -534,7 +534,7 @@
   justify-content: center;
   gap: 10px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   font-size: 16px;
   text-decoration: none;
 }

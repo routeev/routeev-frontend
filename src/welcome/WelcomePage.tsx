@@ -190,12 +190,12 @@ function Welcome({ onContinue }: WelcomePageProps) {
                 <PhoneMockup />
               </div>
               <div className={[styles.chip, styles.chipModels].join(" ")}>
-                <span className={styles.chipValue}>328</span>
+                <span className={styles.chipValue}>600+</span>
                 <span className={styles.chipLabel}>{w.chips.models}</span>
               </div>
               <div className={[styles.chip, styles.chipStations].join(" ")}>
                 <span className={styles.chipDot} />
-                <span className={styles.chipValue}>261</span>
+                <span className={styles.chipValue}>300+</span>
                 <span className={styles.chipLabel}>{w.chips.stations}</span>
               </div>
             </div>
