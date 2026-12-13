@@ -79,7 +79,7 @@
 .small {
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   font-size: 14px;
 }
 
@@ -108,7 +108,7 @@
   height: 44px;
   padding: 0;
   border: 1px solid var(--border-control);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   color: var(--text);
   cursor: pointer;
@@ -162,7 +162,7 @@
   align-items: flex-start;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font-size: 14px;
   line-height: 1.45;
 }
@@ -284,7 +284,7 @@
   height: 48px;
   padding: 0 14px;
   border: 1px solid var(--border-control);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   color: var(--text);
   font: 400 16px/1.2 var(--font-body);
