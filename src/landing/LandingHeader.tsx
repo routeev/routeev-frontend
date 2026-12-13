@@ -2,8 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation, type Lang } from "../i18n/LanguageProvider";
 import { IconClose } from "../map/panelIcons";
-import { WitchHat } from "../season/HalloweenDecor";
-import { SeasonSwitch } from "../season/SeasonSwitch";
 import { useMediaQuery } from "../shared/useMediaQuery";
 import { AccountMenu, MenuAccount, ThemeSeg } from "./HeaderAccount";
 import { IconArrowRight, IconChevronRight, IconMenu } from "./landingIcons";
@@ -117,7 +115,6 @@ export function LandingHeader({ loggedIn, page = "landing" }: LandingHeaderProps
       <header className={styles.header}>
         <div className={styles.inner}>
           <Link to="/" className={styles.logo} aria-label="RouteEV">
-            {landing && <WitchHat />}
             <img src="/apple-touch-icon.png" alt="" width={30} height={30} />
             <span>
               Route<span className={styles.accent}>EV</span>
@@ -138,7 +135,6 @@ export function LandingHeader({ loggedIn, page = "landing" }: LandingHeaderProps
           </nav>
 
           <div className={styles.actions}>
-            <SeasonSwitch />
             <div role="group" aria-label={n.language} className={styles.langSeg}>
               {LANGS.map((l) => (
                 <button
@@ -174,10 +170,6 @@ export function LandingHeader({ loggedIn, page = "landing" }: LandingHeaderProps
               </>
             )}
           </div>
-
-          {/* En el celular .actions no se ve (pasa al menú): el interruptor de
-              temporada va suelto, al lado del botón del menú. */}
-          <SeasonSwitch className={styles.seasonMobile} />
 
           <button
             ref={toggleRef}

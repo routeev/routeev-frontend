@@ -445,7 +445,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                 </span>
               )}
               {arrivalPct != null && tone && (
-                <BatteryCells pct={arrivalPct} tone={toneCells[tone]} className={ui.barArrival} />
+                <BatteryCells pct={arrivalPct} tone={toneCells[tone]} />
               )}
               {tone && (
                 <div className={[styles.advice, toneSoft[tone]].join(" ")}>
