@@ -155,7 +155,7 @@ Cada paso del §4.2 es un PR apilado sobre el anterior: tokens semánticos (#72)
 
 **Diferencias con lo planeado, a propósito:**
 
-- **`surface-raised` en claro sigue en blanco (`#fff`)**, no en `#f0f3f6`. Al pasarlo, las tarjetas elevadas se confundían con el fondo `bg` (`#eef1f4`). Figma quedó alineado con ese valor.
+- **`surface-raised` en claro sigue en blanco (`#fff`)**, no en `#f0f3f6`: se mantuvo así a propósito en el paso 4 (#75), y Figma quedó alineado con ese valor.
 - **El `danger` de Figma es `--danger-fill` en el código:** el relleno rojo con texto blanco encima (4,62:1 en oscuro). El `--danger` del código, más claro en oscuro, es para íconos, bordes y marcadores. En Figma, la sintaxis web de la variable apunta a `var(--danger-fill)`.
 - **Hover del botón rojo:** oscurece a `--danger-fill-hover` (`#b83636`, 5,8:1). Antes aclaraba a `--danger` y el texto blanco quedaba en 3,3:1.
 - **El aviso sin conexión también va en naranja en la web:** la falla de carga del panel y de la lista de estaciones, no solo el banner del móvil.
