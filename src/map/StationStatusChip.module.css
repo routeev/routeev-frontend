@@ -62,3 +62,28 @@
   font: 400 13px/1.4 var(--font-body);
   color: var(--text-muted);
 }
+
+/* Variante de 26 px para la fila de una parada del resultado: el mismo
+   estado y la misma procedencia, más chicos y en una línea. */
+.compact {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.compact .chip {
+  height: 26px;
+  gap: 6px;
+  padding: 0 8px 0 4px;
+  font-size: 13px;
+}
+
+.compact .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.compact .origen {
+  font-size: 12px;
+}

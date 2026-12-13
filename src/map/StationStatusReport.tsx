@@ -103,6 +103,7 @@ export function StationStatusReport({ nodeId }: { nodeId: string }) {
           {sp.reportThanks}
         </p>
       )}
+      <p className={ui.muted}>{sp.reportHelp}</p>
       {mutation.isError && (
         <p role="alert" className={ui.alertDanger}>
           <span className={ui.alertText}>{sr.sendError}</span>

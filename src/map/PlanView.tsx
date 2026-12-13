@@ -309,11 +309,13 @@ export function PlanView({ calc, mapNotice, loadFailed, onRetryLoad }: PlanViewP
               <span className={ui.alertText}>{mapNotice.message}</span>
             </p>
           )}
+          {/* Sin conexión (o el servidor arrancando) es un aviso, no un error
+              de la persona: va en naranja, como se decidió en el rediseño. */}
           {loadFailed.length > 0 && (
-            <div role="alert" className={ui.alertDanger}>
+            <div role="alert" className={ui.alertWarn}>
               <IconAlert />
               <p className={ui.alertText}>{t.map.page.loadFailed(loadFailed.join(", "))}</p>
-              <button type="button" className={ui.alertAction} onClick={onRetryLoad}>
+              <button type="button" className={ui.alertActionWarn} onClick={onRetryLoad}>
                 {pp.retry}
               </button>
             </div>

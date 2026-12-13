@@ -87,3 +87,28 @@ describe("cuando hay dato", () => {
     expect(screen.getByText(/hace menos de 1 min/)).toBeInTheDocument();
   });
 });
+
+describe("variante compacta (parada del viaje)", () => {
+  function renderCompact(estado: EstadoDeEstacion | null) {
+    return render(
+      <LanguageProvider>
+        <StationStatusChip
+          compact
+          estado={estado}
+          actualizado="2026-09-07T20:00:00Z"
+          fuente="UTE Movilidad"
+        />
+      </LanguageProvider>
+    );
+  }
+
+  it("sin dato tampoco dibuja nada", () => {
+    expect(renderCompact(null).container).toBeEmptyDOMElement();
+    expect(renderCompact(mk({ estado: "desconocido" })).container).toBeEmptyDOMElement();
+  });
+
+  it("con dato muestra el estado y su procedencia", () => {
+    renderCompact(mk({ estado: "ocupado" }));
+    expect(screen.getByText(/UTE Movilidad/)).toBeInTheDocument();
+  });
+});

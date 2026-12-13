@@ -167,6 +167,8 @@ export const map = {
       reportTitle: "Reportar estado",
       reportQuestion: "¿Cómo está ahora?",
       reportFirst: "Todavía no hay reportes. Sé el primero.",
+      // 6 h: STATION_STATUS_REPORT_TTL_HOURS del backend.
+      reportHelp: "Lo reporta quien estuvo ahí, aparte del estado oficial. Cada reporte se ve durante 6 h.",
       sendReport: "Enviar reporte",
       reportThanks: "Gracias. Ya lo ven los demás.",
       reviews: "Reseñas",

@@ -23,6 +23,8 @@ import { getRadarVibrationEnabled, setRadarVibrationEnabled } from "./radarAlert
 import { findStationDetail, pctOfCapacity, hayPeajeSinMonto, summarizeTrip } from "./tripStats";
 import type { LiveTripUi } from "./useLiveTrip";
 import { BatteryCells } from "./BatteryCells";
+import { StationStatusChip } from "./StationStatusChip";
+import { useStationStatus } from "./useStationStatus";
 import ui from "./panel.module.css";
 import styles from "./TripDashboard.module.css";
 
@@ -70,6 +72,9 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   const autoElegido = useMapStore(selectedVehicle);
   // Lazy init: lee localStorage una sola vez al montar, no en cada render.
   const [radarVibrationEnabled, setRadarVibrationEnabledState] = useState(getRadarVibrationEnabled);
+
+  // Antes del return temprano: los hooks van siempre en el mismo orden.
+  const { datos: estadoEnVivo, estadoDe } = useStationStatus();
 
   if (!result) return null;
 
@@ -638,6 +643,15 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                           <span className={styles.stopName}>{rc.station_name}</span>
                           {detail && <span className={styles.smallLabel}>{detail.direccion}</span>}
                         </div>
+                        {/* Estado en vivo de la parada, con su fuente y su hora.
+                            Sin dato no se dibuja nada y nunca bloquea el viaje
+                            (ver StationStatusChip). */}
+                        <StationStatusChip
+                          compact
+                          estado={estadoDe(rc.node_id)}
+                          actualizado={estadoEnVivo?.actualizado ?? null}
+                          fuente={estadoEnVivo?.fuente ?? ""}
+                        />
                         <div className={ui.metrics3}>
                           <div className={ui.metric}>
                             <span className={styles.stopValue}>
