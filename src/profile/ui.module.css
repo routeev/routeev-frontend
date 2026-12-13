@@ -64,11 +64,13 @@
 .dangerFill {
   border: 0;
   background: var(--danger-fill);
-  color: #fff;
+  color: var(--on-danger);
 }
 
+/* Más oscuro al pasar el mouse, no más claro: con --danger (#ef5b5b en
+   oscuro) el texto blanco quedaba en 3,3:1 y no llegaba a AA. */
 .dangerFill:hover {
-  background: var(--danger);
+  background: var(--danger-fill-hover);
 }
 
 .dangerFill:disabled {
