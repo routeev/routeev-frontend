@@ -63,7 +63,7 @@
 /* ---- Superficies ---- */
 
 .card {
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
 }
@@ -79,7 +79,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   border: 1.5px dashed var(--border-strong);
 }
 
@@ -95,7 +95,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   border: 1px solid var(--border);
   color: var(--text-muted);
@@ -107,7 +107,7 @@
   display: flex;
   gap: 4px;
   padding: 4px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border-control);
 }
@@ -117,7 +117,7 @@
   min-width: 0;
   min-height: 44px;
   padding: 6px 8px;
-  border-radius: 10px;
+  border-radius: var(--radius-xs);
   border: 1px solid transparent;
   background: transparent;
   display: flex;
@@ -160,7 +160,7 @@
   width: 100%;
   min-height: 56px;
   padding: 8px 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   border: 0;
   display: flex;
   align-items: center;
@@ -192,7 +192,7 @@
   gap: 8px;
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-control);
   background: transparent;
   font: 500 14px/1.2 var(--font-body);
@@ -219,7 +219,7 @@
 .btnLarge {
   min-height: 56px;
   padding: 0 18px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   font-size: 15px;
 }
 
@@ -227,7 +227,7 @@
   composes: btnOutline;
   min-height: 48px;
   padding: 0 18px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   border-color: var(--brand);
   color: var(--brand-text);
   font-size: 15px;
@@ -244,7 +244,7 @@
   width: 100%;
   min-height: 56px;
   padding: 8px 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--danger);
   background: var(--danger-soft);
   color: var(--danger-text);
@@ -269,7 +269,7 @@
   padding: 0 10px;
   margin: 0 -10px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   font: 500 14px/1 var(--font-body);
   color: var(--brand-text);
@@ -312,7 +312,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: 12px 12px 12px 14px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--danger-soft);
   border: 1px solid var(--danger-line);
   color: var(--error-text);
@@ -335,7 +335,7 @@
   flex: none;
   min-height: 44px;
   padding: 0 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--danger-line);
   background: transparent;
   color: var(--error-text);
@@ -353,7 +353,7 @@
   align-items: flex-start;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--warn-soft);
   color: var(--warn-text);
   font: 500 14px/1.45 var(--font-body);
@@ -408,37 +408,11 @@
   color: var(--text-muted);
 }
 
-/* Barra de nivel (batería al salir, al llegar, progreso del viaje). */
-.bar {
-  height: 8px;
-  border-radius: 4px;
-  background: var(--bg-track);
-  overflow: hidden;
-}
-
-/* Edición Halloween: la barra de llegada con margen bajo brilla como una
-   calabaza. Va en la barra y no en el relleno porque .bar corta lo que se
-   sale (overflow: hidden). Sin --shadow-pumpkin (fuera de temporada) no hace
+/* Edición Halloween: el medidor de llegada (BatteryCells) con margen bajo
+   brilla como una calabaza. Sin --shadow-pumpkin (fuera de temporada) no hace
    nada. Ni en crítico ni en vivo. */
-.barArrival:has(> .toneWarn) {
+.barArrival[data-tone="warning"] {
   box-shadow: var(--shadow-pumpkin, none);
-}
-
-.barFill {
-  height: 100%;
-  border-radius: 4px;
-}
-
-.toneAccent {
-  background: var(--positive);
-}
-
-.toneWarn {
-  background: var(--warn);
-}
-
-.toneDanger {
-  background: var(--danger);
 }
 
 .textAccent {
