@@ -9,8 +9,9 @@
    theme.ts e index.html no aplican el claro guardado, que vuelve al apagarla.
 
    Los cinco colores con significado (verde, naranja, rojo, violeta, azul) NO
-   se tocan: la ruta los duplica como hex en RouteLayers.tsx y
-   NavigationMap.tsx, y así el mapa queda idéntico por construcción. Contrastes
+   se tocan: la ruta los duplica como hex en src/map/mapColors.ts (lo leen
+   RouteLayers.tsx y NavigationMap.tsx), y así el mapa queda idéntico por
+   construcción. Contrastes
    par por par en el sistema de diseño "RouteEV Halloween".
 
    Después del 3/11 se borra este archivo, src/season/ y las líneas de
