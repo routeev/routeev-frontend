@@ -384,14 +384,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                   </div>
                 </div>
                 {live.active && live.statusText && (
-                  <p
-                    className={[
-                      styles.liveStatus,
-                      live.statusKind === "warn" ? ui.textWarn : "",
-                      live.statusKind === "charging" ? ui.textWarn : "",
-                      live.statusKind === "done" ? ui.textAccent : "",
-                    ].join(" ")}
-                  >
+                  <p className={styles.liveStatus} data-kind={live.statusKind}>
                     {live.statusText}
                   </p>
                 )}
