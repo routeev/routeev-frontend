@@ -148,3 +148,33 @@ Entre paréntesis, los usos actuales de cada una.
 | Cifras del sitio | **Redondeo fijo:** «600+» modelos y «300+» estaciones en todos los textos. Se actualizan a mano cuando cambie el orden de magnitud. |
 
 Con estas decisiones, los componentes marcados *(propuesta)* en Figma (Pin de estación, chip de 26 y Reporte de la comunidad) pasan a ser el diseño acordado.
+
+## 8. Estado de la implementación en la web (13/12)
+
+Cada paso del §4.2 es un PR apilado sobre el anterior: tokens semánticos (#72), marca y positivo separados (#73), ruta alternativa en gris (#74), contraste en claro (#75), sin JetBrains Mono (#76); después las pantallas: planificador (#77), ficha de estación (#78), viaje en vivo (#79), landing (#80), showroom (#81), perfil (#82), arreglos de la revisión (#83) y login (#84).
+
+**Diferencias con lo planeado, a propósito:**
+
+- **`surface-raised` en claro sigue en blanco (`#fff`)**, no en `#f0f3f6`. Al pasarlo, las tarjetas elevadas se confundían con el fondo `bg` (`#eef1f4`). Figma quedó alineado con ese valor.
+- **El `danger` de Figma es `--danger-fill` en el código:** el relleno rojo con texto blanco encima (4,62:1 en oscuro). El `--danger` del código, más claro en oscuro, es para íconos, bordes y marcadores. En Figma, la sintaxis web de la variable apunta a `var(--danger-fill)`.
+- **Hover del botón rojo:** oscurece a `--danger-fill-hover` (`#b83636`, 5,8:1). Antes aclaraba a `--danger` y el texto blanco quedaba en 3,3:1.
+- **El aviso sin conexión también va en naranja en la web:** la falla de carga del panel y de la lista de estaciones, no solo el banner del móvil.
+
+**Figma y código, alineados.** Las 39 variables de color coinciden con lo que resuelve el navegador en oscuro y en claro (comparado con Playwright y el MCP de Figma). Para eso se re-aliasaron algunas variables del modo Claro y se agregaron cuatro primitivos: `verde/80`, `naranja/80`, `rojo/510` y `azul/560`. Los 6 radios ya coincidían.
+
+**Implementado después de las pantallas:**
+
+- Pines neutros con la red en la forma y el estado en una insignia.
+- Chip de 26 px en cada parada.
+- Reporte de la comunidad aclarado, con su vigencia de 6 h.
+- 559 espaciados pasados a `space-*`, sin cambio visible.
+- Hover solo con mouse.
+- Barras de progreso con `transform`.
+- Interruptor del radar.
+- Se sacó la edición Halloween.
+
+**Sigue pendiente:**
+
+- Los valores de espaciado sin token (6, 10, 14, 18 px…) y la escala de texto, pantalla por pantalla.
+- `--border-soft` y `--bg-track`, por clasificar a la vista.
+- Los bloques de costos, IMESI y la tabla «del 20 % al 80 %» de la ficha de modelo, que todavía no tienen diseño.
