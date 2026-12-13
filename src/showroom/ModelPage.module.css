@@ -31,7 +31,7 @@
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-sunken);
 }
 
@@ -156,7 +156,7 @@
   min-height: 56px;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   text-align: left;
 }
@@ -212,7 +212,7 @@
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--border);
 }
 
@@ -280,7 +280,7 @@
   gap: 6px;
   padding: 14px 16px;
   border: 1px solid var(--border-soft);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
 }
 
@@ -297,7 +297,7 @@
 .costSkeleton {
   width: 70px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--bg-track);
 }
 
@@ -345,7 +345,7 @@
   justify-content: center;
   gap: 10px;
   height: 56px;
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   font-weight: 600;
   text-align: center;
   text-decoration: none;
@@ -394,7 +394,7 @@
   gap: 16px 32px;
   padding: 20px 24px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -466,7 +466,7 @@
   align-items: center;
   height: 28px;
   padding: 0 10px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-chip);
   background: var(--positive-soft);
   font: 600 14px/1 var(--font-body);
   font-variant-numeric: tabular-nums;
@@ -487,7 +487,7 @@
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   border-collapse: separate;
   border-spacing: 0;
   font-variant-numeric: tabular-nums;
@@ -543,7 +543,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   font-variant-numeric: tabular-nums;
   list-style: none;
 }
@@ -593,14 +593,14 @@
 .chargeSkeletonTitle {
   width: min(360px, 70%);
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--bg-track);
 }
 
 .chargeSkeleton {
   height: 240px;
   border: 1px solid var(--border-soft);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 

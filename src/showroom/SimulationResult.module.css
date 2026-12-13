@@ -25,7 +25,7 @@
 .mapLoading {
   aspect-ratio: 760 / 640;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: #0b0e12;
 }
 
@@ -37,7 +37,7 @@
   gap: 14px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -93,13 +93,13 @@
 .track {
   height: 8px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--bg-track);
 }
 
 .fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   transition: width 0.4s ease;
 }
 
@@ -118,7 +118,7 @@
 .message {
   margin: 0;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font: 500 14px/1.45 var(--font-body);
   text-wrap: pretty;
 }
@@ -154,7 +154,7 @@
 .noWhy {
   margin: 0;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--danger-soft);
   font-size: 14px;
   line-height: 1.45;
@@ -176,7 +176,7 @@
   right: 10px;
   left: 10px;
   height: 3px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: var(--brand);
 }
 
@@ -197,7 +197,7 @@
   right: 4px;
   width: 12px;
   height: 12px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: var(--point-dest);
   transform: rotate(45deg);
 }
@@ -229,7 +229,7 @@
   height: 22px;
   padding: 0 6px;
   white-space: nowrap;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   font-size: 12px;
   box-shadow: 0 0 0 3px var(--bg-panel);
 }
@@ -272,7 +272,7 @@
   gap: 6px;
   padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
 }
 
@@ -309,7 +309,7 @@
   flex-direction: column;
   padding: 16px 18px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -387,7 +387,7 @@
   gap: 6px;
   padding: 14px 16px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
 }
 
@@ -407,7 +407,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   list-style: none;
 }
 
@@ -426,7 +426,7 @@
 .stopSquareBig {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   font-size: 14px;
 }
 
@@ -473,7 +473,7 @@
   align-items: center;
   height: 26px;
   padding: 0 9px;
-  border-radius: 8px;
+  border-radius: var(--radius-chip);
   background: var(--bg-track);
   font-size: 12px;
   font-variant-numeric: tabular-nums;

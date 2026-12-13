@@ -13,7 +13,7 @@
   gap: 10px;
   height: 48px;
   padding: 0 20px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   font: 600 15px/1 var(--font-body);
   white-space: nowrap;
   text-decoration: none;
@@ -57,7 +57,7 @@
 .btnSmall {
   height: 44px;
   padding: 0 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font-size: 14px;
 }
 
@@ -93,7 +93,7 @@
   height: 24px;
   padding: 0 8px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-chip);
   background: rgba(var(--bg-rgb), 0.82);
   font-size: 12px;
   font-weight: 500;

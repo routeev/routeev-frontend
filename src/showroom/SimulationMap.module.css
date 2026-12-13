@@ -4,7 +4,7 @@
 .wrap {
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
   /* leaflet.css le pone z-index 400-1000 a sus capas y controles: sin un
      contexto de apilamiento propio compiten con el header pegado arriba y el
@@ -75,7 +75,7 @@
   height: 40px;
   padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: rgba(var(--bg-rgb), 0.88);
   font-size: 12px;
   font-weight: 600;
@@ -136,7 +136,7 @@
   position: relative;
   height: 6px;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   background: var(--bg-track);
 }
 
@@ -146,7 +146,7 @@
   left: 0;
   width: 0%;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   background: var(--brand);
   transition: width 0.12s linear;
 }
@@ -171,7 +171,7 @@
   width: 12px;
   height: 12px;
   margin: 1px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: var(--point-dest);
   box-shadow:
     0 0 0 3px #0b0e12,
@@ -184,7 +184,7 @@
   place-items: center;
   width: 100%;
   height: 100%;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--warn);
   box-shadow: 0 0 0 3px #0b0e12;
   font: 700 12px/1 var(--font-display);

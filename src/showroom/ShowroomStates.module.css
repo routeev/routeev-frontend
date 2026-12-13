@@ -18,7 +18,7 @@
 .skLine,
 .skCardName,
 .skCardSub {
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--bg-track);
 }
 
@@ -30,7 +30,7 @@
 .skTitle {
   width: min(560px, 90%);
   height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 
 .skLine {
@@ -43,7 +43,7 @@
   max-width: 640px;
   height: 56px;
   border: 1px solid var(--border-soft);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -60,7 +60,7 @@
   height: 104px;
   padding: 18px;
   border: 1px solid var(--border-soft);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -99,7 +99,7 @@
   width: 100%;
   max-width: 520px;
   padding: 28px;
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -116,7 +116,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--danger-soft);
   color: var(--danger-text);
 }

@@ -35,7 +35,7 @@
   margin: 0;
   padding: 0 52px 0 50px;
   border: 1px solid var(--border-control);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   outline: none;
   background: var(--bg-panel);
   font-size: 16px;
@@ -52,7 +52,7 @@
   height: 44px;
   padding: 0 44px 0 42px;
   border-color: var(--border-control);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font-size: 14px;
 }
 
@@ -80,7 +80,7 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-muted);
 }
