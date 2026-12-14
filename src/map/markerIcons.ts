@@ -1,4 +1,5 @@
 import L from "leaflet";
+import type { EstadoEstacion } from "../api/graph";
 import styles from "./markers.module.css";
 
 const BOLT_SVG =
@@ -71,16 +72,33 @@ export function myLocationIcon(): L.DivIcon {
  * chicos en mobile (ver button.small en base.css).
  */
 /**
- * Las de UTE y las de operadores privados se pintan distinto: el mapa ya no
- * es de una sola red, y de quien es el cargador cambia cosas concretas para
- * el que maneja (con que app se paga, y cuanto sale -- el pliego de UTE es
- * mas barato que las tarifas relevadas de los privados).
+ * Pin de estación (sistema: «Pin de estación», forma + insignia).
+ *
+ * - La red se lee en la FORMA, no en el color: círculo para UTE, cuadrado
+ *   para los operadores privados (con qué app se paga y cuánto sale cambia
+ *   según de quién es el cargador). El pin es neutro (--pin) en los dos
+ *   casos: el naranja queda para avisos y el verde para la marca y
+ *   «disponible», que antes se confundían con «es de UTE» / «es privada».
+ * - El estado en vivo va en una insignia chica, y SOLO cuando hay dato: sin
+ *   estado (o «desconocido») no se dibuja nada, igual que el chip de la
+ *   ficha. El texto del estado está en la ficha; la insignia repite el tono
+ *   y además cambia de forma (punto, anillo, cruz) para no depender del color.
  */
-export function stationIcon(privada = false): L.DivIcon {
+const BADGE_CLASS: Partial<Record<EstadoEstacion, string>> = {
+  disponible: styles.badgeDisponible,
+  ocupado: styles.badgeOcupado,
+  fuera_de_servicio: styles.badgeFuera,
+};
+
+export function stationIcon(privada = false, estado: EstadoEstacion | null = null): L.DivIcon {
   const clase = privada ? `${styles.station} ${styles.stationPrivada}` : styles.station;
+  const badgeClass = estado ? BADGE_CLASS[estado] : undefined;
+  const badge = badgeClass
+    ? `<span class="${styles.badge} ${badgeClass}" aria-hidden="true"></span>`
+    : "";
   return L.divIcon({
     className: "",
-    html: `<div class="${styles.stationHit}"><div class="${clase}">${BOLT_SVG}</div></div>`,
+    html: `<div class="${styles.stationHit}"><div class="${clase}">${BOLT_SVG}${badge}</div></div>`,
     iconSize: [36, 36],
     iconAnchor: [18, 18],
   });

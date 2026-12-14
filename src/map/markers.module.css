@@ -100,13 +100,14 @@
 }
 
 .station {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent-dijkstra);
+  background: var(--pin);
   border-radius: 50%;
-  border: 2px solid rgba(0, 0, 0, 0.4);
-  box-shadow: 0 0 8px rgba(242, 161, 84, 0.6);
+  border: 2px solid var(--route-casing);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
   width: 20px;
   height: 20px;
 }
@@ -116,19 +117,43 @@
    vistazo que ese cargador no es de la red de UTE sin depender solo del color
    (WCAG 1.4.1). Mismo tamaño, asi que el anclaje centrado no cambia. */
 .stationPrivada {
-  border-radius: 5px;
-  background: var(--brand);
-  box-shadow: 0 0 8px rgba(52, 227, 168, 0.55);
+  border-radius: var(--radius-xs);
 }
 
 .station svg {
   width: 11px;
   height: 11px;
-  fill: #241d00;
+  fill: var(--on-pin);
 }
 
-.stationPrivada svg {
-  fill: #06231d;
+/* Insignia de estado en vivo, arriba a la derecha del pin. Solo existe
+   cuando hay dato (ver stationIcon). Cada estado tiene su forma además de
+   su color: punto lleno, anillo, cruz. */
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--route-casing);
+  box-sizing: content-box;
+}
+
+.badgeDisponible {
+  background: var(--positive);
+}
+
+.badgeOcupado {
+  background: var(--route-casing);
+  box-shadow: inset 0 0 0 3px var(--warning);
+}
+
+.badgeFuera {
+  background:
+    linear-gradient(45deg, transparent 40%, var(--on-danger) 40% 60%, transparent 60%),
+    linear-gradient(-45deg, transparent 40%, var(--on-danger) 40% 60%, transparent 60%),
+    var(--danger-fill);
 }
 
 .toll {

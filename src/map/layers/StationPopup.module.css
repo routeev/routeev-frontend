@@ -49,7 +49,7 @@
 }
 
 .teaserMeta :global(.mono-num) {
-  color: var(--accent-dijkstra);
+  color: var(--text);
 }
 
 .teaserAddress {
