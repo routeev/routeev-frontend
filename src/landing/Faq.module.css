@@ -114,9 +114,11 @@
   transition: transform 0.15s;
 }
 
-.summary:hover .toggle {
-  color: var(--text);
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .summary:hover .toggle {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
 }
 
 /* El más girado hace de cruz: abierta, se cierra. */
@@ -230,8 +232,10 @@
   transition: border-color 0.15s;
 }
 
-.topic:hover {
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .topic:hover {
+    border-color: var(--border-strong);
+  }
 }
 
 .channels {
@@ -276,9 +280,11 @@
     color 0.15s;
 }
 
-.copy:hover {
-  background: var(--overlay-hover);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .copy:hover {
+    background: var(--overlay-hover);
+    color: var(--text);
+  }
 }
 
 .instagram {
@@ -293,8 +299,10 @@
   transition: color 0.15s;
 }
 
-.instagram:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .instagram:hover {
+    color: var(--text);
+  }
 }
 
 .cta {
@@ -314,8 +322,10 @@
   transition: background 0.15s;
 }
 
-.cta:hover {
-  background: var(--brand-hover);
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    background: var(--brand-hover);
+  }
 }
 
 /* ---- Celular ---- */

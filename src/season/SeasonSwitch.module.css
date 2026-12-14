@@ -20,10 +20,12 @@
   cursor: pointer;
 }
 
-.switch:hover {
-  border-color: var(--text-muted);
-  background: var(--overlay-hover);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .switch:hover {
+    border-color: var(--text-muted);
+    background: var(--overlay-hover);
+    color: var(--text);
+  }
 }
 
 .switch:active {
@@ -39,8 +41,10 @@
   color: var(--text);
 }
 
-.on:hover {
-  border-color: var(--text-muted);
+@media (hover: hover) and (pointer: fine) {
+  .on:hover {
+    border-color: var(--text-muted);
+  }
 }
 
 /* Apagada, la calabaza se apaga con ella: lo primero que se ve es el estado. */

@@ -51,8 +51,10 @@
   transition: border-color 0.15s;
 }
 
-.brandHit:hover {
-  border-color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+  .brandHit:hover {
+    border-color: var(--brand);
+  }
 }
 
 .brandHitName {
@@ -213,8 +215,10 @@
   text-decoration: none;
 }
 
-.aiFound:hover {
-  border-color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+  .aiFound:hover {
+    border-color: var(--brand);
+  }
 }
 
 .aiFoundMain {

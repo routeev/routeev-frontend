@@ -13,9 +13,11 @@
   color: var(--brand-text);
 }
 
-.back:hover {
-  border-color: transparent;
-  background: var(--hover);
+@media (hover: hover) and (pointer: fine) {
+  .back:hover {
+    border-color: transparent;
+    background: var(--hover);
+  }
 }
 
 .back:focus-visible {

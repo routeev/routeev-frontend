@@ -32,8 +32,10 @@
   transition: border-color 0.15s;
 }
 
-.card:hover {
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--border-strong);
+  }
 }
 
 /* Las fotos son de cualquier tamaño y encuadre: contain, nunca recortar el auto. */

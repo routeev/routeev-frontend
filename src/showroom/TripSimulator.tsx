@@ -257,7 +257,7 @@ export function TripSimulator({ line, model }: TripSimulatorProps) {
             </button>
           </div>
           <div className={styles.track} aria-hidden="true">
-            <div className={styles.fill} style={{ width: `${battery}%` }} />
+            <div className={styles.fill} style={{ transform: `scaleX(${battery / 100})` }} />
           </div>
         </div>
 

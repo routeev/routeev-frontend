@@ -48,8 +48,10 @@
   text-decoration: none;
 }
 
-.crumbLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .crumbLink:hover {
+    color: var(--text);
+  }
 }
 
 .current {

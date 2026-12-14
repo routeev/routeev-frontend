@@ -169,8 +169,10 @@
   transition: color 0.15s;
 }
 
-.goToWeb:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .goToWeb:hover {
+    color: var(--text);
+  }
 }
 
 .main {
@@ -303,9 +305,11 @@
     color 0.15s;
 }
 
-.continue:hover {
-  border-color: var(--brand);
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .continue:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .miniFooter {
@@ -328,9 +332,11 @@
   transition: color 0.15s;
 }
 
-.miniFooter a:hover,
-.footerLinks a:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .miniFooter a:hover,
+  .footerLinks a:hover {
+    color: var(--text);
+  }
 }
 
 /* ---- Columna del teléfono ---- */

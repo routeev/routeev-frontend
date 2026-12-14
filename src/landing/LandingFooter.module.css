@@ -69,8 +69,10 @@
   transition: color 0.15s;
 }
 
-.nav a:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover {
+    color: var(--text);
+  }
 }
 
 .nav .social {

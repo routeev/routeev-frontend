@@ -115,8 +115,10 @@
   color: var(--text);
 }
 
-.textarea:hover {
-  border-color: var(--text-muted);
+@media (hover: hover) and (pointer: fine) {
+  .textarea:hover {
+    border-color: var(--text-muted);
+  }
 }
 
 .textarea::placeholder {

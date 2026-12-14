@@ -37,9 +37,11 @@
   color: var(--text);
 }
 
-.pickerBtn:hover {
-  border-color: transparent;
-  background: var(--overlay-hover);
+@media (hover: hover) and (pointer: fine) {
+  .pickerBtn:hover {
+    border-color: transparent;
+    background: var(--overlay-hover);
+  }
 }
 
 .pickerBtn .star {

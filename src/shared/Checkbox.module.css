@@ -34,8 +34,10 @@
     background-color 0.15s ease;
 }
 
-.row:hover .box {
-  border-color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .box {
+    border-color: var(--brand);
+  }
 }
 
 .input:focus-visible + .box {

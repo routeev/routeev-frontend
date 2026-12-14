@@ -172,8 +172,10 @@
   text-underline-offset: 3px;
 }
 
-.credit a:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .credit a:hover {
+    color: var(--text);
+  }
 }
 
 .creditCompact {
@@ -295,9 +297,11 @@
   cursor: pointer;
 }
 
-.addTile button:hover {
-  border-color: var(--brand);
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .addTile button:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 /* ---- Fila (celular) ---- */
@@ -400,8 +404,10 @@
   cursor: pointer;
 }
 
-.menuTriggerRow:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .menuTriggerRow:hover {
+    color: var(--text);
+  }
 }
 
 .menu {

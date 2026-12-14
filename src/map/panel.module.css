@@ -129,9 +129,11 @@
   color: var(--text-muted);
 }
 
-.segOption:hover {
-  border-color: transparent;
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .segOption:hover {
+    border-color: transparent;
+    color: var(--text);
+  }
 }
 
 .segOption[aria-checked="true"],
@@ -172,8 +174,10 @@
   color: var(--on-brand);
 }
 
-.btnPrimary:hover {
-  background: var(--brand-hover);
+@media (hover: hover) and (pointer: fine) {
+  .btnPrimary:hover {
+    background: var(--brand-hover);
+  }
 }
 
 /* Calculando: el botón deja de ser una invitación (fondo neutro) pero sigue
@@ -200,10 +204,12 @@
   text-decoration: none;
 }
 
-.btnOutline:hover {
-  border-color: var(--text-muted);
-  background: var(--overlay-hover);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .btnOutline:hover {
+    border-color: var(--text-muted);
+    background: var(--overlay-hover);
+    color: var(--text);
+  }
 }
 
 .btnOutline:disabled {
@@ -234,10 +240,12 @@
   font-weight: 600;
 }
 
-.btnAccentOutline:hover {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .btnAccentOutline:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand-text);
+  }
 }
 
 .btnDanger {
@@ -255,9 +263,11 @@
   font: 600 16px/1.2 var(--font-body);
 }
 
-.btnDanger:hover {
-  border-color: var(--danger);
-  background: var(--danger-soft);
+@media (hover: hover) and (pointer: fine) {
+  .btnDanger:hover {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
 }
 
 /* Link o botón de texto en color de acento ("Editar", "Agregar vehículo"). */
@@ -276,10 +286,12 @@
   text-decoration: none;
 }
 
-.linkAction:hover {
-  border-color: transparent;
-  background: var(--overlay-hover);
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .linkAction:hover {
+    border-color: transparent;
+    background: var(--overlay-hover);
+    color: var(--brand-text);
+  }
 }
 
 .spinner {
@@ -342,10 +354,12 @@
   font: 600 14px/1 var(--font-body);
 }
 
-.alertAction:hover {
-  border-color: var(--danger);
-  background: transparent;
-  color: var(--error-text);
+@media (hover: hover) and (pointer: fine) {
+  .alertAction:hover {
+    border-color: var(--danger);
+    background: transparent;
+    color: var(--error-text);
+  }
 }
 
 .alertWarn {
@@ -377,10 +391,12 @@
   font: 600 14px/1 var(--font-body);
 }
 
-.alertActionWarn:hover {
-  border-color: var(--warning);
-  background: var(--warning-soft);
-  color: var(--warning-text);
+@media (hover: hover) and (pointer: fine) {
+  .alertActionWarn:hover {
+    border-color: var(--warning);
+    background: var(--warning-soft);
+    color: var(--warning-text);
+  }
 }
 
 .statusOk {

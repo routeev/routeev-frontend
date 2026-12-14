@@ -222,8 +222,10 @@
   cursor: pointer;
 }
 
-.way:hover {
-  border-color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+  .way:hover {
+    border-color: var(--brand);
+  }
 }
 
 .way > svg {

@@ -54,9 +54,11 @@
   white-space: nowrap;
 }
 
-.switchButton:hover {
-  border-color: var(--brand);
-  background: var(--bg-panel);
+@media (hover: hover) and (pointer: fine) {
+  .switchButton:hover {
+    border-color: var(--brand);
+    background: var(--bg-panel);
+  }
 }
 
 .popover {
@@ -88,8 +90,10 @@
   font-size: 14px;
 }
 
-.popoverInput:hover {
-  border-color: var(--text-muted);
+@media (hover: hover) and (pointer: fine) {
+  .popoverInput:hover {
+    border-color: var(--text-muted);
+  }
 }
 
 .popoverInput:focus,
@@ -126,9 +130,11 @@
   color: var(--brand-text);
 }
 
-.popoverItem:hover,
-.popoverItemCurrent:hover {
-  background: var(--bg-track);
+@media (hover: hover) and (pointer: fine) {
+  .popoverItem:hover,
+  .popoverItemCurrent:hover {
+    background: var(--bg-track);
+  }
 }
 
 .popoverCount {
@@ -196,8 +202,10 @@
   color: var(--text-muted);
 }
 
-.segment:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .segment:hover {
+    color: var(--text);
+  }
 }
 
 .segment[aria-checked="true"] {
@@ -224,9 +232,11 @@
   text-align: left;
 }
 
-.fast:hover {
-  border-color: var(--border-strong);
-  background: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .fast:hover {
+    border-color: var(--border-strong);
+    background: transparent;
+  }
 }
 
 .fastBox {

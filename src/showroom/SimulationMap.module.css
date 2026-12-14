@@ -82,9 +82,11 @@
   color: var(--text);
 }
 
-.action:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-panel);
+@media (hover: hover) and (pointer: fine) {
+  .action:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-panel);
+  }
 }
 
 .action:disabled {

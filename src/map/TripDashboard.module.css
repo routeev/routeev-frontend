@@ -172,10 +172,13 @@
 }
 
 .liveFill {
+  /* Escala en vez de ancho: transform no recalcula el layout en cada cuadro.
+     La pista (overflow: hidden, con su radio) recorta las puntas. */
+  width: 100%;
   height: 100%;
-  border-radius: var(--radius-xs);
+  transform-origin: left center;
   background: var(--accent-live);
-  transition: width 0.4s ease;
+  transition: transform 0.4s ease;
 }
 
 .liveFillCharging {

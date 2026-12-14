@@ -74,7 +74,9 @@
   color: var(--text-muted);
 }
 
-.close:hover {
-  border-color: transparent;
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    border-color: transparent;
+    color: var(--text);
+  }
 }

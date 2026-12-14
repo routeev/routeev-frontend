@@ -74,8 +74,10 @@
   color: var(--text-muted);
 }
 
-.navLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .navLink:hover {
+    color: var(--text);
+  }
 }
 
 /* La página en la que estás: blanco, más peso y una línea menta pegada al
@@ -108,8 +110,10 @@
   color: var(--text);
 }
 
-.textLink:hover {
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .textLink:hover {
+    color: var(--brand-text);
+  }
 }
 
 .actions {
@@ -201,9 +205,11 @@
   color: var(--text);
 }
 
-.outline:hover {
-  border-color: var(--brand);
-  color: var(--brand-text);
+@media (hover: hover) and (pointer: fine) {
+  .outline:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .primary {
@@ -211,8 +217,10 @@
   color: var(--on-brand);
 }
 
-.primary:hover {
-  background: var(--brand-hover);
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--brand-hover);
+  }
 }
 
 .menuToggle {
@@ -241,10 +249,12 @@
   cursor: pointer;
 }
 
-.accountBtn:hover,
-.accountBtnCurrent:hover {
-  border-color: var(--text-muted);
-  background: var(--overlay-hover);
+@media (hover: hover) and (pointer: fine) {
+  .accountBtn:hover,
+  .accountBtnCurrent:hover {
+    border-color: var(--text-muted);
+    background: var(--overlay-hover);
+  }
 }
 
 .accountBtn > svg,
@@ -348,8 +358,10 @@
   cursor: pointer;
 }
 
-.accountItem:hover {
-  background: var(--overlay-hover);
+@media (hover: hover) and (pointer: fine) {
+  .accountItem:hover {
+    background: var(--overlay-hover);
+  }
 }
 
 .accountItem svg {
@@ -546,8 +558,10 @@
   color: var(--text);
 }
 
-.menuOutline:hover {
-  border-color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+  .menuOutline:hover {
+    border-color: var(--brand);
+  }
 }
 
 /* Quién tiene la sesión abierta, arriba de "Cerrar sesión". */
