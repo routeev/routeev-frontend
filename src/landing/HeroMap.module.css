@@ -19,7 +19,7 @@
   aspect-ratio: 760 / 640;
   margin: 0;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--map-bg);
   border: 1px solid var(--border);
 }
@@ -124,7 +124,7 @@
   place-items: center;
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--warn);
   color: var(--on-warn);
   font: 600 12px/1 var(--font-display);
@@ -133,7 +133,7 @@
 
 .stopLabel {
   padding: 4px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-xs);
   background: var(--bg-panel);
   border: 1px solid var(--border);
   font-size: 12px;
@@ -152,7 +152,7 @@
 .result {
   position: absolute;
   right: 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-float);
@@ -267,14 +267,14 @@
 .track {
   height: 8px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--bg-track);
 }
 
 .fill {
   width: 24%;
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--positive);
 }
 
@@ -360,7 +360,7 @@
     padding: 10px 16px 16px;
     border: 0;
     border-top: 1px solid var(--border);
-    border-radius: 16px 16px 0 0;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
     box-shadow: none;
   }
 
@@ -369,7 +369,7 @@
     align-self: center;
     width: 36px;
     height: 4px;
-    border-radius: 2px;
+    border-radius: var(--radius-xs);
     background: var(--border-strong);
   }
 

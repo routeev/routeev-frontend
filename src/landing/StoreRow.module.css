@@ -38,7 +38,7 @@
   width: 60px;
   height: 60px;
   padding: 5px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   /* Blanco siempre: un QR necesita el contraste de siempre. */
   background: #ffffff;
 }

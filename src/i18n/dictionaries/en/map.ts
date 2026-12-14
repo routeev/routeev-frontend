@@ -138,7 +138,7 @@ export const map = {
         useCars: "Use the car's",
       },
       noVehicleTitle: "You haven't added a car yet",
-      noVehicleBody: "Pick it from 328 models in your profile. It takes a minute.",
+      noVehicleBody: "Pick it from 600+ models in your profile. It takes a minute.",
       calculating: "Planning route…",
       calculatingNote: "Looking for charging stops along the way.",
       calculatingSlow: "This is taking longer than usual. Still working on it.",
