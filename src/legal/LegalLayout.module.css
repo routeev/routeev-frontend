@@ -36,7 +36,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-astar);
+  background: var(--brand);
   box-shadow: 0 0 0 3px rgba(52, 227, 168, 0.18);
 }
 
@@ -55,7 +55,7 @@
 }
 
 .resumen {
-  border-left: 2px solid var(--accent-astar);
+  border-left: 2px solid var(--brand);
   background: rgba(52, 227, 168, 0.06);
   border-radius: 0 6px 6px 0;
   padding: 16px 18px;
@@ -75,7 +75,7 @@
 .legal h3 {
   font-size: 15px;
   margin: 22px 0 6px;
-  color: var(--accent-astar);
+  color: var(--brand);
 }
 
 .legal p,
@@ -103,7 +103,7 @@
 }
 
 .legal a {
-  color: var(--accent-astar);
+  color: var(--brand);
 }
 
 .nota {

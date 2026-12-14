@@ -140,7 +140,7 @@
   height: 15px;
   margin-left: 1px;
   vertical-align: -2px;
-  background: var(--accent-astar);
+  background: var(--brand);
 }
 
 .searchResult {
@@ -233,7 +233,7 @@
   left: 6px;
   height: 3px;
   border-radius: 2px;
-  background: var(--accent-astar);
+  background: var(--brand);
 }
 
 .miniOrigin {
@@ -315,7 +315,7 @@
   gap: 5px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--accent-text);
+  color: var(--positive-text);
   white-space: nowrap;
 }
 
@@ -330,5 +330,5 @@
   width: 24%;
   height: 100%;
   border-radius: 4px;
-  background: var(--accent-astar);
+  background: var(--positive);
 }

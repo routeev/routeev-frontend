@@ -132,7 +132,7 @@
 }
 
 .result[aria-selected="true"] {
-  box-shadow: inset 2px 0 0 var(--accent-astar);
+  box-shadow: inset 2px 0 0 var(--brand);
 }
 
 .resultThumb {
@@ -223,12 +223,12 @@
 }
 
 .way:hover {
-  border-color: var(--accent-astar);
+  border-color: var(--brand);
 }
 
 .way > svg {
   flex: none;
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .wayText {
@@ -411,12 +411,12 @@
 }
 
 .connectorOption:has(input:checked) {
-  border-color: var(--accent-astar);
-  background: var(--accent-soft);
+  border-color: var(--brand);
+  background: var(--brand-soft);
 }
 
 .connectorOption:has(input:focus-visible) {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -428,7 +428,7 @@
   width: auto;
   margin: 3px 0 0;
   padding: 0;
-  accent-color: var(--accent-astar);
+  accent-color: var(--brand);
 }
 
 /* "Llevo un cable Tipo 2": una tarjeta como las del conector, con su tilde. */

@@ -31,7 +31,7 @@
 }
 
 .switch:focus-visible {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -74,8 +74,8 @@
 }
 
 .on .track {
-  border-color: var(--accent-astar);
-  background: var(--accent-astar);
+  border-color: var(--brand);
+  background: var(--brand);
 }
 
 .thumb {
@@ -98,8 +98,8 @@
 /* Prendida: perilla a la derecha, oscura sobre el verde (10:1), con tilde. */
 .on .thumb {
   left: 18px;
-  background: var(--button-primary-text);
-  color: var(--accent-astar);
+  background: var(--on-brand);
+  color: var(--brand);
 }
 
 .check {

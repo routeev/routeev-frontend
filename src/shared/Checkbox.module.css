@@ -35,17 +35,17 @@
 }
 
 .row:hover .box {
-  border-color: var(--accent-astar);
+  border-color: var(--brand);
 }
 
 .input:focus-visible + .box {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
 .input:checked + .box {
-  background: var(--accent-astar);
-  border-color: var(--accent-astar);
+  background: var(--brand);
+  border-color: var(--brand);
 }
 
 .input:disabled + .box {
@@ -60,7 +60,7 @@
   width: 11px;
   height: 11px;
   fill: none;
-  stroke: var(--button-primary-text);
+  stroke: var(--on-brand);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;

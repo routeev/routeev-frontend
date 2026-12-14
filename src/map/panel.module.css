@@ -136,9 +136,9 @@
 
 .segOption[aria-checked="true"],
 .segOption[aria-checked="true"]:hover {
-  border-color: var(--accent-astar);
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-text);
   font-weight: 600;
 }
 
@@ -168,12 +168,12 @@
   gap: 10px;
   font: 600 16px/1.2 var(--font-body);
   text-wrap: balance;
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .btnPrimary:hover {
-  background: var(--button-primary-hover);
+  background: var(--brand-hover);
 }
 
 /* Calculando: el botón deja de ser una invitación (fondo neutro) pero sigue
@@ -228,16 +228,16 @@
   min-height: 48px;
   padding: 0 18px;
   border-radius: 16px;
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  color: var(--brand-text);
   font-size: 15px;
   font-weight: 600;
 }
 
 .btnAccentOutline:hover {
-  border-color: var(--accent-astar);
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-text);
 }
 
 .btnDanger {
@@ -272,14 +272,14 @@
   border-radius: 10px;
   background: transparent;
   font: 500 14px/1 var(--font-body);
-  color: var(--accent-text);
+  color: var(--brand-text);
   text-decoration: none;
 }
 
 .linkAction:hover {
   border-color: transparent;
   background: var(--overlay-hover);
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .spinner {
@@ -371,7 +371,7 @@
   gap: 6px;
   margin: 0;
   font: 400 13px/1.4 var(--font-body);
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 /* ---- Cifras ---- */
@@ -430,7 +430,7 @@
 }
 
 .toneAccent {
-  background: var(--accent-astar);
+  background: var(--positive);
 }
 
 .toneWarn {
@@ -442,7 +442,7 @@
 }
 
 .textAccent {
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 .textWarn {

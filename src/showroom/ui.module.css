@@ -25,21 +25,21 @@
 }
 
 .btnPrimary {
-  border: 1px solid var(--accent-astar);
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .btnPrimary:hover {
-  border-color: var(--button-primary-hover);
-  background: var(--button-primary-hover);
-  color: var(--button-primary-text);
+  border-color: var(--brand-hover);
+  background: var(--brand-hover);
+  color: var(--on-brand);
 }
 
 .btnPrimary:disabled {
   border-color: var(--accent-astar-dim);
   background: var(--accent-astar-dim);
-  color: var(--button-primary-text);
+  color: var(--on-brand);
   cursor: progress;
 }
 
@@ -50,8 +50,8 @@
 }
 
 .btnOutline:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  color: var(--brand-text);
 }
 
 .btnSmall {
@@ -68,14 +68,14 @@
   width: 16px;
   height: 16px;
   border: 2px solid var(--border-strong);
-  border-top-color: var(--accent-astar);
+  border-top-color: var(--brand);
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }
 
 .spinnerOnAccent {
   border-color: rgba(6, 35, 29, 0.3);
-  border-top-color: var(--button-primary-text);
+  border-top-color: var(--on-brand);
 }
 
 @keyframes spin {

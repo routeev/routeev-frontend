@@ -47,7 +47,7 @@
 .map :global(.leaflet-bar a:hover),
 .map :global(.leaflet-bar a:focus-visible) {
   background: var(--bg-panel-raised);
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .map :global(.leaflet-bar a.leaflet-disabled) {
@@ -123,7 +123,7 @@
 }
 
 .status:global(.done) {
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 .battery b {
@@ -147,7 +147,7 @@
   width: 0%;
   height: 100%;
   border-radius: 3px;
-  background: var(--accent-astar);
+  background: var(--brand);
   transition: width 0.12s linear;
 }
 

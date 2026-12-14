@@ -31,7 +31,7 @@
 }
 
 .accent {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 /* ---- Piezas compartidas por el hero y el cierre ---- */
@@ -43,8 +43,8 @@
   height: 56px;
   padding: 0 24px;
   border-radius: 16px;
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
@@ -53,7 +53,7 @@
 }
 
 .ctaPrimary:hover {
-  background: var(--button-primary-hover);
+  background: var(--brand-hover);
 }
 
 .underlineLink {
@@ -123,7 +123,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-astar);
+  background: var(--brand);
   box-shadow: 0 0 0 3px rgba(52, 227, 168, 0.18);
 }
 
@@ -168,7 +168,7 @@
 
 .heroNote svg {
   flex: none;
-  color: var(--accent-astar);
+  color: var(--brand);
 }
 
 .appLink {

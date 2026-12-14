@@ -41,7 +41,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-astar);
+  background: var(--brand);
   box-shadow: 0 0 0 3px rgba(52, 227, 168, 0.18);
 }
 
@@ -234,7 +234,7 @@
   padding: 6px 0;
   border-bottom: 1px solid var(--border-soft);
   font: 600 15px/1 var(--font-display);
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .groupLetter:focus {
@@ -260,7 +260,7 @@
 }
 
 .azRow:hover {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .azName {

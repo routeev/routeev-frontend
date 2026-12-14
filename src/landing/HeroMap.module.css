@@ -54,7 +54,7 @@
 .route,
 .routeGlow {
   fill: none;
-  stroke: var(--accent-astar);
+  stroke: var(--brand);
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -248,7 +248,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  color: var(--accent-text);
+  color: var(--positive-text);
   white-space: nowrap;
 }
 
@@ -275,7 +275,7 @@
   width: 24%;
   height: 100%;
   border-radius: 4px;
-  background: var(--accent-astar);
+  background: var(--positive);
 }
 
 /* Columnas iguales mientras entren; si el panel se angosta, cada una crece

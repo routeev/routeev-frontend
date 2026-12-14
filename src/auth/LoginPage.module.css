@@ -36,7 +36,7 @@
 }
 
 .accent {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 /* ---- Header: logo, volver al inicio e idioma. Sin menú: entra todo. ---- */
@@ -239,7 +239,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-astar);
+  background: var(--brand);
   box-shadow: 0 0 0 3px rgba(52, 227, 168, 0.18);
 }
 
@@ -320,12 +320,12 @@
 
 .noticeOk {
   border: 1px solid rgba(52, 227, 168, 0.32);
-  background: var(--accent-soft);
+  background: var(--positive-soft);
   color: var(--text);
 }
 
 .noticeOk svg {
-  color: var(--accent-astar);
+  color: var(--positive);
 }
 
 /* ---- Campos ---- */
@@ -378,7 +378,7 @@
 /* El foco es un contorno aparte: el borde no cambia, así un campo con error
    sigue rojo mientras se corrige. */
 .input:focus-visible {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -446,7 +446,7 @@
 }
 
 .msgOk {
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 .forgotRow {
@@ -461,7 +461,7 @@
   border: 0;
   border-radius: 8px;
   background: none;
-  color: var(--accent-text);
+  color: var(--brand-text);
   font: 500 14px/1.2 var(--font-body);
   text-underline-offset: 3px;
   cursor: pointer;
@@ -489,8 +489,8 @@
   padding: 8px 20px;
   border: 0;
   border-radius: var(--radius-button);
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
   font: 600 16px/1.25 var(--font-body);
   text-align: center;
   white-space: normal;
@@ -499,7 +499,7 @@
 }
 
 .primary:hover {
-  background: var(--button-primary-hover);
+  background: var(--brand-hover);
 }
 
 .primary:disabled {
@@ -511,7 +511,7 @@
   width: 18px;
   height: 18px;
   border: 2px solid rgba(6, 35, 29, 0.25);
-  border-top-color: var(--button-primary-text);
+  border-top-color: var(--on-brand);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -558,8 +558,8 @@
 }
 
 .secondary:hover:not(:disabled) {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  color: var(--brand-text);
 }
 
 .secondary:disabled {

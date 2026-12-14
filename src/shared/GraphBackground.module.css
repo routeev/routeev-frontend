@@ -23,7 +23,7 @@
 
 .bg .route {
   fill: none;
-  stroke: var(--accent-astar);
+  stroke: var(--brand);
   stroke-width: 2;
   stroke-linecap: round;
   filter: drop-shadow(0 0 6px rgba(77, 227, 193, 0.6));

@@ -155,7 +155,7 @@ export function WitchHatArt({ className }: { className?: string }) {
         strokeWidth="1"
         strokeLinejoin="round"
       />
-      <path d="M7.4 12.3h10l.9 3.6H5.6Z" fill="var(--accent-astar)" />
+      <path d="M7.4 12.3h10l.9 3.6H5.6Z" fill="var(--brand)" />
       <ellipse
         cx="14"
         cy="17.5"

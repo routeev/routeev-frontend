@@ -11,6 +11,10 @@
   --border2: #334050;
   --accent-text: var(--accent-astar);
   --accent-soft: rgba(52, 227, 168, 0.18);
+  /* Mismos valores con los nombres del sistema (los alias de tokens.css se
+     resuelven en :root y no verían este override local). */
+  --brand-text: var(--accent-astar);
+  --brand-soft: rgba(52, 227, 168, 0.18);
   --glow: rgba(52, 227, 168, 0.16);
   --tex-line: #2c3746;
   --tex-opacity: 1;
@@ -47,6 +51,8 @@
   --border2: #c3ccd6;
   --accent-text: #0b7d5a;
   --accent-soft: #d3f0e6;
+  --brand-text: #0b7d5a;
+  --brand-soft: #d3f0e6;
   --glow: rgba(15, 157, 114, 0.2);
   --tex-line: #b9c3ce;
   --tex-opacity: 0.9;
@@ -54,7 +60,7 @@
 }
 
 .accent {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 /* ---- Textura de fondo: el país y sus rutas, en línea fina ---- */
@@ -204,8 +210,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-astar);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
 }
 
 .title {
@@ -298,8 +304,8 @@
 }
 
 .continue:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  color: var(--brand-text);
 }
 
 .miniFooter {
@@ -399,7 +405,7 @@
 }
 
 .chipModels .chipValue {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .chipLabel {

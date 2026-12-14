@@ -42,7 +42,7 @@
 }
 
 .funciona::before {
-  background: var(--accent-astar);
+  background: var(--positive);
 }
 
 .ocupado::before {

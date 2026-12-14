@@ -49,7 +49,7 @@ export function CertaintyLine({ points, scale = "macro", className, ariaLabel }:
   const y = (pct: number) => pad + (1 - Math.max(0, Math.min(100, pct)) / 100) * plotHeight;
 
   const infeasible = points.some((p) => p.batteryPct <= 0);
-  const strokeColor = infeasible ? "var(--danger)" : "var(--accent-astar)";
+  const strokeColor = infeasible ? "var(--danger)" : "var(--positive)";
   const path = points
     .map((p, i) => `${i === 0 ? "M" : "L"} ${x(p.km).toFixed(1)} ${y(p.batteryPct).toFixed(1)}`)
     .join(" ");

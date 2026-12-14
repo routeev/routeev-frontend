@@ -15,7 +15,7 @@
 .marker svg {
   width: 100%;
   height: 100%;
-  fill: var(--accent-astar);
+  fill: var(--brand);
   stroke: var(--bg-panel);
   stroke-width: 1.2;
   stroke-linejoin: round;

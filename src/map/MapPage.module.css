@@ -77,7 +77,7 @@
 .mapWrap :global(.leaflet-bar a:hover),
 .mapWrap :global(.leaflet-bar a:focus-visible) {
   background: var(--bg-panel-raised);
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .mapWrap :global(.leaflet-bar a.leaflet-disabled) {

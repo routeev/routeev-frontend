@@ -27,12 +27,12 @@
 
 .primary {
   border: 0;
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .primary:hover {
-  background: var(--button-primary-hover);
+  background: var(--brand-hover);
 }
 
 .primary:disabled {
@@ -46,8 +46,8 @@
 }
 
 .outline:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  color: var(--brand-text);
 }
 
 .dangerOutline {
@@ -89,7 +89,7 @@
   padding: 0 8px;
   border: 0;
   background: none;
-  color: var(--accent-text);
+  color: var(--brand-text);
   font: 600 14px/1.2 var(--font-body);
   text-underline-offset: 3px;
   cursor: pointer;
@@ -126,15 +126,15 @@
   flex: none;
   width: 16px;
   height: 16px;
-  border: 2px solid var(--accent-soft);
-  border-top-color: var(--accent-astar);
+  border: 2px solid var(--brand-soft);
+  border-top-color: var(--brand);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 
 .spinnerOnAccent {
   border-color: rgba(127, 127, 127, 0.35);
-  border-top-color: var(--button-primary-text);
+  border-top-color: var(--on-brand);
 }
 
 /* Sobre el botón rojo lleno. */
@@ -184,12 +184,12 @@
 
 .noticeOk {
   border: 1px solid var(--border);
-  background: var(--accent-soft);
+  background: var(--positive-soft);
   color: var(--text);
 }
 
 .noticeOk > svg {
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 /* Error de carga de una sección, con "Reintentar". */
@@ -297,7 +297,7 @@
 }
 
 .input:focus-visible {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -369,8 +369,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-astar);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
 }
 
 /* Cifra grande con la unidad más chica y en gris. */
