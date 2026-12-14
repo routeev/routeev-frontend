@@ -18,15 +18,13 @@
 .inner {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: var(--space-5);
   width: var(--content-w);
   height: 100%;
   margin: 0 auto;
 }
 
 .logo {
-  /* Ancla del sombrerito de temporada (src/season/HalloweenDecor.tsx). */
-  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -45,7 +43,7 @@
 }
 
 .accent {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 /* ---- Escritorio ---- */
@@ -54,7 +52,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  margin-left: 8px;
+  margin-left: var(--space-2);
 }
 
 .navLink,
@@ -62,7 +60,7 @@
   display: flex;
   align-items: center;
   height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
@@ -74,8 +72,10 @@
   color: var(--text-muted);
 }
 
-.navLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .navLink:hover {
+    color: var(--text);
+  }
 }
 
 /* La página en la que estás: blanco, más peso y una línea menta pegada al
@@ -85,7 +85,7 @@
   display: flex;
   align-items: center;
   height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -100,16 +100,18 @@
   bottom: -10px;
   left: 12px;
   height: 2px;
-  border-radius: 2px;
-  background: var(--accent-astar);
+  border-radius: var(--radius-xs);
+  background: var(--brand);
 }
 
 .textLink {
   color: var(--text);
 }
 
-.textLink:hover {
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .textLink:hover {
+    color: var(--brand-text);
+  }
 }
 
 .actions {
@@ -119,17 +121,12 @@
   margin-left: auto;
 }
 
-/* Copia del interruptor de temporada para el celular, donde .actions no se ve. */
-.seasonMobile {
-  display: none;
-}
-
 .langSeg {
   display: flex;
   height: 44px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
 }
 
 .langSeg button {
@@ -148,26 +145,6 @@
   color: var(--text);
 }
 
-/* Bloqueado por la edición Halloween (ver ThemeSeg): sigue a la vista y con
-   foco, pero se nota que no responde. aria-disabled y no disabled, para que el
-   motivo (title y aria-description) llegue también con teclado. */
-.langSeg button[aria-disabled="true"],
-.menuLangSeg button[aria-disabled="true"] {
-  cursor: not-allowed;
-}
-
-.langSeg button[aria-disabled="true"]:not([aria-pressed="true"]),
-.menuLangSeg button[aria-disabled="true"]:not([aria-pressed="true"]) {
-  opacity: 0.45;
-}
-
-.menuHint {
-  margin: 8px 0 0;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--text-muted);
-}
-
 .langSeg button:focus-visible {
   outline-offset: -2px;
 }
@@ -182,10 +159,10 @@
 .primary {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   height: 44px;
-  padding: 0 16px;
-  border-radius: 12px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
@@ -197,22 +174,26 @@
 }
 
 .outline {
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   color: var(--text);
 }
 
-.outline:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .outline:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .primary {
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
-.primary:hover {
-  background: var(--button-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--brand-hover);
+  }
 }
 
 .menuToggle {
@@ -230,21 +211,23 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   height: 44px;
   padding: 0 10px 0 6px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text);
   font: 600 14px/1 var(--font-body);
   cursor: pointer;
 }
 
-.accountBtn:hover,
-.accountBtnCurrent:hover {
-  border-color: var(--border-strong);
-  background: var(--overlay-hover);
+@media (hover: hover) and (pointer: fine) {
+  .accountBtn:hover,
+  .accountBtnCurrent:hover {
+    border-color: var(--text-muted);
+    background: var(--overlay-hover);
+  }
 }
 
 .accountBtn > svg,
@@ -268,8 +251,8 @@
   bottom: -11px;
   left: 12px;
   height: 2px;
-  border-radius: 2px;
-  background: var(--accent-astar);
+  border-radius: var(--radius-xs);
+  background: var(--brand);
 }
 
 .accountName {
@@ -300,7 +283,7 @@
   width: 260px;
   padding: 6px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel-raised);
   box-shadow: var(--shadow-float);
 }
@@ -308,9 +291,9 @@
 .accountHead {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 10px 12px 12px;
-  margin-bottom: 4px;
+  gap: var(--space-1);
+  padding: 10px var(--space-3) var(--space-3);
+  margin-bottom: var(--space-1);
   border-bottom: 1px solid var(--border-soft);
 }
 
@@ -337,9 +320,9 @@
   gap: 10px;
   width: 100%;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text);
   font: 500 14px/1 var(--font-body);
@@ -348,8 +331,10 @@
   cursor: pointer;
 }
 
-.accountItem:hover {
-  background: var(--overlay-hover);
+@media (hover: hover) and (pointer: fine) {
+  .accountItem:hover {
+    background: var(--overlay-hover);
+  }
 }
 
 .accountItem svg {
@@ -359,7 +344,7 @@
 
 .accountItem[aria-current="page"],
 .accountItem[aria-current="page"] svg {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 /* ---- Celular ---- */
@@ -372,7 +357,7 @@
 
   .inner {
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .logo {
@@ -391,19 +376,17 @@
     display: none;
   }
 
-  .seasonMobile {
-    display: inline-flex;
-    margin-left: auto;
-  }
-
+  /* El botón del menú va a la derecha (antes lo empujaba el interruptor de
+     temporada, que estaba a su izquierda). */
   .menuToggle {
+    margin-left: auto;
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-control);
     background: var(--bg-panel);
     color: var(--text);
     cursor: pointer;
@@ -455,7 +438,7 @@
   min-height: 56px;
   border-bottom: 1px solid var(--border-soft);
   font: 600 20px/1.2 var(--font-display);
-  color: var(--accent-text);
+  color: var(--brand-text);
   text-decoration: none;
 }
 
@@ -469,7 +452,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent-astar);
+  background: var(--brand);
 }
 
 .menuHere {
@@ -493,8 +476,8 @@
   display: flex;
   height: 48px;
   padding: 3px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
 }
 
@@ -502,11 +485,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex: 1 1 0;
   height: 40px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-muted);
   font: 600 15px/1 var(--font-body);
@@ -534,28 +517,30 @@
   justify-content: center;
   gap: 10px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   font-size: 16px;
   text-decoration: none;
 }
 
 .menuOutline {
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   background: transparent;
   font-weight: 600;
   color: var(--text);
 }
 
-.menuOutline:hover {
-  border-color: var(--accent-astar);
+@media (hover: hover) and (pointer: fine) {
+  .menuOutline:hover {
+    border-color: var(--brand);
+  }
 }
 
 /* Quién tiene la sesión abierta, arriba de "Cerrar sesión". */
 .menuAccount {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 4px 0 8px;
+  gap: var(--space-3);
+  padding: var(--space-1) 0 var(--space-2);
 }
 
 .menuAccount .avatar {
@@ -565,7 +550,7 @@
 .menuAccountText {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -575,7 +560,7 @@
 }
 
 .menuPrimary {
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
   font-weight: 600;
 }

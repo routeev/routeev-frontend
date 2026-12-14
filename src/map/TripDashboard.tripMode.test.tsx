@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   toCompareRoutesResult,
   type CompareRoutesResult,
@@ -10,6 +10,12 @@ import type { Vehicle } from "../api/vehicles";
 import { useMapStore } from "./mapStore";
 import { TripDashboard } from "./TripDashboard";
 import type { LiveTripUi } from "./useLiveTrip";
+
+// El estado en vivo usa React Query; estas pruebas no montan el provider y
+// hoy la fuente no manda estado, así que va sin dato (ver StationStatusChip).
+vi.mock("./useStationStatus", () => ({
+  useStationStatus: () => ({ datos: null, estadoDe: () => null }),
+}));
 
 const BREAKDOWN = {
   energia_kwh: 10,

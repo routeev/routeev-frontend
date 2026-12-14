@@ -1,11 +1,12 @@
 .wrap {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   color: var(--text-faint);
 }
 
 .text {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

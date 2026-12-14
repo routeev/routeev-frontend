@@ -16,10 +16,10 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 16px;
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .foot {
@@ -31,20 +31,20 @@
   background: var(--bg-panel);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .group {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .sectionHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .sectionTitle {
@@ -63,7 +63,7 @@
 /* ---- Superficies ---- */
 
 .card {
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
 }
@@ -77,9 +77,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 16px;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
   border: 1.5px dashed var(--border-strong);
 }
 
@@ -95,7 +95,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   border: 1px solid var(--border);
   color: var(--text-muted);
@@ -105,19 +105,19 @@
 
 .segmented {
   display: flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 14px;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
 }
 
 .segOption {
   flex: 1 1 0;
   min-width: 0;
   min-height: 44px;
-  padding: 6px 8px;
-  border-radius: 10px;
+  padding: 6px var(--space-2);
+  border-radius: var(--radius-xs);
   border: 1px solid transparent;
   background: transparent;
   display: flex;
@@ -129,23 +129,25 @@
   color: var(--text-muted);
 }
 
-.segOption:hover {
-  border-color: transparent;
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .segOption:hover {
+    border-color: transparent;
+    color: var(--text);
+  }
 }
 
 .segOption[aria-checked="true"],
 .segOption[aria-checked="true"]:hover {
-  border-color: var(--accent-astar);
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-text);
   font-weight: 600;
 }
 
 .question {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .questionLabel {
@@ -159,8 +161,8 @@
 .btnPrimary {
   width: 100%;
   min-height: 56px;
-  padding: 8px 16px;
-  border-radius: 16px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
   border: 0;
   display: flex;
   align-items: center;
@@ -168,12 +170,14 @@
   gap: 10px;
   font: 600 16px/1.2 var(--font-body);
   text-wrap: balance;
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
-.btnPrimary:hover {
-  background: var(--button-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .btnPrimary:hover {
+    background: var(--brand-hover);
+  }
 }
 
 /* Calculando: el botón deja de ser una invitación (fondo neutro) pero sigue
@@ -189,21 +193,23 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 44px;
-  padding: 0 16px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-control);
   background: transparent;
   font: 500 14px/1.2 var(--font-body);
   color: var(--text);
   text-decoration: none;
 }
 
-.btnOutline:hover {
-  border-color: var(--border-strong);
-  background: var(--overlay-hover);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .btnOutline:hover {
+    border-color: var(--text-muted);
+    background: var(--overlay-hover);
+    color: var(--text);
+  }
 }
 
 .btnOutline:disabled {
@@ -212,14 +218,14 @@
 }
 
 .btnStrong {
-  border-color: var(--border-strong);
+  border-color: var(--border-control);
   font-weight: 600;
 }
 
 .btnLarge {
   min-height: 56px;
   padding: 0 18px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   font-size: 15px;
 }
 
@@ -227,37 +233,41 @@
   composes: btnOutline;
   min-height: 48px;
   padding: 0 18px;
-  border-radius: 16px;
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-radius: var(--radius-control);
+  border-color: var(--brand);
+  color: var(--brand-text);
   font-size: 15px;
   font-weight: 600;
 }
 
-.btnAccentOutline:hover {
-  border-color: var(--accent-astar);
-  background: var(--accent-soft);
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .btnAccentOutline:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand-text);
+  }
 }
 
 .btnDanger {
   width: 100%;
   min-height: 56px;
-  padding: 8px 16px;
-  border-radius: 16px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
   border: 1.5px solid var(--danger);
   background: var(--danger-soft);
   color: var(--danger-text);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   font: 600 16px/1.2 var(--font-body);
 }
 
-.btnDanger:hover {
-  border-color: var(--danger);
-  background: var(--danger-soft);
+@media (hover: hover) and (pointer: fine) {
+  .btnDanger:hover {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
 }
 
 /* Link o botón de texto en color de acento ("Editar", "Agregar vehículo"). */
@@ -269,17 +279,19 @@
   padding: 0 10px;
   margin: 0 -10px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   font: 500 14px/1 var(--font-body);
-  color: var(--accent-text);
+  color: var(--brand-text);
   text-decoration: none;
 }
 
-.linkAction:hover {
-  border-color: transparent;
-  background: var(--overlay-hover);
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .linkAction:hover {
+    border-color: transparent;
+    background: var(--overlay-hover);
+    color: var(--brand-text);
+  }
 }
 
 .spinner {
@@ -310,9 +322,9 @@
 .alertDanger {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 12px 12px 12px 14px;
-  border-radius: 16px;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) 14px;
+  border-radius: var(--radius-control);
   background: var(--danger-soft);
   border: 1px solid var(--danger-line);
   color: var(--error-text);
@@ -334,26 +346,28 @@
 .alertAction {
   flex: none;
   min-height: 44px;
-  padding: 0 12px;
-  border-radius: 10px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
   border: 1px solid var(--danger-line);
   background: transparent;
   color: var(--error-text);
   font: 600 14px/1 var(--font-body);
 }
 
-.alertAction:hover {
-  border-color: var(--danger);
-  background: transparent;
-  color: var(--error-text);
+@media (hover: hover) and (pointer: fine) {
+  .alertAction:hover {
+    border-color: var(--danger);
+    background: transparent;
+    color: var(--error-text);
+  }
 }
 
 .alertWarn {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-control);
   background: var(--warn-soft);
   color: var(--warn-text);
   font: 500 14px/1.45 var(--font-body);
@@ -365,13 +379,33 @@
   margin-top: 1px;
 }
 
+/* Acción dentro de un aviso naranja (Reintentar cuando no hubo conexión). */
+.alertActionWarn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--warning);
+  background: transparent;
+  color: var(--warning-text);
+  font: 600 14px/1 var(--font-body);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .alertActionWarn:hover {
+    border-color: var(--warning);
+    background: var(--warning-soft);
+    color: var(--warning-text);
+  }
+}
+
 .statusOk {
   display: flex;
   align-items: center;
   gap: 6px;
   margin: 0;
   font: 400 13px/1.4 var(--font-body);
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 /* ---- Cifras ---- */
@@ -379,7 +413,7 @@
 .metrics3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-2);
   font-variant-numeric: tabular-nums;
 }
 
@@ -408,41 +442,8 @@
   color: var(--text-muted);
 }
 
-/* Barra de nivel (batería al salir, al llegar, progreso del viaje). */
-.bar {
-  height: 8px;
-  border-radius: 4px;
-  background: var(--bg-track);
-  overflow: hidden;
-}
-
-/* Edición Halloween: la barra de llegada con margen bajo brilla como una
-   calabaza. Va en la barra y no en el relleno porque .bar corta lo que se
-   sale (overflow: hidden). Sin --shadow-pumpkin (fuera de temporada) no hace
-   nada. Ni en crítico ni en vivo. */
-.barArrival:has(> .toneWarn) {
-  box-shadow: var(--shadow-pumpkin, none);
-}
-
-.barFill {
-  height: 100%;
-  border-radius: 4px;
-}
-
-.toneAccent {
-  background: var(--accent-astar);
-}
-
-.toneWarn {
-  background: var(--warn);
-}
-
-.toneDanger {
-  background: var(--danger);
-}
-
 .textAccent {
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 .textWarn {

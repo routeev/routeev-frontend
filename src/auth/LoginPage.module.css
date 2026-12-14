@@ -12,9 +12,10 @@
     rgba(var(--bg-rgb), 0.72),
     rgba(var(--bg-rgb), 0) 72%
   );
-  --radius-card: 20px;
-  --radius-sheet: 24px;
-  --radius-button: 16px;
+  /* Alias locales a los tokens del sistema (antes 20 / 24 / 16 px sueltos;
+     el --radius-sheet local tapaba el global). */
+  --radius-card: var(--radius-dialog);
+  --radius-button: var(--radius-control);
 
   position: relative;
   min-height: 100dvh;
@@ -36,7 +37,7 @@
 }
 
 .accent {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 /* ---- Header: logo, volver al inicio e idioma. Sin menú: entra todo. ---- */
@@ -46,15 +47,13 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: var(--space-5);
   width: var(--content-w);
   height: 64px;
   margin: 0 auto;
 }
 
 .logo {
-  /* Ancla del sombrerito de temporada (src/season/HalloweenDecor.tsx). */
-  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -75,7 +74,7 @@
 .headerEnd {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   margin-left: auto;
 }
 
@@ -93,8 +92,10 @@
   transition: color 0.15s;
 }
 
-.homeLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .homeLink:hover {
+    color: var(--text);
+  }
 }
 
 .homeShort {
@@ -105,8 +106,8 @@
   display: flex;
   height: 44px;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
   background: rgba(var(--bg-rgb), 0.6);
 }
 
@@ -140,20 +141,20 @@
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-3);
   width: var(--content-w);
   min-height: calc(100dvh - 64px);
   margin: 0 auto;
-  padding: 24px 0 16px;
+  padding: var(--space-6) 0 var(--space-4);
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
   width: 400px;
   max-width: 100%;
-  padding: 32px;
+  padding: var(--space-8);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--bg-panel);
@@ -164,10 +165,10 @@
 .seg {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
 }
 
@@ -176,8 +177,8 @@
   align-items: center;
   justify-content: center;
   min-height: 42px;
-  padding: 0 8px;
-  border-radius: 10px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-xs);
   font: 600 14px/1.2 var(--font-body);
   text-align: center;
   color: var(--text-muted);
@@ -187,8 +188,10 @@
     color 0.15s;
 }
 
-.segItem:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .segItem:hover {
+    color: var(--text);
+  }
 }
 
 .segItem[aria-current="page"] {
@@ -205,17 +208,19 @@
   gap: 6px;
   min-height: 44px;
   margin: -8px 0 -12px -6px;
-  padding: 0 10px 0 4px;
+  padding: 0 10px 0 var(--space-1);
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--text-muted);
   font: 500 14px/1 var(--font-body);
   cursor: pointer;
 }
 
-.back:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .back:hover {
+    color: var(--text);
+  }
 }
 
 .stepHead {
@@ -239,7 +244,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-astar);
+  background: var(--brand);
   box-shadow: 0 0 0 3px rgba(52, 227, 168, 0.18);
 }
 
@@ -287,8 +292,8 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: var(--space-3) 14px;
+  border-radius: var(--radius-control);
   font-size: 14px;
   line-height: 1.45;
 }
@@ -320,12 +325,12 @@
 
 .noticeOk {
   border: 1px solid rgba(52, 227, 168, 0.32);
-  background: var(--accent-soft);
+  background: var(--positive-soft);
   color: var(--text);
 }
 
 .noticeOk svg {
-  color: var(--accent-astar);
+  color: var(--positive);
 }
 
 /* ---- Campos ---- */
@@ -333,7 +338,7 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .label {
@@ -359,8 +364,8 @@
   width: 100%;
   height: 48px;
   padding: 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   color: var(--text);
   font: 400 16px/1.2 var(--font-body);
@@ -371,14 +376,16 @@
   scroll-margin-bottom: 120px;
 }
 
-.input:hover {
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .input:hover {
+    border-color: var(--text-muted);
+  }
 }
 
 /* El foco es un contorno aparte: el borde no cambia, así un campo con error
    sigue rojo mientras se corrige. */
 .input:focus-visible {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -397,7 +404,8 @@
 
 .inputCode {
   height: 56px;
-  font: 500 24px/1 var(--font-mono);
+  font: 500 24px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.42em;
 }
 
@@ -411,14 +419,16 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--text-muted);
   cursor: pointer;
 }
 
-.eye:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .eye:hover {
+    color: var(--text);
+  }
 }
 
 .eye:focus-visible {
@@ -446,7 +456,7 @@
 }
 
 .msgOk {
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 .forgotRow {
@@ -457,18 +467,20 @@
 
 .forgot {
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: none;
-  color: var(--accent-text);
+  color: var(--brand-text);
   font: 500 14px/1.2 var(--font-body);
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
-.forgot:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .forgot:hover {
+    text-decoration: underline;
+  }
 }
 
 /* ---- Botones ---- */
@@ -486,11 +498,11 @@
   justify-content: center;
   gap: 10px;
   min-height: 52px;
-  padding: 8px 20px;
+  padding: var(--space-2) var(--space-5);
   border: 0;
   border-radius: var(--radius-button);
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
   font: 600 16px/1.25 var(--font-body);
   text-align: center;
   white-space: normal;
@@ -498,8 +510,10 @@
   transition: background 0.15s;
 }
 
-.primary:hover {
-  background: var(--button-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--brand-hover);
+  }
 }
 
 .primary:disabled {
@@ -511,7 +525,7 @@
   width: 18px;
   height: 18px;
   border: 2px solid rgba(6, 35, 29, 0.25);
-  border-top-color: var(--button-primary-text);
+  border-top-color: var(--on-brand);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -525,7 +539,7 @@
 .slow {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
   font-size: 13.5px;
   line-height: 1.45;
@@ -542,11 +556,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 48px;
   margin-top: -8px;
-  padding: 0 16px;
-  border: 1px solid var(--border-strong);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-button);
   background: transparent;
   color: var(--text);
@@ -557,9 +571,11 @@
     color 0.15s;
 }
 
-.secondary:hover:not(:disabled) {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover:not(:disabled) {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .secondary:disabled {
@@ -583,8 +599,10 @@
   text-underline-offset: 3px;
 }
 
-.terms a:hover {
-  text-decoration-color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .terms a:hover {
+    text-decoration-color: var(--text);
+  }
 }
 
 /* ---- Google (solo si el backend lo tiene configurado) ---- */
@@ -624,7 +642,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0 20px;
+  gap: 0 var(--space-5);
   width: 400px;
   max-width: 100%;
   font-size: 13px;
@@ -639,14 +657,10 @@
   text-decoration: none;
 }
 
-.footer a:hover {
-  color: var(--text);
-}
-
-/* El interruptor de temporada: en el header en escritorio, en el pie en el
-   celular (ver la media query de abajo). */
-.footer > .footerSeason {
-  display: none;
+@media (hover: hover) and (pointer: fine) {
+  .footer a:hover {
+    color: var(--text);
+  }
 }
 
 .footer .footerIcon {
@@ -672,10 +686,10 @@
   }
 
   .header {
-    gap: 8px;
+    gap: var(--space-2);
     width: auto;
     height: 56px;
-    padding: 0 16px 0 20px;
+    padding: 0 var(--space-4) 0 var(--space-5);
   }
 
   .logo {
@@ -691,17 +705,6 @@
 
   .homeLong {
     display: none;
-  }
-
-  .seasonHeader {
-    display: none;
-  }
-
-  .footer > .footerSeason {
-    display: flex;
-    flex-basis: 100%;
-    justify-content: center;
-    margin-bottom: 4px;
   }
 
   .homeShort {
@@ -737,7 +740,7 @@
   .footer {
     width: 100%;
     margin-top: auto;
-    padding-top: 24px;
+    padding-top: var(--space-6);
   }
 }
 

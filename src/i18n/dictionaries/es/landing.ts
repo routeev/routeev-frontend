@@ -2,10 +2,10 @@ export const landing = {
   meta: {
     title: "RouteEV — Planificá viajes en auto eléctrico por Uruguay",
     description:
-      "Calculá si tu auto eléctrico llega, y dónde parar a cargar, sobre el mapa vial real de Uruguay y las 261 estaciones de carga de UTE y de operadores privados. 328 modelos precargados, sin crear cuenta.",
+      "Calculá si tu auto eléctrico llega, y dónde parar a cargar, sobre el mapa vial real de Uruguay y sus 300+ estaciones de carga de UTE y de operadores privados. 600+ modelos precargados, sin crear cuenta.",
     ogTitle: "¿Llega tu auto eléctrico? Fijate antes de salir.",
     ogDescription:
-      "Elegí uno de 328 modelos, marcá origen y destino, y RouteEV te dice si llegás, dónde cargar y cuánto sale. Sobre el mapa real de Uruguay.",
+      "Elegí entre 600+ modelos, marcá origen y destino, y RouteEV te dice si llegás, dónde cargar y cuánto sale. Sobre el mapa real de Uruguay.",
     jsonLdDescription:
       "Planificador de viajes para vehículos eléctricos en Uruguay: calcula si tu auto llega, dónde parar a cargar y cuánto cuesta, sobre el mapa vial real del país.",
   },
@@ -80,7 +80,7 @@ export const landing = {
     body: "Es lo mismo que hacés en el showroom: entrás y en un minuto sabés si llegás.",
     pickCar: {
       title: "Elegí tu auto",
-      body: "Buscalo entre 328 modelos y mirá su ficha.",
+      body: "Buscalo entre 600+ modelos y mirá su ficha.",
     },
     setPoints: {
       title: "Marcá origen y destino",
@@ -113,7 +113,7 @@ export const landing = {
       {
         question: "¿De dónde salen los datos?",
         answer:
-          "La red vial es la de OpenStreetMap. Las 261 estaciones de carga son las de UTE y de operadores privados, y los 328 modelos usan las especificaciones de fábrica.",
+          "La red vial es la de OpenStreetMap. Las 300+ estaciones de carga son las de UTE y de operadores privados, y los 600+ modelos usan las especificaciones de fábrica.",
       },
       {
         question: "¿Qué tan exacta es la estimación?",

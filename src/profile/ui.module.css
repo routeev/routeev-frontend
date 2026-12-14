@@ -11,9 +11,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 48px;
-  padding: 0 20px;
+  padding: 0 var(--space-5);
   border-radius: var(--radius-button);
   font: 600 15px/1.2 var(--font-body);
   text-align: center;
@@ -27,12 +27,14 @@
 
 .primary {
   border: 0;
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
-.primary:hover {
-  background: var(--button-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--brand-hover);
+  }
 }
 
 .primary:disabled {
@@ -40,14 +42,16 @@
 }
 
 .outline {
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   background: transparent;
   color: var(--text);
 }
 
-.outline:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .outline:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .dangerOutline {
@@ -56,19 +60,25 @@
   color: var(--danger-text);
 }
 
-.dangerOutline:hover {
-  border-color: var(--danger-line);
-  background: var(--danger-soft);
+@media (hover: hover) and (pointer: fine) {
+  .dangerOutline:hover {
+    border-color: var(--danger-line);
+    background: var(--danger-soft);
+  }
 }
 
 .dangerFill {
   border: 0;
   background: var(--danger-fill);
-  color: #fff;
+  color: var(--on-danger);
 }
 
-.dangerFill:hover {
-  background: var(--danger);
+/* Más oscuro al pasar el mouse, no más claro: con --danger (#ef5b5b en
+   oscuro) el texto blanco quedaba en 3,3:1 y no llegaba a AA. */
+@media (hover: hover) and (pointer: fine) {
+  .dangerFill:hover {
+    background: var(--danger-fill-hover);
+  }
 }
 
 .dangerFill:disabled {
@@ -78,26 +88,28 @@
 /* Botones chicos de las filas (Cambiar, Reintentar, Ver en el mapa). */
 .small {
   min-height: 44px;
-  padding: 0 16px;
-  border-radius: 14px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
   font-size: 14px;
 }
 
 /* Acción terciaria en menta, sin caja (Reenviar código, Completar a mano). */
 .textAction {
   min-height: 44px;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
   border: 0;
   background: none;
-  color: var(--accent-text);
+  color: var(--brand-text);
   font: 600 14px/1.2 var(--font-body);
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
-.textAction:hover {
-  border-color: transparent;
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .textAction:hover {
+    border-color: transparent;
+    text-decoration: underline;
+  }
 }
 
 .iconButton {
@@ -107,15 +119,17 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   color: var(--text);
   cursor: pointer;
 }
 
-.iconButton:hover {
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .iconButton:hover {
+    border-color: var(--text-muted);
+  }
 }
 
 /* ---- Spinner: aro de 16px, 0,8 s ---- */
@@ -126,15 +140,15 @@
   flex: none;
   width: 16px;
   height: 16px;
-  border: 2px solid var(--accent-soft);
-  border-top-color: var(--accent-astar);
+  border: 2px solid var(--brand-soft);
+  border-top-color: var(--brand);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 
 .spinnerOnAccent {
   border-color: rgba(127, 127, 127, 0.35);
-  border-top-color: var(--button-primary-text);
+  border-top-color: var(--on-brand);
 }
 
 /* Sobre el botón rojo lleno. */
@@ -161,8 +175,8 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: var(--space-3) 14px;
+  border-radius: var(--radius-control);
   font-size: 14px;
   line-height: 1.45;
 }
@@ -184,12 +198,12 @@
 
 .noticeOk {
   border: 1px solid var(--border);
-  background: var(--accent-soft);
+  background: var(--positive-soft);
   color: var(--text);
 }
 
 .noticeOk > svg {
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 /* Error de carga de una sección, con "Reintentar". */
@@ -197,8 +211,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px 20px;
-  padding: 16px 18px;
+  gap: 14px var(--space-5);
+  padding: var(--space-4) 18px;
   border: 1px solid var(--danger-line);
   border-radius: var(--radius-card);
   background: var(--danger-soft);
@@ -257,7 +271,7 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -283,8 +297,8 @@
   width: 100%;
   height: 48px;
   padding: 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   color: var(--text);
   font: 400 16px/1.2 var(--font-body);
@@ -292,12 +306,14 @@
   transition: border-color 0.15s;
 }
 
-.input:hover {
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .input:hover {
+    border-color: var(--text-muted);
+  }
 }
 
 .input:focus-visible {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -313,13 +329,14 @@
 .inputCode {
   max-width: 260px;
   height: 56px;
-  font: 500 24px/1 var(--font-mono);
+  font: 500 24px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.42em;
 }
 
 /* La unidad dentro del campo, a la derecha. Lugar para la más larga: «kWh/100 km». */
 .inputWithUnit {
-  padding-right: 96px;
+  padding-right: var(--space-24);
 }
 
 .unit {
@@ -369,8 +386,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-astar);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
 }
 
 /* Cifra grande con la unidad más chica y en gris. */

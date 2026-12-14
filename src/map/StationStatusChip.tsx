@@ -23,10 +23,13 @@ export function StationStatusChip({
   estado,
   actualizado,
   fuente,
+  compact = false,
 }: {
   estado: EstadoDeEstacion | null;
   actualizado: string | null;
   fuente: string;
+  /** 26 px, para la fila de una parada del viaje (sistema: chip de 26). */
+  compact?: boolean;
 }) {
   const { t } = useTranslation();
   const sc = t.map.stationStatus;
@@ -47,7 +50,7 @@ export function StationStatusChip({
   };
 
   return (
-    <div className={styles.wrap}>
+    <div className={compact ? `${styles.wrap} ${styles.compact}` : styles.wrap}>
       <span className={`${styles.chip} ${clase[estado.estado]}`}>
         <span className={styles.icon} aria-hidden="true">
           {icono[estado.estado]}

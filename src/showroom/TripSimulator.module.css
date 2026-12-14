@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 380px minmax(0, 1fr);
   align-items: start;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 /* ---- Formulario ---- */
@@ -10,10 +10,10 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 20px;
+  gap: var(--space-5);
+  padding: var(--space-5);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -24,14 +24,14 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
 }
 
 .odRow {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   padding: 6px 60px 6px 14px;
 }
 
@@ -52,7 +52,7 @@
   width: 12px;
   height: 12px;
   margin: 0 1px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   background: var(--point-dest);
   transform: rotate(45deg);
 }
@@ -94,14 +94,16 @@
   appearance: none;
 }
 
-.odSelect:hover {
-  border: 0;
+@media (hover: hover) and (pointer: fine) {
+  .odSelect:hover {
+    border: 0;
+  }
 }
 
 .odSelect:focus-visible {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .odSelect option {
@@ -118,16 +120,18 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
   background: var(--bg-track);
   color: var(--text);
   transform: translateY(-50%);
 }
 
-.swap:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-track);
+@media (hover: hover) and (pointer: fine) {
+  .swap:hover {
+    border-color: var(--text-muted);
+    background: var(--bg-track);
+  }
 }
 
 .swap:active {
@@ -139,14 +143,14 @@
 .battery {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .batteryHead {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .batteryLabel {
@@ -159,13 +163,13 @@
   font-size: 13px;
   font-weight: 600;
   text-align: right;
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .stepper {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .stepButton {
@@ -175,15 +179,17 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 50%;
   background: var(--bg-track);
   color: var(--text);
 }
 
-.stepButton:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-track);
+@media (hover: hover) and (pointer: fine) {
+  .stepButton:hover {
+    border-color: var(--text-muted);
+    background: var(--bg-track);
+  }
 }
 
 .stepButton:disabled {
@@ -191,8 +197,10 @@
   cursor: default;
 }
 
-.stepButton:disabled:hover {
-  border-color: var(--border);
+@media (hover: hover) and (pointer: fine) {
+  .stepButton:disabled:hover {
+    border-color: var(--border);
+  }
 }
 
 .batteryValue {
@@ -200,12 +208,12 @@
   flex: 1;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  border-radius: 8px;
+  gap: var(--space-1);
+  border-radius: var(--radius-control);
 }
 
 .batteryValue:focus-visible {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -224,15 +232,18 @@
 .track {
   height: 8px;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--bg-track);
 }
 
 .fill {
+  /* Escala en vez de ancho: transform no recalcula el layout en cada cuadro.
+     La pista (overflow: hidden, con su radio) recorta las puntas. */
+  width: 100%;
   height: 100%;
-  border-radius: 4px;
-  background: var(--accent-astar);
-  transition: width 0.2s;
+  transform-origin: left center;
+  background: var(--positive);
+  transition: transform 0.2s ease-out;
 }
 
 /* ---- Ida y vuelta ---- */
@@ -240,7 +251,7 @@
 .roundTrip {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 52px;
   padding: 0;
   border: 0;
@@ -248,8 +259,10 @@
   text-align: left;
 }
 
-.roundTrip:hover {
-  background: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .roundTrip:hover {
+    background: transparent;
+  }
 }
 
 .roundTrip:active {
@@ -279,7 +292,7 @@
   flex: none;
   width: 52px;
   height: 32px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-pill);
   background: var(--bg-track);
   transition: background 0.15s;
@@ -297,13 +310,13 @@
 }
 
 .roundTrip[aria-checked="true"] .switchTrack {
-  border-color: var(--accent-astar);
-  background: var(--accent-astar);
+  border-color: var(--brand);
+  background: var(--brand);
 }
 
 .roundTrip[aria-checked="true"] .switchKnob {
   left: 23px;
-  background: var(--button-primary-text);
+  background: var(--on-brand);
 }
 
 /* ---- Calcular ---- */
@@ -312,7 +325,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-top: 4px;
+  padding-top: var(--space-1);
   border-top: 1px solid var(--border-soft);
 }
 
@@ -323,15 +336,17 @@
   gap: 10px;
   height: 52px;
   border: 0;
-  border-radius: 16px;
-  background: var(--accent-astar);
+  border-radius: var(--radius-dialog);
+  background: var(--brand);
   font-size: 16px;
   font-weight: 600;
-  color: var(--button-primary-text);
+  color: var(--on-brand);
 }
 
-.submit:hover {
-  background: var(--button-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .submit:hover {
+    background: var(--brand-hover);
+  }
 }
 
 .submit:disabled {
@@ -349,7 +364,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 12px;
+  gap: var(--space-1) var(--space-3);
   margin: 0;
   font-size: 13px;
   line-height: 1.45;
@@ -368,9 +383,11 @@
   color: var(--text);
 }
 
-.inlineRetry:hover {
-  background: transparent;
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .inlineRetry:hover {
+    background: transparent;
+    color: var(--brand-text);
+  }
 }
 
 /* ---- Lado del resultado ---- */
@@ -378,7 +395,7 @@
 .output {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -387,10 +404,10 @@
   display: grid;
   place-items: center;
   min-height: 360px;
-  padding: 32px;
+  padding: var(--space-8);
   overflow: hidden;
   border: 1px dashed var(--border-strong);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
 }
 
 .idleMap {
@@ -414,7 +431,7 @@
 .pending {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .pendingMap {
@@ -422,7 +439,7 @@
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-sunken);
 }
 
@@ -440,10 +457,10 @@
   left: 16px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: var(--space-3);
+  padding: 14px var(--space-4);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   box-shadow: var(--shadow-float);
 }
@@ -472,13 +489,13 @@
 .pendingFigures {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .pendingFigures div {
   height: 64px;
   border: 1px solid var(--border-soft);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
 }
 
@@ -486,10 +503,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
-  padding: 24px;
+  gap: var(--space-3);
+  padding: var(--space-6);
   border: 1px solid var(--danger-line);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--danger-soft);
 }
 
@@ -517,27 +534,29 @@
 .errorRetry {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   height: 44px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   border: 1px solid var(--danger-line);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   font-size: 14px;
   font-weight: 600;
 }
 
-.errorRetry:hover {
-  border-color: var(--danger-text);
-  background: var(--bg-panel);
+@media (hover: hover) and (pointer: fine) {
+  .errorRetry:hover {
+    border-color: var(--danger-text);
+    background: var(--bg-panel);
+  }
 }
 
 .stale {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--bg-track);
   font-size: 13px;
   color: var(--text);
@@ -550,11 +569,11 @@
 @media (max-width: 899.98px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: var(--space-4);
   }
 
   .form {
-    padding: 16px;
+    padding: var(--space-4);
   }
 
   .idle {
@@ -563,5 +582,13 @@
 
   .pendingFigures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* En pantallas táctiles, 44 px de alto como mínimo para tocar sin errar
+   (WCAG 2.5.8 y la regla del sistema). */
+@media (pointer: coarse) {
+  .odSelect {
+    height: 44px;
   }
 }

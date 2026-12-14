@@ -2,10 +2,10 @@ export const landing = {
   meta: {
     title: "RouteEV — Plan electric car trips across Uruguay",
     description:
-      "Find out if your electric car can make it, and where to stop and charge, on the real road map of Uruguay and its 261 charging stations from UTE and private operators. 328 preloaded models, no account needed.",
+      "Find out if your electric car can make it, and where to stop and charge, on the real road map of Uruguay and its 300+ charging stations from UTE and private operators. 600+ preloaded models, no account needed.",
     ogTitle: "Will your electric car make it? Check before you go.",
     ogDescription:
-      "Pick one of 328 models, set your origin and destination, and RouteEV tells you if you'll make it, where to charge, and what it costs. On the real map of Uruguay.",
+      "Choose from 600+ models, set your origin and destination, and RouteEV tells you if you'll make it, where to charge, and what it costs. On the real map of Uruguay.",
     jsonLdDescription:
       "Trip planner for electric vehicles in Uruguay: calculates whether your car will make it, where to stop and charge, and how much it costs, on the country's real road map.",
   },
@@ -81,7 +81,7 @@ export const landing = {
     body: "It’s exactly what you do in the showroom: open it and within a minute you know if you’ll make it.",
     pickCar: {
       title: "Pick your car",
-      body: "Search among 328 models and see its spec sheet.",
+      body: "Search among 600+ models and see its spec sheet.",
     },
     setPoints: {
       title: "Set start and destination",
@@ -114,7 +114,7 @@ export const landing = {
       {
         question: "Where does the data come from?",
         answer:
-          "The road network is OpenStreetMap’s. The 261 charging stations are UTE’s and private operators’, and the 328 models use factory specifications.",
+          "The road network is OpenStreetMap’s. The 300+ charging stations are UTE’s and private operators’, and the 600+ models use factory specifications.",
       },
       {
         question: "How accurate is the estimate?",

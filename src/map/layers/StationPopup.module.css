@@ -11,7 +11,8 @@
 }
 
 .row b {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   color: var(--text);
   text-align: right;
 }
@@ -30,7 +31,7 @@
 .teaser {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 180px;
 }
 
@@ -48,7 +49,7 @@
 }
 
 .teaserMeta :global(.mono-num) {
-  color: var(--accent-dijkstra);
+  color: var(--text);
 }
 
 .teaserAddress {
@@ -58,9 +59,9 @@
 }
 
 .teaserHint {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   padding-top: 6px;
   border-top: 1px solid var(--border-soft);
   font-size: 11px;
-  color: var(--accent-astar);
+  color: var(--brand);
 }

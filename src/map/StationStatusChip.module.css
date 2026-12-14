@@ -8,10 +8,10 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   height: 32px;
-  padding: 0 14px 0 6px;
-  border-radius: var(--radius-pill);
+  padding: 0 10px 0 6px;
+  border-radius: var(--radius-chip);
   font: 600 14px/1 var(--font-body);
 }
 
@@ -21,19 +21,19 @@
 .icon {
   width: 20px;
   height: 20px;
-  border-radius: 50%;
+  border-radius: var(--radius-xs);
   display: grid;
   place-items: center;
 }
 
 .disponible {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--positive-soft);
+  color: var(--positive-text);
 }
 
 .disponible .icon {
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--positive);
+  color: var(--on-positive);
 }
 
 .ocupado {
@@ -61,4 +61,29 @@
 .origen {
   font: 400 13px/1.4 var(--font-body);
   color: var(--text-muted);
+}
+
+/* Variante de 26 px para la fila de una parada del resultado: el mismo
+   estado y la misma procedencia, más chicos y en una línea. */
+.compact {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.compact .chip {
+  height: 26px;
+  gap: 6px;
+  padding: 0 var(--space-2) 0 var(--space-1);
+  font-size: 13px;
+}
+
+.compact .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.compact .origen {
+  font-size: 12px;
 }

@@ -26,7 +26,7 @@
   grid-area: head;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .title {
@@ -50,7 +50,7 @@
 .list {
   grid-area: list;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
   border: 1px solid var(--border);
 }
@@ -62,9 +62,9 @@
 .summary {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   min-height: 72px;
-  padding: 14px 24px;
+  padding: 14px var(--space-6);
   cursor: pointer;
   list-style: none;
 }
@@ -74,7 +74,7 @@
 }
 
 .summary:focus-visible {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
 
@@ -101,7 +101,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
   color: var(--text-muted);
@@ -114,9 +114,11 @@
   transition: transform 0.15s;
 }
 
-.summary:hover .toggle {
-  color: var(--text);
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .summary:hover .toggle {
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
 }
 
 /* El más girado hace de cruz: abierta, se cierra. */
@@ -125,7 +127,7 @@
 }
 
 .item[open] .toggle {
-  color: var(--accent-text);
+  color: var(--brand-text);
   border-color: var(--border-strong);
 }
 
@@ -141,7 +143,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: var(--space-1);
   padding: 0 76px 22px 62px;
   font-size: 15px;
   line-height: 1.55;
@@ -169,9 +171,9 @@
   grid-area: contact;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-5);
   padding: clamp(20px, 2.4vw, 28px);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
   border: 1px solid var(--border);
   /* #contacto, debajo del header pegado. */
@@ -192,7 +194,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
   color: var(--text);
@@ -208,7 +210,7 @@
 .topics {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -219,7 +221,7 @@
   align-items: center;
   min-height: 44px;
   padding: 0 14px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-chip);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
   font-size: 14px;
@@ -230,23 +232,25 @@
   transition: border-color 0.15s;
 }
 
-.topic:hover {
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .topic:hover {
+    border-color: var(--border-strong);
+  }
 }
 
 .channels {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .email {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 52px;
-  padding: 0 4px 0 16px;
-  border-radius: var(--radius);
+  padding: 0 var(--space-1) 0 var(--space-4);
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border-soft);
 }
@@ -267,7 +271,7 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
@@ -276,9 +280,11 @@
     color 0.15s;
 }
 
-.copy:hover {
-  background: var(--overlay-hover);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .copy:hover {
+    background: var(--overlay-hover);
+    color: var(--text);
+  }
 }
 
 .instagram {
@@ -293,8 +299,10 @@
   transition: color 0.15s;
 }
 
-.instagram:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .instagram:hover {
+    color: var(--text);
+  }
 }
 
 .cta {
@@ -304,9 +312,9 @@
   gap: 10px;
   height: 52px;
   padding: 0 22px;
-  border-radius: 16px;
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  border-radius: var(--radius-dialog);
+  background: var(--brand);
+  color: var(--on-brand);
   font-size: 16px;
   font-weight: 600;
   white-space: nowrap;
@@ -314,8 +322,10 @@
   transition: background 0.15s;
 }
 
-.cta:hover {
-  background: var(--button-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    background: var(--brand-hover);
+  }
 }
 
 /* ---- Celular ---- */
@@ -328,11 +338,11 @@
       "list"
       "contact";
     grid-template-rows: none;
-    gap: 24px;
+    gap: var(--space-6);
   }
 
   .head {
-    gap: 12px;
+    gap: var(--space-3);
   }
 
   .title {
@@ -344,8 +354,8 @@
   }
 
   .summary {
-    gap: 12px;
-    padding: 14px 16px;
+    gap: var(--space-3);
+    padding: 14px var(--space-4);
   }
 
   .question {
@@ -353,7 +363,7 @@
   }
 
   .answer {
-    padding: 0 16px 20px 50px;
+    padding: 0 var(--space-4) var(--space-5) 50px;
   }
 
   .contact {

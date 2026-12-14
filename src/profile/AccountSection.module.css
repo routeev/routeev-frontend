@@ -4,7 +4,7 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-5);
   scroll-margin-top: 88px;
 }
 
@@ -45,7 +45,7 @@
 
 .row,
 .rowEditing {
-  padding: 14px 16px 14px 20px;
+  padding: 14px var(--space-4) 14px var(--space-5);
 }
 
 .row + .row,
@@ -55,7 +55,7 @@
 }
 
 .rowEditing {
-  padding: 20px;
+  padding: var(--space-5);
   background: var(--bg-sunken);
 }
 
@@ -121,23 +121,25 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .removeButton {
   min-height: 44px;
   padding: 0 14px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--text-muted);
   font: 600 14px/1 var(--font-body);
   cursor: pointer;
 }
 
-.removeButton:hover {
-  border-color: transparent;
-  color: var(--danger-text);
+@media (hover: hover) and (pointer: fine) {
+  .removeButton:hover {
+    border-color: transparent;
+    color: var(--danger-text);
+  }
 }
 
 /* ---- Formulario en el lugar ---- */
@@ -145,7 +147,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .formHead {
@@ -176,7 +178,7 @@
 .fields {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: var(--space-4);
   max-width: 420px;
 }
 
@@ -184,7 +186,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .formActions {
@@ -199,8 +201,8 @@
 .sessions {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px;
+  gap: var(--space-4);
+  padding: var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   scroll-margin-top: 88px;
@@ -215,8 +217,8 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 16px;
-  border-radius: 12px;
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
   background: var(--danger-soft);
 }
 
@@ -233,8 +235,8 @@
 .danger {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px;
+  gap: var(--space-4);
+  padding: var(--space-5);
   border: 1px solid var(--danger-line);
   border-radius: var(--radius-card);
   scroll-margin-top: 88px;
@@ -255,8 +257,8 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 16px;
-  border-radius: 12px;
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
   background: var(--danger-soft);
 }
 

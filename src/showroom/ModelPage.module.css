@@ -4,14 +4,14 @@
   gap: 56px;
   width: var(--content-w);
   margin: 0 auto;
-  padding-top: 32px;
+  padding-top: var(--space-8);
 }
 
 .top {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   align-items: start;
-  gap: 48px;
+  gap: var(--space-12);
 }
 
 /* ---- Foto ---- */
@@ -31,7 +31,7 @@
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-sunken);
 }
 
@@ -49,7 +49,7 @@
   align-items: center;
   gap: 10px;
   max-width: 22em;
-  padding: 0 24px;
+  padding: 0 var(--space-6);
   font-size: 13px;
   text-align: center;
   color: var(--border-strong);
@@ -63,7 +63,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
+  gap: var(--space-1) var(--space-2);
   font-size: 12px;
   line-height: 1.4;
   color: var(--text-muted);
@@ -72,7 +72,7 @@
 .creditLink {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   min-height: 24px;
   color: inherit;
   text-decoration: underline;
@@ -80,8 +80,10 @@
   text-underline-offset: 3px;
 }
 
-.creditLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .creditLink:hover {
+    color: var(--text);
+  }
 }
 
 /* ---- Datos ---- */
@@ -89,14 +91,14 @@
 .info {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
   min-width: 0;
 }
 
 .titles {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .brandLink {
@@ -110,8 +112,10 @@
   text-decoration: none;
 }
 
-.brandLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .brandLink:hover {
+    color: var(--text);
+  }
 }
 
 .title {
@@ -144,7 +148,7 @@
 .versionRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .version {
@@ -152,23 +156,25 @@
   flex: 0 1 auto;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: var(--space-1);
   min-height: 56px;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   text-align: left;
 }
 
-.version:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-sunken);
+@media (hover: hover) and (pointer: fine) {
+  .version:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-sunken);
+  }
 }
 
 .version[aria-checked="true"] {
-  border-color: var(--accent-astar);
-  background: var(--accent-soft);
+  border-color: var(--brand);
+  background: var(--brand-soft);
 }
 
 .version:active {
@@ -185,7 +191,7 @@
 }
 
 .versionName svg {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .versionSub {
@@ -202,7 +208,7 @@
 .costsBlock {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .stats {
@@ -212,7 +218,7 @@
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--border);
 }
 
@@ -224,13 +230,13 @@
 }
 
 .statBig {
-  gap: 8px;
+  gap: var(--space-2);
   padding: 18px;
 }
 
 .stat {
   gap: 6px;
-  padding: 16px 18px;
+  padding: var(--space-4) 18px;
 }
 
 .stats dt {
@@ -271,16 +277,16 @@
 .costs {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .cost {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 14px 16px;
+  padding: 14px var(--space-4);
   border: 1px solid var(--border-soft);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
 }
 
@@ -297,7 +303,7 @@
 .costSkeleton {
   width: 70px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--bg-track);
 }
 
@@ -305,7 +311,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 12px;
+  gap: var(--space-1) var(--space-3);
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
@@ -325,9 +331,11 @@
   color: var(--text);
 }
 
-.metricsRetry:hover {
-  background: transparent;
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .metricsRetry:hover {
+    background: transparent;
+    color: var(--brand-text);
+  }
 }
 
 /* ---- Llamadas a la acción ---- */
@@ -335,7 +343,7 @@
 .ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 12px;
+  gap: 10px var(--space-3);
 }
 
 .ctaSim,
@@ -345,7 +353,7 @@
   justify-content: center;
   gap: 10px;
   height: 56px;
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   font-weight: 600;
   text-align: center;
   text-decoration: none;
@@ -357,27 +365,31 @@
 
 .ctaSim {
   flex: 1 1 260px;
-  padding: 0 24px;
-  background: var(--accent-astar);
+  padding: 0 var(--space-6);
+  background: var(--brand);
   font-size: 16px;
-  color: var(--button-primary-text);
+  color: var(--on-brand);
 }
 
-.ctaSim:hover {
-  background: var(--button-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  .ctaSim:hover {
+    background: var(--brand-hover);
+  }
 }
 
 .ctaApp {
   flex: 1 1 200px;
-  padding: 0 20px;
-  border: 1px solid var(--border-strong);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--border-control);
   font-size: 15px;
   color: var(--text);
 }
 
-.ctaApp:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .ctaApp:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .source {
@@ -391,10 +403,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 32px;
-  padding: 20px 24px;
+  gap: var(--space-4) var(--space-8);
+  padding: var(--space-5) var(--space-6);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -407,14 +419,14 @@
 .imesiFigures {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 32px;
+  gap: var(--space-3) var(--space-8);
   margin: 0;
 }
 
 .imesiFigures div {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .imesiFigures dt {
@@ -442,20 +454,20 @@
 .charging {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .chargingHead {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .chargingTitle {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  gap: var(--space-2) var(--space-3);
   margin: 0;
   font: 600 24px/1.2 var(--font-display);
   letter-spacing: -0.02em;
@@ -466,12 +478,12 @@
   align-items: center;
   height: 28px;
   padding: 0 10px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
+  border-radius: var(--radius-chip);
+  background: var(--positive-soft);
   font: 600 14px/1 var(--font-body);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
-  color: var(--accent-text);
+  color: var(--positive-text);
 }
 
 .chargingBody {
@@ -487,14 +499,14 @@
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   border-collapse: separate;
   border-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 
 .table thead th {
-  padding: 12px 20px;
+  padding: var(--space-3) var(--space-5);
   border-bottom: 1px solid var(--border);
   background: var(--bg-sunken);
   font-size: 12px;
@@ -505,7 +517,7 @@
 
 .table tbody th,
 .table tbody td {
-  padding: 14px 20px;
+  padding: 14px var(--space-5);
   border-bottom: 1px solid var(--border-soft);
   background: var(--bg-panel);
   font-size: 15px;
@@ -543,7 +555,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   font-variant-numeric: tabular-nums;
   list-style: none;
 }
@@ -551,9 +563,9 @@
 .chargeList li {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 64px;
-  padding: 12px 16px;
+  padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--border-soft);
   background: var(--bg-panel);
 }
@@ -566,7 +578,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -574,7 +586,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .chargeListCost {
@@ -593,14 +605,14 @@
 .chargeSkeletonTitle {
   width: min(360px, 70%);
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--bg-track);
 }
 
 .chargeSkeleton {
   height: 240px;
   border: 1px solid var(--border-soft);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -609,14 +621,14 @@
 .sim {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-5);
   scroll-margin-top: 80px;
 }
 
 .simHead {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .simTitle {
@@ -643,7 +655,7 @@
 @media (max-width: 899.98px) {
   .top {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: var(--space-6);
   }
 
   .title {
@@ -673,5 +685,13 @@
 
   .sim {
     scroll-margin-top: 64px;
+  }
+}
+
+/* En pantallas táctiles, 44 px de alto como mínimo para tocar sin errar
+   (WCAG 2.5.8 y la regla del sistema). */
+@media (pointer: coarse) {
+  .brandLink {
+    min-height: 44px;
   }
 }

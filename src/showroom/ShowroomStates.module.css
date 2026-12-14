@@ -1,16 +1,16 @@
 .loading {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
   width: var(--content-w);
   margin: 0 auto;
-  padding: 48px 0 0;
+  padding: var(--space-12) 0 0;
 }
 
 .skeleton {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .skEyebrow,
@@ -18,7 +18,7 @@
 .skLine,
 .skCardName,
 .skCardSub {
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--bg-track);
 }
 
@@ -30,7 +30,7 @@
 .skTitle {
   width: min(560px, 90%);
   height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 
 .skLine {
@@ -43,14 +43,14 @@
   max-width: 640px;
   height: 56px;
   border: 1px solid var(--border-soft);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
 .skGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .skCard {
@@ -60,7 +60,7 @@
   height: 104px;
   padding: 18px;
   border: 1px solid var(--border-soft);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -87,7 +87,7 @@
   justify-content: center;
   width: var(--content-w);
   margin: 0 auto;
-  padding: 72px 0 24px;
+  padding: 72px 0 var(--space-6);
 }
 
 .errorCard,
@@ -95,11 +95,11 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: var(--space-4);
   width: 100%;
   max-width: 520px;
   padding: 28px;
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
@@ -116,7 +116,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--danger-soft);
   color: var(--danger-text);
 }
@@ -138,11 +138,11 @@
 .browse {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 44px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--accent-text);
+  color: var(--brand-text);
   text-decoration: none;
 }
 
@@ -153,12 +153,12 @@
 
   .skGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .skCard {
     height: 76px;
-    padding: 12px 14px;
+    padding: var(--space-3) 14px;
   }
 
   .skCard:nth-child(n + 7) {

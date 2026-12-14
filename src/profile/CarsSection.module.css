@@ -4,7 +4,7 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-5);
   scroll-margin-top: 88px;
 }
 
@@ -13,7 +13,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 20px;
+  gap: var(--space-3) var(--space-5);
 }
 
 .headText {
@@ -39,7 +39,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -56,7 +56,7 @@
   flex-direction: column;
   align-items: center;
   gap: 14px;
-  padding: 40px 24px;
+  padding: 40px var(--space-6);
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-card);
   background: var(--bg-panel);
@@ -138,7 +138,7 @@
   height: 24px;
   padding: 0 9px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-chip);
   background: var(--bg-panel);
   font-size: 12px;
   font-weight: 500;
@@ -150,7 +150,7 @@
   flex: 1;
   flex-direction: column;
   gap: 14px;
-  padding: 12px 16px 16px;
+  padding: var(--space-3) var(--space-4) var(--space-4);
 }
 
 .credit {
@@ -172,8 +172,10 @@
   text-underline-offset: 3px;
 }
 
-.credit a:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .credit a:hover {
+    color: var(--text);
+  }
 }
 
 .creditCompact {
@@ -192,7 +194,7 @@
 .range {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
 }
 
@@ -212,9 +214,9 @@
   display: grid;
   /* La del medio es la del consumo, y su unidad («kWh/100 km») es la más larga. */
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
-  padding-top: 12px;
+  padding-top: var(--space-3);
   border-top: 1px solid var(--border);
 }
 
@@ -264,7 +266,7 @@
 .connectorNotice {
   align-items: center;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-4);
 }
 
 .connectorNotice > span {
@@ -287,7 +289,7 @@
   justify-content: center;
   gap: 10px;
   min-height: 200px;
-  border: 1px dashed var(--border-strong);
+  border: 1px dashed var(--border-control);
   border-radius: var(--radius-card);
   background: transparent;
   color: var(--text-muted);
@@ -295,9 +297,11 @@
   cursor: pointer;
 }
 
-.addTile button:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .addTile button:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 /* ---- Fila (celular) ---- */
@@ -317,9 +321,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 72px;
-  padding: 12px 4px 12px 12px;
+  padding: var(--space-3) var(--space-1) var(--space-3) var(--space-3);
 }
 
 .row + .row {
@@ -335,7 +339,7 @@
   height: 40px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   color: var(--border-strong);
 }
@@ -394,14 +398,16 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--text-muted);
   cursor: pointer;
 }
 
-.menuTriggerRow:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .menuTriggerRow:hover {
+    color: var(--text);
+  }
 }
 
 .menu {
@@ -414,7 +420,7 @@
   width: 220px;
   padding: 6px;
   border: 1px solid var(--border-strong);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   box-shadow: var(--shadow-float);
 }
@@ -426,7 +432,7 @@
   min-height: 44px;
   padding: 0 10px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--text);
   font: 500 14px/1.2 var(--font-body);
@@ -454,7 +460,7 @@
 
 .menuSeparator {
   height: 1px;
-  margin: 6px 4px;
+  margin: 6px var(--space-1);
   background: var(--border);
 }
 
@@ -467,7 +473,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: var(--space-4);
   background: var(--overlay);
 }
 
@@ -477,7 +483,7 @@
   gap: 10px;
   width: 420px;
   max-width: 100%;
-  padding: 24px;
+  padding: var(--space-6);
   border: 1px solid var(--border);
   border-radius: var(--radius-dialog);
   background: var(--bg-panel);
@@ -504,7 +510,7 @@
   flex-wrap: wrap-reverse;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: var(--space-2);
 }
 
 .confirmActions > * {

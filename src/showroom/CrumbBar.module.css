@@ -6,7 +6,7 @@
 .inner {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   width: var(--content-w);
   min-height: 64px;
   margin: 0 auto;
@@ -21,7 +21,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   font-size: 14px;
@@ -31,7 +31,7 @@
 .crumbs li {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .crumbs li svg {
@@ -43,17 +43,19 @@
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   color: var(--text-muted);
   text-decoration: none;
 }
 
-.crumbLink:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .crumbLink:hover {
+    color: var(--text);
+  }
 }
 
 .current {
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   font-weight: 600;
 }
 
@@ -81,7 +83,7 @@
     min-width: 0;
     min-height: 44px;
     margin-left: -6px;
-    padding-right: 8px;
+    padding-right: var(--space-2);
     font-size: 15px;
     font-weight: 500;
     color: var(--text);
@@ -105,14 +107,14 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-control);
     background: var(--bg-panel);
     color: var(--text);
   }
 
   .searchButton:hover {
-    border-color: var(--border-strong);
+    border-color: var(--text-muted);
     background: var(--bg-panel);
   }
 

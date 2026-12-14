@@ -138,7 +138,7 @@ export const map = {
         useCars: "Use the car's",
       },
       noVehicleTitle: "You haven't added a car yet",
-      noVehicleBody: "Pick it from 328 models in your profile. It takes a minute.",
+      noVehicleBody: "Pick it from 600+ models in your profile. It takes a minute.",
       calculating: "Planning route…",
       calculatingNote: "Looking for charging stops along the way.",
       calculatingSlow: "This is taking longer than usual. Still working on it.",
@@ -163,6 +163,8 @@ export const map = {
       reportTitle: "Report status",
       reportQuestion: "How is it right now?",
       reportFirst: "No reports yet. Be the first.",
+      // 6 h: the backend's STATION_STATUS_REPORT_TTL_HOURS.
+      reportHelp: "Reported by people who were there, separate from the official status. Each report shows for 6 h.",
       sendReport: "Send report",
       reportThanks: "Thanks. Others can see it now.",
       reviews: "Reviews",

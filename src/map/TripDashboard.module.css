@@ -4,7 +4,7 @@
 .legs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .header {
@@ -17,13 +17,13 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .headText {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -37,7 +37,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 10px;
+  gap: var(--space-1) 10px;
   font: 600 22px/1.2 var(--font-display);
   letter-spacing: -0.01em;
   color: var(--text);
@@ -65,10 +65,10 @@
   align-items: center;
   gap: 6px;
   height: 28px;
-  padding: 0 12px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-chip);
+  background: var(--brand-soft);
+  color: var(--brand-text);
   font: 600 13px/1 var(--font-body);
 }
 
@@ -77,9 +77,9 @@
 .noRoute {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 16px;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
   background: var(--danger-soft);
   border: 1px solid var(--danger-line);
 }
@@ -117,7 +117,7 @@
 .noRouteBtn {
   align-self: flex-start;
   min-height: 48px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   font-size: 15px;
 }
@@ -127,9 +127,9 @@
 .live {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  border-radius: 16px;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
   background: var(--live-soft);
   border: 1px solid var(--live-line);
 }
@@ -138,14 +138,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .liveTitle {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font: 600 14px/1.2 var(--font-body);
+  gap: var(--space-2);
+  font: 600 18px/1.2 var(--font-display);
   color: var(--live-text);
 }
 
@@ -166,16 +166,19 @@
 
 .liveBar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   background: var(--bg-track);
   overflow: hidden;
 }
 
 .liveFill {
+  /* Escala en vez de ancho: transform no recalcula el layout en cada cuadro.
+     La pista (overflow: hidden, con su radio) recorta las puntas. */
+  width: 100%;
   height: 100%;
-  border-radius: 3px;
+  transform-origin: left center;
   background: var(--accent-live);
-  transition: width 0.4s ease;
+  transition: transform 0.4s ease;
 }
 
 .liveFillCharging {
@@ -185,7 +188,7 @@
 .liveGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 8px;
+  gap: var(--space-3) var(--space-2);
   font-variant-numeric: tabular-nums;
 }
 
@@ -197,8 +200,20 @@
 
 .liveStatus {
   margin: 0;
-  font: 500 13px/1.4 var(--font-body);
-  color: var(--text-muted);
+  font: 500 14px/1.4 var(--font-body);
+  color: var(--live-text);
+}
+
+/* El tono va acá y no con ui.textWarn: esta hoja se carga después de
+   panel.module.css y el color base le ganaba, así que un desvío se veía
+   en el color normal y no en naranja. */
+.liveStatus[data-kind="warn"],
+.liveStatus[data-kind="charging"] {
+  color: var(--warning-text);
+}
+
+.liveStatus[data-kind="done"] {
+  color: var(--positive-text);
 }
 
 /* ---- Llegás con ---- */
@@ -206,15 +221,15 @@
 .arrive {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  gap: var(--space-3);
+  padding: var(--space-4);
 }
 
 .arriveHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
   font: 600 13px/1.3 var(--font-body);
   color: var(--text-muted);
 }
@@ -237,10 +252,10 @@
 .advice {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-control);
   font: 500 14px/1.45 var(--font-body);
   text-wrap: pretty;
 }
@@ -251,8 +266,8 @@
 }
 
 .adviceOk {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--positive-soft);
+  color: var(--positive-text);
 }
 
 .adviceLow {
@@ -269,7 +284,7 @@
    mismo color, peso normal, son contexto y no la instrucción. */
 .adviceNote {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   font-weight: 400;
 }
 
@@ -278,7 +293,7 @@
 .detailsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-2);
   align-items: start;
 }
 
@@ -308,7 +323,7 @@
 }
 
 .summaryPrefix {
-  margin-right: 4px;
+  margin-right: var(--space-1);
   font-size: 15px;
   color: var(--text-muted);
 }
@@ -316,7 +331,7 @@
 .summaryLabel {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   font: 400 13px/1.3 var(--font-body);
   color: var(--text-muted);
 }
@@ -343,7 +358,7 @@
 .partRow {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
   font: 400 13px/1.3 var(--font-body);
 }
 
@@ -361,7 +376,7 @@
 }
 
 .partsNote {
-  margin: 8px 0 0;
+  margin: var(--space-2) 0 0;
   font: 400 12px/1.4 var(--font-body);
   color: var(--text-muted);
 }
@@ -371,8 +386,8 @@
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 8px;
-  padding: 0 4px;
+  gap: var(--space-4) var(--space-2);
+  padding: 0 var(--space-1);
   font-variant-numeric: tabular-nums;
 }
 
@@ -396,9 +411,9 @@
 .destCharger {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-3);
   padding: 14px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
 }
 
@@ -406,7 +421,7 @@
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--dest-soft);
   color: var(--dest-text);
   display: grid;
@@ -437,7 +452,7 @@
 .stops {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .noStops {
@@ -446,7 +461,7 @@
   gap: 10px;
   margin: 0;
   padding: 14px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
   font: 400 14px/1.45 var(--font-body);
   color: var(--text);
@@ -460,9 +475,9 @@
 .stop {
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-3);
   padding: 14px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
 }
@@ -471,7 +486,7 @@
 .stopNum {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--radius-xs);
   background: var(--warn);
   color: var(--on-warn);
   display: grid;
@@ -482,7 +497,7 @@
 .stopBody {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
   min-width: 0;
 }
 
@@ -523,7 +538,7 @@
 
 .stopRows > div {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .stopRows dt {
@@ -572,7 +587,7 @@
 .footActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .startBtn {

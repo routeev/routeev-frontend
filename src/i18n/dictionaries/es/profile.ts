@@ -68,7 +68,7 @@ export const profile = {
     searchLabel: "Buscá el modelo",
     searchPlaceholder: "Ej. Dolphin, Leaf, Model 3",
     // Sin cantidad: este catálogo trae cada versión por separado y el número
-    // no coincidiría con los 328 modelos que dice el resto del sitio.
+    // no coincidiría con los 600+ modelos que dice el resto del sitio.
     searchHint: "Está todo el catálogo del showroom. Escribí al menos 3 letras.",
     results: "Modelos que coinciden",
     noResults: (query: string) =>

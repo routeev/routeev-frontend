@@ -6,7 +6,7 @@
 
 .hero {
   max-width: 640px;
-  margin-top: 4px;
+  margin-top: var(--space-1);
 }
 
 .bar {
@@ -34,8 +34,8 @@
   height: 56px;
   margin: 0;
   padding: 0 52px 0 50px;
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-dialog);
   outline: none;
   background: var(--bg-panel);
   font-size: 16px;
@@ -51,18 +51,20 @@
 .bar .input {
   height: 44px;
   padding: 0 44px 0 42px;
-  border-color: var(--border);
-  border-radius: 12px;
+  border-color: var(--border-control);
+  border-radius: var(--radius-control);
   font-size: 14px;
 }
 
-.input:hover {
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .input:hover {
+    border-color: var(--text-muted);
+  }
 }
 
 .input:focus,
 .input:focus-visible {
-  border-color: var(--accent-astar);
+  border-color: var(--brand);
   outline: none;
 }
 
@@ -80,14 +82,16 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-muted);
 }
 
-.clear:hover {
-  background: transparent;
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .clear:hover {
+    background: transparent;
+    color: var(--text);
+  }
 }
 
 .bar .clear {

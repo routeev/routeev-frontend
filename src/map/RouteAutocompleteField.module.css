@@ -36,8 +36,10 @@
   color: var(--text);
 }
 
-.input:hover {
-  border-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .input:hover {
+    border-color: transparent;
+  }
 }
 
 .input:focus-visible {
@@ -46,7 +48,7 @@
 
 /* El foco del teclado se marca en la fila entera, no en un input sin borde. */
 .row:has(.input:focus-visible) {
-  box-shadow: inset 0 -2px 0 var(--accent-astar);
+  box-shadow: inset 0 -2px 0 var(--brand);
 }
 
 .input::placeholder {
@@ -67,23 +69,25 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   display: grid;
   place-items: center;
   background: transparent;
   color: var(--text-muted);
 }
 
-.iconBtn:hover {
-  border-color: transparent;
-  background: var(--overlay-hover);
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .iconBtn:hover {
+    border-color: transparent;
+    background: var(--overlay-hover);
+    color: var(--text);
+  }
 }
 
 .pinActive,
 .pinActive:hover {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--brand-soft);
+  color: var(--brand-text);
 }
 
 /* ---- Sugerencias ---- */
@@ -97,13 +101,13 @@
   right: 0;
   z-index: 20;
   margin: 0;
-  padding: 4px;
+  padding: var(--space-1);
   list-style: none;
   display: flex;
   flex-direction: column;
   background: var(--bg-panel);
   border: 1px solid var(--border-strong);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   box-shadow: var(--shadow-float);
   max-height: 300px;
   overflow-y: auto;
@@ -113,10 +117,10 @@
 .item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 48px;
   padding: 6px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-xs);
   font: 500 15px/1.2 var(--font-body);
   color: var(--text);
   cursor: pointer;
@@ -135,15 +139,15 @@
 }
 
 .itemGeocode {
-  margin-top: 4px;
+  margin-top: var(--space-1);
   border-top: 1px solid var(--border);
-  border-radius: 0 0 10px 10px;
-  color: var(--accent-text);
+  border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+  color: var(--brand-text);
   font-size: 14px;
 }
 
 .itemGeocode .itemIcon {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .itemEmpty {
@@ -164,7 +168,7 @@
 .itemMain {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -187,18 +191,18 @@
   flex-shrink: 0;
   margin-left: auto;
   height: 20px;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-chip);
   font: 500 12px/1 var(--font-body);
   color: var(--text-muted);
 }
 
 .kindDepartment {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  color: var(--brand-text);
 }
 
 .kindCity,
@@ -211,7 +215,7 @@
 .result {
   grid-column: 1 / -1;
   margin: 0;
-  padding: 8px 4px 6px;
+  padding: var(--space-2) var(--space-1) 6px;
   border-top: 1px solid var(--border);
   font: 400 13px/1.45 var(--font-body);
   color: var(--text-muted);

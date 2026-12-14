@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Clima, EstacionPoi } from "../api/route";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { consumoTexto } from "../profile/numbers";
-import { Checkbox } from "../shared/Checkbox";
+import { Switch } from "../shared/Switch";
 import { formatDiaMes, formatDuration, formatMoneda, formatUyu } from "../shared/format";
 import { AUTO_LOCATE_ZOOM } from "./mapConstants";
 import { ComoLlegar } from "./ComoLlegar";
@@ -22,6 +22,9 @@ import {
 import { getRadarVibrationEnabled, setRadarVibrationEnabled } from "./radarAlertPrefs";
 import { findStationDetail, pctOfCapacity, hayPeajeSinMonto, summarizeTrip } from "./tripStats";
 import type { LiveTripUi } from "./useLiveTrip";
+import { BatteryCells } from "./BatteryCells";
+import { StationStatusChip } from "./StationStatusChip";
+import { useStationStatus } from "./useStationStatus";
 import ui from "./panel.module.css";
 import styles from "./TripDashboard.module.css";
 
@@ -70,6 +73,9 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   // Lazy init: lee localStorage una sola vez al montar, no en cada render.
   const [radarVibrationEnabled, setRadarVibrationEnabledState] = useState(getRadarVibrationEnabled);
 
+  // Antes del return temprano: los hooks van siempre en el mismo orden.
+  const { datos: estadoEnVivo, estadoDe } = useStationStatus();
+
   if (!result) return null;
 
   const live = liveTrip.ui;
@@ -88,7 +94,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   const arrivalPct = bateria?.llegada_pct ?? summary?.arrivalPct ?? null;
   const tone = arrivalPct != null ? toneFor(arrivalPct) : null;
   const toneText = { ok: ui.textAccent, low: ui.textWarn, crit: ui.textDanger };
-  const toneBar = { ok: ui.toneAccent, low: ui.toneWarn, crit: ui.toneDanger };
+  const toneCells = { ok: "positive", low: "warning", crit: "danger" } as const;
   const toneSoft = { ok: styles.adviceOk, low: styles.adviceLow, crit: styles.adviceCrit };
 
   // Las notas del backend sobre el margen no se pierden: van debajo del
@@ -352,7 +358,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                       styles.liveFill,
                       live.statusKind === "charging" ? styles.liveFillCharging : "",
                     ].join(" ")}
-                    style={{ width: `${progressPct}%` }}
+                    style={{ transform: `scaleX(${progressPct / 100})` }}
                   />
                 </div>
                 <div className={styles.liveGrid}>
@@ -383,14 +389,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                   </div>
                 </div>
                 {live.active && live.statusText && (
-                  <p
-                    className={[
-                      styles.liveStatus,
-                      live.statusKind === "warn" ? ui.textWarn : "",
-                      live.statusKind === "charging" ? ui.textWarn : "",
-                      live.statusKind === "done" ? ui.textAccent : "",
-                    ].join(" ")}
-                  >
+                  <p className={styles.liveStatus} data-kind={live.statusKind}>
                     {live.statusText}
                   </p>
                 )}
@@ -446,12 +445,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                 </span>
               )}
               {arrivalPct != null && tone && (
-                <div className={[ui.bar, ui.barArrival].join(" ")}>
-                  <div
-                    className={[ui.barFill, toneBar[tone]].join(" ")}
-                    style={{ width: `${Math.max(2, Math.min(100, arrivalPct))}%` }}
-                  />
-                </div>
+                <BatteryCells pct={arrivalPct} tone={toneCells[tone]} />
               )}
               {tone && (
                 <div className={[styles.advice, toneSoft[tone]].join(" ")}>
@@ -649,6 +643,15 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                           <span className={styles.stopName}>{rc.station_name}</span>
                           {detail && <span className={styles.smallLabel}>{detail.direccion}</span>}
                         </div>
+                        {/* Estado en vivo de la parada, con su fuente y su hora.
+                            Sin dato no se dibuja nada y nunca bloquea el viaje
+                            (ver StationStatusChip). */}
+                        <StationStatusChip
+                          compact
+                          estado={estadoDe(rc.node_id)}
+                          actualizado={estadoEnVivo?.actualizado ?? null}
+                          fuente={estadoEnVivo?.fuente ?? ""}
+                        />
                         <div className={ui.metrics3}>
                           <div className={ui.metric}>
                             <span className={styles.stopValue}>
@@ -854,7 +857,9 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
           )}
           {/* Vive acá (antes de arrancar y durante el viaje) en vez de en una
               pantalla de ajustes: es la única preferencia del viaje en vivo. */}
-          <Checkbox
+          {/* Interruptor y no casilla: es una preferencia que vale en el
+              momento (sistema: «Switch»). */}
+          <Switch
             className={styles.radarToggle}
             checked={radarVibrationEnabled}
             onChange={(checked) => {

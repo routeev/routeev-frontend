@@ -8,10 +8,10 @@
 /* Buscador, filtros y conteo: fijos arriba, la lista scrollea por debajo. */
 .controls {
   flex: none;
-  padding: 12px 16px 8px;
+  padding: var(--space-3) var(--space-4) var(--space-2);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   border-bottom: 1px solid var(--border);
 }
 
@@ -24,13 +24,13 @@
   padding: 0 14px;
   border-radius: 12px;
   background: var(--bg-sunken);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   color: var(--text-muted);
   font-size: inherit;
 }
 
 .search:focus-within {
-  border-color: var(--border-strong);
+  border-color: var(--text-muted);
 }
 
 /* Reset de la regla global de input: la caja es el label. */
@@ -46,8 +46,10 @@
   color: var(--text);
 }
 
-.searchInput:hover {
-  border-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .searchInput:hover {
+    border-color: transparent;
+  }
 }
 
 .searchInput:focus-visible {
@@ -67,7 +69,7 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 8px;
+  gap: 0 var(--space-2);
 }
 
 .filterBtn {
@@ -79,8 +81,10 @@
   align-items: center;
 }
 
-.filterBtn:hover {
-  border-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .filterBtn:hover {
+    border-color: transparent;
+  }
 }
 
 .filterPill {
@@ -95,14 +99,16 @@
   color: var(--text);
 }
 
-.filterBtn:hover .filterPill {
-  border-color: var(--border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .filterBtn:hover .filterPill {
+    border-color: var(--border-strong);
+  }
 }
 
 .filterBtn[aria-pressed="true"] .filterPill {
-  border-color: var(--accent-astar);
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-text);
   font-weight: 600;
 }
 
@@ -118,7 +124,7 @@
   flex: 1;
   min-height: 0;
   margin: 0;
-  padding: 4px 8px 8px;
+  padding: var(--space-1) var(--space-2) var(--space-2);
   list-style: none;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -129,9 +135,9 @@
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 64px;
-  padding: 8px;
+  padding: var(--space-2);
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -140,9 +146,11 @@
   color: var(--text);
 }
 
-.row:hover {
-  border-color: transparent;
-  background: var(--overlay-hover);
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    border-color: transparent;
+    background: var(--overlay-hover);
+  }
 }
 
 .rowIcon {
@@ -173,14 +181,14 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 8px;
+  gap: var(--space-1) var(--space-2);
   font: 400 13px/1.3 var(--font-body);
   color: var(--text-muted);
 }
 
 .privTag {
   height: 20px;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-strong);
   display: flex;
@@ -209,14 +217,14 @@
 .rating {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   font: 400 12px/1 var(--font-body);
   color: var(--text-muted);
   white-space: nowrap;
 }
 
 .empty {
-  padding: 24px 12px;
+  padding: var(--space-6) var(--space-3);
   font: 400 14px/1.5 var(--font-body);
   color: var(--text-muted);
   text-align: center;
@@ -226,23 +234,24 @@
 
 .failed {
   margin: 0;
-  padding: 24px 20px;
-  border-radius: 16px;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .failedIcon {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--danger-soft);
-  color: var(--danger-text);
+  /* Naranja: no cargar la lista es casi siempre falta de conexión. */
+  background: var(--warning-soft);
+  color: var(--warning-text);
   display: grid;
   place-items: center;
 }

@@ -15,7 +15,7 @@
 .marker svg {
   width: 100%;
   height: 100%;
-  fill: var(--accent-astar);
+  fill: var(--brand);
   stroke: var(--bg-panel);
   stroke-width: 1.2;
   stroke-linejoin: round;
@@ -51,16 +51,17 @@
   justify-content: center;
   width: 26px;
   height: 26px;
-  background: var(--accent-dijkstra);
+  /* Pin neutro, como el de estación en markers.module.css. */
+  background: var(--pin);
   border-radius: 50%;
-  border: 2px solid rgba(0, 0, 0, 0.4);
-  box-shadow: 0 0 10px rgba(242, 161, 84, 0.6);
+  border: 2px solid var(--route-casing);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
 .stopMarker svg {
   width: 13px;
   height: 13px;
-  fill: #241d00;
+  fill: var(--on-pin);
 }
 
 /* Radar fijo sobre la ruta: misma camara en circulo rojo que el mapa de
@@ -113,7 +114,8 @@
   background: #ffffff;
   border: 2.5px solid #d13f3f;
   border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 9px;
   font-weight: 700;
   line-height: 1;

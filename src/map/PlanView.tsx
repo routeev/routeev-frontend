@@ -25,6 +25,7 @@ import {
 } from "./panelIcons";
 import { RouteAutocompleteField } from "./RouteAutocompleteField";
 import { useGeolocation } from "./useGeolocation";
+import { BatteryCells } from "./BatteryCells";
 import ui from "./panel.module.css";
 import styles from "./PlanView.module.css";
 
@@ -140,7 +141,7 @@ export function PlanView({ calc, mapNotice, loadFailed, onRetryLoad }: PlanViewP
       : fullRangeKm;
   const carCons = vehicle ? consumoTexto(fmt, vehicle.consumption_kwh_per_km) : "";
   const level = pct >= 40 ? "high" : pct >= 20 ? "mid" : "low";
-  const levelTone = { high: ui.toneAccent, mid: ui.toneWarn, low: ui.toneDanger }[level];
+  const levelCells = ({ high: "positive", mid: "warning", low: "danger" } as const)[level];
   const levelText = { high: ui.textAccent, mid: ui.textWarn, low: ui.textDanger }[level];
 
   const togglePicking = (role: "origin" | "destination") =>
@@ -217,7 +218,12 @@ export function PlanView({ calc, mapNotice, loadFailed, onRetryLoad }: PlanViewP
                   <span className={styles.stopMark} aria-hidden="true">
                     {i + 1}
                   </span>
-                  <RouteAutocompleteField role="stop" slotKey={p.key} index={i} placeholder={t.map.routeAutocomplete.stopPlaceholder} />
+                  <RouteAutocompleteField
+                    role="stop"
+                    slotKey={p.key}
+                    index={i}
+                    placeholder={t.map.routeAutocomplete.stopPlaceholder}
+                  />
                 </div>
               ))}
               <button
@@ -303,11 +309,13 @@ export function PlanView({ calc, mapNotice, loadFailed, onRetryLoad }: PlanViewP
               <span className={ui.alertText}>{mapNotice.message}</span>
             </p>
           )}
+          {/* Sin conexión (o el servidor arrancando) es un aviso, no un error
+              de la persona: va en naranja, como se decidió en el rediseño. */}
           {loadFailed.length > 0 && (
-            <div role="alert" className={ui.alertDanger}>
+            <div role="alert" className={ui.alertWarn}>
               <IconAlert />
               <p className={ui.alertText}>{t.map.page.loadFailed(loadFailed.join(", "))}</p>
-              <button type="button" className={ui.alertAction} onClick={onRetryLoad}>
+              <button type="button" className={ui.alertActionWarn} onClick={onRetryLoad}>
                 {pp.retry}
               </button>
             </div>
@@ -346,21 +354,33 @@ export function PlanView({ calc, mapNotice, loadFailed, onRetryLoad }: PlanViewP
               <p className={ui.questionLabel} id="q-mode">
                 {ri.routeMode.legend}
               </p>
-              <div role="radiogroup" aria-labelledby="q-mode" className={ui.segmented}>
+              {/* Lista con la explicación de cada modo (diseño del sistema: «Opción
+                  de modo»), en vez de un segmentado con una sola frase abajo: se
+                  elige sabiendo qué hace cada uno, sin tener que probarlos. */}
+              <div role="radiogroup" aria-labelledby="q-mode" className={styles.modeList}>
                 {modeOptions.map((o) => (
                   <button
                     key={o.value}
                     type="button"
                     role="radio"
                     aria-checked={routeMode === o.value}
-                    className={ui.segOption}
+                    aria-labelledby={`mode-${o.value}-title`}
+                    aria-describedby={`mode-${o.value}-help`}
+                    className={styles.modeOption}
                     onClick={() => setRouteMode(o.value)}
                   >
-                    {o.label}
+                    <span className={styles.modeRadio} aria-hidden="true" />
+                    <span className={styles.modeText}>
+                      <span id={`mode-${o.value}-title`} className={styles.modeTitle}>
+                        {o.label}
+                      </span>
+                      <span id={`mode-${o.value}-help`} className={styles.modeHelp}>
+                        {t.map.tripDashboard.tripMode[o.value]}
+                      </span>
+                    </span>
                   </button>
                 ))}
               </div>
-              <p className={ui.muted}>{t.map.tripDashboard.tripMode[routeMode]}</p>
             </div>
             <div className={ui.question}>
               <p className={ui.questionLabel} id="q-round-trip">
@@ -508,9 +528,7 @@ export function PlanView({ calc, mapNotice, loadFailed, onRetryLoad }: PlanViewP
                     <IconPlus size={18} />
                   </button>
                 </div>
-                <div className={ui.bar}>
-                  <div className={[ui.barFill, levelTone].join(" ")} style={{ width: `${pct}%` }} />
-                </div>
+                <BatteryCells pct={pct} tone={levelCells} />
               </div>
 
               {vehicle && (

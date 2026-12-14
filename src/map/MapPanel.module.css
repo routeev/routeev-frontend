@@ -17,7 +17,7 @@
   left: 16px;
   bottom: 16px;
   width: var(--panel-w);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
 }
 
 /* Pantalla angosta: hoja inferior. El alto viene de useBottomSheet como
@@ -27,7 +27,7 @@
   right: 0;
   bottom: 0;
   border-bottom: 0;
-  border-radius: 24px 24px 0 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   transition: height 0.2s ease;
 }
 
@@ -39,7 +39,7 @@
   flex: none;
   width: 100%;
   height: 48px;
-  padding: 0 20px;
+  padding: 0 var(--space-5);
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -54,8 +54,10 @@
   cursor: grab;
 }
 
-.handle:hover {
-  border-color: transparent;
+@media (hover: hover) and (pointer: fine) {
+  .handle:hover {
+    border-color: transparent;
+  }
 }
 
 .handle:active {
@@ -82,7 +84,7 @@
 
 .tabsWrap {
   flex: none;
-  padding: 16px 16px 4px;
+  padding: var(--space-4) var(--space-4) var(--space-1);
 }
 
 .sheet .tabsWrap {
@@ -93,21 +95,23 @@
   flex: 1 1 0;
   min-width: 0;
   height: 44px;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   background: transparent;
   font: 600 14px/1 var(--font-body);
   color: var(--text-muted);
 }
 
-.tab:hover {
-  border-color: transparent;
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .tab:hover {
+    border-color: transparent;
+    color: var(--text);
+  }
 }
 
 .tab[aria-selected="true"] {
@@ -117,7 +121,8 @@
 }
 
 .tabCount {
-  font: 500 12px/1 var(--font-mono);
+  font: 500 12px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 

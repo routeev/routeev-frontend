@@ -21,7 +21,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  gap: var(--space-5);
   width: var(--content-w);
   margin: 0 auto;
   padding: 56px 0;
@@ -41,7 +41,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-astar);
+  background: var(--brand);
   box-shadow: 0 0 0 3px rgba(52, 227, 168, 0.18);
 }
 
@@ -84,12 +84,12 @@
 }
 
 .featured {
-  gap: 20px;
-  padding-top: 48px;
+  gap: var(--space-5);
+  padding-top: var(--space-12);
 }
 
 .az {
-  gap: 16px;
+  gap: var(--space-4);
   padding-top: 56px;
 }
 
@@ -98,7 +98,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px 24px;
+  gap: var(--space-2) var(--space-6);
 }
 
 .h2 {
@@ -117,7 +117,7 @@
 .featuredGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -131,12 +131,12 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--space-5);
   width: 100%;
   min-height: 104px;
-  padding: 18px 18px 16px;
+  padding: 18px 18px var(--space-4);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
   color: var(--text);
   text-decoration: none;
@@ -145,9 +145,11 @@
     background 0.15s;
 }
 
-.brandCard:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-panel-raised);
+@media (hover: hover) and (pointer: fine) {
+  .brandCard:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-panel-raised);
+  }
 }
 
 .brandName {
@@ -159,7 +161,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
@@ -183,7 +185,7 @@
   top: 64px;
   display: flex;
   flex-wrap: wrap;
-  padding: 4px 0;
+  padding: var(--space-1) 0;
   border-bottom: 1px solid var(--border-soft);
   background: rgba(var(--bg-rgb), 0.94);
 }
@@ -194,14 +196,16 @@
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   font: 600 15px/1 var(--font-display);
   color: var(--text);
 }
 
-.letter:hover {
-  background: var(--bg-track);
+@media (hover: hover) and (pointer: fine) {
+  .letter:hover {
+    background: var(--bg-track);
+  }
 }
 
 .letter:disabled {
@@ -215,7 +219,7 @@
 }
 
 .azCols {
-  padding-top: 8px;
+  padding-top: var(--space-2);
   column-gap: 40px;
   columns: 3;
 }
@@ -223,7 +227,7 @@
 .group {
   display: flex;
   flex-direction: column;
-  padding-bottom: 20px;
+  padding-bottom: var(--space-5);
   break-inside: avoid;
   /* Header (64) + barra de letras (~53) + aire. */
   scroll-margin-top: 132px;
@@ -234,7 +238,7 @@
   padding: 6px 0;
   border-bottom: 1px solid var(--border-soft);
   font: 600 15px/1 var(--font-display);
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .groupLetter:focus {
@@ -251,7 +255,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 44px;
   font-size: 15px;
   font-weight: 500;
@@ -259,8 +263,10 @@
   text-decoration: none;
 }
 
-.azRow:hover {
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .azRow:hover {
+    color: var(--brand-text);
+  }
 }
 
 .azName {
@@ -283,7 +289,7 @@
 .directNote {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
   font-size: 13px;
   color: var(--text-muted);
@@ -303,8 +309,8 @@
 
 @media (max-width: 899.98px) {
   .heroInner {
-    gap: 16px;
-    padding: 28px 0 32px;
+    gap: var(--space-4);
+    padding: 28px 0 var(--space-8);
   }
 
   .title {
@@ -320,18 +326,18 @@
   }
 
   .az {
-    padding-top: 48px;
+    padding-top: var(--space-12);
   }
 
   .featuredGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: var(--space-2);
   }
 
   .brandCard {
     gap: 10px;
     min-height: 76px;
-    padding: 12px 14px;
+    padding: var(--space-3) 14px;
   }
 
   .brandName {
@@ -348,7 +354,7 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     margin: 0 calc(-1 * var(--gutter));
-    padding: 4px 14px;
+    padding: var(--space-1) 14px;
     border-top: 1px solid var(--border-soft);
     scrollbar-width: none;
   }

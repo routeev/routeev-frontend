@@ -32,8 +32,10 @@
   border-radius: 4px;
 }
 
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--text-faint);
+@media (hover: hover) and (pointer: fine) {
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--text-faint);
+  }
 }
 
 html,
@@ -58,7 +60,7 @@ body {
 }
 
 a {
-  color: var(--accent-astar);
+  color: var(--brand);
 }
 
 button,
@@ -73,7 +75,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--accent-astar);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -96,7 +98,7 @@ a:focus-visible {
 button {
   cursor: pointer;
   background: var(--bg-panel-raised);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
   padding: 11px 18px;
   font-weight: 600;
@@ -107,8 +109,10 @@ button {
     transform 0.08s ease;
 }
 
-button:hover {
-  border-color: var(--accent-astar);
+@media (hover: hover) and (pointer: fine) {
+  button:hover {
+    border-color: var(--brand);
+  }
 }
 
 button:active {
@@ -116,13 +120,15 @@ button:active {
 }
 
 button.primary {
-  background: var(--accent-astar);
-  border-color: var(--accent-astar);
-  color: var(--button-primary-text);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
 }
 
-button.primary:hover {
-  background: var(--button-primary-hover);
+@media (hover: hover) and (pointer: fine) {
+  button.primary:hover {
+    background: var(--brand-hover);
+  }
 }
 
 button.primary:disabled {
@@ -135,16 +141,18 @@ button.primary:disabled {
 input,
 select {
   background: var(--bg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
-  padding: 11px 12px;
+  padding: 11px var(--space-3);
   width: 100%;
   transition: border-color 0.16s ease;
 }
 
-input:hover,
-select:hover {
-  border-color: var(--text-faint);
+@media (hover: hover) and (pointer: fine) {
+  input:hover,
+  select:hover {
+    border-color: var(--text-faint);
+  }
 }
 
 /* iOS Safari zoomea la pagina entera al enfocar un input/select con
@@ -167,7 +175,7 @@ label {
   display: block;
   font-size: 12px;
   color: var(--text-muted);
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
 }
 
 .error-banner {
@@ -175,33 +183,33 @@ label {
   border: 1px solid var(--danger);
   color: var(--error-text);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   font-size: 13px;
   margin-bottom: 14px;
 }
 
 .info-banner {
   background: rgba(52, 227, 168, 0.12);
-  border: 1px solid var(--accent-astar);
+  border: 1px solid var(--brand);
   color: var(--text);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   font-size: 13px;
   margin-bottom: 14px;
 }
 
 .warn-banner {
   background: rgba(242, 161, 84, 0.12);
-  border: 1px solid var(--accent-dijkstra);
+  border: 1px solid var(--warning);
   color: var(--text);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   font-size: 13px;
   margin-bottom: 14px;
 }
 
 .mono-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
 }
 
@@ -239,6 +247,8 @@ label {
   color: var(--text-faint) !important;
 }
 
-.leaflet-popup-close-button:hover {
-  color: var(--text) !important;
+@media (hover: hover) and (pointer: fine) {
+  .leaflet-popup-close-button:hover {
+    color: var(--text) !important;
+  }
 }

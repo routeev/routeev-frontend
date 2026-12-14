@@ -142,7 +142,7 @@ export const map = {
         useCars: "Usar el del auto",
       },
       noVehicleTitle: "Todavía no cargaste ningún auto",
-      noVehicleBody: "Elegilo entre 328 modelos en tu perfil. Es un minuto.",
+      noVehicleBody: "Elegilo entre 600+ modelos en tu perfil. Es un minuto.",
       calculating: "Calculando ruta…",
       calculatingNote: "Buscando paradas de carga en el camino.",
       calculatingSlow: "Está tardando más de lo normal. Seguimos calculando.",
@@ -167,6 +167,8 @@ export const map = {
       reportTitle: "Reportar estado",
       reportQuestion: "¿Cómo está ahora?",
       reportFirst: "Todavía no hay reportes. Sé el primero.",
+      // 6 h: STATION_STATUS_REPORT_TTL_HOURS del backend.
+      reportHelp: "Lo reporta quien estuvo ahí, aparte del estado oficial. Cada reporte se ve durante 6 h.",
       sendReport: "Enviar reporte",
       reportThanks: "Gracias. Ya lo ven los demás.",
       reviews: "Reseñas",

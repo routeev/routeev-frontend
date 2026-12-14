@@ -12,8 +12,8 @@
   justify-content: center;
   gap: 10px;
   height: 48px;
-  padding: 0 20px;
-  border-radius: 14px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-control);
   font: 600 15px/1 var(--font-body);
   white-space: nowrap;
   text-decoration: none;
@@ -25,39 +25,43 @@
 }
 
 .btnPrimary {
-  border: 1px solid var(--accent-astar);
-  background: var(--accent-astar);
-  color: var(--button-primary-text);
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
-.btnPrimary:hover {
-  border-color: var(--button-primary-hover);
-  background: var(--button-primary-hover);
-  color: var(--button-primary-text);
+@media (hover: hover) and (pointer: fine) {
+  .btnPrimary:hover {
+    border-color: var(--brand-hover);
+    background: var(--brand-hover);
+    color: var(--on-brand);
+  }
 }
 
 .btnPrimary:disabled {
   border-color: var(--accent-astar-dim);
   background: var(--accent-astar-dim);
-  color: var(--button-primary-text);
+  color: var(--on-brand);
   cursor: progress;
 }
 
 .btnOutline {
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   background: transparent;
   color: var(--text);
 }
 
-.btnOutline:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .btnOutline:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .btnSmall {
   height: 44px;
-  padding: 0 16px;
-  border-radius: 12px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-control);
   font-size: 14px;
 }
 
@@ -68,14 +72,14 @@
   width: 16px;
   height: 16px;
   border: 2px solid var(--border-strong);
-  border-top-color: var(--accent-astar);
+  border-top-color: var(--brand);
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }
 
 .spinnerOnAccent {
   border-color: rgba(6, 35, 29, 0.3);
-  border-top-color: var(--button-primary-text);
+  border-top-color: var(--on-brand);
 }
 
 @keyframes spin {
@@ -89,11 +93,11 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   height: 24px;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-chip);
   background: rgba(var(--bg-rgb), 0.82);
   font-size: 12px;
   font-weight: 500;

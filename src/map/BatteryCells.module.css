@@ -1,0 +1,42 @@
+/* Medidor de 10 celdas. El color sigue el nivel (positive / warning /
+   danger) y el nivel siempre va escrito al lado: no depende solo del color. */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: var(--space-1);
+}
+
+.cells span {
+  height: 10px;
+  border-radius: var(--radius-xs);
+  transition: background-color 150ms ease;
+}
+
+.off {
+  background: var(--bg-sunken);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.positive .on {
+  background: var(--positive);
+}
+
+.warning .on {
+  background: var(--warning);
+}
+
+.danger .on {
+  background: var(--danger);
+}
+
+/* Llegada en 0 % o menos: sin celdas llenas, el borde rojo de las vacías
+   mantiene el tono de peligro a la vista. */
+.danger .off {
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cells span {
+    transition: none;
+  }
+}

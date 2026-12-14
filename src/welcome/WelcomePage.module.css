@@ -11,6 +11,10 @@
   --border2: #334050;
   --accent-text: var(--accent-astar);
   --accent-soft: rgba(52, 227, 168, 0.18);
+  /* Mismos valores con los nombres del sistema (los alias de tokens.css se
+     resuelven en :root y no verían este override local). */
+  --brand-text: var(--accent-astar);
+  --brand-soft: rgba(52, 227, 168, 0.18);
   --glow: rgba(52, 227, 168, 0.16);
   --tex-line: #2c3746;
   --tex-opacity: 1;
@@ -47,6 +51,8 @@
   --border2: #c3ccd6;
   --accent-text: #0b7d5a;
   --accent-soft: #d3f0e6;
+  --brand-text: #0b7d5a;
+  --brand-soft: #d3f0e6;
   --glow: rgba(15, 157, 114, 0.2);
   --tex-line: #b9c3ce;
   --tex-opacity: 0.9;
@@ -54,7 +60,7 @@
 }
 
 .accent {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 /* ---- Textura de fondo: el país y sus rutas, en línea fina ---- */
@@ -155,7 +161,7 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   font-size: 14px;
   font-weight: 500;
   color: var(--text-muted);
@@ -163,8 +169,10 @@
   transition: color 0.15s;
 }
 
-.goToWeb:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .goToWeb:hover {
+    color: var(--text);
+  }
 }
 
 .main {
@@ -188,10 +196,10 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   height: 32px;
   margin: 0;
-  padding: 0 14px 0 12px;
+  padding: 0 14px 0 var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -204,8 +212,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-astar);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
 }
 
 .title {
@@ -231,8 +239,8 @@
 .stores {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 8px;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
 }
 
 .storeBadge {
@@ -249,9 +257,9 @@
 .qrBlock {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-left: 8px;
-  padding-left: 20px;
+  gap: var(--space-3);
+  margin-left: var(--space-2);
+  padding-left: var(--space-5);
   border-left: 1px solid var(--border);
 }
 
@@ -285,7 +293,7 @@
   gap: 10px;
   height: 48px;
   margin-top: 6px;
-  padding: 0 20px;
+  padding: 0 var(--space-5);
   border: 1px solid var(--border2);
   border-radius: 12px;
   font-size: 15px;
@@ -297,9 +305,11 @@
     color 0.15s;
 }
 
-.continue:hover {
-  border-color: var(--accent-astar);
-  color: var(--accent-text);
+@media (hover: hover) and (pointer: fine) {
+  .continue:hover {
+    border-color: var(--brand);
+    color: var(--brand-text);
+  }
 }
 
 .miniFooter {
@@ -322,9 +332,11 @@
   transition: color 0.15s;
 }
 
-.miniFooter a:hover,
-.footerLinks a:hover {
-  color: var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .miniFooter a:hover,
+  .footerLinks a:hover {
+    color: var(--text);
+  }
 }
 
 /* ---- Columna del teléfono ---- */
@@ -371,7 +383,7 @@
 .chip {
   position: absolute;
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 10px 14px;
   border-radius: 14px;
   background: var(--bg-panel);
@@ -393,13 +405,14 @@
 }
 
 .chipValue {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   font-size: 15px;
 }
 
 .chipModels .chipValue {
-  color: var(--accent-text);
+  color: var(--brand-text);
 }
 
 .chipLabel {
@@ -424,7 +437,7 @@
 
 .footerLinks {
   display: flex;
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .footerLinks a {
@@ -542,7 +555,7 @@
     grid-template-columns: 3fr 3.36fr;
     gap: 10px;
     max-width: calc(var(--badge-h) * 6.36 + 10px);
-    margin-top: 4px;
+    margin-top: var(--space-1);
   }
 
   /* En Android va primero la tienda del sistema. */
@@ -575,7 +588,7 @@
     flex: 1;
     height: auto;
     align-items: flex-start;
-    margin-top: 24px;
+    margin-top: var(--space-6);
   }
 
   .glow {
