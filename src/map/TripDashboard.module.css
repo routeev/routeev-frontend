@@ -66,7 +66,7 @@
   gap: 6px;
   height: 28px;
   padding: 0 12px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-chip);
   background: var(--brand-soft);
   color: var(--brand-text);
   font: 600 13px/1 var(--font-body);
@@ -79,7 +79,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--danger-soft);
   border: 1px solid var(--danger-line);
 }
@@ -117,7 +117,7 @@
 .noRouteBtn {
   align-self: flex-start;
   min-height: 48px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   font-size: 15px;
 }
@@ -129,7 +129,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--live-soft);
   border: 1px solid var(--live-line);
 }
@@ -145,7 +145,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 600 14px/1.2 var(--font-body);
+  font: 600 18px/1.2 var(--font-display);
   color: var(--live-text);
 }
 
@@ -166,14 +166,14 @@
 
 .liveBar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   background: var(--bg-track);
   overflow: hidden;
 }
 
 .liveFill {
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   background: var(--accent-live);
   transition: width 0.4s ease;
 }
@@ -197,8 +197,20 @@
 
 .liveStatus {
   margin: 0;
-  font: 500 13px/1.4 var(--font-body);
-  color: var(--text-muted);
+  font: 500 14px/1.4 var(--font-body);
+  color: var(--live-text);
+}
+
+/* El tono va acá y no con ui.textWarn: esta hoja se carga después de
+   panel.module.css y el color base le ganaba, así que un desvío se veía
+   en el color normal y no en naranja. */
+.liveStatus[data-kind="warn"],
+.liveStatus[data-kind="charging"] {
+  color: var(--warning-text);
+}
+
+.liveStatus[data-kind="done"] {
+  color: var(--positive-text);
 }
 
 /* ---- Llegás con ---- */
@@ -240,7 +252,7 @@
   gap: 8px;
   margin: 0;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font: 500 14px/1.45 var(--font-body);
   text-wrap: pretty;
 }
@@ -398,7 +410,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
 }
 
@@ -406,7 +418,7 @@
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--dest-soft);
   color: var(--dest-text);
   display: grid;
@@ -446,7 +458,7 @@
   gap: 10px;
   margin: 0;
   padding: 14px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
   font: 400 14px/1.45 var(--font-body);
   color: var(--text);
@@ -462,7 +474,7 @@
   grid-template-columns: 28px minmax(0, 1fr);
   gap: 12px;
   padding: 14px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
 }
@@ -471,7 +483,7 @@
 .stopNum {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--radius-xs);
   background: var(--warn);
   color: var(--on-warn);
   display: grid;
