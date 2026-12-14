@@ -10,7 +10,7 @@
   grid-template-rows: 52px 52px auto auto;
   column-gap: 8px;
   padding: 6px 8px 6px 12px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
 }
@@ -67,7 +67,7 @@
   grid-template-columns: 20px minmax(0, 1fr);
   column-gap: 8px;
   padding: 0 8px 0 12px;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
 }
@@ -100,7 +100,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-control);
   background: var(--bg-panel);
   color: var(--text-muted);
@@ -353,7 +353,7 @@
   width: 2.6ch;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: transparent;
   font: 500 40px/44px var(--font-display);
   letter-spacing: -0.02em;
@@ -417,7 +417,7 @@
   min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--border-control);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--bg-sunken);
   color: var(--text);
   font: 500 17px/1 var(--font-body);
@@ -466,4 +466,77 @@
 .slowNote > svg {
   flex: none;
   margin-top: 1px;
+}
+
+/* Modos de viaje como lista con su explicación (sistema: «Opción de modo»).
+   Seleccionado = fondo brand-soft + borde brand + radio lleno: no depende
+   solo del color. */
+.modeList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.modeOption {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.modeOption:hover {
+  background: var(--hover);
+}
+
+.modeOption[aria-checked="true"] {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+
+.modeOption:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.modeRadio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border: 2px solid var(--border-control);
+  border-radius: var(--radius-round);
+}
+
+.modeOption[aria-checked="true"] .modeRadio {
+  border-color: var(--brand);
+  background: radial-gradient(circle, var(--on-brand) 0 3px, var(--brand) 3.5px);
+}
+
+.modeText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.modeTitle {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.modeHelp {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 18px;
 }

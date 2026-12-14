@@ -22,6 +22,7 @@ import {
 import { getRadarVibrationEnabled, setRadarVibrationEnabled } from "./radarAlertPrefs";
 import { findStationDetail, pctOfCapacity, hayPeajeSinMonto, summarizeTrip } from "./tripStats";
 import type { LiveTripUi } from "./useLiveTrip";
+import { BatteryCells } from "./BatteryCells";
 import ui from "./panel.module.css";
 import styles from "./TripDashboard.module.css";
 
@@ -88,7 +89,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   const arrivalPct = bateria?.llegada_pct ?? summary?.arrivalPct ?? null;
   const tone = arrivalPct != null ? toneFor(arrivalPct) : null;
   const toneText = { ok: ui.textAccent, low: ui.textWarn, crit: ui.textDanger };
-  const toneBar = { ok: ui.toneAccent, low: ui.toneWarn, crit: ui.toneDanger };
+  const toneCells = { ok: "positive", low: "warning", crit: "danger" } as const;
   const toneSoft = { ok: styles.adviceOk, low: styles.adviceLow, crit: styles.adviceCrit };
 
   // Las notas del backend sobre el margen no se pierden: van debajo del
@@ -446,12 +447,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                 </span>
               )}
               {arrivalPct != null && tone && (
-                <div className={[ui.bar, ui.barArrival].join(" ")}>
-                  <div
-                    className={[ui.barFill, toneBar[tone]].join(" ")}
-                    style={{ width: `${Math.max(2, Math.min(100, arrivalPct))}%` }}
-                  />
-                </div>
+                <BatteryCells pct={arrivalPct} tone={toneCells[tone]} className={ui.barArrival} />
               )}
               {tone && (
                 <div className={[styles.advice, toneSoft[tone]].join(" ")}>
