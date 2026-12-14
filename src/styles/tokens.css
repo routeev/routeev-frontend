@@ -106,6 +106,68 @@
   --space-12: 48px;
   --space-16: 64px;
   --space-24: 96px;
+
+  /* -------------------------------------------------------------------------
+     Capa semántica del sistema de diseño (docs/rediseno/sistema, paso 1 del
+     plan de migración en docs/rediseno/05-validacion-y-migracion.md).
+
+     Paso 1 = solo agregar nombres. Los que significan lo mismo que una
+     variable de arriba son alias (mismo valor en los dos temas: no cambia
+     nada a la vista). Los que son nuevos de verdad (border-control, colores
+     del mapa, radios) todavía no los usa ningún componente. Los pasos
+     siguientes migran los usos de a un archivo y después se retiran los
+     nombres viejos.
+
+     Ojo con brand vs positive: hoy valen lo mismo (el verde), pero NO son
+     intercambiables. brand = la marca (botón primario, tu ruta, selección);
+     positive = estado (la batería alcanza, «Disponible», «Con margen»).
+  ------------------------------------------------------------------------- */
+  --surface: var(--bg-panel);
+  --surface-raised: var(--bg-panel-raised);
+  /* Borde de controles (campo, casilla, switch apagado): 3:1 contra surface
+     y bg-sunken. --border-strong no llega; por eso es un valor nuevo. */
+  --border-control: #66727f;
+
+  --brand: var(--accent-astar);
+  --brand-hover: var(--button-primary-hover);
+  --brand-text: var(--accent-text);
+  --on-brand: var(--button-primary-text);
+  --brand-soft: var(--accent-soft);
+
+  --positive: var(--ok);
+  --positive-text: var(--accent-text);
+  --on-positive: var(--button-primary-text);
+  --positive-soft: var(--accent-soft);
+
+  --warning: var(--warn);
+  --warning-text: var(--warn-text);
+  --warning-soft: var(--warn-soft);
+  --on-warning: var(--on-warn);
+
+  --live: var(--accent-live);
+
+  --hover: var(--overlay-hover);
+  --scrim: var(--overlay);
+  --focus-ring: var(--accent-text);
+
+  /* Mapa. route-alt pasa a gris (el naranja queda solo para avisos) y el
+     casing es el fondo del basemap de OpenFreeMap: 3:1 contra el mapa. */
+  --route: var(--accent-astar);
+  --route-alt: #5f6b7a;
+  --route-casing: #0c0c0c;
+  --pin: #dfe5eb;
+  --on-pin: #0a0e13;
+
+  /* Radios del sistema (decididos el 12/12): sin píldoras salvo avatar,
+     puck y switch. */
+  --radius-xs: 4px;
+  --radius-chip: 6px;
+  --radius-control: 8px;
+  --radius-dialog: 12px;
+  --radius-sheet: 20px;
+  --radius-round: 999px;
+
+  --space-5: 20px;
 }
 
 /* -----------------------------------------------------------------------
@@ -189,4 +251,12 @@
   /* La sombra negra del oscuro sobre un fondo casi blanco se lee como una
      mancha, no como algo que flota. */
   --shadow-float: 0 4px 12px rgba(24, 32, 41, 0.08), 0 16px 48px rgba(24, 32, 41, 0.14);
+
+  /* Capa semántica, tema claro: solo los valores nuevos. Los alias siguen
+     solos al tema porque apuntan a variables que ya cambian acá arriba. */
+  --border-control: #7d8894;
+  --route-alt: #7d8894;
+  --route-casing: #ffffff;
+  --pin: #3a4450;
+  --on-pin: #ffffff;
 }
