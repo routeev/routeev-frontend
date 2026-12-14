@@ -442,13 +442,6 @@
   color: var(--text-muted);
 }
 
-/* Edición Halloween: el medidor de llegada (BatteryCells) con margen bajo
-   brilla como una calabaza. Sin --shadow-pumpkin (fuera de temporada) no hace
-   nada. Ni en crítico ni en vivo. */
-.barArrival[data-tone="warning"] {
-  box-shadow: var(--shadow-pumpkin, none);
-}
-
 .textAccent {
   color: var(--positive-text);
 }

@@ -7,7 +7,6 @@ import { getMe, nombreParaMostrar } from "../api/user";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { IconChevronDown } from "../map/panelIcons";
 import { cloudinaryResize } from "../shared/cloudinaryResize";
-import { useSeason } from "../season/season";
 import { setTheme, type Theme } from "../theme/theme";
 import { useActiveTheme } from "../theme/useActiveTheme";
 import { IconLogout, IconMoon, IconSun, IconUser } from "./landingIcons";
@@ -75,16 +74,8 @@ const THEMES: { code: Theme; Icon: typeof IconSun }[] = [
 export function ThemeSeg({ inMenu = false }: { inMenu?: boolean }) {
   const { t } = useTranslation();
   const active = useActiveTheme();
-  // Con la edición Halloween prendida la app es siempre oscura (ver
-  // theme.ts): el selector queda a la vista pero bloqueado, con el motivo. No
-  // se esconde para que el interruptor de al lado no se corra al apagarla. La
-  // preferencia guardada vuelve sola al apagar Halloween.
-  const locked = useSeason() !== null;
-  const lockedHint = t.common.season.themeLocked;
   const label = (code: Theme) => (code === "light" ? t.common.lightMode : t.common.darkMode);
-  const choose = (code: Theme) => {
-    if (!locked) setTheme(code);
-  };
+  const choose = (code: Theme) => setTheme(code);
 
   if (inMenu) {
     return (
@@ -92,18 +83,12 @@ export function ThemeSeg({ inMenu = false }: { inMenu?: boolean }) {
         <span id="menu-tema" className={styles.menuLangLabel}>
           {t.common.themeSwitcherLabel}
         </span>
-        <div
-          role="group"
-          aria-labelledby="menu-tema"
-          aria-describedby={locked ? "menu-tema-bloqueado" : undefined}
-          className={styles.menuLangSeg}
-        >
+        <div role="group" aria-labelledby="menu-tema" className={styles.menuLangSeg}>
           {THEMES.map(({ code, Icon }) => (
             <button
               key={code}
               type="button"
               aria-pressed={active === code}
-              aria-disabled={locked || undefined}
               onClick={() => choose(code)}
             >
               <Icon />
@@ -111,12 +96,6 @@ export function ThemeSeg({ inMenu = false }: { inMenu?: boolean }) {
             </button>
           ))}
         </div>
-        {/* En el celular no hay hover: el motivo va escrito. */}
-        {locked && (
-          <p id="menu-tema-bloqueado" className={styles.menuHint}>
-            {lockedHint}
-          </p>
-        )}
       </div>
     );
   }
@@ -128,10 +107,8 @@ export function ThemeSeg({ inMenu = false }: { inMenu?: boolean }) {
           key={code}
           type="button"
           aria-pressed={active === code}
-          aria-disabled={locked || undefined}
           aria-label={label(code)}
-          aria-description={locked ? lockedHint : undefined}
-          title={locked ? lockedHint : label(code)}
+          title={label(code)}
           onClick={() => choose(code)}
         >
           <Icon />

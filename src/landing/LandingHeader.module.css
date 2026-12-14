@@ -25,8 +25,6 @@
 }
 
 .logo {
-  /* Ancla del sombrerito de temporada (src/season/HalloweenDecor.tsx). */
-  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -123,11 +121,6 @@
   margin-left: auto;
 }
 
-/* Copia del interruptor de temporada para el celular, donde .actions no se ve. */
-.seasonMobile {
-  display: none;
-}
-
 .langSeg {
   display: flex;
   height: 44px;
@@ -150,26 +143,6 @@
 .langSeg button[aria-pressed="true"] {
   background: var(--bg-track);
   color: var(--text);
-}
-
-/* Bloqueado por la edición Halloween (ver ThemeSeg): sigue a la vista y con
-   foco, pero se nota que no responde. aria-disabled y no disabled, para que el
-   motivo (title y aria-description) llegue también con teclado. */
-.langSeg button[aria-disabled="true"],
-.menuLangSeg button[aria-disabled="true"] {
-  cursor: not-allowed;
-}
-
-.langSeg button[aria-disabled="true"]:not([aria-pressed="true"]),
-.menuLangSeg button[aria-disabled="true"]:not([aria-pressed="true"]) {
-  opacity: 0.45;
-}
-
-.menuHint {
-  margin: var(--space-2) 0 0;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--text-muted);
 }
 
 .langSeg button:focus-visible {
@@ -403,12 +376,10 @@
     display: none;
   }
 
-  .seasonMobile {
-    display: inline-flex;
-    margin-left: auto;
-  }
-
+  /* El botón del menú va a la derecha (antes lo empujaba el interruptor de
+     temporada, que estaba a su izquierda). */
   .menuToggle {
+    margin-left: auto;
     display: grid;
     place-items: center;
     width: 44px;
