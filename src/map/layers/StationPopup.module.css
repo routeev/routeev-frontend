@@ -11,7 +11,8 @@
 }
 
 .row b {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   color: var(--text);
   text-align: right;
 }

@@ -133,7 +133,7 @@ export const legal = {
       part2: ", under the ODbL license, and base maps from",
       basemapLabel: "OpenFreeMap",
       part3:
-        "; both are credited on every map in the app. The Inter and JetBrains Mono typefaces are used under their open licenses.",
+        "; both are credited on every map in the app. The Inter and Space Grotesk typefaces are used under their open licenses.",
     },
     accounts: {
       heading: "Accounts and cancellation",

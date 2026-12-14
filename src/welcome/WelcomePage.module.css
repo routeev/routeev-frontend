@@ -399,7 +399,8 @@
 }
 
 .chipValue {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
   font-size: 15px;
 }

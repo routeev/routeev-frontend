@@ -397,7 +397,8 @@
 
 .inputCode {
   height: 56px;
-  font: 500 24px/1 var(--font-mono);
+  font: 500 24px/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.42em;
 }
 
