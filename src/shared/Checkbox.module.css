@@ -26,7 +26,7 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid var(--border-control);
   border-radius: calc(var(--radius-sm) / 2);
   background: var(--bg);
   transition:

@@ -26,6 +26,8 @@
   --border: #2c2440;
   --border-soft: #1f182f;
   --border-strong: #433860;
+  /* Borde de controles (tokens.css): mismo 3:1 que el de siempre, en el violeta de la temporada. */
+  --border-control: #75698f;
 
   --text: #f1ecf8;
   --text-muted: #a69cba;

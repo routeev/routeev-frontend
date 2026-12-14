@@ -105,14 +105,14 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-control);
     border-radius: 12px;
     background: var(--bg-panel);
     color: var(--text);
   }
 
   .searchButton:hover {
-    border-color: var(--border-strong);
+    border-color: var(--text-muted);
     background: var(--bg-panel);
   }
 

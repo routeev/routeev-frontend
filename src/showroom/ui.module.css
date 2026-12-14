@@ -44,7 +44,7 @@
 }
 
 .btnOutline {
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   background: transparent;
   color: var(--text);
 }

@@ -118,7 +118,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 12px;
   background: var(--bg-track);
   color: var(--text);
@@ -126,7 +126,7 @@
 }
 
 .swap:hover {
-  border-color: var(--border-strong);
+  border-color: var(--text-muted);
   background: var(--bg-track);
 }
 
@@ -175,14 +175,14 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 50%;
   background: var(--bg-track);
   color: var(--text);
 }
 
 .stepButton:hover {
-  border-color: var(--border-strong);
+  border-color: var(--text-muted);
   background: var(--bg-track);
 }
 
@@ -279,7 +279,7 @@
   flex: none;
   width: 52px;
   height: 32px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-pill);
   background: var(--bg-track);
   transition: background 0.15s;

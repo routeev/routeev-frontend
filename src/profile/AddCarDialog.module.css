@@ -213,7 +213,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: 16px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-control);
   border-radius: 14px;
   background: var(--bg-panel);
   color: var(--text);
@@ -404,7 +404,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: 12px 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: 12px;
   background: var(--bg-sunken);
   cursor: pointer;

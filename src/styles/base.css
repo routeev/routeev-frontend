@@ -96,7 +96,7 @@ a:focus-visible {
 button {
   cursor: pointer;
   background: var(--bg-panel-raised);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
   padding: 11px 18px;
   font-weight: 600;
@@ -135,7 +135,7 @@ button.primary:disabled {
 input,
 select {
   background: var(--bg);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
   padding: 11px 12px;
   width: 100%;
