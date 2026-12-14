@@ -365,6 +365,24 @@
   margin-top: 1px;
 }
 
+/* Acción dentro de un aviso naranja (Reintentar cuando no hubo conexión). */
+.alertActionWarn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--warning);
+  background: transparent;
+  color: var(--warning-text);
+  font: 600 14px/1 var(--font-body);
+}
+
+.alertActionWarn:hover {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
 .statusOk {
   display: flex;
   align-items: center;
