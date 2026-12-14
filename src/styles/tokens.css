@@ -69,6 +69,9 @@
   --danger-line: rgba(239, 91, 91, 0.4);
   /* Botón "Eliminar" lleno: con texto blanco da 4,62:1 (--danger con blanco no llega a AA). */
   --danger-fill: #d24040;
+  /* Texto sobre --danger-fill y su hover (5,8:1); iguales en los dos temas. */
+  --danger-fill-hover: #b83636;
+  --on-danger: #ffffff;
   /* Fondo detrás de los diálogos. */
   --overlay: rgba(4, 7, 10, 0.66);
   --live-text: #6cb8ff;

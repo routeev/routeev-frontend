@@ -309,3 +309,17 @@
     padding: 0 10px;
   }
 }
+
+/* En pantallas táctiles, 44 px de alto como mínimo para tocar sin errar
+   (WCAG 2.5.8 y la regla del sistema). */
+@media (pointer: coarse) {
+  /* El contenedor crece con los segmentos: 44 + 2 × 3 de padding + 2 × 1 de
+     borde. Con su alto fijo de 44 los segmentos se salían de la caja. */
+  .segmented {
+    height: 52px;
+  }
+
+  .segment {
+    height: 44px;
+  }
+}

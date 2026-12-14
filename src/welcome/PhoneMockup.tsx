@@ -104,7 +104,7 @@ export function PhoneMockup() {
               <span>
                 {p.arriveWith} <span className={styles.value}>24%</span>
               </span>
-              <span className={styles.value}>$U 410</span>
+              <span className={styles.value}>$U 740</span>
             </div>
           </div>
           <div className={styles.startTrip}>{p.startTrip}</div>

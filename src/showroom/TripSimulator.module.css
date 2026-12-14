@@ -565,3 +565,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* En pantallas táctiles, 44 px de alto como mínimo para tocar sin errar
+   (WCAG 2.5.8 y la regla del sistema). */
+@media (pointer: coarse) {
+  .odSelect {
+    height: 44px;
+  }
+}

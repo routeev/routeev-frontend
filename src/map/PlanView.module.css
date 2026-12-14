@@ -489,13 +489,20 @@
   color: var(--text);
   text-align: left;
   cursor: pointer;
+  /* Incluye transform: la regla global button:active escala a 0.98, y sin
+     esto la escala saltaba en vez de animarse. */
   transition:
     background-color 150ms ease,
-    border-color 150ms ease;
+    border-color 150ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.modeOption:hover {
-  background: var(--hover);
+/* Solo con mouse: en una pantalla táctil el hover queda pegado después
+   del toque. */
+@media (hover: hover) and (pointer: fine) {
+  .modeOption:hover {
+    background: var(--hover);
+  }
 }
 
 .modeOption[aria-checked="true"] {
