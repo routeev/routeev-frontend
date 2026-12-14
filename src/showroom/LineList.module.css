@@ -25,7 +25,7 @@
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
   color: var(--text);
   text-decoration: none;

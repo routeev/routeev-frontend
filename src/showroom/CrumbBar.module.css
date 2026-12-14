@@ -106,7 +106,7 @@
     height: 44px;
     padding: 0;
     border: 1px solid var(--border-control);
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     background: var(--bg-panel);
     color: var(--text);
   }
