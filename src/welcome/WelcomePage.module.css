@@ -161,7 +161,7 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   font-size: 14px;
   font-weight: 500;
   color: var(--text-muted);
@@ -194,10 +194,10 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   height: 32px;
   margin: 0;
-  padding: 0 14px 0 12px;
+  padding: 0 14px 0 var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -237,8 +237,8 @@
 .stores {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 8px;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
 }
 
 .storeBadge {
@@ -255,9 +255,9 @@
 .qrBlock {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-left: 8px;
-  padding-left: 20px;
+  gap: var(--space-3);
+  margin-left: var(--space-2);
+  padding-left: var(--space-5);
   border-left: 1px solid var(--border);
 }
 
@@ -291,7 +291,7 @@
   gap: 10px;
   height: 48px;
   margin-top: 6px;
-  padding: 0 20px;
+  padding: 0 var(--space-5);
   border: 1px solid var(--border2);
   border-radius: 12px;
   font-size: 15px;
@@ -377,7 +377,7 @@
 .chip {
   position: absolute;
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   padding: 10px 14px;
   border-radius: 14px;
   background: var(--bg-panel);
@@ -431,7 +431,7 @@
 
 .footerLinks {
   display: flex;
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .footerLinks a {
@@ -549,7 +549,7 @@
     grid-template-columns: 3fr 3.36fr;
     gap: 10px;
     max-width: calc(var(--badge-h) * 6.36 + 10px);
-    margin-top: 4px;
+    margin-top: var(--space-1);
   }
 
   /* En Android va primero la tienda del sistema. */
@@ -582,7 +582,7 @@
     flex: 1;
     height: auto;
     align-items: flex-start;
-    margin-top: 24px;
+    margin-top: var(--space-6);
   }
 
   .glow {

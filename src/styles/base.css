@@ -137,7 +137,7 @@ select {
   background: var(--bg);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
-  padding: 11px 12px;
+  padding: 11px var(--space-3);
   width: 100%;
   transition: border-color 0.16s ease;
 }
@@ -167,7 +167,7 @@ label {
   display: block;
   font-size: 12px;
   color: var(--text-muted);
-  margin-bottom: 4px;
+  margin-bottom: var(--space-1);
 }
 
 .error-banner {
@@ -175,7 +175,7 @@ label {
   border: 1px solid var(--danger);
   color: var(--error-text);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   font-size: 13px;
   margin-bottom: 14px;
 }
@@ -185,7 +185,7 @@ label {
   border: 1px solid var(--brand);
   color: var(--text);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   font-size: 13px;
   margin-bottom: 14px;
 }
@@ -195,7 +195,7 @@ label {
   border: 1px solid var(--warning);
   color: var(--text);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   font-size: 13px;
   margin-bottom: 14px;
 }

@@ -36,5 +36,5 @@
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  padding-bottom: 96px;
+  padding-bottom: var(--space-24);
 }

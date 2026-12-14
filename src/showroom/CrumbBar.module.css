@@ -6,7 +6,7 @@
 .inner {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   width: var(--content-w);
   min-height: 64px;
   margin: 0 auto;
@@ -21,7 +21,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   font-size: 14px;
@@ -31,7 +31,7 @@
 .crumbs li {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .crumbs li svg {
@@ -43,7 +43,7 @@
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   color: var(--text-muted);
   text-decoration: none;
 }
@@ -53,7 +53,7 @@
 }
 
 .current {
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   font-weight: 600;
 }
 
@@ -81,7 +81,7 @@
     min-width: 0;
     min-height: 44px;
     margin-left: -6px;
-    padding-right: 8px;
+    padding-right: var(--space-2);
     font-size: 15px;
     font-weight: 500;
     color: var(--text);

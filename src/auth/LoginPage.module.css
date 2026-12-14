@@ -47,7 +47,7 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: var(--space-5);
   width: var(--content-w);
   height: 64px;
   margin: 0 auto;
@@ -76,7 +76,7 @@
 .headerEnd {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   margin-left: auto;
 }
 
@@ -141,20 +141,20 @@
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-3);
   width: var(--content-w);
   min-height: calc(100dvh - 64px);
   margin: 0 auto;
-  padding: 24px 0 16px;
+  padding: var(--space-6) 0 var(--space-4);
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
   width: 400px;
   max-width: 100%;
-  padding: 32px;
+  padding: var(--space-8);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--bg-panel);
@@ -165,8 +165,8 @@
 .seg {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 4px;
-  padding: 4px;
+  gap: var(--space-1);
+  padding: var(--space-1);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
@@ -177,7 +177,7 @@
   align-items: center;
   justify-content: center;
   min-height: 42px;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
   border-radius: var(--radius-xs);
   font: 600 14px/1.2 var(--font-body);
   text-align: center;
@@ -206,7 +206,7 @@
   gap: 6px;
   min-height: 44px;
   margin: -8px 0 -12px -6px;
-  padding: 0 10px 0 4px;
+  padding: 0 10px 0 var(--space-1);
   border: 0;
   border-radius: var(--radius-control);
   background: none;
@@ -288,7 +288,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px 14px;
+  padding: var(--space-3) 14px;
   border-radius: var(--radius-control);
   font-size: 14px;
   line-height: 1.45;
@@ -334,7 +334,7 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .label {
@@ -459,7 +459,7 @@
 
 .forgot {
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 var(--space-1);
   border: 0;
   border-radius: var(--radius-control);
   background: none;
@@ -488,7 +488,7 @@
   justify-content: center;
   gap: 10px;
   min-height: 52px;
-  padding: 8px 20px;
+  padding: var(--space-2) var(--space-5);
   border: 0;
   border-radius: var(--radius-button);
   background: var(--brand);
@@ -527,7 +527,7 @@
 .slow {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
   font-size: 13.5px;
   line-height: 1.45;
@@ -544,10 +544,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 48px;
   margin-top: -8px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-button);
   background: transparent;
@@ -626,7 +626,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0 20px;
+  gap: 0 var(--space-5);
   width: 400px;
   max-width: 100%;
   font-size: 13px;
@@ -674,10 +674,10 @@
   }
 
   .header {
-    gap: 8px;
+    gap: var(--space-2);
     width: auto;
     height: 56px;
-    padding: 0 16px 0 20px;
+    padding: 0 var(--space-4) 0 var(--space-5);
   }
 
   .logo {
@@ -703,7 +703,7 @@
     display: flex;
     flex-basis: 100%;
     justify-content: center;
-    margin-bottom: 4px;
+    margin-bottom: var(--space-1);
   }
 
   .homeShort {
@@ -739,7 +739,7 @@
   .footer {
     width: 100%;
     margin-top: auto;
-    padding-top: 24px;
+    padding-top: var(--space-6);
   }
 }
 

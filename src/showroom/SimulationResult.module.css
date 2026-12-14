@@ -1,7 +1,7 @@
 .result {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 /* Mapa y veredicto: lado a lado con lugar (>= 1200), si no, uno arriba del otro. */
@@ -9,7 +9,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 @media (min-width: 1200px) {
@@ -35,7 +35,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 20px;
+  padding: var(--space-5);
   border: 1px solid var(--border);
   border-radius: var(--radius-dialog);
   background: var(--bg-panel);
@@ -46,7 +46,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 12px;
+  gap: 6px var(--space-3);
 }
 
 .verdictLabel {
@@ -117,7 +117,7 @@
 
 .message {
   margin: 0;
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   border-radius: var(--radius-control);
   font: 500 14px/1.45 var(--font-body);
   text-wrap: pretty;
@@ -153,7 +153,7 @@
 
 .noWhy {
   margin: 0;
-  padding: 10px 12px;
+  padding: 10px var(--space-3);
   border-radius: var(--radius-control);
   background: var(--danger-soft);
   font-size: 14px;
@@ -167,7 +167,7 @@
 .strip {
   position: relative;
   height: 56px;
-  margin-top: 4px;
+  margin-top: var(--space-1);
 }
 
 .stripLine {
@@ -209,7 +209,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   transform: translateX(-50%);
 }
 
@@ -261,7 +261,7 @@
 .figures {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
   margin: 0;
 }
 
@@ -270,7 +270,7 @@
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: 6px;
-  padding: 14px 16px;
+  padding: 14px var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--bg-panel);
@@ -290,7 +290,7 @@
 }
 
 .unitMid {
-  margin: 0 4px 0 2px;
+  margin: 0 var(--space-1) 0 2px;
   font-size: 0.5em;
   font-weight: 500;
   color: var(--text-muted);
@@ -301,13 +301,13 @@
 .breaks {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .breakdown {
   display: flex;
   flex-direction: column;
-  padding: 16px 18px;
+  padding: var(--space-4) 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius-dialog);
   background: var(--bg-panel);
@@ -328,7 +328,7 @@
 .breakdownTotal {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   padding: 9px 0;
   font-size: 14px;
 }
@@ -353,7 +353,7 @@
 }
 
 .breakdownNote {
-  margin: 4px 0 0;
+  margin: var(--space-1) 0 0;
   font-size: 12px;
   line-height: 1.45;
   color: var(--text-muted);
@@ -364,7 +364,7 @@
 .block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .h3 {
@@ -375,7 +375,7 @@
 .legs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -385,7 +385,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 14px 16px;
+  padding: 14px var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--bg-panel);
@@ -414,7 +414,7 @@
 .stop {
   display: flex;
   gap: 14px;
-  padding: 16px 18px;
+  padding: var(--space-4) 18px;
   border-bottom: 1px solid var(--border-soft);
   background: var(--bg-panel);
 }
@@ -443,7 +443,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 16px;
+  gap: var(--space-1) var(--space-4);
 }
 
 .stopName {
@@ -502,10 +502,10 @@
   }
 
   .verdict {
-    padding: 16px;
+    padding: var(--space-4);
   }
 
   .stop {
-    padding: 14px 16px;
+    padding: 14px var(--space-4);
   }
 }

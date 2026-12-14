@@ -118,7 +118,7 @@
 
 .ghost {
   display: block;
-  margin: 0 auto 8px;
+  margin: 0 auto var(--space-2);
 }
 
 /* Celular: el texto del hero ocupa todo el ancho desde arriba, así que la

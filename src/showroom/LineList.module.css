@@ -3,7 +3,7 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -79,8 +79,8 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px 16px;
+  gap: var(--space-3);
+  padding: 14px var(--space-4) var(--space-4);
 }
 
 .names {
@@ -108,7 +108,7 @@
 .rangeBlock {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   margin-top: auto;
 }
 
@@ -150,7 +150,7 @@
 .row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 72px;
   padding: 12px 16px 12px var(--gutter);
   border-bottom: 1px solid var(--border-soft);
@@ -171,7 +171,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 0;
 }
 

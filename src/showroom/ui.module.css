@@ -12,7 +12,7 @@
   justify-content: center;
   gap: 10px;
   height: 48px;
-  padding: 0 20px;
+  padding: 0 var(--space-5);
   border-radius: var(--radius-control);
   font: 600 15px/1 var(--font-body);
   white-space: nowrap;
@@ -56,7 +56,7 @@
 
 .btnSmall {
   height: 44px;
-  padding: 0 16px;
+  padding: 0 var(--space-4);
   border-radius: var(--radius-control);
   font-size: 14px;
 }
@@ -89,9 +89,9 @@
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-1);
   height: 24px;
-  padding: 0 8px;
+  padding: 0 var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-chip);
   background: rgba(var(--bg-rgb), 0.82);

@@ -8,8 +8,8 @@
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr) 44px;
   grid-template-rows: 52px 52px auto auto;
-  column-gap: 8px;
-  padding: 6px 8px 6px 12px;
+  column-gap: var(--space-2);
+  padding: 6px var(--space-2) 6px var(--space-3);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
@@ -58,15 +58,15 @@
 .stops {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .stopCard {
   position: relative;
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
-  column-gap: 8px;
-  padding: 0 8px 0 12px;
+  column-gap: var(--space-2);
+  padding: 0 var(--space-2) 0 var(--space-3);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border);
@@ -124,11 +124,11 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 4px 12px;
+  gap: var(--space-1) var(--space-3);
 }
 
 .locateRow > button {
-  padding: 0 14px 0 12px;
+  padding: 0 14px 0 var(--space-3);
 }
 
 .locateResult {
@@ -195,7 +195,7 @@
 .questions {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 /* La pregunta de la que depende "Calcular ruta" (ver stepWaiting). */
@@ -209,13 +209,13 @@
 .vehicle {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .emptyText {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .vehicleCard {
@@ -229,7 +229,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 64px;
   margin: 0;
   padding: 10px 14px;
@@ -286,14 +286,14 @@
   padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .batteryHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-2);
   font: 600 13px/1.3 var(--font-body);
   color: var(--text-muted);
 }
@@ -308,7 +308,7 @@
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .stepBtn {
@@ -394,12 +394,12 @@
 /* Consumo propio del viaje: plegado detrás de un link, debajo de la batería.
    Separado con la misma línea que la fila del vehículo. */
 .consumption {
-  padding: 12px 14px 14px;
+  padding: var(--space-3) 14px 14px;
   border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .consumption .batteryHead {
@@ -409,13 +409,13 @@
 .consumptionField {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .consumptionInput {
   width: 8ch;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
@@ -456,7 +456,7 @@
 .slowNote {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-2);
   margin: 0;
   font: 500 13px/1.4 var(--font-body);
   color: var(--warn-text);

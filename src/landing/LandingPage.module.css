@@ -41,7 +41,7 @@
   align-items: center;
   gap: 10px;
   height: 56px;
-  padding: 0 24px;
+  padding: 0 var(--space-6);
   border-radius: var(--radius-control);
   background: var(--brand);
   color: var(--on-brand);
@@ -97,7 +97,7 @@
   gap: 56px;
   width: var(--content-w);
   margin: 0 auto;
-  padding: 40px 0 64px;
+  padding: 40px 0 var(--space-16);
 }
 
 .heroText {
@@ -106,7 +106,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .eyebrow {
@@ -148,20 +148,20 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .ctaRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 20px;
+  gap: var(--space-2) var(--space-5);
 }
 
 .heroNote {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: 14px;
   color: var(--text-muted);
 }
@@ -174,9 +174,9 @@
 .appLink {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 44px;
-  margin-top: 4px;
+  margin-top: var(--space-1);
   font-size: 14px;
   color: var(--text-muted);
   text-decoration: none;
@@ -199,7 +199,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 28px 48px;
+  gap: 28px var(--space-12);
   width: var(--content-w);
   margin: 0 auto;
   padding: clamp(40px, 5vw, 64px) 0;
@@ -209,7 +209,7 @@
   display: flex;
   flex: 1 1 220px;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
   max-width: 300px;
 }
 
@@ -232,7 +232,7 @@
   display: grid;
   flex: 999 1 480px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 24px;
+  gap: 28px var(--space-6);
   min-width: 0;
   margin: 0;
 }
@@ -316,7 +316,7 @@
 .closingCards {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .closingCard {
@@ -324,7 +324,7 @@
   flex: 1 1 400px;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  gap: var(--space-5);
   min-width: 0;
   padding: clamp(20px, 2.4vw, 32px);
   border-radius: var(--radius-dialog);
@@ -365,7 +365,7 @@
   flex-wrap: wrap;
   align-self: stretch;
   align-items: center;
-  gap: 8px 20px;
+  gap: var(--space-2) var(--space-5);
   margin-top: auto;
 }
 
@@ -386,16 +386,16 @@
     flex-direction: column;
     align-items: stretch;
     gap: 28px;
-    padding: 24px 0 48px;
+    padding: var(--space-6) 0 var(--space-12);
   }
 
   .heroText {
     align-items: stretch;
-    gap: 16px;
+    gap: var(--space-4);
   }
 
   .eyebrow {
-    gap: 8px;
+    gap: var(--space-2);
     font-size: 13px;
   }
 
@@ -420,7 +420,7 @@
   .heroCtas {
     align-items: stretch;
     gap: 10px;
-    margin-top: 4px;
+    margin-top: var(--space-1);
   }
 
   .ctaRow {
@@ -431,7 +431,7 @@
     justify-content: center;
     height: auto;
     min-height: 52px;
-    padding: 0 20px;
+    padding: 0 var(--space-5);
     white-space: normal;
     text-align: center;
   }

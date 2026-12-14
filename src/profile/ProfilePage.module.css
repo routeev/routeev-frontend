@@ -25,7 +25,7 @@
   gap: clamp(32px, 4vw, 56px);
   width: var(--content-w);
   margin: 0 auto;
-  padding: 40px 0 24px;
+  padding: 40px 0 var(--space-6);
 }
 
 /* ---- Identidad e índice ---- */
@@ -35,7 +35,7 @@
   top: 104px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
 }
 
 .identity {
@@ -67,7 +67,7 @@
 .identityText {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -93,9 +93,9 @@
 .sectionLink {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-control);
   font-size: 15px;
   font-weight: 500;
@@ -140,7 +140,7 @@
 /* ---- Pie ---- */
 
 .footer {
-  margin-top: 24px;
+  margin-top: var(--space-6);
   border-top: 1px solid var(--border);
 }
 
@@ -149,7 +149,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
+  gap: var(--space-2) var(--space-6);
   width: var(--content-w);
   margin: 0 auto;
   padding: 16px 0 calc(20px + env(safe-area-inset-bottom));
@@ -160,7 +160,7 @@
 .footerNav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 20px;
+  gap: 0 var(--space-5);
 }
 
 .footerNav a {
@@ -186,12 +186,12 @@
     display: flex;
     flex-direction: column;
     gap: 28px;
-    padding: 24px 0 16px;
+    padding: var(--space-6) 0 var(--space-4);
   }
 
   .aside {
     position: static;
-    gap: 16px;
+    gap: var(--space-4);
   }
 
   .identity {
@@ -212,8 +212,8 @@
   .sectionNav {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-    padding: 4px;
+    gap: var(--space-1);
+    padding: var(--space-1);
     border: 1px solid var(--border);
     border-radius: var(--radius-control);
     background: var(--bg-sunken);
