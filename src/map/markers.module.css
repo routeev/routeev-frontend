@@ -149,10 +149,13 @@
   box-shadow: inset 0 0 0 3px var(--warning);
 }
 
+/* Punto rojo con una raya blanca, como un «prohibido» chico: de la misma
+   familia que los otros puntos, pero sin depender solo del color (rojo y
+   verde se confunden con daltonismo). Igual que la raya del chip de la
+   ficha. */
 .badgeFuera {
   background:
-    linear-gradient(45deg, transparent 40%, var(--on-danger) 40% 60%, transparent 60%),
-    linear-gradient(-45deg, transparent 40%, var(--on-danger) 40% 60%, transparent 60%),
+    linear-gradient(var(--on-danger), var(--on-danger)) center / 6px 2px no-repeat,
     var(--danger-fill);
 }
 
