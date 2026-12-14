@@ -3,11 +3,11 @@ import { useTranslation } from "../i18n/LanguageProvider";
 import {
   NATIONAL_ROADS,
   ROUTE_5,
-  ROUTE_5_CHARGE_STOP_INDEX,
   URUGUAY_OUTLINE,
   project,
   toSvgPoints,
 } from "./uruguayMap";
+import { EJEMPLO } from "../landing/ejemploViaje";
 import styles from "./PhoneMockup.module.css";
 
 // Tesela de origen del dibujo (zoom 7) y cómo se encuadra en la pantalla de
@@ -30,7 +30,9 @@ function pinAt(point: (typeof ROUTE_5)[number], size: number): CSSProperties {
 
 const ORIGIN_PIN = pinAt(ROUTE_5[0], 12);
 const DESTINATION_PIN = pinAt(ROUTE_5[ROUTE_5.length - 1], 16);
-const CHARGE_STOP_PIN = pinAt(ROUTE_5[ROUTE_5_CHARGE_STOP_INDEX], 26);
+// La próxima parada del viaje de ejemplo, en sus coordenadas reales.
+const PRIMERA_PARADA = EJEMPLO.paradas[0]!;
+const CHARGE_STOP_PIN = pinAt([PRIMERA_PARADA.lat, PRIMERA_PARADA.lon], 26);
 
 /**
  * La app en un teléfono, a 316×652. Es una ilustración: los datos del viaje
@@ -38,7 +40,7 @@ const CHARGE_STOP_PIN = pinAt(ROUTE_5[ROUTE_5_CHARGE_STOP_INDEX], 26);
  * accesibilidad. Siempre oscura, como la app.
  */
 export function PhoneMockup() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const p = t.welcome.phone;
 
   return (
@@ -102,9 +104,11 @@ export function PhoneMockup() {
             </div>
             <div className={styles.chargeMeta}>
               <span>
-                {p.arriveWith} <span className={styles.value}>24%</span>
+                {p.arriveWith} <span className={styles.value}>{EJEMPLO.llegada}%</span>
               </span>
-              <span className={styles.value}>$U 740</span>
+              <span className={styles.value}>
+                $U {EJEMPLO.costo.toLocaleString(lang === "es" ? "es-UY" : "en-US")}
+              </span>
             </div>
           </div>
           <div className={styles.startTrip}>{p.startTrip}</div>

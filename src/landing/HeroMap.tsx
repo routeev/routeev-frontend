@@ -4,11 +4,11 @@ import { IconCar, IconCheck } from "../map/panelIcons";
 import {
   NATIONAL_ROADS,
   ROUTE_5,
-  ROUTE_5_CHARGE_STOP_INDEX,
   URUGUAY_OUTLINE,
   project,
   toSvgPoints,
 } from "../welcome/uruguayMap";
+import { EJEMPLO } from "./ejemploViaje";
 import styles from "./HeroMap.module.css";
 
 // Misma tesela de origen que el mapa del teléfono de la bienvenida.
@@ -43,7 +43,9 @@ function pinAt(point: (typeof ROUTE_5)[number]): CSSProperties {
 
 const ORIGIN_PIN = pinAt(ROUTE_5[0]);
 const DESTINATION_PIN = pinAt(ROUTE_5[ROUTE_5.length - 1]);
-const STOP_PIN = pinAt(ROUTE_5[ROUTE_5_CHARGE_STOP_INDEX]);
+// Las paradas van en sus coordenadas reales (ejemploViaje.ts), no sobre un
+// punto de ROUTE_5, que es un trazado aproximado de la ruta.
+const STOP_PINS = EJEMPLO.paradas.map((p) => ({ ...p, style: pinAt([p.lat, p.lon]) }));
 
 function Drawing({ view, className }: { view: View; className: string }) {
   return (
@@ -69,7 +71,7 @@ function Drawing({ view, className }: { view: View; className: string }) {
  * viaje entero va en el aria-label del <figure>.
  */
 export function HeroMap() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const h = t.landing.hero;
   const b = t.landing.battery;
 
@@ -88,12 +90,14 @@ export function HeroMap() {
             <span className={styles.destDiamond} />
             <span className={styles.pinLabel}>Rivera</span>
           </div>
-          <div className={[styles.pin, styles.pinStop].join(" ")} style={STOP_PIN}>
-            <span className={styles.stopSquare}>1</span>
-            <span className={styles.stopLabel}>
-              Paso de los Toros · <span className={styles.stopMinutes}>25 min</span>
-            </span>
-          </div>
+          {STOP_PINS.map((p, i) => (
+            <div key={p.ciudad} className={[styles.pin, styles.pinStop].join(" ")} style={p.style}>
+              <span className={styles.stopSquare}>{i + 1}</span>
+              <span className={styles.stopLabel}>
+                {p.ciudad} · <span className={styles.stopMinutes}>{p.minutos} min</span>
+              </span>
+            </div>
+          ))}
         </div>
 
         <div className={styles.odPanel} aria-hidden="true">
@@ -121,7 +125,8 @@ export function HeroMap() {
             </span>
           </div>
           <span className={styles.resultValue}>
-            24<span className={styles.resultUnit}>%</span>
+            {EJEMPLO.llegada}
+            <span className={styles.resultUnit}>%</span>
           </span>
           <div className={styles.track}>
             <div className={styles.fill} />
@@ -129,18 +134,21 @@ export function HeroMap() {
           <div className={styles.stats}>
             <div className={styles.stat}>
               <span className={styles.statValue}>
-                6<span className={styles.unitH}>h</span>15
+                {EJEMPLO.horas}
+                <span className={styles.unitH}>h</span>
+                {String(EJEMPLO.minutos).padStart(2, "0")}
               </span>
               <span className={styles.statLabel}>{b.time}</span>
             </div>
             <div className={styles.stat}>
               <span className={styles.statValue}>
-                <span className={styles.unitCost}>≈ $U</span>740
+                <span className={styles.unitCost}>≈ $U</span>
+                {EJEMPLO.costo.toLocaleString(lang === "es" ? "es-UY" : "en-US")}
               </span>
               <span className={styles.statLabel}>{b.cost}</span>
             </div>
             <div className={styles.stat}>
-              <span className={styles.statValue}>1</span>
+              <span className={styles.statValue}>{EJEMPLO.paradas.length}</span>
               <span className={styles.statLabel}>{h.stops}</span>
             </div>
           </div>

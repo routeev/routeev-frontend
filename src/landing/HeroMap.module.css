@@ -272,7 +272,8 @@
 }
 
 .fill {
-  width: 24%;
+  /* EJEMPLO.llegada (ejemploViaje.ts). */
+  width: 17%;
   height: 100%;
   border-radius: var(--radius-xs);
   background: var(--positive);
@@ -283,7 +284,9 @@
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(min-content, 1fr));
-  gap: var(--space-2);
+  /* 16 entre columnas: con un costo de cuatro cifras («1.545») las cifras
+     quedaban pegadas. */
+  gap: var(--space-2) var(--space-4);
   font-variant-numeric: tabular-nums;
 }
 

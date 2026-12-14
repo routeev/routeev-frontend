@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { IconCar, IconCheck, IconSearch } from "../map/panelIcons";
+import { DISTANCIA_KM, EJEMPLO } from "./ejemploViaje";
 import styles from "./HowItWorks.module.css";
 
 /**
@@ -88,11 +89,19 @@ function RouteVisual({ oneStop }: { oneStop: string }) {
       <div className={styles.miniRoute}>
         <div className={styles.miniLine} />
         <span className={styles.miniOrigin} />
-        <span className={styles.miniStop}>1</span>
+        {EJEMPLO.paradas.map((p, i) => (
+          <span
+            key={p.ciudad}
+            className={styles.miniStop}
+            style={{ "--at": p.at } as CSSProperties}
+          >
+            {i + 1}
+          </span>
+        ))}
         <span className={styles.miniDest} />
       </div>
       <div className={styles.routeMeta}>
-        <span>497 km</span>
+        <span>{DISTANCIA_KM} km</span>
         <span className={styles.muted}>{oneStop}</span>
       </div>
     </div>
@@ -104,7 +113,8 @@ function ArriveVisual({ goodMargin }: { goodMargin: string }) {
     <div className={styles.arriveVisual}>
       <div className={styles.arriveRow}>
         <span className={styles.arriveValue}>
-          24<span className={styles.arriveUnit}>%</span>
+          {EJEMPLO.llegada}
+          <span className={styles.arriveUnit}>%</span>
         </span>
         <span className={styles.arriveTag}>
           <IconCheck size={15} />
