@@ -192,7 +192,7 @@ label {
 
 .warn-banner {
   background: rgba(242, 161, 84, 0.12);
-  border: 1px solid var(--accent-dijkstra);
+  border: 1px solid var(--warning);
   color: var(--text);
   border-radius: var(--radius-sm);
   padding: 10px 12px;
