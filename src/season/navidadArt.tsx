@@ -23,10 +23,10 @@ function rayo(x: number, y: number, s: number): string {
 // enchufada a un cargador a la derecha. Las bombitas se reparten sobre la
 // curva: se calculan una vez, no en cada render.
 const W = 1200;
-const P0 = [-10, 4] as const;
-const P1 = [380, 32] as const;
-const P2 = [820, 32] as const;
-const P3 = [1130, 12] as const;
+const P0 = [8, 6] as const;
+const P1 = [320, 44] as const;
+const P2 = [800, 44] as const;
+const P3 = [1140, 12] as const;
 const CURVA = `M${P0[0]} ${P0[1]} C ${P1[0]} ${P1[1]}, ${P2[0]} ${P2[1]}, ${P3[0]} ${P3[1]}`;
 
 function puntoEn(t: number): [number, number] {
@@ -42,9 +42,9 @@ const BOMBITAS = Array.from({ length: 17 }, (_, i) => {
 });
 
 /**
- * Guirnalda de bombitas enchufada a un cargador. El SVG mide 1200 de ancho y
- * se recorta por los costados en pantallas angostas (slice), así que las
- * bombitas nunca se estiran.
+ * Guirnalda de bombitas enchufada a un cargador. Mide 1200 x 72, el ancho del
+ * contenido: se dibuja entera y a escala 1 (meet), nunca recortada ni
+ * estirada. Quien la monta le da ese ancho (ver NavidadDecor.module.css).
  */
 export function GarlandArt({
   className,
@@ -56,8 +56,8 @@ export function GarlandArt({
   return (
     <svg
       className={className}
-      viewBox={`0 0 ${W} 90`}
-      preserveAspectRatio="xMidYMin slice"
+      viewBox={`0 0 ${W} 72`}
+      preserveAspectRatio="xMidYMin meet"
       aria-hidden="true"
       focusable="false"
     >
@@ -87,25 +87,25 @@ export function GarlandArt({
       ))}
       {/* El cable baja hasta el cargador: la guirnalda "carga" como un auto. */}
       <path
-        d="M1130 12 C 1146 8 1150 22 1156 34"
+        d="M1140 12 C 1156 8 1160 18 1166 24"
         fill="none"
         stroke="var(--border-strong)"
         strokeWidth="2.4"
       />
       <rect
-        x="1146"
-        y="34"
+        x="1156"
+        y="24"
         width="34"
-        height="50"
+        height="44"
         rx="8"
         fill="var(--bg-panel-raised)"
         stroke="var(--border-strong)"
         strokeWidth="1.5"
       />
-      <rect x="1153" y="43" width="20" height="13" rx="3" fill={VERDE} />
-      <path d={rayo(1163.5, 49.5, 0.9)} fill="var(--bg)" />
-      <circle cx="1163" cy="74" r="5.5" fill="none" stroke={VERDE} strokeWidth="2" />
-      <rect x="1149" y="30" width="10" height="8" rx="2" fill={VERDE} />
+      <rect x="1163" y="33" width="20" height="13" rx="3" fill={VERDE} />
+      <path d={rayo(1173.5, 39.5, 0.9)} fill="var(--bg)" />
+      <circle cx="1173" cy="56" r="5.5" fill="none" stroke={VERDE} strokeWidth="2" />
+      <rect x="1159" y="20" width="10" height="8" rx="2" fill={VERDE} />
     </svg>
   );
 }

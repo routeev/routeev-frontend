@@ -1,22 +1,31 @@
 /* Adornos de la edición Navidad. Todos sin eventos de puntero y por debajo
    del contenido; ver NavidadDecor.tsx. */
 
-.lights,
-.loginLights {
+/* La guirnalda va del ancho del contenido (1200 como mucho), centrada: así se
+   dibuja entera y a escala 1, con el cargador sobre el borde derecho del
+   contenido, y nunca se recorta en pantallas anchas. */
+.lights {
   position: absolute;
   top: 0;
-  right: 0;
-  left: 0;
-  height: 90px;
+  left: 50%;
+  width: var(--content-w, min(1200px, calc(100% - 48px)));
+  height: 72px;
+  transform: translateX(-50%);
   pointer-events: none;
-  overflow: hidden;
 }
 
 /* En la bienvenida el header está adentro de la página: la guirnalda cuelga
-   por debajo del logo, no encima. */
-.belowHeader,
-.loginLights {
+   por debajo del logo, no encima. Con la ventana bajita el contenido sube
+   (está centrado en el alto) y la pisaría: ahí no se dibuja. El login no la
+   lleva: ya tiene el grafo del fondo con lucecitas y quedaba recargado. */
+.belowHeader {
   top: 76px;
+}
+
+@media (max-height: 699.98px) {
+  .belowHeader {
+    display: none;
+  }
 }
 
 .garland {
@@ -66,12 +75,10 @@
 }
 
 /* Celular: el contenido arranca pegado al header (el renglón chico del hero,
-   el título de la bienvenida, la tarjeta del login) y la guirnalda lo pisaba
-   siempre. Quedan el gorrito del logo, el interruptor, las lucecitas del grafo
-   del login y el pino de los estados vacíos. */
+   el título de la bienvenida) y la guirnalda lo pisaba siempre. Quedan el
+   gorrito del logo, el interruptor y el pino de los estados vacíos. */
 @media (max-width: 899.98px) {
-  .lights,
-  .loginLights {
+  .lights {
     display: none;
   }
 }

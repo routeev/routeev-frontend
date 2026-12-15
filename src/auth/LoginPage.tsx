@@ -15,7 +15,7 @@ import { ApiError } from "../api/client";
 import { setSession } from "../api/session";
 import { useTranslation, type Lang } from "../i18n/LanguageProvider";
 import { IconInstagram } from "../landing/landingIcons";
-import { Gorro, LoginLights } from "../season/NavidadDecor";
+import { Gorro } from "../season/NavidadDecor";
 import { SeasonSwitch } from "../season/SeasonSwitch";
 import { GraphBackground } from "../shared/GraphBackground";
 import {
@@ -408,7 +408,6 @@ export function LoginPage() {
       </Helmet>
 
       <div className={styles.bgWrap} aria-hidden="true">
-        <LoginLights />
         <GraphBackground />
       </div>
       <div className={styles.veil} aria-hidden="true" />
