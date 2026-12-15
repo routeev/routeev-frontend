@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { useModal } from "../shared/useModal";
+import { Gorro, HeroLights } from "../season/NavidadDecor";
 import { PhoneMockup } from "./PhoneMockup";
 import { APP_STORE_URL, BADGES, GOOGLE_PLAY_URL, STORE_QR_SRC, detectMobileOs } from "./stores";
 import { NATIONAL_ROADS, URUGUAY_OUTLINE, toSvgPoints } from "./uruguayMap";
@@ -128,9 +129,12 @@ function Welcome({ onContinue }: WelcomePageProps) {
         </div>
       </div>
 
+      <HeroLights belowHeader />
+
       <div className={styles.layout}>
         <header className={styles.header}>
           <Link to="/" className={styles.logo} aria-label="RouteEV" onClick={toWeb}>
+            <Gorro />
             <img src="/apple-touch-icon.png" alt="" width={32} height={32} />
             <span>
               Route<span className={styles.accent}>EV</span>

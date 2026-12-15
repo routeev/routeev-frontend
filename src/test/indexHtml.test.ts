@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 // node:fs/node:path o usar __dirname rompe el BUILD DE PRODUCCION, no solo el
 // test. Asi lo carga Vite, que es quien lo resuelve igual en test y en build.
 import html from "../../index.html?raw";
+import { NAVIDAD, SEASON_OFF_KEY } from "../season/season";
 
 // El index.html no lo revisa nadie: no pasa por TypeScript, ni por ESLint, y
 // Vite lo sirve tal cual esté (un comentario mal cerrado no es un error de
@@ -39,6 +40,21 @@ describe("index.html", () => {
   it("el script del tema llega vivo al DOM (no comentado)", () => {
     const inline = Array.from(doc.querySelectorAll("script:not([src])"));
     expect(inline.some((s) => s.textContent?.includes("routeev_theme"))).toBe(true);
+  });
+
+  // Las fechas y la clave de la temporada están en dos lugares: el script
+  // inline (que decide antes del primer paint) y src/season/season.ts. Si se
+  // desincronizan, el script puede prender el disfraz cuando el interruptor ya
+  // lo apagó (o al revés), o mentir sobre cuándo termina.
+  it("el script de la temporada usa las mismas fechas y clave que season.ts", () => {
+    const script = Array.from(doc.querySelectorAll("script:not([src])"))
+      .map((s) => s.textContent ?? "")
+      .find((t) => t.includes("data-season"));
+    expect(script).toBeDefined();
+    const fechas = [...script!.matchAll(/Date\.parse\("([^"]+)"\)/g)].map((m) => Date.parse(m[1]!));
+    expect(fechas).toEqual([NAVIDAD.start, NAVIDAD.end]);
+    expect(script).toContain(`"${SEASON_OFF_KEY}"`);
+    expect(script).toContain(`"${NAVIDAD.edition}"`);
   });
 
   // Un comentario sin cerrar deja texto suelto en el <head>; el parser cierra

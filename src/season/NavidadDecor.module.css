@@ -1,0 +1,77 @@
+/* Adornos de la edición Navidad. Todos sin eventos de puntero y por debajo
+   del contenido; ver NavidadDecor.tsx. */
+
+.lights,
+.loginLights {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 90px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* En la bienvenida el header está adentro de la página: la guirnalda cuelga
+   por debajo del logo, no encima. */
+.belowHeader,
+.loginLights {
+  top: 76px;
+}
+
+.garland {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Titilan despacio y desfasadas (el delay lo pone cada bombita). Dentro de
+   no-preference: sin pedido explícito de movimiento, quedan prendidas y
+   quietas (además del freno global de base.css). */
+@media (prefers-reduced-motion: no-preference) {
+  .bulb {
+    animation: titila 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes titila {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Sobre la esquina del ícono (30px, centrado en el link de 44px). */
+.gorro {
+  position: absolute;
+  top: calc(50% - 26px);
+  left: -10px;
+  width: 24px;
+  height: 19px;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.pino {
+  display: block;
+  flex: none;
+}
+
+.regalo {
+  display: block;
+  margin: 0 auto var(--space-2);
+}
+
+/* Celular: el contenido arranca pegado al header (el renglón chico del hero,
+   el título de la bienvenida, la tarjeta del login) y la guirnalda lo pisaba
+   siempre. Quedan el gorrito del logo, el interruptor, las lucecitas del grafo
+   del login y el pino de los estados vacíos. */
+@media (max-width: 899.98px) {
+  .lights,
+  .loginLights {
+    display: none;
+  }
+}

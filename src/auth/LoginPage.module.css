@@ -54,6 +54,8 @@
 }
 
 .logo {
+  /* Ancla del gorrito de temporada (src/season/NavidadDecor.tsx). */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -663,6 +665,12 @@
   }
 }
 
+/* El interruptor de temporada: en el header en escritorio, en el pie en el
+   celular (ver la media query de abajo). */
+.footer > .footerSeason {
+  display: none;
+}
+
 .footer .footerIcon {
   justify-content: center;
   width: 44px;
@@ -705,6 +713,17 @@
 
   .homeLong {
     display: none;
+  }
+
+  .seasonHeader {
+    display: none;
+  }
+
+  .footer > .footerSeason {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: center;
+    margin-bottom: var(--space-1);
   }
 
   .homeShort {

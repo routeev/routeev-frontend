@@ -17,6 +17,16 @@
          siempre se queda en el oscuro de toda la vida. -->
     <script>
       (function () {
+        // Edición Navidad: mismas fechas y misma clave que src/season/season.ts
+        // (lo chequea src/test/indexHtml.test.ts). Prendida por defecto durante
+        // la ventana, salvo que la persona la haya apagado con el interruptor
+        // del header. Es solo adorno: no toca el tema (claro u oscuro).
+        var ahora = Date.now();
+        var temporada = ahora >= Date.parse("2026-12-15T00:00:00-03:00") && ahora < Date.parse("2026-12-27T00:00:00-03:00");
+        try {
+          if (temporada && localStorage.getItem("routeev_season_off") === "navidad-2026") temporada = false;
+        } catch (e) {}
+        if (temporada) document.documentElement.setAttribute("data-season", "navidad");
         try {
           var path = location.pathname;
           var enApp = path === "/app" || path.indexOf("/app/") === 0 || path === "/profile" || path.indexOf("/profile/") === 0;
