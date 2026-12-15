@@ -25,6 +25,8 @@
 }
 
 .logo {
+  /* Ancla del gorrito de temporada (src/season/NavidadDecor.tsx). */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -119,6 +121,11 @@
   align-items: center;
   gap: 10px;
   margin-left: auto;
+}
+
+/* Copia del interruptor de temporada para el celular, donde .actions no se ve. */
+.seasonMobile {
+  display: none;
 }
 
 .langSeg {
@@ -376,10 +383,12 @@
     display: none;
   }
 
-  /* El botón del menú va a la derecha (antes lo empujaba el interruptor de
-     temporada, que estaba a su izquierda). */
-  .menuToggle {
+  .seasonMobile {
+    display: inline-flex;
     margin-left: auto;
+  }
+
+  .menuToggle {
     display: grid;
     place-items: center;
     width: 44px;

@@ -14,4 +14,13 @@ export const common = {
   networkError: "We couldn't connect to the server. It might be your connection, or the server may still be starting up: try again in a few seconds.",
   sessionExpired: "Your session expired, sign in again",
   unreadableResponse: "The server sent back something we couldn't read. Try again.",
+  // Interruptor de temporada (src/season/SeasonSwitch.tsx).
+  season: {
+    navidad: "Holiday edition",
+    turnOff: "Turn off the holiday edition",
+    turnOn: "Turn on the holiday edition",
+    // Aviso después de tocar el interruptor.
+    turnedOff: "Holiday edition turned off. You can turn it back on with the same switch.",
+    turnedOn: "Holiday edition turned on. Happy holidays.",
+  },
 };

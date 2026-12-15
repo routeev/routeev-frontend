@@ -15,6 +15,37 @@
   fill: var(--text-faint);
 }
 
+/* Edición Navidad: los nodos del grafo se prenden como lucecitas (verde,
+   violeta y cálida) y titilan despacio. La ruta queda igual. Fuera de
+   temporada no cambia nada. */
+:global([data-season="navidad"]) .bg .node circle:nth-child(3n + 1) {
+  fill: var(--brand);
+}
+
+:global([data-season="navidad"]) .bg .node circle:nth-child(3n + 2) {
+  fill: var(--point-dest);
+}
+
+:global([data-season="navidad"]) .bg .node circle:nth-child(3n) {
+  fill: #ffd27a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-season="navidad"]) .bg .node circle {
+    animation: titila 2.6s ease-in-out infinite;
+  }
+
+  :global([data-season="navidad"]) .bg .node circle:nth-child(2n) {
+    animation-delay: 1.3s;
+  }
+}
+
+@keyframes titila {
+  50% {
+    opacity: 0.4;
+  }
+}
+
 .bg .route {
   fill: none;
   stroke: var(--brand);

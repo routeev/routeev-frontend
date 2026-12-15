@@ -137,6 +137,8 @@
 }
 
 .logo {
+  /* Ancla del gorrito de temporada (src/season/NavidadDecor.tsx). */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
