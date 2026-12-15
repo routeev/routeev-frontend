@@ -25,16 +25,6 @@ export function HeroLights({ belowHeader = false }: { belowHeader?: boolean }) {
   );
 }
 
-/** Lo mismo para el login, debajo del header y por detrás de la tarjeta. */
-export function LoginLights() {
-  if (!useSeason()) return null;
-  return (
-    <div className={styles.loginLights} aria-hidden="true">
-      <GarlandArt className={styles.garland} bulbClassName={styles.bulb} />
-    </div>
-  );
-}
-
 /** Gorrito apoyado en la esquina del logo, por fuera del trazo. El link necesita position: relative. */
 export function Gorro() {
   if (!useSeason()) return null;

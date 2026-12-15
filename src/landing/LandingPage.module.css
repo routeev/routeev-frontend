@@ -98,6 +98,15 @@
   padding: 40px 0 var(--space-16);
 }
 
+/* Edición Navidad (src/season/): la guirnalda cuelga en su propia franja de
+   72px arriba del hero, así no pisa el renglón chico ni la tarjeta del mapa.
+   Solo en escritorio: en el celular la guirnalda no se dibuja. */
+@media (min-width: 900px) {
+  :global(:root[data-season="navidad"]) .heroInner {
+    padding-top: 88px;
+  }
+}
+
 .heroText {
   position: relative;
   z-index: 1;
