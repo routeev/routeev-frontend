@@ -186,4 +186,4 @@ Cada paso del §4.2 es un PR apilado sobre el anterior: tokens semánticos (#72)
 
 - Navbar y pie en Figma (17/12): componentes nuevos «Navbar» (Landing, Showroom, Mapa, Perfil y Login), «Navbar · celular» y «Footer» (escritorio y celular), iguales a `LandingHeader`, `LoginPage` y `LandingFooter`. Reemplazan la navbar vieja en los 13 frames web y el pie de la landing. En los 7 frames de /app la navbar pasó arriba de todo, como en producción, y el panel se quedó solo con las pestañas. El logo va como texto, sin el ícono; el interruptor de temporada no está porque es temporal.
 
-**Sigue pendiente:** nada del rediseño. Lo que queda son decisiones de producto ya anotadas (estado en vivo de UTE, pines por operador en el móvil).
+**Sigue pendiente:** nada del rediseño. Lo que queda son decisiones de producto ya anotadas arriba (por ejemplo, los pines por operador en el móvil).
