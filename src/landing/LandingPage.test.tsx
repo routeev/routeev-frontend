@@ -110,7 +110,7 @@ describe("LandingPage", () => {
     renderLanding();
     expect(
       screen.getByRole("figure", {
-        name: "Ejemplo de viaje de Montevideo a Rivera: 497 km, 1 parada de carga en Paso de los Toros, llegás con 24 %",
+        name: "Ejemplo de viaje de Montevideo a Rivera: 507 km, 1 parada de carga en Paso de los Toros, llegás con 18 %",
       })
     ).toBeInTheDocument();
   });
@@ -144,12 +144,13 @@ describe("LandingPage", () => {
 
     fireEvent.click(demo.getByRole("button", { name: "80%" }));
     expect(demo.getByRole("button", { name: "80%" })).toHaveAttribute("aria-pressed", "true");
-    expect(demo.getByText("Margen bajo")).toBeInTheDocument();
-    expect(demo.getByText(/manejá a 90 km\/h o menos/i)).toBeInTheDocument();
+    // El motor agrega una parada para llegar igual con margen.
+    expect(route()).toHaveAccessibleName("Ruta Montevideo a Rivera con 2 paradas de carga");
+    expect(demo.getByText("Con margen")).toBeInTheDocument();
 
     fireEvent.click(demo.getByRole("button", { name: "60%" }));
     expect(route()).toHaveAccessibleName("Ruta Montevideo a Rivera con 2 paradas de carga");
-    expect(demo.getByText("Tacuarembó")).toBeInTheDocument();
+    expect(demo.getByText("Sarandí Grande")).toBeInTheDocument();
   });
 
   it("cambia el idioma desde el header", async () => {

@@ -31,9 +31,9 @@ export const welcome = {
     origin: "Montevideo",
     destination: "Rivera",
     vehicle: "BYD Dolphin · Ruta 5",
-    summary: "497 km · 1 parada de carga",
+    summary: "507 km · 1 parada de carga",
     arriveWith: "Llegás con",
     startTrip: "Iniciar viaje",
-    chargeStop: "Carga · 25 min",
+    chargeStop: "Carga · 40 min",
   },
 };

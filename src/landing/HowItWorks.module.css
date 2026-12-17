@@ -250,7 +250,9 @@
 .miniStop {
   position: absolute;
   top: 0;
-  left: 50%;
+  /* --at: dónde cae la parada en la ruta (ejemploViaje.ts), entre las dos
+     puntas de .miniLine (6 px de cada lado). */
+  left: calc(6px + (100% - 12px) * var(--at, 0.5));
   display: grid;
   place-items: center;
   width: 22px;
@@ -327,7 +329,8 @@
 }
 
 .fill {
-  width: 24%;
+  /* EJEMPLO.llegada (ejemploViaje.ts). */
+  width: 17%;
   height: 100%;
   border-radius: var(--radius-xs);
   background: var(--positive);

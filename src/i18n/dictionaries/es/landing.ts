@@ -42,9 +42,9 @@ export const landing = {
     ctaApp: "o seguir en la app",
     note: "Sin cuenta: elegís el modelo y calculás el viaje.",
     appLink: "¿Preferís el celular? Bajá la app",
-    // El viaje de ejemplo del mapa: datos de ejemplo, no un cálculo real.
+    // El viaje de ejemplo del mapa (src/landing/ejemploViaje.ts).
     mapAria:
-      "Ejemplo de viaje de Montevideo a Rivera: 497 km, 1 parada de carga en Paso de los Toros, llegás con 24 %",
+      "Ejemplo de viaje de Montevideo a Rivera: 507 km, 1 parada de carga en Paso de los Toros, llegás con 18 %",
     vehicle: "BYD Dolphin · salís con 100 %",
     stops: "Paradas",
   },
@@ -63,11 +63,11 @@ export const landing = {
     title: "La autonomía real no es la del folleto.",
     body: "Con cuánta batería salís cambia el viaje entero. RouteEV hace la cuenta con tu modelo y el mapa vial real, y te dice dónde parar.",
     question: "Probá: ¿con cuánta batería salís?",
-    sample: "BYD Dolphin · datos de ejemplo",
+    sample: "BYD Dolphin · calculado con RouteEV",
     arriveWith: "Llegás con",
     goodMargin: "Con margen",
     lowMargin: "Margen bajo",
-    goodMarginMessage: "Llegás con batería de sobra para moverte allá.",
+    goodMarginMessage: "Llegás con margen para moverte allá.",
     lowMarginMessage: "Llegás con poco margen. Manejá a 90 km/h o menos para no quedarte corto.",
     time: "Tiempo",
     cost: "Costo",

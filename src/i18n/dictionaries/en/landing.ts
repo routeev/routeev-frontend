@@ -42,9 +42,9 @@ export const landing = {
     ctaApp: "or continue in the app",
     note: "No account needed: pick the model and plan the trip.",
     appLink: "Prefer your phone? Get the app",
-    // El viaje de ejemplo del mapa: datos de ejemplo, no un cálculo real.
+    // El viaje de ejemplo del mapa (src/landing/ejemploViaje.ts).
     mapAria:
-      "Sample trip from Montevideo to Rivera: 497 km, 1 charging stop in Paso de los Toros, you arrive with 24%",
+      "Sample trip from Montevideo to Rivera: 507 km, 1 charging stop in Paso de los Toros, you arrive with 18%",
     vehicle: "BYD Dolphin · leaving at 100%",
     stops: "Stops",
   },
@@ -63,11 +63,11 @@ export const landing = {
     title: "Real range isn’t the brochure range.",
     body: "How much charge you leave with changes the whole trip. RouteEV runs the numbers with your model and the real road map, and tells you where to stop.",
     question: "Try it: how much charge do you leave with?",
-    sample: "BYD Dolphin · sample data",
+    sample: "BYD Dolphin · calculated with RouteEV",
     arriveWith: "You arrive with",
     goodMargin: "Good margin",
     lowMargin: "Low margin",
-    goodMarginMessage: "You arrive with plenty of charge to get around.",
+    goodMarginMessage: "You arrive with enough margin to get around.",
     lowMarginMessage:
       "You arrive with little margin. Keep it at 90 km/h or less so you don’t fall short.",
     time: "Time",

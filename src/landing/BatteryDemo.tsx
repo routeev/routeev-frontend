@@ -2,53 +2,9 @@ import { useState, type CSSProperties } from "react";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { IconAlert, IconCheck } from "../map/panelIcons";
 import styles from "./BatteryDemo.module.css";
+import { DISTANCIA_KM, ESCENARIOS, type CargaSalida } from "./ejemploViaje";
 
-type StartCharge = 100 | 80 | 60;
-
-interface Scenario {
-  arrive: number;
-  margin: "ok" | "low";
-  hours: number;
-  minutes: number;
-  cost: number;
-  /** `at`: dónde cae la parada en la ruta, de 0 (origen) a 1 (destino). */
-  stops: { name: string; minutes: number; at: number }[];
-}
-
-// Datos de ejemplo del handoff, rotulados como tales en la página: BYD
-// Dolphin, Montevideo → Rivera (497 km). PENDIENTE: validarlos contra el
-// motor real, idealmente con un cálculo hecho al construir y no en vivo.
-const SCENARIOS: Record<StartCharge, Scenario> = {
-  100: {
-    arrive: 24,
-    margin: "ok",
-    hours: 6,
-    minutes: 15,
-    cost: 740,
-    stops: [{ name: "Paso de los Toros", minutes: 25, at: 0.5 }],
-  },
-  80: {
-    arrive: 12,
-    margin: "low",
-    hours: 6,
-    minutes: 25,
-    cost: 790,
-    stops: [{ name: "Paso de los Toros", minutes: 35, at: 0.5 }],
-  },
-  60: {
-    arrive: 21,
-    margin: "ok",
-    hours: 6,
-    minutes: 50,
-    cost: 860,
-    stops: [
-      { name: "Florida", minutes: 20, at: 0.2 },
-      { name: "Tacuarembó", minutes: 25, at: 0.78 },
-    ],
-  },
-};
-
-const START_CHARGES: StartCharge[] = [100, 80, 60];
+const START_CHARGES: CargaSalida[] = [100, 80, 60];
 
 /**
  * "La autonomía real no es la del folleto": el mismo viaje con tres cargas
@@ -56,11 +12,13 @@ const START_CHARGES: StartCharge[] = [100, 80, 60];
  * landing además del menú.
  */
 export function BatteryDemo() {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const b = t.landing.battery;
-  const [start, setStart] = useState<StartCharge>(100);
-  const s = SCENARIOS[start];
-  const ok = s.margin === "ok";
+  const [start, setStart] = useState<CargaSalida>(100);
+  const s = ESCENARIOS[start];
+  // El motor apunta a llegar con margen en los tres casos: lo que cambia
+  // al salir con menos batería son las paradas, el tiempo y el costo.
+  const ok = s.llegada >= 15;
   const MarginIcon = ok ? IconCheck : IconAlert;
 
   return (
@@ -99,23 +57,26 @@ export function BatteryDemo() {
             <span className={styles.odLine} aria-hidden="true" />
             <span className={styles.destDiamond} aria-hidden="true" />
             <span>Rivera</span>
-            <span className={styles.distance}>497 km</span>
+            <span className={styles.distance}>{DISTANCIA_KM} km</span>
           </div>
 
-          <div role="img" aria-label={b.routeAria(s.stops.length)} className={styles.strip}>
+          <div role="img" aria-label={b.routeAria(s.paradas.length)} className={styles.strip}>
             <div className={styles.stripLine} />
             <span className={styles.stripOrigin} />
             <span className={styles.stripDest} />
-            {s.stops.map((stop, i) => (
+            {s.paradas.map((stop, i) => (
               <div
-                key={stop.name}
+                key={stop.ciudad}
                 className={styles.stop}
-                style={{ "--at": stop.at } as CSSProperties}
+                // La tira es un esquema: una parada pegada al origen o al
+                // destino taparía su punta y su nombre se saldría de la
+                // tarjeta, así que se dibuja entre el 12 y el 88 %.
+                style={{ "--at": Math.min(0.88, Math.max(0.12, stop.at)) } as CSSProperties}
               >
                 <span className={styles.stopSquare}>{i + 1}</span>
                 <span className={styles.stopText}>
-                  <span className={styles.stopName}>{stop.name}</span>
-                  <span className={styles.stopMinutes}>{stop.minutes} min</span>
+                  <span className={styles.stopName}>{stop.ciudad}</span>
+                  <span className={styles.stopMinutes}>{stop.minutos} min</span>
                 </span>
               </div>
             ))}
@@ -130,13 +91,13 @@ export function BatteryDemo() {
               </span>
             </div>
             <span aria-live="polite" className={styles.arriveValue}>
-              {s.arrive}
+              {s.llegada}
               <span className={styles.arriveUnit}>%</span>
             </span>
             <div className={styles.track}>
               <div
                 className={ok ? styles.fillOk : styles.fillLow}
-                style={{ width: `${s.arrive}%` }}
+                style={{ width: `${s.llegada}%` }}
               />
             </div>
             <div className={ok ? styles.messageOk : styles.messageLow}>
@@ -148,21 +109,21 @@ export function BatteryDemo() {
           <div className={styles.stats}>
             <div className={styles.stat}>
               <span className={styles.statValue}>
-                {s.hours}
+                {s.horas}
                 <span className={styles.statUnitH}>h</span>
-                {s.minutes}
+                {String(s.minutos).padStart(2, "0")}
               </span>
               <span className={styles.statLabel}>{b.time}</span>
             </div>
             <div className={styles.stat}>
               <span className={styles.statValue}>
                 <span className={styles.statUnitCost}>≈ $U</span>
-                {s.cost}
+                {s.costo.toLocaleString(lang === "es" ? "es-UY" : "en-US")}
               </span>
               <span className={styles.statLabel}>{b.cost}</span>
             </div>
             <div className={styles.stat}>
-              <span className={styles.statValue}>{s.stops.length}</span>
+              <span className={styles.statValue}>{s.paradas.length}</span>
               <span className={styles.statLabel}>{b.stops}</span>
             </div>
           </div>

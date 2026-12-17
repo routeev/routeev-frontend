@@ -96,7 +96,7 @@ export const NATIONAL_ROADS: readonly (readonly LatLon[])[] = [
   ],
 ];
 
-/** Ruta 5, Montevideo → Rivera. El punto 6 es la parada de carga (Paso de los Toros). */
+/** Ruta 5, Montevideo → Rivera (trazado aproximado; las paradas del ejemplo están en src/landing/ejemploViaje.ts). */
 export const ROUTE_5: readonly LatLon[] = [
   [-34.885, -56.18],
   [-34.73, -56.22],
@@ -110,7 +110,6 @@ export const ROUTE_5: readonly LatLon[] = [
   [-31.3, -55.75],
   [-30.905, -55.55],
 ];
-export const ROUTE_5_CHARGE_STOP_INDEX = 6;
 
 /** Ancho del mundo en Web Mercator a zoom 7: 2^7 teselas de 256px. */
 const WORLD_PX = 32768;
