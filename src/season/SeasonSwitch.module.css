@@ -15,7 +15,7 @@
   border-radius: 12px;
   background: transparent;
   color: var(--text-muted);
-  font: 600 13px/1 var(--font-body);
+  font: 600 var(--font-size-sm)/1 var(--font-body);
   white-space: nowrap;
   cursor: pointer;
 }

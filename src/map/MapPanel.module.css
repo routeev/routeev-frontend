@@ -76,7 +76,7 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font: 500 14px/1.2 var(--font-body);
+  font: 500 var(--font-size-base)/1.2 var(--font-body);
   color: var(--text);
 }
 
@@ -103,7 +103,7 @@
   justify-content: center;
   gap: var(--space-2);
   background: transparent;
-  font: 600 14px/1 var(--font-body);
+  font: 600 var(--font-size-base)/1 var(--font-body);
   color: var(--text-muted);
 }
 
@@ -121,7 +121,7 @@
 }
 
 .tabCount {
-  font: 500 12px/1 var(--font-body);
+  font: 500 var(--font-size-xs)/1 var(--font-body);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }

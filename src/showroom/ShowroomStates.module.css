@@ -123,7 +123,7 @@
 
 .cardTitle {
   margin: 0;
-  font: 600 24px/1.2 var(--font-display);
+  font: 600 var(--font-size-2xl)/1.2 var(--font-display);
   letter-spacing: -0.02em;
 }
 

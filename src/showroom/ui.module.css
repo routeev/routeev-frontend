@@ -14,7 +14,7 @@
   height: 48px;
   padding: 0 var(--space-5);
   border-radius: var(--radius-control);
-  font: 600 15px/1 var(--font-body);
+  font: 600 var(--font-size-md)/1 var(--font-body);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
