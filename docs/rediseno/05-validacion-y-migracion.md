@@ -184,6 +184,6 @@ Cada paso del §4.2 es un PR apilado sobre el anterior: tokens semánticos (#72)
 - Ficha de modelo en el celular en Figma (17/12): frame de 390 px con la página entera hasta la tabla de carga, que en el celular es una lista (componente nuevo «Fila de carga · celular»).
 - Pasos nuevos en la escala de letra (17/12, decidido por Edu): `--font-size-section` (26 px) para títulos de pantalla en el celular y cifras medianas, y una escala display de 8 en 8: `--font-size-5xl` (40), `6xl` (48), `7xl` (56) y `8xl` (64). Los 17 tamaños que quedaban fuera pasan a esos pasos; dos se redondean hacia arriba: la autonomía grande de la ficha (44 → 48) y el título del índice de marcas (52 → 56). Solo los dos logos quedan en px (21).
 
-**Sigue pendiente:**
+- Navbar y pie en Figma (17/12): componentes nuevos «Navbar» (Landing, Showroom, Mapa, Perfil y Login), «Navbar · celular» y «Footer» (escritorio y celular), iguales a `LandingHeader`, `LoginPage` y `LandingFooter`. Reemplazan la navbar vieja en los 13 frames web y el pie de la landing. En los 7 frames de /app la navbar pasó arriba de todo, como en producción, y el panel se quedó solo con las pestañas. El logo va como texto, sin el ícono; el interruptor de temporada no está porque es temporal.
 
-- El encabezado de los frames viejos en Figma (por ejemplo, la ficha de escritorio) es una versión anterior de la navbar.
+**Sigue pendiente:** nada del rediseño. Lo que queda son decisiones de producto ya anotadas arriba (por ejemplo, los pines por operador en el móvil).
