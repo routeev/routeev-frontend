@@ -52,7 +52,7 @@
 }
 
 .question {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 600;
   color: var(--text);
 }
@@ -89,12 +89,12 @@
 
 .unit {
   margin-left: 2px;
-  font-size: 11px;
+  font-size: var(--font-size-2xs);
   color: var(--text-muted);
 }
 
 .sample {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -117,7 +117,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 500;
 }
 
@@ -223,7 +223,7 @@
 }
 
 .stopName {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
 }
 
@@ -355,7 +355,7 @@
 
 .statUnitH,
 .statUnitCost {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-muted);
 }
 
@@ -368,7 +368,7 @@
 }
 
 .statLabel {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -387,6 +387,6 @@
   }
 
   .statValue {
-    font-size: 20px;
+    font-size: var(--font-size-xl);
   }
 }

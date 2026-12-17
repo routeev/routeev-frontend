@@ -62,7 +62,7 @@
 
 @media (max-width: 640px) {
   .searchInput {
-    font-size: 16px;
+    font-size: var(--font-size-lg);
   }
 }
 
@@ -211,7 +211,7 @@
 }
 
 .kw > span {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
 }
 
 .rating {

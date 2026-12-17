@@ -22,7 +22,7 @@
 }
 
 .count {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -65,7 +65,7 @@
 }
 
 .brandHitLabel {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -75,7 +75,7 @@
 }
 
 .brandHitSub {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   white-space: nowrap;
   color: var(--text-muted);
 }
@@ -84,7 +84,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 600;
   white-space: nowrap;
   color: var(--brand-text);
@@ -95,7 +95,7 @@
   align-items: center;
   gap: var(--space-2);
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -126,7 +126,7 @@
 
 .noneBody {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -138,7 +138,7 @@
   align-self: flex-start;
   gap: var(--space-2);
   min-height: 44px;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 600;
   color: var(--brand-text);
   text-decoration: none;
@@ -174,7 +174,7 @@
 
 .aiBody {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -185,19 +185,19 @@
   align-items: center;
   gap: 10px;
   height: 48px;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   color: var(--text-muted);
 }
 
 .aiError {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.45;
   color: var(--danger-text);
 }
 
 .aiLimit {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -233,12 +233,12 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
 }
 
 .aiFoundSpec {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -249,7 +249,7 @@
 }
 
 .aiDone {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.45;
   color: var(--text-muted);
 }

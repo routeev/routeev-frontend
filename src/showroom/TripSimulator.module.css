@@ -74,7 +74,7 @@
 
 .odLabel {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-muted);
 }
 
@@ -86,7 +86,7 @@
   border-radius: 0;
   outline: none;
   background: transparent;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
   text-overflow: ellipsis;
   color: var(--text);
@@ -154,13 +154,13 @@
 }
 
 .batteryLabel {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--text-muted);
 }
 
 .car {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   text-align: right;
   color: var(--brand-text);
@@ -224,7 +224,7 @@
 }
 
 .batteryKm {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -277,12 +277,12 @@
 }
 
 .roundTripTitle {
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
 }
 
 .roundTripHelp {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 400;
   color: var(--text-muted);
 }
@@ -338,7 +338,7 @@
   border: 0;
   border-radius: var(--radius-dialog);
   background: var(--brand);
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
   color: var(--on-brand);
 }
@@ -355,7 +355,7 @@
 }
 
 .limit {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   text-align: center;
   color: var(--text-muted);
 }
@@ -366,7 +366,7 @@
   align-items: center;
   gap: var(--space-1) var(--space-3);
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.45;
   color: var(--danger-text);
 }
@@ -379,7 +379,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text);
 }
 
@@ -422,7 +422,7 @@
   position: relative;
   max-width: 22em;
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
   text-align: center;
   color: var(--text-muted);
@@ -477,12 +477,12 @@
 }
 
 .pendingTitle {
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
 }
 
 .pendingBody {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -525,7 +525,7 @@
 
 .errorBody {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   line-height: 1.5;
   color: var(--error-text);
   text-wrap: pretty;
@@ -540,7 +540,7 @@
   border: 1px solid var(--danger-line);
   border-radius: var(--radius-control);
   background: var(--bg-panel);
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 600;
 }
 
@@ -558,7 +558,7 @@
   padding: 10px 14px;
   border-radius: var(--radius-control);
   background: var(--bg-track);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text);
 }
 

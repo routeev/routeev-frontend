@@ -50,7 +50,7 @@
   gap: 10px;
   max-width: 22em;
   padding: 0 var(--space-6);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   text-align: center;
   color: var(--border-strong);
 }
@@ -64,7 +64,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-2);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   line-height: 1.4;
   color: var(--text-muted);
 }
@@ -106,7 +106,7 @@
   align-self: flex-start;
   align-items: center;
   min-height: 32px;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 600;
   color: var(--text-muted);
   text-decoration: none;
@@ -127,7 +127,7 @@
 
 .alias {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   color: var(--text-muted);
 }
 
@@ -140,7 +140,7 @@
 }
 
 .versionsLabel {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -185,7 +185,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -195,7 +195,7 @@
 }
 
 .versionSub {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -240,7 +240,7 @@
 }
 
 .stats dt {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -261,14 +261,14 @@
 }
 
 .statSub {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 
 .note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -291,7 +291,7 @@
 }
 
 .costLabel {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -313,7 +313,7 @@
   align-items: center;
   gap: var(--space-1) var(--space-3);
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
   color: var(--danger-text);
 }
@@ -326,7 +326,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--text);
 }
@@ -367,7 +367,7 @@
   flex: 1 1 260px;
   padding: 0 var(--space-6);
   background: var(--brand);
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   color: var(--on-brand);
 }
 
@@ -381,7 +381,7 @@
   flex: 1 1 200px;
   padding: 0 var(--space-5);
   border: 1px solid var(--border-control);
-  font-size: 15px;
+  font-size: var(--font-size-md);
   color: var(--text);
 }
 
@@ -393,7 +393,7 @@
 }
 
 .source {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-faint);
 }
 
@@ -430,7 +430,7 @@
 }
 
 .imesiFigures dt {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-muted);
 }
 
@@ -443,7 +443,7 @@
 .imesiNote {
   flex: 1 1 280px;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -489,7 +489,7 @@
 .chargingBody {
   max-width: 46em;
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -509,7 +509,7 @@
   padding: var(--space-3) var(--space-5);
   border-bottom: 1px solid var(--border);
   background: var(--bg-sunken);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   text-align: left;
   color: var(--text-muted);
@@ -520,7 +520,7 @@
   padding: 14px var(--space-5);
   border-bottom: 1px solid var(--border-soft);
   background: var(--bg-panel);
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 500;
   text-align: left;
 }
@@ -541,7 +541,7 @@
 }
 
 .stationMeta {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 400;
   color: var(--text-muted);
 }
@@ -590,13 +590,13 @@
 }
 
 .chargeListCost {
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
 }
 
 .tariffs {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -644,7 +644,7 @@
 .simBody {
   max-width: 44em;
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;

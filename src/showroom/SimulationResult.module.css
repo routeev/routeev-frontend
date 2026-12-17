@@ -50,7 +50,7 @@
 }
 
 .verdictLabel {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -60,7 +60,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
 }
 
@@ -149,7 +149,7 @@
 
 .noBody {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -159,7 +159,7 @@
   padding: 10px var(--space-3);
   border-radius: var(--radius-control);
   background: var(--danger-soft);
-  font-size: 14px;
+  font-size: var(--font-size-base);
   line-height: 1.45;
   color: var(--error-text);
   text-wrap: pretty;
@@ -233,12 +233,12 @@
   padding: 0 6px;
   white-space: nowrap;
   border-radius: var(--radius-xs);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   box-shadow: 0 0 0 3px var(--bg-panel);
 }
 
 .stripStopName {
-  font-size: 11px;
+  font-size: var(--font-size-2xs);
   white-space: nowrap;
   color: var(--text-muted);
 }
@@ -247,7 +247,7 @@
 .stripTo {
   position: absolute;
   bottom: 0;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-muted);
 }
 
@@ -280,7 +280,7 @@
 }
 
 .figure dt {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -333,7 +333,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: 9px 0;
-  font-size: 14px;
+  font-size: var(--font-size-base);
 }
 
 .breakdownRow {
@@ -357,7 +357,7 @@
 
 .breakdownNote {
   margin: var(--space-1) 0 0;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   line-height: 1.45;
   color: var(--text-muted);
 }
@@ -395,12 +395,12 @@
 }
 
 .legTitle {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 600;
 }
 
 .legDetail {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -430,7 +430,7 @@
   width: 28px;
   height: 28px;
   border-radius: var(--radius-control);
-  font-size: 14px;
+  font-size: var(--font-size-base);
 }
 
 .stopBody {
@@ -450,7 +450,7 @@
 }
 
 .stopName {
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
 }
 
@@ -460,7 +460,7 @@
 }
 
 .stopAddress {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -478,20 +478,20 @@
   padding: 0 9px;
   border-radius: var(--radius-chip);
   background: var(--bg-track);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .stopTariff {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   line-height: 1.45;
   color: var(--text-muted);
 }
 
 .noStops {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   color: var(--text-muted);
 }
 

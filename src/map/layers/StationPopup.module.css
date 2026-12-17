@@ -36,7 +36,7 @@
 }
 
 .teaserName {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text);
 }
 
@@ -44,7 +44,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-muted);
 }
 
@@ -62,6 +62,6 @@
   margin-top: var(--space-1);
   padding-top: 6px;
   border-top: 1px solid var(--border-soft);
-  font-size: 11px;
+  font-size: var(--font-size-2xs);
   color: var(--brand);
 }

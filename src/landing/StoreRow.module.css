@@ -51,7 +51,7 @@
 
 .qrHint {
   max-width: 96px;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.35;
   color: var(--text-muted);
 }

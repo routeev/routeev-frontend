@@ -31,7 +31,7 @@
 
 .subtitle {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -79,7 +79,7 @@
 }
 
 .emptyBody {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -125,7 +125,7 @@
 }
 
 .noPhoto span {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-muted);
 }
 
@@ -140,7 +140,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-chip);
   background: var(--bg-panel);
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -157,7 +157,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 2px 6px;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   line-height: 1.4;
   color: var(--text-muted);
 }
@@ -205,7 +205,7 @@
 }
 
 .rangeLabel {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -228,7 +228,7 @@
 }
 
 .specs dt {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-muted);
 }
 
@@ -241,7 +241,7 @@
 
 .specs dd span {
   margin-left: 2px;
-  font-size: 11px;
+  font-size: var(--font-size-2xs);
   color: var(--text-muted);
 }
 
@@ -258,7 +258,7 @@
 /* El conector del auto, debajo de las cifras. */
 .connector {
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -366,7 +366,7 @@
 }
 
 .rowSub {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -499,7 +499,7 @@
 
 .confirmBody {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;

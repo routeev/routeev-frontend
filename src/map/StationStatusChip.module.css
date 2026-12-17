@@ -76,7 +76,7 @@
   height: 26px;
   gap: 6px;
   padding: 0 var(--space-2) 0 var(--space-1);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
 }
 
 .compact .icon {
@@ -85,5 +85,5 @@
 }
 
 .compact .origen {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
 }

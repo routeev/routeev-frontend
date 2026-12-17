@@ -42,7 +42,7 @@
 }
 
 .step {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -79,7 +79,7 @@
 .searchLabel {
   display: block;
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
   color: var(--text);
 }
@@ -97,7 +97,7 @@
 }
 
 .hint {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -163,12 +163,12 @@
 }
 
 .resultName {
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
 }
 
 .resultSub {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -185,7 +185,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
-  font-size: 14px;
+  font-size: var(--font-size-base);
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -197,7 +197,7 @@
 }
 
 .otherTitle {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -240,12 +240,12 @@
 }
 
 .wayTitle {
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
 }
 
 .waySub {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 400;
   line-height: 1.45;
   color: var(--text-muted);
@@ -288,12 +288,12 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
 }
 
 .iaBusySub {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -344,7 +344,7 @@
 }
 
 .previewTitle {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 600;
 }
 
@@ -366,7 +366,7 @@
 }
 
 .estimateLabel {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   color: var(--text-muted);
 }
 
@@ -396,7 +396,7 @@
 
 .connectorHint {
   margin: 0 0 var(--space-1);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.45;
   color: var(--text-muted);
 }
@@ -460,20 +460,20 @@
 }
 
 .connectorName {
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 500;
   color: var(--text);
 }
 
 .connectorSub {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.4;
   color: var(--text-muted);
 }
 
 .editNote {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   line-height: 1.45;
   color: var(--text-muted);
 }
