@@ -30,7 +30,7 @@
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  font: 700 17px/1 var(--font-display);
+  font: 700 var(--font-size-lead)/1 var(--font-display);
   letter-spacing: -0.02em;
   color: var(--text);
   text-decoration: none;
@@ -54,13 +54,15 @@
 
 .nav {
   display: flex;
+  margin-left: auto;
   flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--space-5);
   font-size: var(--font-size-base);
 }
 
-.nav a {
+.nav a,
+.social {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -70,16 +72,44 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .nav a:hover {
+  .nav a:hover,
+  .social:hover {
     color: var(--text);
   }
 }
 
-.nav .social {
+/* Pegado al último link: 44px de toque, pero el ícono queda a 12px de él. */
+.social {
   justify-content: center;
   width: 44px;
   height: 44px;
-  margin-left: -8px;
+  margin-left: calc(var(--space-3) - var(--space-8));
+}
+
+/* Celular: logo e Instagram arriba, los links abajo. */
+@media (max-width: 899.98px) {
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand social"
+      "nav nav";
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .brand {
+    grid-area: brand;
+  }
+
+  .social {
+    grid-area: social;
+    margin: 0 calc(-1 * var(--space-3)) 0 0;
+  }
+
+  .nav {
+    grid-area: nav;
+    margin-left: 0;
+  }
 }
 
 .note {

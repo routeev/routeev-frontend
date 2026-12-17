@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { IconInstagram } from "./landingIcons";
 import styles from "./LandingFooter.module.css";
@@ -16,6 +16,9 @@ interface LandingFooterProps {
 export function LandingFooter({ page = "landing", note }: LandingFooterProps) {
   const { t } = useTranslation();
   const f = t.shared.siteFooter;
+  // En /privacidad y /terminos (las dos son page="legal") cada una saca su
+  // propio link y deja el de la otra.
+  const { pathname } = useLocation();
 
   return (
     <footer className={styles.footer}>
@@ -33,19 +36,21 @@ export function LandingFooter({ page = "landing", note }: LandingFooterProps) {
           <nav aria-label={t.landing.footer.ariaLabel} className={styles.nav}>
             {page !== "landing" && <Link to="/">{t.landing.nav.home}</Link>}
             {page !== "showroom" && <Link to="/showroom">{f.showroom}</Link>}
-            <Link to="/privacidad">{f.privacy}</Link>
-            <Link to="/terminos">{f.terms}</Link>
+            {pathname !== "/privacidad" && <Link to="/privacidad">{f.privacy}</Link>}
+            {pathname !== "/terminos" && <Link to="/terminos">{f.terms}</Link>}
             <a href={`mailto:${CONTACT_EMAIL}`}>{f.contact}</a>
-            <a
-              href="https://www.instagram.com/routeev.uy/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={f.instagram}
-              className={styles.social}
-            >
-              <IconInstagram />
-            </a>
           </nav>
+          {/* Fuera del nav: en el celular va a la derecha del logo y no queda
+              solo en una línea debajo de los links. */}
+          <a
+            href="https://www.instagram.com/routeev.uy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={f.instagram}
+            className={styles.social}
+          >
+            <IconInstagram />
+          </a>
         </div>
         {note && <p className={styles.note}>{note}</p>}
       </div>
