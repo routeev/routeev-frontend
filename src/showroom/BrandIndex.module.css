@@ -31,7 +31,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -69,7 +69,7 @@
 }
 
 .hint {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -108,7 +108,7 @@
 }
 
 .sectionNote {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   color: var(--text-muted);
 }
 
@@ -162,7 +162,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -257,7 +257,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   min-height: 44px;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 500;
   color: var(--text);
   text-decoration: none;
@@ -281,7 +281,7 @@
   flex: none;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -291,7 +291,7 @@
   align-items: center;
   gap: var(--space-2);
   margin: 0;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -318,7 +318,7 @@
   }
 
   .intro {
-    font-size: 16px;
+    font-size: var(--font-size-lg);
   }
 
   .featured {
@@ -378,6 +378,6 @@
   .azRow {
     min-height: 52px;
     border-bottom: 1px solid var(--border-soft);
-    font-size: 16px;
+    font-size: var(--font-size-lg);
   }
 }

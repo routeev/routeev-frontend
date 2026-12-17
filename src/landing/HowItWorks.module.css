@@ -98,7 +98,7 @@
 
 .stepBody {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -115,7 +115,7 @@
   flex-direction: column;
   gap: var(--space-2);
   margin: 0 -2px;
-  font-size: 14px;
+  font-size: var(--font-size-base);
 }
 
 .searchBox {
@@ -176,7 +176,7 @@
   grid-template-columns: 12px minmax(0, 1fr);
   align-items: center;
   column-gap: 14px;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 500;
 }
 
@@ -307,7 +307,7 @@
 
 .arriveUnit {
   margin-left: 2px;
-  font-size: 20px;
+  font-size: var(--font-size-xl);
   color: var(--text-muted);
 }
 
@@ -315,7 +315,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--positive-text);
   white-space: nowrap;

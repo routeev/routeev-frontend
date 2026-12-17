@@ -48,7 +48,7 @@
 }
 
 .copy {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -57,7 +57,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 var(--space-5);
-  font-size: 14px;
+  font-size: var(--font-size-base);
 }
 
 .nav a {
@@ -84,7 +84,7 @@
 
 .note {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   line-height: 1.5;
   color: var(--text-faint);
 }

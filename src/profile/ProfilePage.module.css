@@ -79,7 +79,7 @@
 }
 
 .username {
-  font-size: 14px;
+  font-size: var(--font-size-base);
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
@@ -97,7 +97,7 @@
   min-height: 44px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-control);
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 500;
   color: var(--text-muted);
   text-decoration: none;
@@ -155,7 +155,7 @@
   width: var(--content-w);
   margin: 0 auto;
   padding: 16px 0 calc(20px + env(safe-area-inset-bottom));
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 

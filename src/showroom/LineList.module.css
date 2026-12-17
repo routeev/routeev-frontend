@@ -61,7 +61,7 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--border-strong);
 }
 
@@ -92,7 +92,7 @@
 }
 
 .brand {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -103,7 +103,7 @@
 }
 
 .local {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
@@ -122,20 +122,20 @@
 
 .kmUnit {
   margin-left: 3px;
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   color: var(--text-muted);
 }
 
 .rangeLabel {
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-muted);
 }
 
 .spec {
   padding-top: 10px;
   border-top: 1px solid var(--border-soft);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -181,7 +181,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
 }
 
@@ -192,7 +192,7 @@
 }
 
 .rowSpec {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
@@ -212,7 +212,7 @@
 
 .rowKmUnit {
   margin-left: 2px;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   font-weight: 500;
   color: var(--text-muted);
 }

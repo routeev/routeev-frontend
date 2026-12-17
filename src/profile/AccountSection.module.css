@@ -22,7 +22,7 @@
 
 .subtitle {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -102,13 +102,13 @@
 }
 
 .rowLabel {
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   color: var(--text-muted);
 }
 
 .rowValue,
 .rowValueMuted {
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 500;
   overflow-wrap: anywhere;
 }
@@ -163,7 +163,7 @@
 
 .formBody {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -224,7 +224,7 @@
 
 .sessionsSure {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
   line-height: 1.4;
   color: var(--error-text);
@@ -267,7 +267,7 @@
   align-items: flex-start;
   gap: 10px;
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-size-md);
   font-weight: 600;
   line-height: 1.4;
   color: var(--error-text);

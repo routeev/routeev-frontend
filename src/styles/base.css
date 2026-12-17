@@ -67,7 +67,7 @@ button,
 input,
 select {
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   color: var(--text);
 }
 
@@ -163,7 +163,7 @@ select {
   input,
   select,
   textarea {
-    font-size: 16px;
+    font-size: var(--font-size-lg);
   }
 }
 
@@ -173,7 +173,7 @@ input::placeholder {
 
 label {
   display: block;
-  font-size: 12px;
+  font-size: var(--font-size-xs);
   color: var(--text-muted);
   margin-bottom: var(--space-1);
 }
@@ -184,7 +184,7 @@ label {
   color: var(--error-text);
   border-radius: var(--radius-sm);
   padding: 10px var(--space-3);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   margin-bottom: 14px;
 }
 
@@ -194,7 +194,7 @@ label {
   color: var(--text);
   border-radius: var(--radius-sm);
   padding: 10px var(--space-3);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   margin-bottom: 14px;
 }
 
@@ -204,7 +204,7 @@ label {
   color: var(--text);
   border-radius: var(--radius-sm);
   padding: 10px var(--space-3);
-  font-size: 13px;
+  font-size: var(--font-size-sm);
   margin-bottom: 14px;
 }
 
