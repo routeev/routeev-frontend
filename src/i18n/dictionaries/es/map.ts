@@ -459,6 +459,31 @@ export const map = {
   // Estado en vivo de una estación. No hay etiqueta para «desconocido» a
   // propósito: cuando la fuente no dice nada, o dice algo que no sabemos
   // traducir, el chip directamente no se dibuja (ver StationStatusChip).
+  stationPicos: {
+    eyebrow: "Estado ahora",
+    titulo: "Picos",
+    pico: (n: number) => `Pico ${n}`,
+    estado: {
+      disponible: "Libre",
+      ocupado: "Cargando",
+      fuera_de_servicio: "No disponible",
+      desconocido: "Sin lectura",
+    },
+    resumen: {
+      disponibles: (n: number) => (n === 1 ? "1 libre" : `${n} libres`),
+      ocupados: (n: number) => `${n} cargando`,
+      fuera_de_servicio: (n: number) => (n === 1 ? "1 no disponible" : `${n} no disponibles`),
+      sin_lectura: (n: number) => `${n} sin lectura`,
+    },
+    // Cota inferior: la API ve el cambio cuando lee, no cuando pasó.
+    haceMin: (minutos: number) => `hace al menos ${minutos} min`,
+    haceHoras: (horas: number) => `hace al menos ${horas} h`,
+    reciente: "hace menos de 1 min",
+    verTodos: (n: number) => `Ver los ${n} picos`,
+    verMenos: "Mostrar menos",
+    fuente: (fuente: string, cuando: string) => `Fuente: ${fuente} · actualizado ${cuando}.`,
+    nota: "«Hace al menos» cuenta desde que lo vimos cambiar.",
+  },
   stationStatus: {
     estado: {
       disponible: "Disponible",

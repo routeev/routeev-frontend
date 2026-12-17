@@ -5,6 +5,7 @@ import { ComoLlegar } from "./ComoLlegar";
 import { AUTO_LOCATE_ZOOM } from "./mapConstants";
 import { IconBack, IconNavigate, IconPlug } from "./panelIcons";
 import { StationPhotos } from "./StationPhotos";
+import { StationPicos } from "./StationPicos";
 import { StationReviews } from "./StationReviews";
 import { StationStatusChip } from "./StationStatusChip";
 import { StationStatusReport } from "./StationStatusReport";
@@ -88,6 +89,14 @@ export function StationDetailPanel({ onCalculate, onGoTo }: StationDetailPanelPr
             fuente={estadoEnVivo?.fuente ?? ""}
           />
         </div>
+
+        {/* Estado pico por pico, cuando la fuente lo da por conector. Sin
+            picos no se dibuja nada (ver StationPicos). */}
+        <StationPicos
+          estado={estadoDe(station.node_id)}
+          actualizado={estadoEnVivo?.actualizado ?? null}
+          fuente={estadoEnVivo?.fuente ?? ""}
+        />
 
         {/* Lo primero que se ve: reconocer el lugar al llegar (ver StationPhotos). */}
         <StationPhotos nodeId={String(station.node_id)} />

@@ -89,10 +89,40 @@ export interface EstadoConector {
   crudo: string | null;
 }
 
+/**
+ * Un pico (un conector) con su estado, cuando la fuente lo da por conector
+ * (origen "eve" de la API, desde el 17/12/2026). `n` es la posición en el
+ * cargador según EVE, no un id: EVE no publica ids.
+ */
+export interface EstadoPico {
+  n: number;
+  tipo: string;
+  potencia_kw: number | null;
+  estado: EstadoEstacion;
+  crudo: string | null;
+  /**
+   * Desde cuándo lo vemos en este estado. Es una COTA INFERIOR: EVE no manda
+   * la hora del cambio, la API la saca comparando lecturas y arranca de cero
+   * en cada deploy. Por eso se muestra "hace al menos".
+   */
+  desde?: string | null;
+}
+
+export interface ResumenPicos {
+  disponibles: number;
+  ocupados: number;
+  fuera_de_servicio: number;
+  sin_lectura: number;
+}
+
 export interface EstadoDeEstacion {
   estado: EstadoEstacion;
   crudo: string | null;
   conectores: EstadoConector[];
+  /** Solo con fuentes que dan estado por conector. Sin esto, la ficha no muestra picos. */
+  picos?: EstadoPico[];
+  resumen?: ResumenPicos;
+  desde?: string | null;
 }
 
 export interface EstadoEstaciones {
@@ -111,7 +141,7 @@ export interface EstadoEstaciones {
   fuente: string;
   estaciones_en_feed: number;
   cobertura: number;
-  /** node_id -> estado. Solo estaciones de UTE: ningún operador privado publica estado. */
+  /** node_id -> estado. Con la fuente EVE trae UTE y casi todas las privadas; con UTE Mueve, UTE, eOne y DMC. */
   estados: Record<NodeId, EstadoDeEstacion>;
 }
 
