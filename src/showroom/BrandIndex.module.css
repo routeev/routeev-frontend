@@ -56,7 +56,7 @@
 .intro {
   max-width: 34em;
   margin: 0;
-  font-size: 17px;
+  font-size: var(--font-size-lead);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -314,7 +314,7 @@
   }
 
   .title {
-    font-size: 34px;
+    font-size: var(--font-size-4xl);
   }
 
   .intro {
@@ -341,7 +341,7 @@
   }
 
   .brandName {
-    font-size: 18px;
+    font-size: var(--font-size-lead);
   }
 
   .brandVersions {

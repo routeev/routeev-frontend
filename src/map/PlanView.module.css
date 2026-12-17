@@ -383,7 +383,7 @@
 
 @media (max-width: 640px) {
   .batteryInput {
-    font-size: 40px;
+    font-size: var(--font-size-4xl);
   }
 }
 

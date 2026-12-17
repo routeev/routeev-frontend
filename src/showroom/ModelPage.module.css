@@ -659,7 +659,7 @@
   }
 
   .title {
-    font-size: 34px;
+    font-size: var(--font-size-4xl);
   }
 
   /* Las versiones en una fila que se corre con el dedo, de borde a borde. */
@@ -680,7 +680,7 @@
   }
 
   .bigNum {
-    font-size: 36px;
+    font-size: var(--font-size-4xl);
   }
 
   .sim {

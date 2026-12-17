@@ -36,7 +36,7 @@
 .body {
   max-width: 30em;
   margin: 0;
-  font-size: 17px;
+  font-size: var(--font-size-lead);
   line-height: 1.55;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -276,7 +276,7 @@
 
 .arriveUnit {
   margin-left: 2px;
-  font-size: 28px;
+  font-size: var(--font-size-3xl);
   color: var(--text-muted);
 }
 

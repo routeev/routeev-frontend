@@ -174,9 +174,9 @@ Cada paso del §4.2 es un PR apilado sobre el anterior: tokens semánticos (#72)
 - Se sacó la edición Halloween.
 - Escala de tamaños de letra (17/12): siete tokens `--font-size-*` (11, 12, 13, 14, 15, 16 y 20 px) y 290 `font-size` pasados a ellos, sin cambio visible (comparado elemento por elemento en seis pantallas). Se llaman `--font-size-*` porque `--text-*` ya son los colores de texto y los atajos `--text-display-*`.
 - Espaciados fuera de la grilla de 4 (17/12): 346 paddings, gaps y márgenes redondeados al múltiplo de 4 más cercano; en el empate (6, 10, 14, 18…) el padding sube y el gap o el margen baja. Los de 1 a 3 px quedan como están: son ajustes ópticos, no espaciado. Nuevos `--space-10` (40 px) y `--space-14` (56 px).
+- Tamaños de letra sueltos (17/12): los medios píxeles suben al paso siguiente (11,5 → 12, 12,5 → 13, 13,5 → 14, 14,5 → 15); 17 y 18 px pasan a `--font-size-lead` (17); 19 a 20; y los títulos y cifras grandes a `--font-size-2xl` (24), `3xl` (28) y `4xl` (36). En el celular, los títulos de marca y de modelo quedan iguales (36 px; eran 40 y 34). Quedan en px, a propósito, los que van dentro de un dibujo o una marca: la velocidad del radar (9), el celular de la bienvenida (10), el logo de la bienvenida (22) y la cifra grande del mapa del hero (44).
 
 **Sigue pendiente:**
 
-- Los tamaños de letra que quedan en px: los medios píxeles (11,5, 12,5, 13,5 y 14,5, 14 usos), 17 px (5), 9, 10, 18 y 19 px, y los títulos grandes (22 a 44 px). Pasarlos a la escala cambia lo que se ve: hay que decidir a qué paso va cada uno.
 - `--border-soft` y `--bg-track`, por clasificar a la vista.
 - Los bloques de costos, IMESI y la tabla «del 20 % al 80 %» de la ficha de modelo, que todavía no tienen diseño.
