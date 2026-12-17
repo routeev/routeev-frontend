@@ -6,6 +6,14 @@ export const shared = {
     genericBody: "Recargá la página. Si el problema sigue, probá de nuevo en unos minutos.",
     reload: "Recargar",
   },
+  notFound: {
+    metaTitle: "Página no encontrada · RouteEV",
+    eyebrow: "Error 404",
+    title: "Esta página no existe",
+    body: "Puede que el enlace esté mal escrito o que la página se haya movido.",
+    home: "Ir al inicio",
+    showroom: "Ver el showroom",
+  },
   siteFooter: {
     showroom: "Showroom",
     privacy: "Privacidad",
