@@ -48,7 +48,7 @@
 .title {
   max-width: 15em;
   margin: 0;
-  font: 600 52px/1.05 var(--font-display);
+  font: 600 var(--font-size-7xl)/1.05 var(--font-display);
   letter-spacing: -0.03em;
   text-wrap: balance;
 }

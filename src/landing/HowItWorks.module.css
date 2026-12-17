@@ -300,7 +300,7 @@
 }
 
 .arriveValue {
-  font: 500 40px/1 var(--font-display);
+  font: 500 var(--font-size-5xl)/1 var(--font-display);
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }

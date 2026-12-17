@@ -361,7 +361,7 @@
   border: 0;
   border-radius: var(--radius-xs);
   background: transparent;
-  font: 500 40px/44px var(--font-display);
+  font: 500 var(--font-size-5xl)/44px var(--font-display);
   letter-spacing: -0.02em;
   text-align: right;
   color: var(--text);

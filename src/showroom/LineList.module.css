@@ -115,7 +115,7 @@
 }
 
 .km {
-  font: 600 26px/1 var(--font-display);
+  font: 600 var(--font-size-section)/1 var(--font-display);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
