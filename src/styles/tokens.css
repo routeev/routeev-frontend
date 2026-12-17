@@ -12,6 +12,7 @@
   --bg-panel: #121821;
   --bg-panel-raised: #1a212c;
   --border: #232c38;
+  /* Divisores entre filas y secciones, y bordes de tarjetas suaves. */
   --border-soft: #1a212c;
 
   --text: #e9eef3;
@@ -56,7 +57,11 @@
      que con un solo valor por color no alcanzaba para llegar a AA en los dos
      temas. */
   --bg-sunken: #0e131a;
+  /* Riel de una barra (progreso, batería, interruptor): la parte vacía. */
   --bg-track: #1a212c;
+  /* Relleno neutro: el botón elegido de un selector, avatares, hovers,
+     esqueletos de carga y chips. Hoy mismo color que --bg-track. */
+  --bg-fill: #1a212c;
   --border-strong: #334050;
   --accent-text: #34e3a8;
   --accent-soft: rgba(52, 227, 168, 0.12);
@@ -252,7 +257,11 @@
   --error-text: #7a1f1f;
 
   --bg-sunken: #f5f7f9;
+  /* Riel de una barra (progreso, batería, interruptor): la parte vacía. */
   --bg-track: #e6eaee;
+  /* Relleno neutro: el botón elegido de un selector, avatares, hovers,
+     esqueletos de carga y chips. Hoy mismo color que --bg-track. */
+  --bg-fill: #e6eaee;
   --border-strong: #c3ccd6;
   --accent-text: #0b7a58;
   --accent-soft: #e3f6ef;

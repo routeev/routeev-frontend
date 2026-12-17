@@ -204,7 +204,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .letter:hover {
-    background: var(--bg-track);
+    background: var(--bg-fill);
   }
 }
 

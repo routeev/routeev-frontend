@@ -190,7 +190,7 @@
   height: 28px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--bg-track);
+  background: var(--bg-fill);
   color: var(--text);
   font: 600 12px/1 var(--font-display);
 }

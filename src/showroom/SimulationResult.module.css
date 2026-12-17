@@ -477,7 +477,7 @@
   height: 26px;
   padding: 0 var(--space-2);
   border-radius: var(--radius-chip);
-  background: var(--bg-track);
+  background: var(--bg-fill);
   font-size: var(--font-size-xs);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

@@ -304,7 +304,7 @@
   width: 70px;
   height: 22px;
   border-radius: var(--radius-xs);
-  background: var(--bg-track);
+  background: var(--bg-fill);
 }
 
 .metricsError {
@@ -606,7 +606,7 @@
   width: min(360px, 70%);
   height: 28px;
   border-radius: var(--radius-control);
-  background: var(--bg-track);
+  background: var(--bg-fill);
 }
 
 .chargeSkeleton {

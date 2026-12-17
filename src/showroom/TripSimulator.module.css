@@ -122,7 +122,7 @@
   padding: 0;
   border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
-  background: var(--bg-track);
+  background: var(--bg-fill);
   color: var(--text);
   transform: translateY(-50%);
 }
@@ -130,7 +130,7 @@
 @media (hover: hover) and (pointer: fine) {
   .swap:hover {
     border-color: var(--text-muted);
-    background: var(--bg-track);
+    background: var(--bg-fill);
   }
 }
 
@@ -181,14 +181,14 @@
   padding: 0;
   border: 1px solid var(--border-control);
   border-radius: 50%;
-  background: var(--bg-track);
+  background: var(--bg-fill);
   color: var(--text);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .stepButton:hover {
     border-color: var(--text-muted);
-    background: var(--bg-track);
+    background: var(--bg-fill);
   }
 }
 
@@ -557,7 +557,7 @@
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-control);
-  background: var(--bg-track);
+  background: var(--bg-fill);
   font-size: var(--font-size-sm);
   color: var(--text);
 }

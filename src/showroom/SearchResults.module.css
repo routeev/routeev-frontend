@@ -169,7 +169,7 @@
   height: 36px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-control);
-  background: var(--bg-track);
+  background: var(--bg-fill);
 }
 
 .aiBody {

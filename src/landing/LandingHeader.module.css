@@ -148,7 +148,7 @@
 }
 
 .langSeg button[aria-pressed="true"] {
-  background: var(--bg-track);
+  background: var(--bg-fill);
   color: var(--text);
 }
 
@@ -275,7 +275,7 @@
   place-items: center;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--bg-track);
+  background: var(--bg-fill);
   color: var(--text);
   font: 600 13px/1 var(--font-display);
 }
@@ -506,7 +506,7 @@
 }
 
 .menuLangSeg button[aria-pressed="true"] {
-  background: var(--bg-track);
+  background: var(--bg-fill);
   box-shadow: 0 0 0 1px var(--border-strong);
   color: var(--text);
 }
