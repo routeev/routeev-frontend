@@ -197,7 +197,7 @@
   border: 0;
   border-radius: var(--radius-xs);
   background: transparent;
-  font: 600 13px/1 var(--font-body);
+  font: 600 var(--font-size-sm)/1 var(--font-body);
   white-space: nowrap;
   color: var(--text-muted);
 }

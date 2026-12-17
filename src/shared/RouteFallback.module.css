@@ -6,7 +6,7 @@
   background: var(--bg);
   color: var(--text-muted);
   /* Los mismos valores que --text-eyebrow. */
-  font: 500 11px/1.4 var(--font-body);
+  font: 500 var(--font-size-2xs)/1.4 var(--font-body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }

@@ -24,7 +24,7 @@
 
 .title {
   margin: 0;
-  font: 600 24px/1.2 var(--font-display);
+  font: 600 var(--font-size-2xl)/1.2 var(--font-display);
   letter-spacing: -0.02em;
   outline: none;
 }
@@ -75,7 +75,7 @@
 }
 
 .emptyTitle {
-  font: 600 18px/1.3 var(--font-display);
+  font: 600 var(--font-size-lead)/1.3 var(--font-display);
 }
 
 .emptyBody {
@@ -186,7 +186,7 @@
 
 .name {
   margin: 0;
-  font: 600 18px/1.25 var(--font-display);
+  font: 600 var(--font-size-lead)/1.25 var(--font-display);
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
@@ -199,7 +199,7 @@
 }
 
 .rangeValue {
-  font: 500 36px/1 var(--font-display);
+  font: 500 var(--font-size-4xl)/1 var(--font-display);
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
@@ -234,7 +234,7 @@
 
 .specs dd {
   margin: 0;
-  font: 500 15px/1.2 var(--font-display);
+  font: 500 var(--font-size-md)/1.2 var(--font-display);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -293,7 +293,7 @@
   border-radius: var(--radius-card);
   background: transparent;
   color: var(--text-muted);
-  font: 500 15px/1.3 var(--font-body);
+  font: 500 var(--font-size-md)/1.3 var(--font-body);
   cursor: pointer;
 }
 
@@ -361,7 +361,7 @@
 }
 
 .rowName {
-  font: 600 16px/1.25 var(--font-display);
+  font: 600 var(--font-size-lg)/1.25 var(--font-display);
   overflow-wrap: anywhere;
 }
 
@@ -373,7 +373,7 @@
 
 .rowRange {
   flex: none;
-  font: 500 22px/1 var(--font-display);
+  font: 500 var(--font-size-2xl)/1 var(--font-display);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
@@ -435,7 +435,7 @@
   border-radius: var(--radius-control);
   background: none;
   color: var(--text);
-  font: 500 14px/1.2 var(--font-body);
+  font: 500 var(--font-size-base)/1.2 var(--font-body);
   text-align: left;
   cursor: pointer;
 }
@@ -492,7 +492,7 @@
 
 .confirmTitle {
   margin: 0;
-  font: 600 21px/1.25 var(--font-display);
+  font: 600 var(--font-size-xl)/1.25 var(--font-display);
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }

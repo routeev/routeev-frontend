@@ -12,7 +12,7 @@
   height: 32px;
   padding: 0 var(--space-3) 0 var(--space-2);
   border-radius: var(--radius-chip);
-  font: 600 14px/1 var(--font-body);
+  font: 600 var(--font-size-base)/1 var(--font-body);
 }
 
 /* El ícono repite el estado en forma, no solo en color: los tres tienen que
@@ -59,7 +59,7 @@
 /* La procedencia no es letra chica decorativa: sin ella el chip afirma algo
    que RouteEV no midió. Va siempre al lado, nunca en un tooltip. */
 .origen {
-  font: 400 13px/1.4 var(--font-body);
+  font: 400 var(--font-size-sm)/1.4 var(--font-body);
   color: var(--text-muted);
 }
 

@@ -38,11 +38,11 @@
 }
 
 .title {
-  font: 500 14px/1.4 var(--font-body);
+  font: 500 var(--font-size-base)/1.4 var(--font-body);
 }
 
 .help {
-  font: 400 13px/1.4 var(--font-body);
+  font: 400 var(--font-size-sm)/1.4 var(--font-body);
   color: var(--text-muted);
 }
 

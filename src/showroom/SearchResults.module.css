@@ -71,7 +71,7 @@
 }
 
 .brandHitTitle {
-  font: 600 20px/1.1 var(--font-display);
+  font: 600 var(--font-size-xl)/1.1 var(--font-display);
 }
 
 .brandHitSub {
@@ -120,7 +120,7 @@
 
 .noneTitle {
   margin: 0;
-  font: 600 20px/1.3 var(--font-display);
+  font: 600 var(--font-size-xl)/1.3 var(--font-display);
   text-wrap: balance;
 }
 
@@ -159,7 +159,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font: 600 18px/1.2 var(--font-display);
+  font: 600 var(--font-size-lead)/1.2 var(--font-display);
 }
 
 .aiIcon {
@@ -244,7 +244,7 @@
 }
 
 .aiFoundKm {
-  font: 600 20px/1 var(--font-display);
+  font: 600 var(--font-size-xl)/1 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
 

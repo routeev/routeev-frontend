@@ -21,7 +21,7 @@
 
 .title {
   margin: -4px 0 0;
-  font: 600 17px/1.3 var(--font-display);
+  font: 600 var(--font-size-lead)/1.3 var(--font-display);
   color: var(--text);
 }
 
@@ -34,7 +34,7 @@
 .resumenChip {
   padding: 3px var(--space-2);
   border-radius: var(--radius-chip);
-  font: 600 12px/1.4 var(--font-body);
+  font: 600 var(--font-size-xs)/1.4 var(--font-body);
 }
 
 .resumenChip.disponible {
@@ -73,14 +73,14 @@
 }
 
 .n {
-  font: 600 11px/1.4 var(--font-body);
+  font: 600 var(--font-size-2xs)/1.4 var(--font-body);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .conector {
-  font: 600 14px/1.3 var(--font-display);
+  font: 600 var(--font-size-base)/1.3 var(--font-display);
   color: var(--text);
 }
 
@@ -89,7 +89,7 @@
   align-items: flex-start;
   gap: var(--space-1);
   margin-top: var(--space-1);
-  font: 600 13px/1.3 var(--font-body);
+  font: 600 var(--font-size-sm)/1.3 var(--font-body);
 }
 
 .dot {
@@ -103,7 +103,7 @@
 
 .desde {
   display: block;
-  font: 400 12px/1.4 var(--font-body);
+  font: 400 var(--font-size-xs)/1.4 var(--font-body);
   color: var(--text-muted);
 }
 
@@ -129,7 +129,7 @@
   border-radius: var(--radius-control);
   border: 1px solid var(--border);
   background: transparent;
-  font: 600 14px/1 var(--font-body);
+  font: 600 var(--font-size-base)/1 var(--font-body);
   color: var(--text);
   cursor: pointer;
 }
@@ -147,6 +147,6 @@
 
 .fuente {
   margin: var(--space-1) 0 0;
-  font: 400 12px/1.4 var(--font-body);
+  font: 400 var(--font-size-xs)/1.4 var(--font-body);
   color: var(--text-faint);
 }
