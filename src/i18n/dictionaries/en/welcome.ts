@@ -31,9 +31,9 @@ export const welcome = {
     origin: "Montevideo",
     destination: "Rivera",
     vehicle: "BYD Dolphin · Route 5",
-    summary: "507 km · 2 charging stops",
+    summary: "507 km · 1 charging stop",
     arriveWith: "You arrive with",
     startTrip: "Start trip",
-    chargeStop: "Charge · 28 min",
+    chargeStop: "Charge · 40 min",
   },
 };

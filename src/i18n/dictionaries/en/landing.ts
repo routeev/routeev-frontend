@@ -42,9 +42,9 @@ export const landing = {
     ctaApp: "or continue in the app",
     note: "No account needed: pick the model and plan the trip.",
     appLink: "Prefer your phone? Get the app",
-    // El viaje de ejemplo del mapa: datos de ejemplo, no un cálculo real.
+    // El viaje de ejemplo del mapa (src/landing/ejemploViaje.ts).
     mapAria:
-      "Sample trip from Montevideo to Rivera: 507 km, 2 charging stops in Durazno and Tacuarembó, you arrive with 17%",
+      "Sample trip from Montevideo to Rivera: 507 km, 1 charging stop in Paso de los Toros, you arrive with 18%",
     vehicle: "BYD Dolphin · leaving at 100%",
     stops: "Stops",
   },
@@ -95,7 +95,7 @@ export const landing = {
       title: "See what you arrive with",
       body: "Battery on arrival, trip time and cost.",
     },
-    oneStop: "2 stops",
+    oneStop: "1 stop",
     goodMargin: "Good margin",
   },
   faq: {

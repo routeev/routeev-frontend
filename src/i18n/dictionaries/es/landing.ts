@@ -44,7 +44,7 @@ export const landing = {
     appLink: "¿Preferís el celular? Bajá la app",
     // El viaje de ejemplo del mapa (src/landing/ejemploViaje.ts).
     mapAria:
-      "Ejemplo de viaje de Montevideo a Rivera: 507 km, 2 paradas de carga en Durazno y Tacuarembó, llegás con 17 %",
+      "Ejemplo de viaje de Montevideo a Rivera: 507 km, 1 parada de carga en Paso de los Toros, llegás con 18 %",
     vehicle: "BYD Dolphin · salís con 100 %",
     stops: "Paradas",
   },
@@ -94,7 +94,7 @@ export const landing = {
       title: "Mirá con cuánto llegás",
       body: "Batería al llegar, tiempo y costo del viaje.",
     },
-    oneStop: "2 paradas",
+    oneStop: "1 parada",
     goodMargin: "Con margen",
   },
   faq: {
