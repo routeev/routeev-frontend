@@ -119,7 +119,7 @@
   align-items: center;
   gap: var(--space-3);
   min-height: 48px;
-  padding: 6px 10px;
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-xs);
   font: 500 15px/1.2 var(--font-body);
   color: var(--text);
@@ -215,7 +215,7 @@
 .result {
   grid-column: 1 / -1;
   margin: 0;
-  padding: var(--space-2) var(--space-1) 6px;
+  padding: var(--space-2) var(--space-1) var(--space-2);
   border-top: 1px solid var(--border);
   font: 400 13px/1.45 var(--font-body);
   color: var(--text-muted);

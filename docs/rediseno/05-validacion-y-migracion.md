@@ -173,10 +173,10 @@ Cada paso del §4.2 es un PR apilado sobre el anterior: tokens semánticos (#72)
 - Interruptor del radar.
 - Se sacó la edición Halloween.
 - Escala de tamaños de letra (17/12): siete tokens `--font-size-*` (11, 12, 13, 14, 15, 16 y 20 px) y 290 `font-size` pasados a ellos, sin cambio visible (comparado elemento por elemento en seis pantallas). Se llaman `--font-size-*` porque `--text-*` ya son los colores de texto y los atajos `--text-display-*`.
+- Espaciados fuera de la grilla de 4 (17/12): 346 paddings, gaps y márgenes redondeados al múltiplo de 4 más cercano; en el empate (6, 10, 14, 18…) el padding sube y el gap o el margen baja. Los de 1 a 3 px quedan como están: son ajustes ópticos, no espaciado. Nuevos `--space-10` (40 px) y `--space-14` (56 px).
 
 **Sigue pendiente:**
 
-- Los valores de espaciado sin token (6, 10, 14, 18 px…), pantalla por pantalla.
 - Los tamaños de letra que quedan en px: los medios píxeles (11,5, 12,5, 13,5 y 14,5, 14 usos), 17 px (5), 9, 10, 18 y 19 px, y los títulos grandes (22 a 44 px). Pasarlos a la escala cambia lo que se ve: hay que decidir a qué paso va cada uno.
 - `--border-soft` y `--bg-track`, por clasificar a la vista.
 - Los bloques de costos, IMESI y la tabla «del 20 % al 80 %» de la ficha de modelo, que todavía no tienen diseño.

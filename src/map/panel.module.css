@@ -26,7 +26,7 @@
   flex: none;
   /* --panel-foot-pad lo pone la hoja inferior del celular, para sumar el
      área segura de abajo (la barra de gestos del sistema). */
-  padding: 12px 16px var(--panel-foot-pad, 16px);
+  padding: var(--space-3) var(--space-4) var(--panel-foot-pad, var(--space-4));
   border-top: 1px solid var(--border);
   background: var(--bg-panel);
   display: flex;
@@ -70,7 +70,7 @@
 
 .cardPadded {
   composes: card;
-  padding: 14px;
+  padding: var(--space-4);
 }
 
 .dashedCard {
@@ -116,7 +116,7 @@
   flex: 1 1 0;
   min-width: 0;
   min-height: 44px;
-  padding: 6px var(--space-2);
+  padding: var(--space-2) var(--space-2);
   border-radius: var(--radius-xs);
   border: 1px solid transparent;
   background: transparent;
@@ -167,7 +167,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-2);
   font: 600 16px/1.2 var(--font-body);
   text-wrap: balance;
   background: var(--brand);
@@ -224,7 +224,7 @@
 
 .btnLarge {
   min-height: 56px;
-  padding: 0 18px;
+  padding: 0 var(--space-5);
   border-radius: var(--radius-control);
   font-size: var(--font-size-md);
 }
@@ -232,7 +232,7 @@
 .btnAccentOutline {
   composes: btnOutline;
   min-height: 48px;
-  padding: 0 18px;
+  padding: 0 var(--space-5);
   border-radius: var(--radius-control);
   border-color: var(--brand);
   color: var(--brand-text);
@@ -274,9 +274,9 @@
 .linkAction {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 var(--space-3);
   margin: 0 -10px;
   border: 0;
   border-radius: var(--radius-control);
@@ -323,7 +323,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-3) var(--space-3) 14px;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
   border-radius: var(--radius-control);
   background: var(--danger-soft);
   border: 1px solid var(--danger-line);
@@ -365,8 +365,8 @@
 .alertWarn {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px var(--space-3);
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3);
   border-radius: var(--radius-control);
   background: var(--warn-soft);
   color: var(--warn-text);
@@ -402,7 +402,7 @@
 .statusOk {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   margin: 0;
   font: 400 13px/1.4 var(--font-body);
   color: var(--positive-text);

@@ -141,7 +141,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-height: 44px;
   font-family: var(--font-display);
   font-weight: 700;
@@ -161,7 +161,7 @@
 .goToWeb {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   min-height: 44px;
   padding: 0 var(--space-1);
   font-size: var(--font-size-base);
@@ -181,7 +181,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: 40px;
+  gap: var(--space-10);
   min-height: 0;
 }
 
@@ -201,7 +201,7 @@
   gap: var(--space-2);
   height: 32px;
   margin: 0;
-  padding: 0 14px 0 var(--space-3);
+  padding: 0 var(--space-4) 0 var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -269,7 +269,7 @@
   flex: none;
   width: var(--qr);
   height: var(--qr);
-  padding: 5px;
+  padding: var(--space-1);
   border-radius: 10px;
   /* Blanco en los dos temas: un QR necesita el contraste de siempre. */
   background: #ffffff;
@@ -292,9 +292,9 @@
 .continue {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   height: 48px;
-  margin-top: 6px;
+  margin-top: var(--space-1);
   padding: 0 var(--space-5);
   border: 1px solid var(--border2);
   border-radius: 12px;
@@ -319,7 +319,7 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 2px 6px;
+  gap: 2px var(--space-1);
   margin: 0;
   font-size: var(--font-size-xs);
   line-height: 1.4;
@@ -386,7 +386,7 @@
   position: absolute;
   display: flex;
   gap: var(--space-2);
-  padding: 10px 14px;
+  padding: var(--space-3) var(--space-4);
   border-radius: 14px;
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -510,11 +510,11 @@
   .layout {
     display: flex;
     flex-direction: column;
-    padding: var(--pad-y) 20px 0;
+    padding: var(--pad-y) var(--space-5) 0;
   }
 
   .logo {
-    gap: 9px;
+    gap: var(--space-2);
     font-size: var(--font-size-xl);
   }
 
@@ -555,7 +555,7 @@
   .stores {
     display: grid;
     grid-template-columns: 3fr 3.36fr;
-    gap: 10px;
+    gap: var(--space-2);
     max-width: calc(var(--badge-h) * 6.36 + 10px);
     margin-top: var(--space-1);
   }

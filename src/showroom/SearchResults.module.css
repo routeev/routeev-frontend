@@ -83,7 +83,7 @@
 .brandHitCta {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   font-size: var(--font-size-base);
   font-weight: 600;
   white-space: nowrap;
@@ -148,7 +148,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: var(--space-3);
   padding: var(--space-6);
   border: 1px solid var(--border);
   border-radius: var(--radius-dialog);
@@ -158,7 +158,7 @@
 .aiTitle {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   font: 600 18px/1.2 var(--font-display);
 }
 
@@ -183,7 +183,7 @@
 .aiBusy {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   height: 48px;
   font-size: var(--font-size-base);
   color: var(--text-muted);
@@ -207,7 +207,7 @@
   gap: var(--space-3);
   width: 100%;
   min-height: 64px;
-  padding: var(--space-3) 14px;
+  padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
@@ -232,7 +232,7 @@
 .aiFoundName {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   font-size: var(--font-size-md);
   font-weight: 600;
 }

@@ -8,7 +8,7 @@
   position: relative;
   width: 316px;
   height: 652px;
-  padding: 9px;
+  padding: var(--space-2);
   border-radius: 54px;
   background: #1a212c;
   box-shadow:
@@ -121,7 +121,7 @@
 .chargeStop {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .chargeDot {
@@ -163,7 +163,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-1) 30px 0 34px;
+  padding: var(--space-1) var(--space-8) 0 36px;
   font-size: var(--font-size-base);
   font-weight: 600;
 }
@@ -203,7 +203,7 @@
   right: 12px;
   display: flex;
   flex-direction: column;
-  padding: 6px 14px;
+  padding: var(--space-2) var(--space-4);
   border-radius: 18px;
   background: rgba(18, 24, 33, 0.94);
   border: 1px solid #232c38;
@@ -236,7 +236,7 @@
 
 .routeDivider {
   height: 1px;
-  margin-left: 22px;
+  margin-left: var(--space-5);
   background: #232c38;
 }
 
@@ -247,8 +247,8 @@
   bottom: 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px var(--space-4) var(--space-4);
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-4) var(--space-4);
   border-radius: 22px;
   background: rgba(18, 24, 33, 0.96);
   border: 1px solid #232c38;
@@ -276,7 +276,7 @@
 .charge {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .chargeTrack {

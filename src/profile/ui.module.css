@@ -174,8 +174,8 @@
 .notice {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: var(--space-3) 14px;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-control);
   font-size: var(--font-size-base);
   line-height: 1.45;
@@ -211,8 +211,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px var(--space-5);
-  padding: var(--space-4) 18px;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5);
   border: 1px solid var(--danger-line);
   border-radius: var(--radius-card);
   background: var(--danger-soft);
@@ -222,7 +222,7 @@
   display: flex;
   flex: 1 1 280px;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--space-2);
   margin: 0;
   font-size: var(--font-size-base);
   line-height: 1.5;
@@ -260,7 +260,7 @@
 .loadingText {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   margin: 0;
   font-size: var(--font-size-base);
   color: var(--text-muted);
@@ -296,7 +296,7 @@
 .input {
   width: 100%;
   height: 48px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
@@ -352,7 +352,7 @@
 .msg {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: var(--space-1);
   margin: 0;
   font-size: 13.5px;
   line-height: 1.45;
@@ -374,7 +374,7 @@
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   margin: 0;
   font-size: var(--font-size-sm);
   font-weight: 500;

@@ -5,7 +5,7 @@
 .inner {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--space-10);
   width: var(--content-w);
   margin: 0 auto;
 }
@@ -15,7 +15,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-5) 40px;
+  gap: var(--space-5) var(--space-10);
 }
 
 .title {
@@ -60,7 +60,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: var(--space-4) var(--space-4) 22px;
+  padding: var(--space-4) var(--space-4) var(--space-6);
   border-radius: var(--radius-dialog);
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -71,7 +71,7 @@
   flex-direction: column;
   justify-content: center;
   height: 128px;
-  padding: var(--space-4) 18px;
+  padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
   border: 1px solid var(--border-soft);
@@ -80,7 +80,7 @@
 .stepText {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1);
   padding: 0 var(--space-1);
 }
 
@@ -121,7 +121,7 @@
 .searchBox {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   height: 40px;
   padding: 0 var(--space-3);
   border-radius: var(--radius-control);
@@ -146,7 +146,7 @@
 .searchResult {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   height: 40px;
   padding: 0 var(--space-1);
 }
@@ -175,7 +175,7 @@
   display: grid;
   grid-template-columns: 12px minmax(0, 1fr);
   align-items: center;
-  column-gap: 14px;
+  column-gap: var(--space-3);
   font-size: var(--font-size-md);
   font-weight: 500;
 }
@@ -201,7 +201,7 @@
 
 .pointsDivider {
   height: 22px;
-  margin-bottom: 11px;
+  margin-bottom: var(--space-3);
   border-bottom: 1px solid var(--border-soft);
 }
 
@@ -218,7 +218,7 @@
 .routeVisual {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .miniRoute {
@@ -289,7 +289,7 @@
 .arriveVisual {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .arriveRow {
@@ -314,7 +314,7 @@
 .arriveTag {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-1);
   font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--positive-text);
