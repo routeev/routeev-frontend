@@ -181,7 +181,9 @@ Cada paso del §4.2 es un PR apilado sobre el anterior: tokens semánticos (#72)
 - Ficha de modelo en Figma (17/12): los bloques de costos, IMESI 2027 y la tabla «Cargar del 10 % al 80 %» (en el código el rango es del 10 al 80, no del 20), con los datos reales del BYD New E2 X GS, que es una versión con precio e IMESI. La tabla usa un componente nuevo, «Fila de carga». Solo escritorio: en el celular la tabla es una lista.
 - Tamaños de letra dentro de `font:` (17/12): los PRs de la escala tomaron `font-size` pero no la forma abreviada `font: 600 18px/1.2 …`. 178 ya tenían un valor de la escala y pasan a su token sin cambio; 25 se redondean con la misma regla del paso anterior (18 → 17, 19 y 21 → 20, 22 → 24).
 
+- Ficha de modelo en el celular en Figma (17/12): frame de 390 px con la página entera hasta la tabla de carga, que en el celular es una lista (componente nuevo «Fila de carga · celular»).
+- Pasos nuevos en la escala de letra (17/12, decidido por Edu): `--font-size-section` (26 px) para títulos de pantalla en el celular y cifras medianas, y una escala display de 8 en 8: `--font-size-5xl` (40), `6xl` (48), `7xl` (56) y `8xl` (64). Los 17 tamaños que quedaban fuera pasan a esos pasos; dos se redondean hacia arriba: la autonomía grande de la ficha (44 → 48) y el título del índice de marcas (52 → 56). Solo los dos logos quedan en px (21).
+
 **Sigue pendiente:**
 
-- Quedan en px, fuera de la escala, 19 tamaños de `font:`: los dos logos (21), cinco títulos de 26 px (perfil, búsqueda, línea, viaje en curso y resultado de la simulación) y las cifras y títulos grandes de 40 a 64 px. Falta decidir si la escala suma un paso de 26 y pasos de display (48, 56, 64), o si esos tamaños se acercan a 28 y 36.
-- En Figma, la ficha de modelo en el celular, con la tabla de carga como lista. El encabezado de ese frame es una versión vieja de la navbar.
+- El encabezado de los frames viejos en Figma (por ejemplo, la ficha de escritorio) es una versión anterior de la navbar.

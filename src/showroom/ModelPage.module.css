@@ -120,7 +120,7 @@
 
 .title {
   margin: 0;
-  font: 600 48px/1.05 var(--font-display);
+  font: 600 var(--font-size-6xl)/1.05 var(--font-display);
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
@@ -250,7 +250,7 @@
 }
 
 .bigNum {
-  font: 600 44px/1 var(--font-display);
+  font: 600 var(--font-size-6xl)/1 var(--font-display);
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }

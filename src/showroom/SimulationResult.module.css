@@ -78,7 +78,7 @@
 }
 
 .pct {
-  font: 600 64px/0.95 var(--font-display);
+  font: 600 var(--font-size-8xl)/0.95 var(--font-display);
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
@@ -142,7 +142,7 @@
 }
 
 .noTitle {
-  font: 600 48px/1 var(--font-display);
+  font: 600 var(--font-size-6xl)/1 var(--font-display);
   letter-spacing: -0.03em;
   color: var(--danger-text);
 }
@@ -286,7 +286,7 @@
 
 .figure dd {
   margin: 0;
-  font: 600 26px/1 var(--font-display);
+  font: 600 var(--font-size-section)/1 var(--font-display);
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

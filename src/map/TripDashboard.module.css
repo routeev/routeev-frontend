@@ -235,7 +235,7 @@
 }
 
 .arriveValue {
-  font: 500 56px/1 var(--font-display);
+  font: 500 var(--font-size-7xl)/1 var(--font-display);
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   color: var(--text);
@@ -315,7 +315,7 @@
 }
 
 .summaryValue {
-  font: 500 26px/1.15 var(--font-display);
+  font: 500 var(--font-size-section)/1.15 var(--font-display);
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

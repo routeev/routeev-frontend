@@ -17,7 +17,7 @@
 
 .title {
   margin: 0;
-  font: 600 26px/1.15 var(--font-display);
+  font: 600 var(--font-size-section)/1.15 var(--font-display);
   letter-spacing: -0.02em;
 }
 

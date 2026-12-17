@@ -116,8 +116,17 @@
   --font-size-lead: 17px;
   /* Títulos y cifras grandes. */
   --font-size-2xl: 24px;
+  /* Títulos de pantalla en el celular y cifras medianas (perfil, búsqueda,
+     km de una línea, resumen del viaje). */
+  --font-size-section: 26px;
   --font-size-3xl: 28px;
   --font-size-4xl: 36px;
+  /* Display, de 8 en 8: títulos de marca y modelo, y las cifras protagonistas
+     (batería al llegar, % del simulador, autonomía de la ficha). */
+  --font-size-5xl: 40px;
+  --font-size-6xl: 48px;
+  --font-size-7xl: 56px;
+  --font-size-8xl: 64px;
 
   /* Escala de espaciado, grid de 4px (front2.md 3.2) */
   --space-1: 4px;
