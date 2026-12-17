@@ -145,7 +145,7 @@
 .heroSub {
   max-width: 28em;
   margin: 0;
-  font-size: 18px;
+  font-size: var(--font-size-lead);
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;

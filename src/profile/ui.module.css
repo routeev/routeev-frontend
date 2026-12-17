@@ -354,7 +354,7 @@
   align-items: flex-start;
   gap: var(--space-1);
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--font-size-base);
   line-height: 1.45;
   color: var(--text-muted);
   text-wrap: pretty;

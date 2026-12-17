@@ -98,8 +98,7 @@
   --text-mono-data: 500 14px/1.4 var(--font-body);
   --text-eyebrow: 500 11px/1.4 var(--font-body);
 
-  /* Tamaños de letra sueltos (17/12): los siete que más se repiten en la
-     interfaz. Para un texto que no necesita peso ni interlineado propio de
+  /* Tamaños de letra (17/12): la escala de la interfaz. Para un texto que no necesita peso ni interlineado propio de
      la escala de arriba, usar estos en vez de un px. */
   --font-size-2xs: 11px;
   --font-size-xs: 12px;
@@ -108,6 +107,12 @@
   --font-size-md: 15px;
   --font-size-lg: 16px;
   --font-size-xl: 20px;
+  /* Texto de entrada de una sección (el mismo tamaño que --text-body-l). */
+  --font-size-lead: 17px;
+  /* Títulos y cifras grandes. */
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
+  --font-size-4xl: 36px;
 
   /* Escala de espaciado, grid de 4px (front2.md 3.2) */
   --space-1: 4px;

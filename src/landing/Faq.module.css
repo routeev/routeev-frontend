@@ -39,7 +39,7 @@
 .body {
   max-width: 26em;
   margin: 0;
-  font-size: 17px;
+  font-size: var(--font-size-lead);
   line-height: 1.55;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -359,7 +359,7 @@
   }
 
   .question {
-    font-size: 17px;
+    font-size: var(--font-size-lead);
   }
 
   .answer {

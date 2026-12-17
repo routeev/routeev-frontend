@@ -299,7 +299,7 @@
 
 @media (max-width: 899.98px) {
   .title {
-    font-size: 40px;
+    font-size: var(--font-size-4xl);
   }
 
   /* El botón va debajo del nombre, a la izquierda: así el popover (que se
