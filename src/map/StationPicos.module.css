@@ -1,0 +1,152 @@
+/* Caja «Picos» de la ficha: un resumen y una tarjeta por conector.
+   Colores de estado: los mismos tokens que StationStatusChip. */
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 14px;
+  border-radius: var(--radius-control);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+}
+
+.eyebrow {
+  margin: 0;
+  font: var(--text-eyebrow);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.title {
+  margin: -4px 0 0;
+  font: 600 17px/1.3 var(--font-display);
+  color: var(--text);
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resumenChip {
+  padding: 3px 9px;
+  border-radius: var(--radius-chip);
+  font: 600 12px/1.4 var(--font-body);
+}
+
+.resumenChip.disponible {
+  background: var(--positive-soft);
+}
+
+.resumenChip.ocupado {
+  background: var(--warn-soft);
+}
+
+.resumenChip.fueraDeServicio {
+  background: var(--danger-soft);
+}
+
+.resumenChip.desconocido {
+  background: var(--hover);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pico {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.n {
+  font: 600 11px/1.4 var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.conector {
+  font: 600 14px/1.3 var(--font-display);
+  color: var(--text);
+}
+
+.estado {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+  font: 600 13px/1.3 var(--font-body);
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.desde {
+  display: block;
+  font: 400 12px/1.4 var(--font-body);
+  color: var(--text-muted);
+}
+
+.disponible {
+  color: var(--positive-text);
+}
+
+.ocupado {
+  color: var(--warn-text);
+}
+
+.fueraDeServicio {
+  color: var(--danger-text);
+}
+
+.desconocido {
+  color: var(--text-muted);
+}
+
+.more {
+  min-height: 44px;
+  margin-top: var(--space-1);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: transparent;
+  font: 600 14px/1 var(--font-body);
+  color: var(--text);
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .more:hover {
+    background: var(--hover);
+  }
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.fuente {
+  margin: var(--space-1) 0 0;
+  font: 400 12px/1.4 var(--font-body);
+  color: var(--text-faint);
+}
