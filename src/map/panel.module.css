@@ -184,7 +184,7 @@
    en el mismo lugar, con el spinner adentro. */
 .btnPrimary:disabled,
 .btnPrimary:disabled:hover {
-  background: var(--bg-track);
+  background: var(--bg-fill);
   color: var(--text);
   cursor: progress;
 }

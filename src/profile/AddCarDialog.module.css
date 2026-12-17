@@ -268,7 +268,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
-  background: var(--bg-track);
+  background: var(--bg-fill);
 }
 
 .iaThumb img {

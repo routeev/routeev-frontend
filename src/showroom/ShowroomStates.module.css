@@ -19,7 +19,7 @@
 .skCardName,
 .skCardSub {
   border-radius: var(--radius-xs);
-  background: var(--bg-track);
+  background: var(--bg-fill);
 }
 
 .skEyebrow {

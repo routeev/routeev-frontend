@@ -54,7 +54,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: var(--bg-track);
+  background: var(--bg-fill);
   font: 600 28px/1 var(--font-display);
 }
 
@@ -114,7 +114,7 @@
 }
 
 .sectionLink[aria-current="true"] {
-  background: var(--bg-track);
+  background: var(--bg-fill);
   color: var(--text);
 }
 

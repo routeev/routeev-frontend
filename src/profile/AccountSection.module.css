@@ -83,7 +83,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: var(--bg-track);
+  background: var(--bg-fill);
   font: 600 18px/1 var(--font-display);
 }
 

@@ -133,7 +133,7 @@
 @media (hover: hover) and (pointer: fine) {
   .popoverItem:hover,
   .popoverItemCurrent:hover {
-    background: var(--bg-track);
+    background: var(--bg-fill);
   }
 }
 
@@ -209,7 +209,7 @@
 }
 
 .segment[aria-checked="true"] {
-  background: var(--bg-track);
+  background: var(--bg-fill);
   box-shadow: 0 0 0 1px var(--border-strong);
   color: var(--text);
 }
