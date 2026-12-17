@@ -18,10 +18,10 @@
 .search {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   height: 48px;
   margin: 0;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   border-radius: 12px;
   background: var(--bg-sunken);
   border: 1px solid var(--border-control);
@@ -89,7 +89,7 @@
 
 .filterPill {
   height: 36px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
   display: flex;
   align-items: center;

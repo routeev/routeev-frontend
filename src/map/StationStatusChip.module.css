@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .chip {
@@ -10,7 +10,7 @@
   align-items: center;
   gap: var(--space-2);
   height: 32px;
-  padding: 0 10px 0 6px;
+  padding: 0 var(--space-3) 0 var(--space-2);
   border-radius: var(--radius-chip);
   font: 600 14px/1 var(--font-body);
 }
@@ -74,7 +74,7 @@
 
 .compact .chip {
   height: 26px;
-  gap: 6px;
+  gap: var(--space-1);
   padding: 0 var(--space-2) 0 var(--space-1);
   font-size: var(--font-size-sm);
 }

@@ -37,7 +37,7 @@
   flex: none;
   width: 60px;
   height: 60px;
-  padding: 5px;
+  padding: var(--space-1);
   border-radius: var(--radius-control);
   /* Blanco siempre: un QR necesita el contraste de siempre. */
   background: #ffffff;
@@ -80,7 +80,7 @@
   .stores {
     display: grid;
     grid-template-columns: 3fr 3.36fr;
-    gap: 10px;
+    gap: var(--space-2);
     max-width: calc(50px * 6.36 + 10px);
   }
 

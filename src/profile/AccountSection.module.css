@@ -11,7 +11,7 @@
 .headText {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .title {
@@ -45,7 +45,7 @@
 
 .row,
 .rowEditing {
-  padding: 14px var(--space-4) 14px var(--space-5);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
 }
 
 .row + .row,
@@ -70,7 +70,7 @@
 .rowView {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--space-3);
   min-height: 44px;
 }
 
@@ -126,7 +126,7 @@
 
 .removeButton {
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   border: 0;
   border-radius: var(--radius-control);
   background: none;
@@ -153,7 +153,7 @@
 .formHead {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .formTitle {
@@ -193,7 +193,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 /* ---- Sesiones: como Eliminar cuenta, pero sin el rojo hasta confirmar ---- */
@@ -216,7 +216,7 @@
 .sessionsConfirm {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-3);
   padding: var(--space-4);
   border-radius: var(--radius-control);
   background: var(--danger-soft);
@@ -256,7 +256,7 @@
 .dangerConfirm {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-3);
   padding: var(--space-4);
   border-radius: var(--radius-control);
   background: var(--danger-soft);
@@ -265,7 +265,7 @@
 .dangerSure {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--space-2);
   margin: 0;
   font-size: var(--font-size-md);
   font-weight: 600;

@@ -33,7 +33,7 @@
 .ctaPrimary {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   height: 56px;
   padding: 0 var(--space-6);
   border-radius: var(--radius-control);
@@ -92,10 +92,10 @@
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: 56px;
+  gap: var(--space-14);
   width: var(--content-w);
   margin: 0 auto;
-  padding: 40px 0 var(--space-16);
+  padding: var(--space-10) 0 var(--space-16);
 }
 
 /* Edición Navidad (src/season/): la guirnalda cuelga en su propia franja de
@@ -119,7 +119,7 @@
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   font-size: var(--font-size-base);
   font-weight: 500;
   color: var(--text-muted);
@@ -255,8 +255,8 @@
 .stat {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-left: 18px;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
   border-left: 1px solid var(--border);
 }
 
@@ -310,7 +310,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--space-10);
   width: var(--content-w);
   margin: 0 auto;
 }
@@ -344,7 +344,7 @@
 .closingLabel {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   font-size: var(--font-size-base);
   font-weight: 600;
   color: var(--text-muted);
@@ -380,7 +380,7 @@
 
 .closingActions .ctaPrimary {
   height: 52px;
-  padding: 0 22px;
+  padding: 0 var(--space-6);
 }
 
 /* ---- Celular ---- */
@@ -428,7 +428,7 @@
 
   .heroCtas {
     align-items: stretch;
-    gap: 10px;
+    gap: var(--space-2);
     margin-top: var(--space-1);
   }
 
@@ -462,7 +462,7 @@
   .heroNote svg {
     width: 14px;
     height: 14px;
-    margin-right: 6px;
+    margin-right: var(--space-1);
     vertical-align: -2px;
   }
 

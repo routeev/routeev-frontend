@@ -1,7 +1,7 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: var(--space-14);
   width: var(--content-w);
   margin: 0 auto;
   padding-top: var(--space-8);
@@ -19,7 +19,7 @@
 .figure {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2);
   min-width: 0;
   margin: 0;
 }
@@ -47,7 +47,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   max-width: 22em;
   padding: 0 var(--space-6);
   font-size: var(--font-size-sm);
@@ -136,7 +136,7 @@
 .versions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .versionsLabel {
@@ -158,7 +158,7 @@
   align-items: flex-start;
   gap: var(--space-1);
   min-height: 56px;
-  padding: 10px 14px;
+  padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
@@ -184,7 +184,7 @@
 .versionName {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   font-size: var(--font-size-base);
   font-weight: 600;
   white-space: nowrap;
@@ -231,12 +231,12 @@
 
 .statBig {
   gap: var(--space-2);
-  padding: 18px;
+  padding: var(--space-5);
 }
 
 .stat {
-  gap: 6px;
-  padding: var(--space-4) 18px;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
 }
 
 .stats dt {
@@ -283,8 +283,8 @@
 .cost {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 14px var(--space-4);
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-4);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-control);
   background: var(--bg-sunken);
@@ -321,7 +321,7 @@
 .metricsRetry {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-1);
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -343,7 +343,7 @@
 .ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px var(--space-3);
+  gap: var(--space-2) var(--space-3);
 }
 
 .ctaSim,
@@ -351,7 +351,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-2);
   height: 56px;
   border-radius: var(--radius-dialog);
   font-weight: 600;
@@ -477,7 +477,7 @@
   display: flex;
   align-items: center;
   height: 28px;
-  padding: 0 10px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-chip);
   background: var(--positive-soft);
   font: 600 14px/1 var(--font-body);
@@ -517,7 +517,7 @@
 
 .table tbody th,
 .table tbody td {
-  padding: 14px var(--space-5);
+  padding: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--border-soft);
   background: var(--bg-panel);
   font-size: var(--font-size-md);
@@ -533,7 +533,7 @@
 .stationCell {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .stationPower {
@@ -666,7 +666,7 @@
   .versionRow {
     flex-wrap: nowrap;
     margin: 0 calc(-1 * var(--gutter));
-    padding: 0 var(--gutter) 4px;
+    padding: 0 var(--gutter) var(--space-1);
     overflow-x: auto;
     scrollbar-width: none;
   }

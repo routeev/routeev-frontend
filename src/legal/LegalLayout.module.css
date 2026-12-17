@@ -17,14 +17,14 @@
   max-width: 720px;
   margin: 0 auto;
   /* 20px a los costados: el mismo margen que el header en el celular. */
-  padding: 56px var(--space-5) 90px;
+  padding: var(--space-14) var(--space-5) 92px;
 }
 
 /* Mismo eyebrow que la landing y el showroom: punto menta + texto. */
 .eyebrow {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   margin: 0 0 var(--space-3);
   font-size: var(--font-size-base);
   font-weight: 500;
@@ -58,7 +58,7 @@
   border-left: 2px solid var(--brand);
   background: rgba(52, 227, 168, 0.06);
   border-radius: 0 6px 6px 0;
-  padding: var(--space-4) 18px;
+  padding: var(--space-4) var(--space-5);
   margin: 0 0 36px;
   font-size: var(--font-size-md);
   line-height: 1.65;
@@ -68,13 +68,13 @@
 .legal h2 {
   font-family: var(--font-display);
   font-size: 19px;
-  margin: 34px 0 10px;
+  margin: var(--space-8) 0 var(--space-2);
   color: var(--text);
 }
 
 .legal h3 {
   font-size: var(--font-size-md);
-  margin: 22px 0 6px;
+  margin: var(--space-5) 0 var(--space-1);
   color: var(--brand);
 }
 
@@ -90,12 +90,12 @@
 }
 
 .legal ul {
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-3);
   padding-left: var(--space-5);
 }
 
 .legal li {
-  margin-bottom: 7px;
+  margin-bottom: var(--space-2);
 }
 
 .legal strong {
@@ -107,8 +107,8 @@
 }
 
 .nota {
-  margin-top: 40px;
-  padding-top: 18px;
+  margin-top: var(--space-10);
+  padding-top: var(--space-5);
   border-top: 1px solid var(--border);
   font-size: var(--font-size-sm) !important;
   color: var(--text-faint) !important;

@@ -25,7 +25,7 @@
   gap: clamp(32px, 4vw, 56px);
   width: var(--content-w);
   margin: 0 auto;
-  padding: 40px 0 var(--space-6);
+  padding: var(--space-10) 0 var(--space-6);
 }
 
 /* ---- Identidad e índice ---- */
@@ -42,7 +42,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: var(--space-3);
 }
 
 .avatar {
@@ -135,7 +135,7 @@
 .main {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: var(--space-14);
   min-width: 0;
 }
 
@@ -225,8 +225,8 @@
 
   .sectionLink {
     justify-content: center;
-    gap: 6px;
-    padding: 0 6px;
+    gap: var(--space-1);
+    padding: 0 var(--space-2);
     border-radius: var(--radius-control);
     font-size: 13.5px;
     font-weight: 600;

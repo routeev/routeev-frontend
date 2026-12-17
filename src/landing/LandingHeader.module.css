@@ -29,7 +29,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   min-height: 44px;
   font: 700 21px/1 var(--font-display);
   letter-spacing: -0.02em;
@@ -119,7 +119,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   margin-left: auto;
 }
 
@@ -139,7 +139,7 @@
 .langSeg button {
   min-width: 44px;
   height: 42px;
-  padding: 0 10px;
+  padding: 0 var(--space-3);
   border: 0;
   background: transparent;
   color: var(--text-muted);
@@ -220,7 +220,7 @@
   align-items: center;
   gap: var(--space-2);
   height: 44px;
-  padding: 0 10px 0 6px;
+  padding: 0 var(--space-3) 0 var(--space-2);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
   background: transparent;
@@ -288,7 +288,7 @@
   flex-direction: column;
   gap: 2px;
   width: 260px;
-  padding: 6px;
+  padding: var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-dialog);
   background: var(--bg-panel-raised);
@@ -299,7 +299,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: 10px var(--space-3) var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3);
   margin-bottom: var(--space-1);
   border-bottom: 1px solid var(--border-soft);
 }
@@ -324,7 +324,7 @@
 .accountItem {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
   width: 100%;
   min-height: 44px;
   padding: 0 var(--space-3);
@@ -368,7 +368,7 @@
   }
 
   .logo {
-    gap: 9px;
+    gap: var(--space-2);
     font-size: var(--font-size-xl);
   }
 
@@ -454,7 +454,7 @@
 .menuCurrentName {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .menuCurrentDot {
@@ -472,7 +472,7 @@
 .menuLang {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .menuLangLabel {
@@ -514,7 +514,7 @@
 .menuActions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2);
   margin-top: auto;
 }
 
@@ -524,7 +524,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-2);
   height: 52px;
   border-radius: var(--radius-control);
   font-size: var(--font-size-lg);
