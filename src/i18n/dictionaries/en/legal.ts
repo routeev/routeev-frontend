@@ -90,41 +90,78 @@ export const legal = {
   terms: {
     pageTitle: "Terms and Conditions",
     metaDescription:
-      "RouteEV's terms of use: what the service guarantees, what it doesn't, and why range estimates don't replace your own judgment while driving.",
-    lastUpdated: "Last updated: August 4, 2026",
+      "RouteEV's terms of use: what the service guarantees and what it doesn't, the rules for what you post, and why range and cost estimates don't replace your own judgment.",
+    lastUpdated: "Last updated: December 18, 2026",
     summaryBefore: "The most important thing on this page, if you read nothing else:",
-    summaryBold: "RouteEV's routes and battery estimates are approximate.",
+    summaryBold: "RouteEV's routes, battery estimates and costs are approximate.",
     summaryAfter:
       "An electric vehicle's real-world range depends on weather, speed, load, battery condition, and how you drive. Always keep a safety margin and confirm charger availability before you head out.",
     whatIs: {
       heading: "What RouteEV is",
-      body: "A free service that estimates routes for electric vehicles in Uruguay, calculating battery consumption leg by leg and suggesting charging stops. It's a project in active development: bugs and changing features can appear.",
+      body: "A free service for planning electric vehicle trips across Uruguay: it calculates battery consumption leg by leg, suggests where to charge, estimates what the trip costs, and has a catalog of electric cars. It works on the web (routeev.uy) and in the iOS and Android apps, and these terms apply to all of them. It's a project in active development: bugs and changing features can appear.",
+      contactBefore:
+        "RouteEV is developed in Montevideo, Uruguay. For any question about these terms, write to",
+      contactAfter: ".",
     },
     usage: {
       heading: "Using the service",
       items: {
-        free: "You can use RouteEV to plan your trips, at no cost.",
-        account: "You're responsible for your account's activity and for keeping your password safe.",
+        free: "You can use RouteEV at no cost, with or without an account.",
+        account:
+          "You can create an account with your email or sign in with Google or Apple. You're responsible for your account's activity and for keeping your password safe.",
+        minors: "If you're under 18, use RouteEV with the permission of your parent or guardian.",
         noAbuse:
-          "Automating mass queries, attempting to overload the service, or scraping the full database is not allowed.",
-        suspend: "We may suspend accounts that misuse the service.",
+          "Using RouteEV for anything illegal, automating mass queries, attempting to overload the service, or scraping the full database is not allowed.",
+        suspend:
+          "We may suspend or close accounts that misuse the service or don't follow these terms.",
       },
     },
     accuracy: {
       heading: "About the accuracy of the information",
-      intro:
-        "Vehicle data comes from factory specifications, and charging station locations from public sources. Neither is infallible:",
-      item1Bold: "Real-world range almost never matches the factory figure.",
-      item1Rest: "Cold weather, speed, air conditioning, vehicle load, and battery age all reduce it.",
-      item2Bold: "RouteEV doesn't know whether a charger is currently occupied or out of service.",
-      item2Rest: "Always confirm through another channel before counting on a stop.",
-      item3: "Routes are calculated on road data that may be out of date relative to the real road.",
+      intro: "RouteEV's data comes from different sources, and none of them is infallible:",
+      rangeBold: "Real-world range almost never matches the factory figure.",
+      rangeRest:
+        "Cold weather, speed, air conditioning, vehicle load, and battery age all reduce it.",
+      aiBold: 'Cars tagged "AI" are not verified.',
+      aiRest:
+        "Their data was estimated by artificial intelligence from public information and may contain errors.",
+      statusBold: "A charger's status may be missing or out of date.",
+      statusRest:
+        "When it's shown, it comes from the operator or from other users' reports. Always confirm through another channel before counting on a stop.",
+      costBold: "Costs, rates, prices and taxes are estimates.",
+      costRest:
+        "Trip costs, charging rates, list prices and the IMESI tax are calculated from public information that can change. They're not an offer of sale or purchasing advice.",
+      radarBold: "Speed camera alerts and speed limits may be incomplete.",
+      radarRest: "They come from open data. Road signage always takes precedence.",
+      roads:
+        "Routes are calculated on road data that may be out of date relative to the real road.",
+    },
+    driving: {
+      heading: "Behind the wheel",
       responsibleBold: "Driving safely is always your responsibility.",
-      responsibleRest: "Don't use the app while driving, and follow road signage and traffic laws.",
+      responsibleRest:
+        "Set up your trip before you leave and don't handle your phone while driving: if you need to change something, ask a passenger or stop somewhere safe. Follow road signage and traffic laws.",
+      thirdParty:
+        "If you open the route in Google Maps, Waze or Apple Maps, navigation is handled by that app, which has its own terms.",
+    },
+    content: {
+      heading: "What you post",
+      intro:
+        "The reviews, ratings, photos and status reports you post on a station are visible to other users, along with your username.",
+      items: {
+        rules:
+          "Only post what you saw or experienced. False, offensive or illegal content, advertising, and photos in which other people can be recognized are not allowed.",
+        license:
+          "What you post remains yours. By posting it, you give us free, non-exclusive permission to show it on RouteEV for as long as it stays posted.",
+        moderation: "We may hide or delete anything that doesn't follow these rules.",
+        removal:
+          "You can delete your reviews and photos whenever you want, and they're deleted along with your account. Status reports stop being shown after 6 hours.",
+        responsibility: "You're responsible for what you post.",
+      },
     },
     liability: {
       heading: "Limitation of liability",
-      body: "RouteEV is provided \"as is\", without warranty of continuous availability or accuracy. To the extent permitted by law, we're not liable for damages arising from use of the service, including running out of battery, arriving at a charger that isn't working, delays, or travel expenses. The final decision on when and where to charge is yours.",
+      body: "RouteEV is provided \"as is\", without warranty of continuous availability or accuracy. Because the estimates are approximate, we're not liable for damages that result from relying on them alone, such as running out of battery, arriving at a charger that isn't working, delays, or travel expenses. The final decision on when and where to charge is yours. None of this limits the rights Uruguayan law gives you, including Consumer Protection Law 17.250.",
     },
     ip: {
       heading: "Intellectual property",
@@ -134,21 +171,27 @@ export const legal = {
       basemapLabel: "OpenFreeMap",
       part3:
         "; both are credited on every map in the app. The Inter and Space Grotesk typefaces are used under their open licenses.",
+      sources:
+        "Car photos belong to their authors and are used under the license shown next to each one, mostly Creative Commons from Wikimedia Commons. Charging station locations and data come from public sources and from the operators.",
+      weatherBefore: "The weather forecast we use to estimate consumption comes from",
+      weatherLabel: "Open-Meteo",
+      weatherAfter: ", under the CC BY 4.0 license.",
     },
     accounts: {
       heading: "Accounts and cancellation",
-      before: "You can stop using the service whenever you want and ask us to delete your account by writing to",
+      before:
+        'You can stop using the service whenever you want. To delete your account, use "Delete my account" in your profile or write to',
       afterEmailBeforeLink: ". How we handle your data is described in the",
       privacyLinkLabel: "Privacy Policy",
       after: ".",
     },
     changes: {
       heading: "Changes",
-      body: "We may update these terms as the product evolves. The date in the header shows the latest version.",
+      body: "We may update these terms as the product evolves. The date in the header shows the latest version. If an important change affects you, we'll let you know before it takes effect, by email or in the app.",
     },
     law: {
       heading: "Governing law",
-      body: "These terms are governed by the law of the Oriental Republic of Uruguay.",
+      body: "These terms are governed by the law of the Oriental Republic of Uruguay. Any dispute will be settled by the courts that have jurisdiction under that law.",
     },
     note: "This document is deliberately written in plain language and describes how the service works. It doesn't replace legal advice.",
   },
