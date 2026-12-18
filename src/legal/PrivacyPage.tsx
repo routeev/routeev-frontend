@@ -29,7 +29,10 @@ export function PrivacyPage() {
       <h3>{p.withAccount.heading}</h3>
       <ul>
         <li>
-          <strong>{p.withAccount.username.label}</strong> {p.withAccount.username.body}
+          <strong>{p.withAccount.account.label}</strong> {p.withAccount.account.body}
+        </li>
+        <li>
+          <strong>{p.withAccount.profilePhoto.label}</strong> {p.withAccount.profilePhoto.body}
         </li>
         <li>
           <strong>{p.withAccount.vehicles.label}</strong> {p.withAccount.vehicles.body}
@@ -38,7 +41,7 @@ export function PrivacyPage() {
           <strong>{p.withAccount.history.label}</strong> {p.withAccount.history.body}
         </li>
         <li>
-          <strong>{p.withAccount.stationPhotos.label}</strong> {p.withAccount.stationPhotos.body}
+          <strong>{p.withAccount.contributions.label}</strong> {p.withAccount.contributions.body}
         </li>
       </ul>
 
@@ -52,6 +55,7 @@ export function PrivacyPage() {
       <ul>
         <li>{p.usage.items.login}</li>
         <li>{p.usage.items.routes}</li>
+        <li>{p.usage.items.emails}</li>
         <li>{p.usage.items.stats}</li>
       </ul>
       <p>
@@ -60,7 +64,17 @@ export function PrivacyPage() {
       </p>
 
       <h2>{p.sharing.heading}</h2>
-      <p>{p.sharing.body}</p>
+      <p>{p.sharing.intro}</p>
+      <ul>
+        <li>{p.sharing.items.hosting}</li>
+        <li>{p.sharing.items.cloudinary}</li>
+        <li>{p.sharing.items.resend}</li>
+        <li>{p.sharing.items.posthog}</li>
+        <li>{p.sharing.items.ai}</li>
+        <li>{p.sharing.items.nominatim}</li>
+        <li>{p.sharing.items.login}</li>
+      </ul>
+      <p>{p.sharing.transfer}</p>
 
       <h2>{p.retention.heading}</h2>
       <p>{p.retention.body}</p>
@@ -73,7 +87,8 @@ export function PrivacyPage() {
       <p>{p.rights.complaint}</p>
 
       <h2>{p.cookies.heading}</h2>
-      <p>{p.cookies.body}</p>
+      <p>{p.cookies.session}</p>
+      <p>{p.cookies.analytics}</p>
 
       <h2>{p.changes.heading}</h2>
       <p>{p.changes.body}</p>
