@@ -74,11 +74,12 @@ export function myLocationIcon(): L.DivIcon {
 /**
  * Pin de estación (sistema: «Pin de estación», forma + insignia).
  *
- * - La red se lee en la FORMA, no en el color: círculo para UTE, cuadrado
- *   para los operadores privados (con qué app se paga y cuánto sale cambia
- *   según de quién es el cargador). El pin es neutro (--pin) en los dos
- *   casos: el naranja queda para avisos y el verde para la marca y
- *   «disponible», que antes se confundían con «es de UTE» / «es privada».
+ * - La red se lee en la FORMA, no en el color: círculo claro para UTE,
+ *   cuadrado oscuro (los mismos neutros, invertidos) para los operadores
+ *   privados (con qué app se paga y cuánto sale cambia según de quién es el
+ *   cargador). Los dos usan solo los neutros del pin (--pin / --on-pin): el
+ *   naranja queda para avisos y el verde para la marca y «disponible», que
+ *   antes se confundían con «es de UTE» / «es privada».
  * - El estado en vivo va en una insignia chica, y SOLO cuando hay dato: sin
  *   estado (o «desconocido») no se dibuja nada, igual que el chip de la
  *   ficha. El texto del estado está en la ficha; la insignia repite el tono

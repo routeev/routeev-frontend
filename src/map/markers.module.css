@@ -112,18 +112,25 @@
   height: 20px;
 }
 
-/* Operador privado (eONE, DISA/EVE Move, Evergo...): mismo rayo, otro color
-   y otra forma (cuadrado redondeado en vez de circulo), para que se lea de un
-   vistazo que ese cargador no es de la red de UTE sin depender solo del color
-   (WCAG 1.4.1). Mismo tamaño, asi que el anclaje centrado no cambia. */
+/* Operador privado (eONE, DISA/EVE Move, Evergo...): cuadrado y con los
+   tonos del pin invertidos (relleno --on-pin, borde y rayo --pin). Cambian a
+   la vez la forma y el relleno, así que se distingue de un vistazo de la red
+   de UTE incluso con el mapa lleno, sin usar los colores de estado
+   (WCAG 1.4.1). Mismo tamaño, así que el anclaje centrado no cambia. */
 .stationPrivada {
   border-radius: var(--radius-xs);
+  background: var(--on-pin);
+  border-color: var(--pin);
 }
 
 .station svg {
   width: 11px;
   height: 11px;
   fill: var(--on-pin);
+}
+
+.stationPrivada svg {
+  fill: var(--pin);
 }
 
 /* Insignia de estado en vivo, arriba a la derecha del pin. Solo existe
