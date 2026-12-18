@@ -3,14 +3,14 @@ export const legal = {
   privacy: {
     pageTitle: "Privacy Policy",
     metaDescription:
-      "What data RouteEV collects, what it's used for, how long it's kept, and how to exercise your rights under Uruguay's Law 18.331.",
-    lastUpdated: "Last updated: August 20, 2026",
+      "What data RouteEV collects, what it uses it for, which providers it shares it with, how long it keeps it, and how to exercise your rights under Uruguay's Law 18.331.",
+    lastUpdated: "Last updated: December 18, 2026",
     summary:
-      "In short: RouteEV asks for the bare minimum to make the app work, doesn't sell your data to anyone, and doesn't show you ads. You can use the showroom and plan an entire trip without creating an account or giving us any data.",
+      "In short: RouteEV asks for the minimum needed for the app to work, doesn't sell your data to anyone, and doesn't show you ads. You can use the showroom and plan an entire trip without creating an account.",
     responsible: {
       heading: "Who is responsible for your data",
       before:
-        "RouteEV is a project developed in Montevideo, Uruguay. For any question about your personal data, you can write to",
+        "RouteEV is a project developed in Montevideo, Uruguay. This policy applies to the website (routeev.uy) and to the iOS and Android apps. For any question about your personal data, you can write to",
       after: ".",
     },
     dataCollected: {
@@ -19,53 +19,73 @@ export const legal = {
     },
     noAccount: {
       heading: "If you don't create an account",
-      body: "We don't collect any personal data. The vehicle catalog and trip simulator work without identifying you. The origins and destinations you choose are processed to return your route and aren't linked to any person.",
+      body: "We don't ask for any personal data. The origins and destinations you choose are processed to return your route and aren't linked to any person. If you type an address by hand, we look it up with OpenStreetMap's search service (Nominatim) to place it on the map. We also record usage statistics, like any website: see \"Cookies, analytics and errors\".",
     },
     withAccount: {
       heading: "If you create an account",
-      username: {
-        label: "Username and password.",
-        body: "Your password is stored encrypted: not even we can read it.",
+      account: {
+        label: "Your account.",
+        body: "Email, username and, if you choose one, a password. The password is stored encrypted: not even we can read it. To confirm your email or reset your password, we send you a code by email.",
+      },
+      profilePhoto: {
+        label: "Profile photo.",
+        body: "Only if you upload one.",
       },
       vehicles: {
         label: "Your vehicles.",
-        body: "Model, battery capacity, consumption and, if you upload one, a photo of the vehicle.",
+        body: "Model, battery capacity, consumption and, if you upload one, a photo of the vehicle. If you identify your car with a photo, that photo is sent to an artificial intelligence provider only to recognize the make and model, and we don't keep it.",
       },
       history: {
         label: "Your trip history.",
-        body: "Origins, destinations, distances, and consumption of the trips you save.",
+        body: "Origins, destinations, distances, and consumption for the trips you save.",
       },
-      stationPhotos: {
-        label: "Charging station photos.",
-        body: "Photos you upload to a station or a review are visible to other users, along with your username. Before storing them we remove the file's hidden data, such as your phone's location. You can delete them at any time, and they're deleted with your account.",
+      contributions: {
+        label: "What you post on stations.",
+        body: "Reviews, ratings, photos and status reports. Other users can see them, along with your username. Before saving photos, we strip the hidden data in the file, such as your phone's location. You can delete your reviews and photos whenever you want. Status reports stop being shown after 6 hours.",
       },
     },
     google: {
-      heading: "If you sign in with Google",
-      body: "Google shares your email address and name with us to create the account. We don't receive your Google password or have access to any other data in your Google account.",
+      heading: "If you sign in with Google or Apple",
+      body: "Google shares your email and name with us to create the account. Apple shares your email, or an Apple relay address if you choose to hide it, and your name if you share it. We don't receive your password or have access to any other data in those accounts.",
     },
     mobileTracking: {
       heading: "If you use trip tracking",
-      body: "RouteEV uses your location while a trip is active and the browser tab stays open, to calculate your progress and remaining battery. That location is processed on your phone and isn't sent to our servers unless you save the trip. If you lock the screen or the browser goes to the background, tracking stops — that's a browser limitation, not something RouteEV controls. You can revoke the location permission from your browser's or phone's settings at any time.",
+      body: "On the web, RouteEV uses your location while the trip is active and the browser tab is open, to calculate your progress and remaining battery. That location is processed on your phone and isn't sent to our servers unless you save the trip. If you lock the screen or the browser goes to the background, tracking stops: that's a browser limitation, not something RouteEV controls. On the web and in the apps, you can revoke location permission from your browser or phone settings at any time.",
     },
     usage: {
       heading: "What we use the data for",
       items: {
-        login: "So you can log in and find your vehicles and trips.",
+        login: "So you can sign in and find your vehicles and trips.",
         routes: "To calculate routes tailored to your vehicle.",
+        emails:
+          "To send you account emails: confirmation and password reset. We don't send advertising.",
         stats:
-          "To understand which parts of the product get used and which don't, with aggregated statistics that don't identify anyone.",
+          "To understand which parts of the product are used and which aren't, and to detect and fix errors.",
       },
-      noSellBold: "We don't sell or hand over your personal data to third parties",
+      noSellBold: "We don't sell or share your personal data with third parties",
       noSellRest: ", nor do we use it for advertising.",
     },
     sharing: {
       heading: "Who we share it with",
-      body: "Only with the providers the service needs to run: the infrastructure provider that hosts the app, and Google if you choose to sign in with your Google account. Neither uses your data for its own purposes.",
+      intro:
+        "Only with the providers the service needs in order to work, and each one gets only what it needs for its task:",
+      items: {
+        hosting:
+          "Infrastructure: the application server and the database (Supabase) are in São Paulo, Brazil; the website is served by Vercel.",
+        cloudinary: "Cloudinary stores your profile photo and your vehicles' photos.",
+        resend: "Resend sends account emails.",
+        posthog: "PostHog receives usage statistics and error logs.",
+        ai: "Anthropic or OpenAI receive the photo of your car if you identify it with a photo, or the name of the model you look up with artificial intelligence.",
+        nominatim:
+          "Nominatim, from the OpenStreetMap Foundation, receives the addresses you type by hand.",
+        login: "Google and Apple, if you choose to sign in with them.",
+      },
+      transfer:
+        "Several of these providers are outside Uruguay, in Brazil and the United States, so your data may be stored or processed there.",
     },
     retention: {
       heading: "How long we keep it",
-      body: "For as long as your account is active. If you ask us to delete it, we remove your personal data, vehicles, and trip history. We may keep aggregated statistics that no longer identify you.",
+      body: 'For as long as your account is active. You can delete it from your profile, with "Delete my account", or by asking us by email: we delete your personal data, your vehicles, your trip history, and what you posted on stations, photos included. We may keep statistics that no longer identify you.',
     },
     rights: {
       heading: "Your rights",
@@ -78,12 +98,15 @@ export const legal = {
         "If you feel we didn't handle your request properly, you can file a complaint with Uruguay's Personal Data Regulation and Control Unit (URCDP).",
     },
     cookies: {
-      heading: "Cookies and analytics",
-      body: "RouteEV doesn't use advertising or cross-site tracking cookies. To keep you signed in, we store an identifier in your own browser, which is required for login to work and gets deleted when you sign out. If we add analytics tools that require your consent in the future, we'll ask for it before turning them on.",
+      heading: "Cookies, analytics and errors",
+      session:
+        "To keep you signed in, an identifier is stored in your own browser and deleted when you sign out. Your preferences, such as language or theme, are stored there too.",
+      analytics:
+        "We use PostHog to count which screens are visited and to log the app's errors. To do that, it stores a RouteEV-specific identifier in your browser that isn't shared with other sites. If you have an account, that data is linked to your user number, never to your email, your name or your coordinates. We don't record your screen or what you tap, and we don't use advertising cookies. If you block these tools in your browser, RouteEV works just the same.",
     },
     changes: {
       heading: "Changes to this policy",
-      body: "If something important changes, we update the date in the header and, if the change affects you directly, we'll let you know.",
+      body: "If something important changes, we update the date in the header and, if the change affects you directly, we let you know.",
     },
     note: "This document describes how RouteEV works in practice and is deliberately written in plain language. It doesn't replace legal advice.",
   },
