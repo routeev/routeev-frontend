@@ -9,7 +9,7 @@ export function TermsPage() {
   const s = t.legal.terms;
 
   return (
-    <LegalLayout title={s.pageTitle} description={s.metaDescription}>
+    <LegalLayout title={s.pageTitle} description={s.metaDescription} path="/terminos">
       <h1>{s.pageTitle}</h1>
       <p className={styles.fecha}>{s.lastUpdated}</p>
 

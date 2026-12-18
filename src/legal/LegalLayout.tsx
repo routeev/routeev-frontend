@@ -9,6 +9,8 @@ import styles from "./LegalLayout.module.css";
 interface LegalLayoutProps {
   title: string;
   description: string;
+  /** La ruta de la página ("/privacidad"), para el canonical. */
+  path: string;
   children: ReactNode;
 }
 
@@ -17,7 +19,7 @@ interface LegalLayoutProps {
  * landing y el showroom (todas las páginas públicas con la misma forma) y una
  * columna angosta de lectura.
  */
-export function LegalLayout({ title, description, children }: LegalLayoutProps) {
+export function LegalLayout({ title, description, path, children }: LegalLayoutProps) {
   const { t } = useTranslation();
 
   return (
@@ -25,6 +27,9 @@ export function LegalLayout({ title, description, children }: LegalLayoutProps) 
       <Helmet>
         <title>{`${title} — RouteEV`}</title>
         <meta name="description" content={description} />
+        {/* Como la landing y el showroom: sin canonical, /privacidad?ref=x o
+            /privacidad/ cuentan para Google como páginas distintas. */}
+        <link rel="canonical" href={`https://routeev.uy${path}`} />
       </Helmet>
 
       <LandingHeader loggedIn={Boolean(getToken())} page="legal" />

@@ -8,7 +8,7 @@ export function PrivacyPage() {
   const p = t.legal.privacy;
 
   return (
-    <LegalLayout title={p.pageTitle} description={p.metaDescription}>
+    <LegalLayout title={p.pageTitle} description={p.metaDescription} path="/privacidad">
       <h1>{p.pageTitle}</h1>
       <p className={styles.fecha}>{p.lastUpdated}</p>
 

@@ -2,6 +2,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+  /* Al menos una pantalla de alto: con el esqueleto solo, el pie quedaba a la
+     vista en el celular y saltaba hacia abajo al llegar el catálogo (CLS 0,21
+     en Lighthouse móvil). Un corrimiento fuera de la pantalla no cuenta. */
+  min-height: 100vh;
   width: var(--content-w);
   margin: 0 auto;
   padding: var(--space-12) 0 0;
