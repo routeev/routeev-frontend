@@ -131,6 +131,11 @@ export const landing = {
           "Escribinos con la marca, el modelo y el año. Mientras tanto podés calcular con un modelo de batería parecida.",
       },
       {
+        question: "¿Puedo ver si un cargador está libre antes de llegar?",
+        answer:
+          "Sí, con tu cuenta iniciada. En casi todas las estaciones, de UTE y privadas, la ficha muestra si cada pico está libre, cargando o fuera de servicio, junto con la fuente y hace cuánto se leyó. Es un dato de terceros y cambia rápido, así que si dependés de esa carga, tené una alternativa.",
+      },
+      {
         question: "Encontré un cargador que no funciona",
         answer:
           "Abrí la ficha de la estación en el mapa y reportá su estado. El aviso les sirve a quienes pasen después.",

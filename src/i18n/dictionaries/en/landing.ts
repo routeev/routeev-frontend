@@ -132,6 +132,11 @@ export const landing = {
           "Write to us with the make, model and year. In the meantime you can plan with a model that has a similar battery.",
       },
       {
+        question: "Can I see if a charger is free before I get there?",
+        answer:
+          "Yes, when you’re signed in. For almost every station, UTE and private, the station page shows whether each charger is free, charging or out of service, along with the source and how long ago it was read. It’s third-party data and it changes fast, so if you depend on that charge, have a backup.",
+      },
+      {
         question: "I found a charger that doesn’t work",
         answer:
           "Open the station’s page on the map and report its status. The report helps whoever comes next.",
