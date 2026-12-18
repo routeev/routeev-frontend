@@ -97,6 +97,34 @@ function preloadPlugin(): Plugin {
 }
 
 /**
+ * dist/404.html: el mismo index.html, con otro nombre. vercel.json ya no
+ * reescribe cualquier dirección a index.html, solo las rutas que existen
+ * (routes.tsx); lo demás no encuentra ni archivo ni rewrite, y Vercel responde
+ * con este archivo y estado 404 de verdad. La SPA arranca igual y muestra
+ * NotFoundPage (la ruta comodín). Antes una dirección inventada respondía 200
+ * con la app adentro: un «soft 404» para Google.
+ *
+ * Se copia en generateBundle con order "post" para llevarse el index.html ya
+ * transformado (con los preload de preloadPlugin y los nombres con hash).
+ */
+function notFoundPagePlugin(): Plugin {
+  return {
+    name: "routeev-404",
+    apply: "build",
+    generateBundle: {
+      order: "post",
+      handler(_options, bundle) {
+        const index = bundle["index.html"];
+        if (!index || index.type !== "asset") {
+          throw new Error("routeev-404: no hay index.html en el bundle");
+        }
+        this.emitFile({ type: "asset", fileName: "404.html", source: index.source });
+      },
+    },
+  };
+}
+
+/**
  * Sube los source maps a PostHog (Error Tracking) en el build, para que los
  * stack traces de la web lleguen con el codigo fuente y no con el bundle
  * minificado. Ver src/analytics/posthog.ts.
@@ -172,7 +200,7 @@ const ROUTEEV_API_PRODUCCION = "https://api.routeev.uy";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), preloadPlugin(), ...posthogSourcemaps()],
+  plugins: [react(), preloadPlugin(), notFoundPagePlugin(), ...posthogSourcemaps()],
   server: {
     // La API de produccion no tiene http://localhost:5173 en su
     // CORS_ALLOW_ORIGINS (routeev-api es otro repo, no se toca desde acá).

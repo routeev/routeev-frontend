@@ -1,13 +1,27 @@
 {
   "framework": "vite",
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ],
+  "redirects": [
+    { "source": "/landing.html", "destination": "/", "permanent": true },
+    { "source": "/app.html", "destination": "/app", "permanent": true },
+    { "source": "/login.html", "destination": "/login", "permanent": true },
+    { "source": "/profile.html", "destination": "/profile", "permanent": true },
+    { "source": "/showroom.html", "destination": "/showroom", "permanent": true },
+    { "source": "/privacidad.html", "destination": "/privacidad", "permanent": true },
+    { "source": "/terminos.html", "destination": "/terminos", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "https://api.routeev.uy/sitemap.xml" },
-    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+    {
+      "source": "/:pagina(login|app|profile|privacidad|terminos|bienvenida)",
+      "destination": "/index.html"
+    },
+    { "source": "/showroom/:marca?/:linea?", "destination": "/index.html" }
   ]
 }
