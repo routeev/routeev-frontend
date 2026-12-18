@@ -71,8 +71,8 @@ export const legal = {
         "Solo con los proveedores que hacen falta para que el servicio funcione, y a cada uno le pasamos únicamente lo necesario para su tarea:",
       items: {
         hosting:
-          "Infraestructura: el servidor de la aplicación y la base de datos (Supabase) están en San Pablo, Brasil; la web se sirve desde Vercel.",
-        cloudinary: "Cloudinary guarda tu foto de perfil y las fotos de tus vehículos.",
+          "Infraestructura: el servidor de la aplicación, donde también se guardan las fotos de tus vehículos y de las estaciones, y la base de datos (Supabase) están en San Pablo, Brasil; la web se sirve desde Vercel.",
+        cloudinary: "Cloudinary guarda tu foto de perfil.",
         resend: "Resend envía los correos de la cuenta.",
         posthog: "PostHog recibe las estadísticas de uso y los registros de errores.",
         ai: "Anthropic u OpenAI reciben la foto de tu auto si lo identificás con una foto, o el nombre del modelo que buscás con inteligencia artificial.",

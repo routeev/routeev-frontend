@@ -71,8 +71,8 @@ export const legal = {
         "Only with the providers the service needs in order to work, and each one gets only what it needs for its task:",
       items: {
         hosting:
-          "Infrastructure: the application server and the database (Supabase) are in São Paulo, Brazil; the website is served by Vercel.",
-        cloudinary: "Cloudinary stores your profile photo and your vehicles' photos.",
+          "Infrastructure: the application server, which also stores your vehicles' and stations' photos, and the database (Supabase) are in São Paulo, Brazil; the website is served by Vercel.",
+        cloudinary: "Cloudinary stores your profile photo.",
         resend: "Resend sends account emails.",
         posthog: "PostHog receives usage statistics and error logs.",
         ai: "Anthropic or OpenAI receive the photo of your car if you identify it with a photo, or the name of the model you look up with artificial intelligence.",
