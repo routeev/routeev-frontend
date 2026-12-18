@@ -460,7 +460,6 @@ export const map = {
   // propósito: cuando la fuente no dice nada, o dice algo que no sabemos
   // traducir, el chip directamente no se dibuja (ver StationStatusChip).
   stationPicos: {
-    eyebrow: "Estado ahora",
     titulo: "Picos",
     pico: (n: number) => `Pico ${n}`,
     estado: {
@@ -469,12 +468,8 @@ export const map = {
       fuera_de_servicio: "No disponible",
       desconocido: "Sin lectura",
     },
-    resumen: {
-      disponibles: (n: number) => (n === 1 ? "1 libre" : `${n} libres`),
-      ocupados: (n: number) => `${n} cargando`,
-      fuera_de_servicio: (n: number) => (n === 1 ? "1 no disponible" : `${n} no disponibles`),
-      sin_lectura: (n: number) => `${n} sin lectura`,
-    },
+    // «5 de 8 libres»: el total de la estación y el de cada tipo de conector.
+    libresDe: (libres: number, total: number) => `${libres} de ${total} ${total === 1 ? "libre" : "libres"}`,
     // Cota inferior: la API ve el cambio cuando lee, no cuando pasó.
     haceMin: (minutos: number) => `hace al menos ${minutos} min`,
     haceHoras: (horas: number) => `hace al menos ${horas} h`,
@@ -482,7 +477,7 @@ export const map = {
     verTodos: (n: number) => `Ver los ${n} picos`,
     verMenos: "Mostrar menos",
     fuente: (fuente: string, cuando: string) => `Fuente: ${fuente} · actualizado ${cuando}.`,
-    nota: "«Hace al menos» cuenta desde que lo vimos cambiar.",
+    nota: "«Hace al menos»: contamos desde que vimos el cambio.",
   },
   stationStatus: {
     estado: {

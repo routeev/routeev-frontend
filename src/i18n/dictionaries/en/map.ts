@@ -448,7 +448,6 @@ export const map = {
   // when the source says nothing, or says something we can't translate, the
   // chip is not rendered at all (see StationStatusChip).
   stationPicos: {
-    eyebrow: "Status now",
     titulo: "Chargers",
     pico: (n: number) => `Charger ${n}`,
     estado: {
@@ -457,12 +456,8 @@ export const map = {
       fuera_de_servicio: "Unavailable",
       desconocido: "No reading",
     },
-    resumen: {
-      disponibles: (n: number) => `${n} free`,
-      ocupados: (n: number) => `${n} charging`,
-      fuera_de_servicio: (n: number) => `${n} unavailable`,
-      sin_lectura: (n: number) => `${n} no reading`,
-    },
+    // "5 of 8 free": for the whole station and for each connector type.
+    libresDe: (libres: number, total: number) => `${libres} of ${total} free`,
     // A lower bound: the API sees the change when it reads, not when it happened.
     haceMin: (minutos: number) => `for at least ${minutos} min`,
     haceHoras: (horas: number) => `for at least ${horas} h`,
@@ -470,7 +465,7 @@ export const map = {
     verTodos: (n: number) => `Show all ${n} chargers`,
     verMenos: "Show less",
     fuente: (fuente: string, cuando: string) => `Source: ${fuente} · updated ${cuando}.`,
-    nota: "“At least” counts from when we saw it change.",
+    nota: "“At least”: we count from when we saw the change.",
   },
   stationStatus: {
     estado: {
