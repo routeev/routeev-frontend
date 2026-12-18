@@ -1,133 +1,199 @@
-/* Caja «Picos» de la ficha: un resumen y una tarjeta por conector.
-   Colores de estado: los mismos tokens que StationStatusChip. */
+/* «Picos» de la ficha: una lectura total, una barra con un tramo por pico,
+   los libres por conector y la lista. Colores de estado: los mismos tokens
+   que StationStatusChip; las formas del glifo, las mismas que la insignia
+   del pin en el mapa (punto, anillo, punto con raya). */
 
-.box {
+.picos {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-  border: 1px solid var(--border);
+  gap: var(--space-3);
+  padding-top: var(--space-2);
 }
 
-.eyebrow {
-  margin: 0;
-  font: var(--text-eyebrow);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
 }
 
 .title {
-  margin: -4px 0 0;
-  font: 600 var(--font-size-lead)/1.3 var(--font-display);
+  margin: 0;
+  font: 600 var(--font-size-lg)/1.2 var(--font-display);
   color: var(--text);
 }
 
-.resumen {
+.total {
+  font: 600 var(--font-size-base)/1.2 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.total.hayLibres {
+  color: var(--positive-text);
+}
+
+/* Un tramo por pico; se reparten el ancho. */
+.barra {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+
+.tramo {
+  flex: 1 1 0;
+  border-radius: 2px;
+  background: var(--bg-track);
+}
+
+.tramo.disponible {
+  background: var(--positive);
+}
+
+.tramo.ocupado {
+  background: var(--warning);
+}
+
+.tramo.fueraDeServicio {
+  background: var(--danger-fill);
+}
+
+.conectores {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
-}
-
-.resumenChip {
-  padding: 3px var(--space-2);
-  border-radius: var(--radius-chip);
-  font: 600 var(--font-size-xs)/1.4 var(--font-body);
-}
-
-.resumenChip.disponible {
-  background: var(--positive-soft);
-}
-
-.resumenChip.ocupado {
-  background: var(--warn-soft);
-}
-
-.resumenChip.fueraDeServicio {
-  background: var(--danger-soft);
-}
-
-.resumenChip.desconocido {
-  background: var(--hover);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
-  margin: var(--space-1) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.pico {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--space-3);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-
-.n {
-  font: 600 var(--font-size-2xs)/1.4 var(--font-body);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.conector {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-chip);
+  background: var(--bg-fill);
+  font: 400 var(--font-size-sm)/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }
 
-.conector {
-  font: 600 var(--font-size-base)/1.3 var(--font-display);
+.conectorTipo {
+  font-weight: 600;
   color: var(--text);
+}
+
+.lista {
+  border-radius: var(--radius-control);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.filas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.filas .fila:last-child {
+  border-bottom: 0;
+}
+
+/* Glifo de estado: mismas formas que la insignia del pin (markers.module.css). */
+.glifo {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+
+.glifo.disponible {
+  background: var(--positive);
+}
+
+.glifo.ocupado {
+  border: 3px solid var(--warning);
+}
+
+.glifo.fueraDeServicio {
+  background:
+    linear-gradient(var(--on-danger), var(--on-danger)) center / 6px 2px no-repeat,
+    var(--danger-fill);
+}
+
+.glifo.desconocido {
+  border: 1.5px dashed var(--text-faint);
+}
+
+.cual {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.n {
+  font: 600 var(--font-size-base)/1.2 var(--font-body);
+  color: var(--text);
+}
+
+.tipo {
+  font: 400 var(--font-size-sm)/1.2 var(--font-body);
+  color: var(--text-muted);
 }
 
 .estado {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-1);
-  margin-top: var(--space-1);
-  font: 600 var(--font-size-sm)/1.3 var(--font-body);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
 }
 
-.dot {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  margin-top: var(--space-1);
-  border-radius: 50%;
-  background: currentColor;
+.estadoTexto {
+  font: 600 var(--font-size-base)/1.2 var(--font-body);
 }
 
 .desde {
-  display: block;
-  font: 400 var(--font-size-xs)/1.4 var(--font-body);
+  font: 400 var(--font-size-xs)/1.2 var(--font-body);
   color: var(--text-muted);
 }
 
-.disponible {
+.estadoTexto.disponible {
   color: var(--positive-text);
 }
 
-.ocupado {
+.estadoTexto.ocupado {
   color: var(--warn-text);
 }
 
-.fueraDeServicio {
+.estadoTexto.fueraDeServicio {
   color: var(--danger-text);
 }
 
-.desconocido {
+.estadoTexto.desconocido {
   color: var(--text-muted);
 }
 
 .more {
+  display: block;
+  width: 100%;
   min-height: 44px;
-  margin-top: var(--space-1);
-  border-radius: var(--radius-control);
-  border: 1px solid var(--border);
+  border: 0;
+  border-top: 1px solid var(--border-soft);
   background: transparent;
   font: 600 var(--font-size-base)/1 var(--font-body);
   color: var(--text);
@@ -142,11 +208,11 @@
 
 .more:focus-visible {
   outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
-.fuente {
-  margin: var(--space-1) 0 0;
+.nota {
+  margin: 0;
   font: 400 var(--font-size-xs)/1.4 var(--font-body);
   color: var(--text-faint);
 }

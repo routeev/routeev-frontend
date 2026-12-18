@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { EstadoDeEstacion, EstadoPico } from "../api/graph";
 import { LanguageProvider } from "../i18n/LanguageProvider";
-import { ordenarPicos } from "./picos";
+import { ordenarPicos, porConector } from "./picos";
 import { StationPicos } from "./StationPicos";
 
 /**
@@ -90,17 +90,46 @@ describe("StationPicos", () => {
     expect(screen.getAllByText("hace al menos 2 h")).toHaveLength(2);
   });
 
-  it("muestra el resumen y la procedencia", () => {
+  it("dice cuántos están libres en total", () => {
     renderPicos(PIRIAPOLIS);
-    expect(screen.getByText("4 libres")).toBeInTheDocument();
-    expect(screen.getByText("2 cargando")).toBeInTheDocument();
-    expect(screen.getByText("2 no disponibles")).toBeInTheDocument();
+    expect(screen.getByText("4 de 8 libres")).toBeInTheDocument();
+  });
+
+  it("con un solo tipo de conector no repite el total por conector", () => {
+    renderPicos(PIRIAPOLIS);
+    expect(screen.queryByText("CCS2")).not.toBeInTheDocument();
+  });
+
+  it("con dos tipos de conector dice los libres de cada uno", () => {
+    const picos = PIRIAPOLIS.picos!.map((p) => (p.n === 2 || p.n === 8 ? { ...p, tipo: "GB/T" } : p));
+    renderPicos({ ...PIRIAPOLIS, picos });
+    expect(screen.getByText("CCS2")).toBeInTheDocument();
+    expect(screen.getByText("3 de 6 libres")).toBeInTheDocument();
+    expect(screen.getByText("GB/T")).toBeInTheDocument();
+    expect(screen.getByText("1 de 2 libres")).toBeInTheDocument();
+  });
+
+  it("la procedencia la dice el chip de arriba: acá solo si el chip no se dibuja", () => {
+    const { unmount } = renderPicos(PIRIAPOLIS);
+    expect(screen.queryByText(/Fuente: EVE Manager/)).not.toBeInTheDocument();
+    unmount();
+    renderPicos({ ...PIRIAPOLIS, estado: "desconocido" });
     expect(screen.getByText(/Fuente: EVE Manager/)).toBeInTheDocument();
   });
 
   it("con 4 picos o menos no hay botón", () => {
     renderPicos({ ...PIRIAPOLIS, picos: PIRIAPOLIS.picos!.slice(0, 4) });
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+});
+
+describe("porConector", () => {
+  it("el tipo con más picos primero", () => {
+    const r = porConector([pico(1, "disponible", 1), { ...pico(2, "ocupado", 1), tipo: "GB/T" }, pico(3, "ocupado", 1)]);
+    expect(r).toEqual([
+      { tipo: "CCS2", libres: 1, total: 2 },
+      { tipo: "GB/T", libres: 0, total: 1 },
+    ]);
   });
 });
 

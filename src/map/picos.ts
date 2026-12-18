@@ -9,3 +9,15 @@ const ORDEN: Record<EstadoEstacion, number> = { disponible: 0, ocupado: 1, fuera
 export function ordenarPicos(picos: EstadoPico[]): EstadoPico[] {
   return [...picos].sort((a, b) => ORDEN[a.estado] - ORDEN[b.estado] || a.n - b.n);
 }
+
+/** Libres por tipo de conector; el tipo con más picos primero. */
+export function porConector(picos: EstadoPico[]): { tipo: string; libres: number; total: number }[] {
+  const m = new Map<string, { tipo: string; libres: number; total: number }>();
+  for (const p of picos) {
+    const c = m.get(p.tipo) ?? { tipo: p.tipo, libres: 0, total: 0 };
+    c.total += 1;
+    if (p.estado === "disponible") c.libres += 1;
+    m.set(p.tipo, c);
+  }
+  return [...m.values()].sort((a, b) => b.total - a.total || a.tipo.localeCompare(b.tipo));
+}

@@ -2,16 +2,21 @@ import { useState } from "react";
 import type { EstadoDeEstacion, EstadoEstacion } from "../api/graph";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { timeAgo } from "../shared/timeAgo";
-import { PICOS_CERRADO, ordenarPicos } from "./picos";
+import { PICOS_CERRADO, ordenarPicos, porConector } from "./picos";
 import styles from "./StationPicos.module.css";
 
 /**
  * Estado por pico de UNA estación, cuando la fuente lo da por conector.
  *
  * Mismas reglas que StationStatusChip: sin picos no se dibuja nada (ni la
- * caja vacía), y siempre con procedencia y antigüedad. El "desde" de cada
- * pico es una cota inferior (ver EstadoPico.desde), así que dice "hace al
- * menos".
+ * caja vacía), y siempre con procedencia y antigüedad. La procedencia ya la
+ * dice el chip de arriba («según EVE Manager, hace 1 min»), así que acá se
+ * repite SOLO cuando el chip no se dibuja (estado general desconocido). El
+ * "desde" de cada pico es una cota inferior (ver EstadoPico.desde), así que
+ * dice "hace al menos".
+ *
+ * Una sola lectura arriba («5 de 8 libres» + una barra con un tramo por
+ * pico), los libres por tipo de conector cuando hay más de uno, y la lista.
  */
 export function StationPicos({
   estado,
@@ -32,65 +37,74 @@ export function StationPicos({
 
   const ordenados = ordenarPicos(picos);
   const visibles = abierto ? ordenados : ordenados.slice(0, PICOS_CERRADO);
-  const resumen = estado?.resumen;
-  // La antigüedad de la LECTURA, con las mismas palabras que el chip de estado.
+  const libres = picos.filter((p) => p.estado === "disponible").length;
+  const conectores = porConector(picos);
+  // El chip de estado no se dibuja con «desconocido»: entonces la procedencia va acá.
+  const sinChip = !estado || estado.estado === "desconocido";
   const cuando = actualizado
     ? timeAgo(actualizado, { haceMin: sc.hace, haceHoras: (h) => sc.hace(h * 60), reciente: sc.reciente })
     : sc.reciente;
 
-  const chips: { clave: keyof NonNullable<typeof resumen>; clase: string }[] = [
-    { clave: "disponibles", clase: styles.disponible },
-    { clave: "ocupados", clase: styles.ocupado },
-    { clave: "fuera_de_servicio", clase: styles.fueraDeServicio },
-    { clave: "sin_lectura", clase: styles.desconocido },
-  ];
-
   return (
-    <section className={styles.box} aria-labelledby="picos-titulo">
-      <p className={styles.eyebrow}>{sp.eyebrow}</p>
-      <h3 id="picos-titulo" className={styles.title}>
-        {sp.titulo}
-      </h3>
+    <section className={styles.picos} aria-labelledby="picos-titulo">
+      <div className={styles.head}>
+        <h3 id="picos-titulo" className={styles.title}>
+          {sp.titulo}
+        </h3>
+        <span className={libres > 0 ? `${styles.total} ${styles.hayLibres}` : styles.total}>
+          {sp.libresDe(libres, picos.length)}
+        </span>
+      </div>
 
-      {resumen && (
-        <div className={styles.resumen}>
-          {chips
-            .filter((c) => resumen[c.clave] > 0)
-            .map((c) => (
-              <span key={c.clave} className={`${styles.resumenChip} ${c.clase}`}>
-                {sp.resumen[c.clave](resumen[c.clave])}
-              </span>
-            ))}
-        </div>
+      {/* Un tramo por pico, en el mismo orden que la lista. Repite lo que ya
+          dice el texto de arriba, así que no se lee en voz alta. */}
+      <div className={styles.barra} aria-hidden="true">
+        {ordenados.map((p) => (
+          <span key={p.n} className={`${styles.tramo} ${claseDe(p.estado)}`} />
+        ))}
+      </div>
+
+      {conectores.length > 1 && (
+        <ul className={styles.conectores}>
+          {conectores.map((c) => (
+            <li key={c.tipo} className={styles.conector}>
+              <span className={styles.conectorTipo}>{c.tipo}</span>
+              <span>{sp.libresDe(c.libres, c.total)}</span>
+            </li>
+          ))}
+        </ul>
       )}
 
-      <ul className={styles.grid}>
-        {visibles.map((p) => (
-          <li key={p.n} className={styles.pico}>
-            <span className={styles.n}>{sp.pico(p.n)}</span>
-            <span className={styles.conector}>
-              {p.tipo}
-              {p.potencia_kw != null && ` · ${p.potencia_kw} kW`}
-            </span>
-            <span className={`${styles.estado} ${claseDe(p.estado)}`}>
-              <span className={styles.dot} aria-hidden="true" />
-              <span>
-                {sp.estado[p.estado]}
+      <div className={styles.lista}>
+        <ul className={styles.filas}>
+          {visibles.map((p) => (
+            <li key={p.n} className={styles.fila}>
+              <span className={`${styles.glifo} ${claseDe(p.estado)}`} aria-hidden="true" />
+              <span className={styles.cual}>
+                <span className={styles.n}>{sp.pico(p.n)}</span>
+                <span className={styles.tipo}>
+                  {p.tipo}
+                  {p.potencia_kw != null && ` · ${p.potencia_kw} kW`}
+                </span>
+              </span>
+              <span className={styles.estado}>
+                <span className={`${styles.estadoTexto} ${claseDe(p.estado)}`}>{sp.estado[p.estado]}</span>
                 {p.desde && <span className={styles.desde}>{timeAgo(p.desde, sp)}</span>}
               </span>
-            </span>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ul>
 
-      {picos.length > PICOS_CERRADO && (
-        <button type="button" className={styles.more} aria-expanded={abierto} onClick={() => setAbierto((a) => !a)}>
-          {abierto ? sp.verMenos : sp.verTodos(picos.length)}
-        </button>
-      )}
+        {picos.length > PICOS_CERRADO && (
+          <button type="button" className={styles.more} aria-expanded={abierto} onClick={() => setAbierto((a) => !a)}>
+            {abierto ? sp.verMenos : sp.verTodos(picos.length)}
+          </button>
+        )}
+      </div>
 
-      <p className={styles.fuente}>
-        {fuente ? sp.fuente(fuente, cuando) : null} {sp.nota}
+      <p className={styles.nota}>
+        {sinChip && fuente ? `${sp.fuente(fuente, cuando)} ` : null}
+        {sp.nota}
       </p>
     </section>
   );
