@@ -45,7 +45,7 @@ describe("LandingPage", () => {
     renderLanding();
     const faq = screen.getByRole("region", { name: "Dudas antes de salir." });
     const questions = within(faq).getAllByRole("heading", { level: 3 });
-    expect(questions).toHaveLength(8);
+    expect(questions).toHaveLength(9);
     expect(questions[0]).toHaveTextContent("¿RouteEV es gratis?");
     const items = faq.querySelectorAll("details");
     expect(items[0]).toHaveAttribute("open");
