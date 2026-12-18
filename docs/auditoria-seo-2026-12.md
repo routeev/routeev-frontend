@@ -28,10 +28,10 @@ preload de fuentes y chunks por ruta, fotos de Cloudinary con `f_auto`, HTTPS + 
 | 1.3 | Responsive | Correcto en lo medido (sin scroll horizontal) | Igual; CLS de /showroom corregido |
 | 1.4 | LCP | Home móvil 3,1 s (necesita mejoras); /showroom 4,9 s (deficiente) | Sin cambio en LCP (causa estructural, ver §7) |
 | 1.5 | WebP/AVIF | Correcto: fotos vía Cloudinary `f_auto,q_auto`; PNG locales de 1–9 KB | Sin cambios (no aporta) |
-| 1.6 | Página 404 | Incorrecto: 200 en cualquier ruta (soft 404) | **Corregido en código**: 404 real vía `404.html` (confirmar en un deploy) |
+| 1.6 | Página 404 | Incorrecto: 200 en cualquier ruta (soft 404) | **Corregido**: 404 real vía `404.html`, verificado en preview y en producción |
 | 1.7 | HTTPS | Correcto: HTTP→HTTPS 308, www→apex, HSTS 2 años, sin mixed content | Igual |
 | 1.8 | Meta title | Correcto: únicos y descriptivos | Igual |
-| 1.9 | sitemap.xml | Incorrecto: 604 URLs no canónicas, faltan marcas | Pendiente externo (`routeev-api`) |
+| 1.9 | sitemap.xml | Incorrecto: 604 URLs no canónicas, faltan marcas | En curso en `routeev-api` (routeev/routeev-backend#134) |
 | 1.10 | robots.txt | Correcto: accesible, sin bloqueos, referencia al sitemap | Igual |
 | 1.11 | SEO complementario | Parcial: legales sin canonical | Corregido |
 
@@ -50,7 +50,9 @@ terminan en la misma ficha. Generado en `routeev-api/app/main.py` (línea ~390).
 **1.3 / 1.4 — /showroom en móvil.** Mientras baja el catálogo, el esqueleto es más bajo que la pantalla y el
 pie queda a la vista; cuando llega el catálogo el pie salta (CLS 0,21). El LCP es el `<h1>` del hero, que recién
 se pinta cuando llega `GET /api/showroom/models` (preflight CORS + 41 KB). El preflight lo dispara el header
-propio `X-RouteEV-Capacidades` (`src/api/client.ts`), que se manda en todos los pedidos.
+propio `X-RouteEV-Capacidades` (`src/api/client.ts`), que se manda en todos los pedidos. La API ya lo
+cachea dos horas (`Access-Control-Max-Age: 7200`, el máximo que respeta Chrome): Lighthouse lo paga porque
+arranca con un navegador limpio, pero una visita que ya usó la API en las últimas dos horas no.
 
 **1.4 — Home.** LCP = `<h1 id="hero-titulo">` (texto). Desglose de Lighthouse: TTFB 163 ms + retardo de
 render 843 ms. Es render del lado del cliente: el título existe recién cuando baja y corre el chunk de entrada
@@ -87,8 +89,9 @@ anterior, ver historial de git) respondían 200 con la pantalla de «no existe»
 | Estado de carga de /showroom (375×812) | Navegador integrado | Pie en y=964, fuera de los 812 px visibles |
 | `noindex` del 404 | Lighthouse SEO sobre `/no-existe` | `is-crawlable` = 0 por `<meta name="robots" content="noindex">` (esperado) |
 
-**No verificado:** que Vercel responda 404 de verdad. Se valida en el primer deploy de preview con
-`curl -I https://<preview>/no-existe` (esperado: `404`) y `curl -I https://<preview>/app/` (esperado: `308`).
+**Verificado después del merge** (18/12/2026): en el preview, desde Chrome con sesión de Vercel porque el
+preview tiene Deployment Protection, y en producción con `curl`. `/no-existe`, `/app/x` y `/showroom/a/b/c`
+→ 404, con la página de RouteEV y `noindex`; las rutas reales → 200; `/app/` y los `.html` viejos → 308.
 
 ## 6. Métricas (todas de laboratorio, Lighthouse 12, perfil móvil simulado salvo indicación)
 
@@ -106,14 +109,13 @@ home: 100/100/100. **No hay datos de campo** (CrUX/PostHog web-vitals) disponibl
 
 ## 7. Pendientes que requieren intervención externa
 
-1. **Sitemap (`routeev-api`, alta).** Generar `/showroom/<marca>` y `/showroom/<marca>/<línea>` en vez de
-   `?modelo=`, una entrada por línea. El slug hoy lo calcula la web (`src/showroom/catalog.ts`, `linePath`): o la API
-   replica esa lógica (o la expone en `/api/showroom/models`), o la web genera el sitemap en el build. Decisión de
-   arquitectura: no se tomó acá. `lastmod` solo si la API tiene la fecha real de cambio.
-2. **Preflight CORS (`routeev-api`, media).** Agregar `Access-Control-Max-Age` (p. ej. 86400) para que el navegador
-   no repita el preflight; recorta un viaje de ida y vuelta del LCP de /showroom.
-3. **Confirmar el 404 en un deploy de preview** (ver §5) antes de mergear.
-4. **Search Console:** reenviar el sitemap cuando se corrija y revisar «Páginas» → «Soft 404».
+1. **Sitemap (`routeev-api`, alta) — en curso en routeev/routeev-backend#134.** Lista `/showroom/<marca>`
+   (marcas con más de una línea) y `/showroom/<marca>/<línea>` en vez de `?modelo=`. La API replica las reglas de
+   `src/showroom/catalog.ts`; con el catálogo de producción da las mismas 390 URLs que `buildCatalog`. Si la web
+   cambia cómo arma esas URLs, `app/showroom_urls.py` de la API tiene que cambiar con ella.
+2. **~~Preflight CORS~~ — no hacía falta.** La versión anterior del informe recomendaba agregar `Access-Control-Max-Age`.
+   La API ya lo manda (7200 s, el tope de Chrome); la recomendación salió de una medición con navegador limpio.
+3. **Search Console:** reenviar el sitemap cuando se mergee el de la API y revisar «Páginas» → «Soft 404».
 
 ## 8. Recomendaciones priorizadas
 
