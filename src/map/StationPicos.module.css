@@ -137,6 +137,16 @@
   border: 1.5px dashed var(--text-faint);
 }
 
+/* Frente del conector (connectorIcons.tsx). */
+.icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+}
+
 .cual {
   display: flex;
   flex: 1;

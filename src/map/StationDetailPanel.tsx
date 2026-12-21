@@ -3,6 +3,8 @@ import { stationSummariesQuery } from "./stationSummariesQuery";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { ComoLlegar } from "./ComoLlegar";
 import { AUTO_LOCATE_ZOOM } from "./mapConstants";
+import { corriente, formaConector } from "./conectores";
+import { ConnectorIcon } from "./connectorIcons";
 import { IconBack, IconNavigate, IconPlug } from "./panelIcons";
 import { StationPhotos } from "./StationPhotos";
 import { StationPicos } from "./StationPicos";
@@ -55,11 +57,19 @@ export function StationDetailPanel({ onCalculate, onGoTo }: StationDetailPanelPr
 
   const connectors = station.conectores?.length
     ? station.conectores.map((c) => ({
-        type: `${c.tipo}${c.con_cable === false ? sd.noCable : ""}`,
+        tipo: c.tipo,
+        type: tipoConCorriente(c.tipo, c.potencia_kw, c.con_cable === false ? sd.noCable : ""),
         kw: c.potencia_kw,
         count: c.cantidad,
       }))
-    : [{ type: station.tipo_conector, kw: station.potencia_kw, count: 1 }];
+    : [
+        {
+          tipo: station.tipo_conector,
+          type: tipoConCorriente(station.tipo_conector, station.potencia_kw, ""),
+          kw: station.potencia_kw,
+          count: 1,
+        },
+      ];
   const maxKw = Math.max(station.potencia_kw, ...connectors.map((c) => c.kw));
   const totalConnectors = connectors.reduce((sum, c) => sum + c.count, 0);
   const summary = summariesQuery.data?.[String(station.node_id)];
@@ -124,7 +134,8 @@ export function StationDetailPanel({ onCalculate, onGoTo }: StationDetailPanelPr
             {connectors.map((c, i) => (
               <li key={i} className={styles.connector}>
                 <span className={styles.connectorIcon}>
-                  <IconPlug />
+                  {/* El frente del conector cuando lo tenemos dibujado; si no, el enchufe genérico. */}
+                  {formaConector(c.tipo) ? <ConnectorIcon tipo={c.tipo} /> : <IconPlug />}
                 </span>
                 <span className={styles.connectorType}>
                   {c.type}
@@ -212,4 +223,10 @@ export function StationDetailPanel({ onCalculate, onGoTo }: StationDetailPanelPr
       </div>
     </>
   );
+}
+
+/** «CCS2 · DC», con el aviso de cable al final si corresponde. Sin AC/DC cuando no se sabe. */
+function tipoConCorriente(tipo: string, kw: number, sufijo: string): string {
+  const c = corriente(tipo, kw);
+  return `${tipo}${c ? ` · ${c}` : ""}${sufijo}`;
 }

@@ -2,6 +2,8 @@ import { useState } from "react";
 import type { EstadoDeEstacion, EstadoEstacion } from "../api/graph";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { timeAgo } from "../shared/timeAgo";
+import { describirConector } from "./conectores";
+import { ConnectorIcon } from "./connectorIcons";
 import { PICOS_CERRADO, ordenarPicos, porConector } from "./picos";
 import styles from "./StationPicos.module.css";
 
@@ -17,6 +19,7 @@ import styles from "./StationPicos.module.css";
  *
  * Una sola lectura arriba («5 de 8 libres» + una barra con un tramo por
  * pico), los libres por tipo de conector cuando hay más de uno, y la lista.
+ * Cada pico lleva el frente de su conector y si es AC o DC (ver conectores.ts).
  */
 export function StationPicos({
   estado,
@@ -68,6 +71,7 @@ export function StationPicos({
         <ul className={styles.conectores}>
           {conectores.map((c) => (
             <li key={c.tipo} className={styles.conector}>
+              <ConnectorIcon tipo={c.tipo} size={16} />
               <span className={styles.conectorTipo}>{c.tipo}</span>
               <span>{sp.libresDe(c.libres, c.total)}</span>
             </li>
@@ -80,12 +84,13 @@ export function StationPicos({
           {visibles.map((p) => (
             <li key={p.n} className={styles.fila}>
               <span className={`${styles.glifo} ${claseDe(p.estado)}`} aria-hidden="true" />
+              {/* El hueco se reserva aunque no haya dibujo, para que los textos queden alineados. */}
+              <span className={styles.icono}>
+                <ConnectorIcon tipo={p.tipo} />
+              </span>
               <span className={styles.cual}>
                 <span className={styles.n}>{sp.pico(p.n)}</span>
-                <span className={styles.tipo}>
-                  {p.tipo}
-                  {p.potencia_kw != null && ` · ${p.potencia_kw} kW`}
-                </span>
+                <span className={styles.tipo}>{describirConector(p.tipo, p.potencia_kw)}</span>
               </span>
               <span className={styles.estado}>
                 <span className={`${styles.estadoTexto} ${claseDe(p.estado)}`}>{sp.estado[p.estado]}</span>
