@@ -54,6 +54,17 @@ afterEach(() => {
 });
 
 describe("StationPicos", () => {
+  it("cada pico dice su conector, si es AC o DC y lleva el dibujo del enchufe", () => {
+    const { container } = renderPicos({
+      ...PIRIAPOLIS,
+      picos: [pico(1, "disponible", 1), { ...pico(2, "disponible", 1), tipo: "Tipo 2", potencia_kw: 22 }],
+    });
+    expect(screen.getByText("CCS2 · DC · 60 kW")).toBeInTheDocument();
+    expect(screen.getByText("Tipo 2 · AC · 22 kW")).toBeInTheDocument();
+    expect(container.querySelector('[data-conector="ccs2"]')).not.toBeNull();
+    expect(container.querySelector('[data-conector="tipo2"]')).not.toBeNull();
+  });
+
   it("sin estado no dibuja nada", () => {
     const { container } = renderPicos(null);
     expect(container).toBeEmptyDOMElement();
