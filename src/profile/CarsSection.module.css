@@ -27,9 +27,9 @@
 .car {
   position: relative;
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr);
   gap: 44px;
-  padding: 36px 0;
+  padding: 30px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -58,7 +58,7 @@
   margin: 0;
   /* Lugar para «Editar» y el menú, que van arriba a la derecha. */
   padding-right: 140px;
-  font: 600 var(--font-size-section)/1.15 var(--font-display);
+  font: 600 var(--font-size-2xl)/1.15 var(--font-display);
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
@@ -74,7 +74,7 @@
 
 .range strong {
   margin-left: -2px;
-  font: 600 var(--font-size-8xl)/0.9 var(--font-display);
+  font: 600 52px/0.9 var(--font-display);
   letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
   color: var(--text);
@@ -232,7 +232,7 @@
   }
 
   .range strong {
-    font-size: var(--font-size-5xl);
+    font-size: var(--font-size-4xl);
   }
 
   .specs {

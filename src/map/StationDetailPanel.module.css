@@ -28,7 +28,7 @@
 .title {
   margin: 0;
   overflow-wrap: anywhere;
-  font: 600 27px/1.1 var(--font-display);
+  font: 600 24px/1.1 var(--font-display);
   letter-spacing: -0.03em;
   text-wrap: balance;
   color: var(--text);
@@ -57,7 +57,7 @@
 
 .power strong {
   margin-left: -2px;
-  font: 600 60px/0.86 var(--font-display);
+  font: 600 48px/0.86 var(--font-display);
   letter-spacing: -0.065em;
   color: var(--text);
 }
@@ -171,6 +171,6 @@
   }
 
   .power strong {
-    font-size: 54px;
+    font-size: 44px;
   }
 }

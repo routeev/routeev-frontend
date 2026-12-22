@@ -210,7 +210,7 @@
 
   /* Alto del header del sitio: lo usan lo que queda pegado debajo y los
      scroll-margin. /app y /profile lo achican en escritorio. */
-  --header-h: 76px;
+  --header-h: 68px;
 }
 
 @media (max-width: 899.98px) {

@@ -102,7 +102,7 @@
 }
 
 .battery output {
-  font: 600 34px/1 var(--font-display);
+  font: 600 29px/1 var(--font-display);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

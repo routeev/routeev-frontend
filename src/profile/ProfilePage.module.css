@@ -32,15 +32,15 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 44px 0 26px;
+  padding: 36px 0 20px;
 }
 
 .avatar {
   display: grid;
   flex: none;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
   overflow: hidden;
   border-radius: 50%;
   background: var(--bg-fill);
@@ -63,7 +63,7 @@
 
 .name {
   margin: 0;
-  font: 600 32px/1.1 var(--font-display);
+  font: 600 27px/1.1 var(--font-display);
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
@@ -168,7 +168,7 @@
   }
 
   .name {
-    font-size: 25px;
+    font-size: 23px;
   }
 
   .username {

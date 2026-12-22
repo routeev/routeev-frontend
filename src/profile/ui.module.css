@@ -240,7 +240,7 @@
 
 .emptyTitle {
   margin: 0;
-  font: 600 30px/1.15 var(--font-display);
+  font: 600 26px/1.15 var(--font-display);
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
