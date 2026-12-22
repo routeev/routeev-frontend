@@ -131,21 +131,31 @@
   .main,
   .home .main {
     flex-direction: column;
-    gap: 36px;
-    margin-bottom: 48px;
+    gap: 24px;
+    margin-bottom: 32px;
   }
 
-  .contact a {
-    font-size: min(6.4vw, 30px);
-  }
-
+  /* Todo cuelga de las mismas dos columnas, con el ícono y el texto a la
+     misma altura en cada bloque. */
+  .contact,
   .nav {
     width: 100%;
   }
 
+  .contact a {
+    gap: var(--space-3);
+    min-height: 52px;
+    font-size: clamp(20px, 6vw, 26px);
+  }
+
+  .contact svg {
+    width: 22px;
+    height: 22px;
+  }
+
   .nav ul {
     grid-template-columns: 1fr 1fr;
-    gap: 4px 12px;
+    gap: 4px 0;
   }
 
   .nav a {
@@ -153,18 +163,18 @@
   }
 
   .legal {
-    flex-wrap: wrap;
-    gap: 4px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2) 0;
   }
 
-  .legal > a:first-child {
-    width: 100%;
-    margin-bottom: var(--space-2);
+  .legal > a:not(:first-child) {
+    gap: var(--space-3);
   }
 
   .copy {
-    order: 3;
-    width: 100%;
+    margin: 0;
+    justify-self: end;
   }
 }
 
