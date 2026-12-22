@@ -4,36 +4,14 @@ export const welcome = {
     description:
       "Download RouteEV for iOS or Android: routes, battery and charging stops for your electric car on the real map of Uruguay. Or keep using it on the web.",
   },
-  goToWeb: "Go to the website",
-  newBadge: {
-    label: "New",
-    text: "Now available on iOS and Android",
-  },
-  title: {
-    lead: "Will your electric car make it?",
-    accent: "Check before you go.",
-  },
-  subtitle: "Routes, battery and charging stops on the real map of Uruguay. Now on your phone.",
+  /** Un renglón cada una; «EV» sale en verde, como en el logo. */
+  titleLines: ["Get RouteEV", "on your phone."],
+  subtitle: "Your trip, every station's chargers, and the map on your car's screen.",
   stores: {
     appStoreAlt: "Download on the App Store",
     googlePlayAlt: "Get it on Google Play",
     qrAlt: "QR code to download the app",
-    scanToDownload: "Scan to download",
+    scanToDownload: "Point your phone camera at the code, or find the app in your store.",
   },
   continueOnWeb: "Continue on the web",
-  footerNote: "Free · No account needed to try it",
-  chips: {
-    models: "models",
-    stations: "stations",
-  },
-  // El mockup del teléfono: datos de ejemplo, no un viaje real.
-  phone: {
-    origin: "Montevideo",
-    destination: "Rivera",
-    vehicle: "BYD Dolphin · Route 5",
-    summary: "507 km · 1 charging stop",
-    arriveWith: "You arrive with",
-    startTrip: "Start trip",
-    chargeStop: "Charge · 40 min",
-  },
 };

@@ -1,12 +1,12 @@
 export const legal = {
-  eyebrow: "Legal",
+  onThisPage: "On this page",
   privacy: {
     pageTitle: "Privacy Policy",
     metaDescription:
       "What data RouteEV collects, what it uses it for, which providers it shares it with, how long it keeps it, and how to exercise your rights under Uruguay's Law 18.331.",
     lastUpdated: "Last updated: December 18, 2026",
     summary:
-      "In short: RouteEV asks for the minimum needed for the app to work, doesn't sell your data to anyone, and doesn't show you ads. You can use the showroom and plan an entire trip without creating an account.",
+      "RouteEV asks for the minimum needed for the app to work, doesn't sell your data to anyone, and doesn't show you ads. You can use the showroom and plan an entire trip without creating an account.",
     responsible: {
       heading: "Who is responsible for your data",
       before:

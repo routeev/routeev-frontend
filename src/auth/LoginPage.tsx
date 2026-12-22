@@ -17,7 +17,6 @@ import { useTranslation } from "../i18n/LanguageProvider";
 import { IconInstagram } from "../landing/landingIcons";
 import { SeasonSwitch } from "../season/SeasonSwitch";
 import { LanguageSwitch, SiteLogo } from "../site/SiteHeader";
-import { GraphBackground } from "../shared/GraphBackground";
 import {
   IconAlert,
   IconArrowLeft,
@@ -32,6 +31,7 @@ import {
   IconResend,
 } from "./authIcons";
 import { GoogleSignIn } from "./GoogleSignIn";
+import { LoginMap } from "./LoginMap";
 import styles from "./LoginPage.module.css";
 
 /**
@@ -402,15 +402,13 @@ export function LoginPage() {
         <meta name="robots" content="noindex" />
       </Helmet>
 
-      <div className={styles.bgWrap} aria-hidden="true">
-        <GraphBackground />
+      <div className={styles.mapSide} aria-hidden="true">
+        <LoginMap />
       </div>
-      <div className={styles.veil} aria-hidden="true" />
 
       <header className={styles.header}>
         <SiteLogo hat />
         <div className={styles.headerEnd}>
-          <SeasonSwitch className={styles.seasonHeader} />
           <Link to="/" className={styles.homeLink}>
             <IconArrowLeft />
             <span className={styles.homeLong}>{a.header.backHome}</span>
@@ -541,8 +539,6 @@ export function LoginPage() {
         </div>
 
         <footer className={styles.footer}>
-          {/* En el celular el header no tiene lugar para el interruptor: va acá,
-              con su texto, debajo del formulario. */}
           <div className={styles.footerSeason}>
             <SeasonSwitch withLabel />
           </div>

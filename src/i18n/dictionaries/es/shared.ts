@@ -8,11 +8,10 @@ export const shared = {
   },
   notFound: {
     metaTitle: "Página no encontrada · RouteEV",
-    eyebrow: "Error 404",
-    title: "Esta página no existe",
-    body: "Puede que el enlace esté mal escrito o que la página se haya movido.",
+    titleLines: ["Por acá no", "hay ruta."],
+    body: "La página que buscás no existe o cambió de dirección.",
     home: "Ir al inicio",
-    showroom: "Ver el showroom",
+    showroom: "Ver autos eléctricos",
   },
   siteFooter: {
     showroom: "Showroom",

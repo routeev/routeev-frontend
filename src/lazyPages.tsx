@@ -14,19 +14,22 @@ export const LandingPage = lazy(() => {
   return import("./landing/LandingPage").then((m) => ({ default: m.LandingPage }));
 });
 export const LoginPage = lazy(() =>
-  import("./auth/LoginPage").then((m) => ({ default: m.LoginPage })),
+  import("./auth/LoginPage").then((m) => ({ default: m.LoginPage }))
 );
 export const MapPage = lazy(() => import("./map/MapPage").then((m) => ({ default: m.MapPage })));
 export const ProfilePage = lazy(() =>
-  import("./profile/ProfilePage").then((m) => ({ default: m.ProfilePage })),
+  import("./profile/ProfilePage").then((m) => ({ default: m.ProfilePage }))
 );
 export const ShowroomPage = lazy(() =>
-  import("./showroom/ShowroomPage").then((m) => ({ default: m.ShowroomPage })),
+  import("./showroom/ShowroomPage").then((m) => ({ default: m.ShowroomPage }))
 );
 export const PrivacyPage = lazy(() =>
-  import("./legal/PrivacyPage").then((m) => ({ default: m.PrivacyPage })),
+  import("./legal/PrivacyPage").then((m) => ({ default: m.PrivacyPage }))
 );
 export const TermsPage = lazy(() =>
-  import("./legal/TermsPage").then((m) => ({ default: m.TermsPage })),
+  import("./legal/TermsPage").then((m) => ({ default: m.TermsPage }))
+);
+export const NotFoundPage = lazy(() =>
+  import("./shared/NotFoundPage").then((m) => ({ default: m.NotFoundPage }))
 );
 export const WelcomePage = lazy(() => loadWelcome().then((m) => ({ default: m.WelcomePage })));

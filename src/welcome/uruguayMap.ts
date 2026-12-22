@@ -1,8 +1,6 @@
 /**
- * Geometría simplificada de Uruguay para las ilustraciones de la bienvenida
- * (la textura de fondo y el mapa del mockup del teléfono) y el mapa del hero
- * de la landing. Son dibujos, no cartografía: una treintena de puntos para el
- * contorno y las rutas nacionales principales en trazo recto entre ciudades.
+ * Contorno simplificado de Uruguay para el dibujo del showroom
+ * (uruguayPoints.ts). No es cartografía: una treintena de puntos.
  * Para el mapa de verdad está /app.
  */
 
@@ -42,75 +40,6 @@ export const URUGUAY_OUTLINE: readonly LatLon[] = [
   [-30.8, -57.85],
 ];
 
-export const NATIONAL_ROADS: readonly (readonly LatLon[])[] = [
-  [
-    [-34.885, -56.18],
-    [-34.63, -56.62],
-    [-34.47, -57.84],
-  ],
-  [
-    [-34.63, -56.62],
-    [-34.34, -56.71],
-    [-33.52, -56.9],
-    [-32.8, -57.6],
-    [-32.32, -58.08],
-    [-31.39, -57.96],
-    [-30.27, -57.6],
-  ],
-  [
-    [-34.885, -56.18],
-    [-34.72, -55.95],
-    [-34.37, -55.23],
-    [-33.23, -54.38],
-    [-32.37, -54.17],
-    [-31.87, -54.16],
-  ],
-  [
-    [-34.72, -55.95],
-    [-34.79, -54.92],
-    [-34.48, -54.33],
-    [-33.7, -53.46],
-  ],
-  [
-    [-32.32, -58.08],
-    [-32.1, -57.1],
-    [-31.73, -55.98],
-    [-32.1, -55.1],
-    [-32.37, -54.17],
-  ],
-  [
-    [-34.32, -57.35],
-    [-33.25, -58.03],
-    [-33.12, -58.3],
-  ],
-  [
-    [-30.4, -56.47],
-    [-31.2, -55.75],
-    [-31.73, -55.98],
-  ],
-  [
-    [-34.885, -56.18],
-    [-34.18, -55.74],
-    [-33.4, -55.6],
-    [-32.37, -54.17],
-  ],
-];
-
-/** Ruta 5, Montevideo → Rivera (trazado aproximado; las paradas del ejemplo están en src/landing/ejemploViaje.ts). */
-export const ROUTE_5: readonly LatLon[] = [
-  [-34.885, -56.18],
-  [-34.73, -56.22],
-  [-34.53, -56.28],
-  [-34.1, -56.22],
-  [-33.73, -56.33],
-  [-33.38, -56.52],
-  [-32.82, -56.52],
-  [-32.3, -56.3],
-  [-31.73, -55.98],
-  [-31.3, -55.75],
-  [-30.905, -55.55],
-];
-
 /** Ancho del mundo en Web Mercator a zoom 7: 2^7 teselas de 256px. */
 const WORLD_PX = 32768;
 const TILE_PX = 256;
@@ -120,7 +49,7 @@ const TILE_PX = 256;
  * (tileX, tileY): la misma proyección que usan las teselas del mapa real,
  * así el dibujo tiene las proporciones del país y no un contorno aplastado.
  */
-export function project([lat, lon]: LatLon, tileX: number, tileY: number): [x: number, y: number] {
+function project([lat, lon]: LatLon, tileX: number, tileY: number): [x: number, y: number] {
   const rad = (lat * Math.PI) / 180;
   const x = ((lon + 180) / 360) * WORLD_PX - tileX * TILE_PX;
   const y =

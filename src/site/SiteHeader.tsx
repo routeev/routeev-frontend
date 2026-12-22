@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEventHandler } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation, type Lang } from "../i18n/LanguageProvider";
 import { IconCarScreen, IconHelp, IconMenuTwo, IconSteps, IconTrip } from "../landing/homeIcons";
@@ -56,7 +56,7 @@ export function PlanTripLink({
   );
 }
 
-export function SiteLogo({ hat = false, onClick }: { hat?: boolean; onClick?: () => void }) {
+export function SiteLogo({ hat = false, onClick }: { hat?: boolean; onClick?: MouseEventHandler }) {
   const { t } = useTranslation();
   return (
     <Link to="/" className={styles.logo} aria-label={t.landing.home.logoLabel} onClick={onClick}>

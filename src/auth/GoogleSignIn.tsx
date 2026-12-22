@@ -65,7 +65,7 @@ export function GoogleSignIn({ onCredential, signup = false }: GoogleSignInProps
         <div className={styles.googleBtn} ref={containerRef}>
           <GoogleLogin
             theme="filled_black"
-            shape="pill"
+            shape="rectangular"
             size="large"
             text={signup ? "signup_with" : "signin_with"}
             width={btnWidth}

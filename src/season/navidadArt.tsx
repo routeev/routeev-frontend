@@ -4,7 +4,7 @@
 // Se pintan con tokens que existen en claro y en oscuro (--brand,
 // --point-dest, --border-strong, --bg-panel...), así que funcionan en los dos
 // temas sin un CSS de temporada. El único color propio es la luz cálida de
-// las bombitas y la estrella (LUZ), el mismo amarillo de la vela de Halloween.
+// la estrella (LUZ), el mismo amarillo de la vela de Halloween.
 //
 // Es verano en Uruguay: nada de nieve. La idea es la de la app -- una ruta con
 // paradas de carga -- vestida de fiesta.
@@ -12,102 +12,10 @@
 const LUZ = "#ffd27a";
 const VERDE = "var(--brand)";
 const VIOLETA = "var(--point-dest)";
-const COLORES = [VERDE, VIOLETA, LUZ] as const;
 
 /** Rayo chico centrado en (x, y), del tamaño `s` (1 = unos 10px de alto). */
 function rayo(x: number, y: number, s: number): string {
   return `M${x + s} ${y - 5 * s}L${x - 3 * s} ${y + s}h${2.6 * s}l${-s} ${4 * s}l${4 * s} ${-6 * s}h${-2.6 * s}z`;
-}
-
-// La guirnalda cuelga en una curva (Bézier) a lo ancho del dibujo y termina
-// enchufada a un cargador a la derecha. Las bombitas se reparten sobre la
-// curva: se calculan una vez, no en cada render.
-const W = 1200;
-const P0 = [8, 6] as const;
-const P1 = [320, 44] as const;
-const P2 = [800, 44] as const;
-const P3 = [1140, 12] as const;
-const CURVA = `M${P0[0]} ${P0[1]} C ${P1[0]} ${P1[1]}, ${P2[0]} ${P2[1]}, ${P3[0]} ${P3[1]}`;
-
-function puntoEn(t: number): [number, number] {
-  const u = 1 - t;
-  const c = (i: 0 | 1) =>
-    u ** 3 * P0[i] + 3 * u * u * t * P1[i] + 3 * u * t * t * P2[i] + t ** 3 * P3[i];
-  return [c(0), c(1)];
-}
-
-const BOMBITAS = Array.from({ length: 17 }, (_, i) => {
-  const [x, y] = puntoEn((i + 0.6) / 17.6);
-  return { x, y, color: COLORES[i % 3]!, giro: ((i % 3) - 1) * 10, i };
-});
-
-/**
- * Guirnalda de bombitas enchufada a un cargador. Mide 1200 x 72, el ancho del
- * contenido: se dibuja entera y a escala 1 (meet), nunca recortada ni
- * estirada. Quien la monta le da ese ancho (ver NavidadDecor.module.css).
- */
-export function GarlandArt({
-  className,
-  bulbClassName,
-}: {
-  className?: string;
-  bulbClassName?: string;
-}) {
-  return (
-    <svg
-      className={className}
-      viewBox={`0 0 ${W} 72`}
-      preserveAspectRatio="xMidYMin meet"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d={CURVA} fill="none" stroke="var(--border-strong)" strokeWidth="2.4" />
-      {BOMBITAS.map(({ x, y, color, giro, i }) => (
-        <g
-          key={i}
-          transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(0.74) rotate(${giro}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})`}
-        >
-          <rect x={x - 4} y={y} width="8" height="7" rx="1.5" fill="var(--border-strong)" />
-          <g className={bulbClassName} style={{ animationDelay: `${(i % 5) * 0.45}s` }}>
-            <circle cx={x} cy={y + 17} r="15" fill={color} opacity="0.16" />
-            <path
-              d={`M${x} ${y + 6}c6 0 7 7 6.5 11c-.6 4-3.5 6.5-6.5 6.5s-5.9-2.5-6.5-6.5c-.5-4 .5-11 6.5-11z`}
-              fill={color}
-            />
-          </g>
-          <path
-            d={`M${x - 3} ${y + 11}q0-2 2-3`}
-            stroke="#fff"
-            strokeWidth="1.6"
-            fill="none"
-            strokeLinecap="round"
-            opacity="0.6"
-          />
-        </g>
-      ))}
-      {/* El cable baja hasta el cargador: la guirnalda "carga" como un auto. */}
-      <path
-        d="M1140 12 C 1156 8 1160 18 1166 24"
-        fill="none"
-        stroke="var(--border-strong)"
-        strokeWidth="2.4"
-      />
-      <rect
-        x="1156"
-        y="24"
-        width="34"
-        height="44"
-        rx="8"
-        fill="var(--bg-panel-raised)"
-        stroke="var(--border-strong)"
-        strokeWidth="1.5"
-      />
-      <rect x="1163" y="33" width="20" height="13" rx="3" fill={VERDE} />
-      <path d={rayo(1173.5, 39.5, 0.9)} fill="var(--bg)" />
-      <circle cx="1173" cy="56" r="5.5" fill="none" stroke={VERDE} strokeWidth="2" />
-      <rect x="1159" y="20" width="10" height="8" rx="2" fill={VERDE} />
-    </svg>
-  );
 }
 
 // Paradas del pino: el zigzag de la ruta baja de la estrella al tronco y cada

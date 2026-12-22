@@ -1,42 +1,10 @@
-/* Bienvenida. Regla dura: sin scroll. La página mide exactamente 100dvh con
-   overflow:hidden en todos los tamaños; si algo no entra, se achica o se
-   oculta lo decorativo (chips, teléfono).
-
-   Breakpoints:
-   - Desktop: width >= 760px. "Bajo" si height < 800px (valores compactos).
-   - Mobile: width < 760px. "Chico" si height < 720px (valores compactos). */
+/* Bienvenida. Regla dura: sin scroll y con los teléfonos enteros. En
+   escritorio, el texto a la izquierda y el campo verde a la derecha; en el
+   celular el verde ocupa lo que queda abajo y los teléfonos se ajustan a él. */
 
 .page {
-  /* Tokens propios de esta pantalla, sobre los de tokens.css. */
-  --border2: #334050;
-  --accent-text: var(--accent-astar);
-  --accent-soft: rgba(52, 227, 168, 0.18);
-  /* Mismos valores con los nombres del sistema (los alias de tokens.css se
-     resuelven en :root y no verían este override local). */
-  --brand-text: var(--accent-astar);
-  --brand-soft: rgba(52, 227, 168, 0.18);
-  --glow: rgba(52, 227, 168, 0.16);
-  --tex-line: #2c3746;
-  --tex-opacity: 1;
-  --chip-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-
-  /* Medidas de desktop; abajo las pisan desktop bajo y mobile. */
-  --pad-y: 28px;
-  --pad-x: 56px;
-  --gap: 26px;
-  --sub: 18px;
-  --badge-h: 56px;
-  --qr: 68px;
-  /* --ps-fit lo calcula WelcomePage.tsx a partir del alto de la ventana. */
-  --ps: var(--ps-fit, 1);
-
-  /* La textura se centra detrás del teléfono: 72% del ancho útil (que se
-     topea en 1352px y se centra), 50% del alto. */
-  --tex-x: 72%;
-  --tex-left: calc(min(100%, 1352px) * 0.72 + max(0px, (100% - 1352px) / 2) - 830px);
-  --tex-top: calc(50% - 869px);
-
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
   width: 100%;
   height: 100dvh;
   overflow: hidden;
@@ -45,235 +13,65 @@
   font-family: var(--font-body);
 }
 
-/* Las páginas públicas son siempre oscuras (theme.ts), así que esto hoy no
-   se aplica nunca. Está para que la pantalla quede completa si eso cambia. */
-:global(:root[data-theme="light"]) .page {
-  --border2: #c3ccd6;
-  --accent-text: #0b7d5a;
-  --accent-soft: #d3f0e6;
-  --brand-text: #0b7d5a;
-  --brand-soft: #d3f0e6;
-  --glow: rgba(15, 157, 114, 0.2);
-  --tex-line: #b9c3ce;
-  --tex-opacity: 0.9;
-  --chip-shadow: 0 12px 30px rgba(24, 32, 41, 0.1);
-}
-
 .accent {
-  color: var(--brand-text);
+  color: var(--brand);
 }
 
-/* ---- Textura de fondo: el país y sus rutas, en línea fina ---- */
-
-.texture {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: var(--tex-opacity);
-  -webkit-mask-image: radial-gradient(
-    ellipse 55% 75% at var(--tex-x) 50%,
-    #000 0%,
-    transparent 80%
-  );
-  mask-image: radial-gradient(ellipse 55% 75% at var(--tex-x) 50%, #000 0%, transparent 80%);
-}
-
-.textureMap {
-  position: absolute;
-  left: var(--tex-left);
-  top: var(--tex-top);
-  width: 1024px;
-  height: 1024px;
-  transform: scale(1.5);
-  transform-origin: 0 0;
-}
-
-.textureMap svg {
-  position: absolute;
-  left: 0;
-  top: 0;
-  overflow: visible;
-}
-
-.textureCountry,
-.textureRoad {
-  fill: none;
-  stroke: var(--tex-line);
-}
-
-.textureCountry {
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-}
-
-.textureRoad {
-  stroke-width: 1;
-  stroke-dasharray: 4 5;
-  stroke-linecap: round;
-}
-
-/* ---- Layout ---- */
-
-.layout {
-  position: relative;
-  height: 100%;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  padding: var(--pad-y) var(--pad-x);
-}
-
-.header,
-.main,
-.footer {
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
+.side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 clamp(24px, 4vw, 56px);
+  /* Alineado con el contenido de las demás páginas. */
+  padding-left: max(clamp(24px, 4vw, 56px), calc((100vw - 1200px) / 2));
 }
 
 .header {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  /* Ancla del gorrito de temporada (src/season/NavidadDecor.tsx). */
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.logo img {
-  display: block;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-}
-
-.goToWeb {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  min-height: 44px;
-  padding: 0 var(--space-1);
-  font-size: var(--font-size-base);
-  font-weight: 500;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .goToWeb:hover {
-    color: var(--text);
-  }
-}
-
-.main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: center;
-  gap: var(--space-10);
-  min-height: 0;
-}
-
-/* ---- Columna de texto ---- */
-
-.content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--gap);
-}
-
-.newBadge {
-  display: flex;
   flex: none;
   align-items: center;
-  gap: var(--space-2);
-  height: 32px;
-  margin: 0;
-  padding: 0 var(--space-4) 0 var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  white-space: nowrap;
+  height: var(--header-h);
 }
 
-.newDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--brand);
-  box-shadow: 0 0 0 3px var(--brand-soft);
+.content {
+  margin: auto 0;
+  padding-bottom: 40px;
 }
 
 .title {
-  max-width: 11.5em;
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(38px, min(4.5vw, 6.8dvh), 66px);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  font-size: clamp(40px, min(5vw, 10.5dvh), 84px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
 }
 
 .subtitle {
-  max-width: 30em;
-  margin: 0;
-  font-size: var(--sub);
+  max-width: 34ch;
+  margin: 24px 0 0;
+  font-size: 19px;
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
 }
 
-.stores {
+/* En escritorio lo principal es el código: la app se instala en el celular. */
+.download {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-}
-
-.storeBadge {
-  display: block;
-  height: var(--badge-h);
-}
-
-.storeBadge img {
-  display: block;
-  width: auto;
-  height: 100%;
-}
-
-.qrBlock {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-left: var(--space-2);
-  padding-left: var(--space-5);
-  border-left: 1px solid var(--border);
+  gap: var(--space-6);
+  margin: 36px 0 32px;
 }
 
 .qr {
   flex: none;
-  width: var(--qr);
-  height: var(--qr);
-  padding: var(--space-1);
-  border-radius: 10px;
-  /* Blanco en los dos temas: un QR necesita el contraste de siempre. */
+  width: 148px;
+  height: 148px;
+  padding: 10px;
+  border-radius: var(--radius-dialog);
+  /* Blanco siempre: un QR necesita ese contraste. */
   background: #ffffff;
-  box-shadow: 0 0 0 1px var(--border);
 }
 
 .qr img {
@@ -282,344 +80,205 @@
   height: 100%;
 }
 
-.qrHint {
-  width: 82px;
-  font-size: var(--font-size-sm);
-  line-height: 1.35;
-  color: var(--text-muted);
+.storesBlock p {
+  max-width: 24ch;
+  margin: 0 0 14px;
+  font-size: var(--font-size-lg);
+  line-height: 1.4;
+}
+
+.stores {
+  display: flex;
+  gap: 10px;
+}
+
+.stores a {
+  display: block;
+}
+
+.stores img {
+  display: block;
+  width: auto;
+  height: 44px;
 }
 
 .continue {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  height: 48px;
-  margin-top: var(--space-1);
-  padding: 0 var(--space-5);
-  border: 1px solid var(--border2);
-  border-radius: 12px;
-  font-size: var(--font-size-md);
-  font-weight: 500;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
   color: var(--text);
   text-decoration: none;
-  transition:
-    border-color 0.15s,
-    color 0.15s;
+  transition: border-color 0.15s;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .continue:hover {
     border-color: var(--brand);
-    color: var(--brand-text);
   }
 }
 
-.miniFooter {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 2px var(--space-1);
-  margin: 0;
-  font-size: var(--font-size-xs);
-  line-height: 1.4;
-  color: var(--text-muted);
-  white-space: nowrap;
-}
+/* ---- El campo verde ---- */
 
-.miniFooter a,
-.footerLinks a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .miniFooter a:hover,
-  .footerLinks a:hover {
-    color: var(--text);
-  }
-}
-
-/* ---- Columna del teléfono ---- */
-
-.phoneStage {
+.stage {
   position: relative;
-  height: 100%;
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
+  background: var(--brand);
+  container-type: size;
+}
+
+.stage .stroke {
+  color: var(--bg);
+}
+
+.phones {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 16px;
+  padding-right: 9%;
+  /* El teléfono se dibuja a 390 x 830 y se escala para entrar entero. */
+  --k: min(0.94, (100cqh - 130px) / 830px, (100cqw - 150px) / 390px);
 }
 
-.glow {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(760px * var(--ps));
-  height: calc(760px * var(--ps));
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, var(--glow) 0%, transparent 62%);
-  pointer-events: none;
-}
-
-/* La caja ocupa el tamaño ya escalado (scale() no cambia el layout), y
-   adentro el teléfono se dibuja a 316x652 y se escala desde la esquina. */
-.phoneBox {
+/* scale() no cambia el lugar que ocupa: la caja mide lo ya escalado. */
+.phone {
   position: relative;
   flex: none;
-  width: calc(316px * var(--ps));
-  height: calc(652px * var(--ps));
+  width: calc(390px * var(--k));
+  height: calc(830px * var(--k));
 }
 
-.phoneScaler {
-  position: absolute;
+/* Le gana a la posición que tienen en la home, en cualquier tamaño. */
+.phones .phone > div {
   left: 0;
   top: 0;
-  width: 316px;
-  height: 652px;
-  transform: scale(var(--ps));
+  margin: 0;
+  transform: scale(var(--k));
   transform-origin: 0 0;
 }
 
-.chip {
-  position: absolute;
-  display: flex;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-radius: 14px;
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  box-shadow: var(--chip-shadow);
-  white-space: nowrap;
-}
-
-.chipModels {
-  top: 60%;
-  right: calc(100% - 28px);
-  align-items: baseline;
-}
-
-.chipStations {
-  top: 22%;
-  left: calc(100% - 28px);
-  align-items: center;
-}
-
-.chipValue {
-  font-family: var(--font-body);
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  font-size: var(--font-size-md);
-}
-
-.chipModels .chipValue {
-  color: var(--brand-text);
-}
-
-.chipLabel {
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
-}
-
-.chipDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-live);
-}
-
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
-}
-
-.footerLinks {
-  display: flex;
-  gap: var(--space-5);
-}
-
-.footerLinks a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-/* ---- Desktop: angosto y bajo ---- */
-
-@media (min-width: 760px) and (max-width: 1099.98px) {
-  .page {
-    --pad-x: 32px;
-  }
-}
-
-/* Por debajo de ~1000px la fila badges + QR (~500px) no entra en la columna
-   de texto y el QR se mete abajo del teléfono. Los badges solos sí entran. */
-@media (min-width: 760px) and (max-width: 1023.98px) {
-  .qrBlock {
+@media (min-width: 900px) {
+  .phones .mobileOnly {
     display: none;
   }
 }
 
-@media (min-width: 760px) and (max-height: 799.98px) {
-  .page {
-    --pad-y: 16px;
-    --gap: 18px;
-    --sub: 16px;
-    --badge-h: 48px;
-    --qr: 58px;
-  }
-}
-
-/* El chip de estaciones sobresale ~130px a la derecha del teléfono. Por
-   debajo de 1240px de ancho no le alcanza el aire de la columna más el
-   padding, y el borde de la pantalla lo corta. El de modelos va hacia el
-   texto, donde sí hay lugar. */
-@media (min-width: 760px) and (max-width: 1239.98px) {
-  .chipStations {
-    display: none;
-  }
-}
-
-/* Los chips se superponen al texto cuando el teléfono queda muy chico. */
-@media (min-width: 760px) and (max-height: 639.98px) {
-  .chip {
-    display: none;
-  }
-}
-
-/* ---- Mobile: una sola columna, el teléfono asoma abajo ---- */
-
-@media (max-width: 759.98px) {
-  .page {
-    --pad-y: 18px;
-    --gap: 16px;
-    --top: 26px;
-    --title: 36px;
-    --sub: 15px;
-    --badge-h: 56px;
-    --ps: 0.7;
-    --tex-x: 50%;
-    --tex-left: calc(50% - 830px);
-    --tex-top: calc(80% - 869px);
-  }
-
-  .layout {
-    display: flex;
+/* No entran el código y las dos tiendas en fila. */
+@media (min-width: 900px) and (max-width: 1239.98px) {
+  .stores {
     flex-direction: column;
-    padding: var(--pad-y) var(--space-5) 0;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 699.98px) {
+  .subtitle {
+    margin-top: 16px;
+    font-size: var(--font-size-lead);
   }
 
-  .logo {
-    gap: var(--space-2);
-    font-size: var(--font-size-xl);
-  }
-
-  .logo img {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-  }
-
-  .main {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 0;
-    margin-top: var(--top);
+  .download {
+    margin: 22px 0 20px;
   }
 
   .content {
-    align-items: stretch;
+    padding-bottom: 20px;
+  }
+}
+
+/* ---- Celular y tableta ---- */
+
+@media (max-width: 899.98px) {
+  .page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .side {
+    flex: none;
+    padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0
+      max(20px, env(safe-area-inset-left, 0px));
+  }
+
+  .content {
+    margin: 0;
+    padding: clamp(10px, 3dvh, 28px) 0 clamp(16px, 2.6dvh, 24px);
   }
 
   .title {
-    max-width: none;
-    font-size: var(--title);
-    line-height: 1.04;
-    letter-spacing: -0.03em;
+    font-size: min(12.6vw, 7dvh, 68px);
   }
 
   .subtitle {
-    max-width: none;
-    line-height: 1.45;
+    max-width: 36ch;
+    margin-top: 14px;
+    font-size: var(--font-size-lead);
   }
 
-  /* Las dos tiendas siempre, una al lado de la otra: en una pantalla angosta
-     se achican juntas en vez de esconder una. Cada columna mide en la
-     proporción de su badge (App Store 3:1, Google Play ~3,36:1), así quedan
-     del mismo alto a cualquier ancho; el tope de alto es --badge-h. */
+  .download {
+    margin: 20px 0 12px;
+  }
+
+  .qr,
+  .storesBlock p {
+    display: none;
+  }
+
+  /* Las dos tiendas en fila y del mismo alto: si no entran, se achican
+     juntas, cada una en la proporción de su distintivo (3 y 3,36). */
   .stores {
-    display: grid;
-    grid-template-columns: 3fr 3.36fr;
     gap: var(--space-2);
-    max-width: calc(var(--badge-h) * 6.36 + 10px);
-    margin-top: var(--space-1);
   }
 
-  /* En Android va primero la tienda del sistema. */
-  .storesPlayFirst {
-    grid-template-columns: 3.36fr 3fr;
-  }
-
-  .storesPlayFirst .playBadge {
-    order: -1;
-  }
-
-  .storeBadge {
-    height: auto;
-    min-width: 0;
-  }
-
-  .storeBadge img {
-    width: 100%;
-    height: auto;
+  .stores img {
+    width: auto;
+    max-width: 100%;
+    height: min(54px, (100vw - 48px) / 6.4);
   }
 
   .continue {
-    justify-content: center;
-    margin-top: 0;
+    width: 100%;
+    min-height: 48px;
   }
 
-  /* Anclado arriba: el teléfono sigue de largo y lo corta el borde de la
-     pantalla (overflow:hidden de .page). */
-  .phoneStage {
+  .stage {
     flex: 1;
-    height: auto;
-    align-items: flex-start;
-    margin-top: var(--space-6);
   }
 
-  .glow {
-    top: 0;
-    width: 560px;
-    height: 560px;
-    transform: translate(-50%, -10%);
-    background: radial-gradient(circle, var(--glow) 0%, transparent 60%);
+  .phones {
+    gap: 14px;
+    padding: 0;
+    --k: min(0.62, (100cqh - 32px) / 830px, (100cqw - 62px) / 780px);
   }
+}
 
-  .chip {
+@media (max-width: 899.98px) and (max-height: 619.98px) {
+  .subtitle {
     display: none;
   }
 }
 
-@media (max-width: 759.98px) and (max-height: 719.98px) {
+/* Celular acostado: solo lo que hace falta para elegir. */
+@media (max-width: 899.98px) and (max-height: 419.98px) {
   .page {
-    --pad-y: 10px;
-    --gap: 12px;
-    --top: 10px;
-    --title: 29px;
-    --sub: 14px;
-    --badge-h: 50px;
-    --ps: 0.58;
+    display: block;
+    overflow-y: auto;
   }
-}
 
-@media (max-width: 759.98px) and (max-height: 599.98px) {
-  .phoneStage {
+  .title {
+    font-size: 34px;
+  }
+
+  .stage {
     display: none;
   }
 }
@@ -643,19 +302,5 @@
 @media (prefers-reduced-motion: reduce) {
   .overlay {
     transition: none;
-  }
-}
-
-/* Al final a propósito: con la misma especificidad que las clases de cada
-   elemento (.storeBadge, .miniFooter...), gana la que viene después. */
-@media (min-width: 760px) {
-  .mobileOnly {
-    display: none;
-  }
-}
-
-@media (max-width: 759.98px) {
-  .desktopOnly {
-    display: none;
   }
 }
