@@ -6,13 +6,13 @@ import {
   LandingPage,
   LoginPage,
   MapPage,
+  NotFoundPage,
   PrivacyPage,
   ProfilePage,
   ShowroomPage,
   TermsPage,
   WelcomePage,
 } from "./lazyPages";
-import { NotFoundPage } from "./shared/NotFoundPage";
 import { RouteErrorBoundary } from "./shared/RouteErrorBoundary";
 import { RouteFallback } from "./shared/RouteFallback";
 
@@ -64,7 +64,7 @@ export const router = createBrowserRouter([
       { path: "/bienvenida", element: withFallback(<WelcomePage />) },
       // Cualquier otra dirección: sin esto caía en el errorElement y mostraba
       // «Algo salió mal», como si fuera una falla de la app.
-      { path: "*", element: <NotFoundPage /> },
+      { path: "*", element: withFallback(<NotFoundPage />) },
     ],
   },
 ]);

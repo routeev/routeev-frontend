@@ -1,4 +1,4 @@
-import { GarlandArt, GorroArt, PinoArt, RegaloArt } from "./navidadArt";
+import { GorroArt, PinoArt, RegaloArt } from "./navidadArt";
 import { useSeason } from "./season";
 import styles from "./NavidadDecor.module.css";
 
@@ -6,24 +6,6 @@ import styles from "./NavidadDecor.module.css";
 // nada el resto del año. Ninguno va sobre el mapa, el panel de viaje ni la
 // navegación en vivo: solo en páginas públicas y en estados vacíos. Mismos
 // lugares que usó Halloween.
-
-/**
- * Guirnalda enchufada colgando arriba del hero de la landing. Va como hijo de
- * una sección con position: relative y overflow: hidden; el contenido que
- * viene después queda por encima. `belowHeader` la baja por debajo de un
- * header que vive dentro de la misma sección (la bienvenida).
- */
-export function HeroLights({ belowHeader = false }: { belowHeader?: boolean }) {
-  if (!useSeason()) return null;
-  return (
-    <div
-      className={[styles.lights, belowHeader ? styles.belowHeader : ""].join(" ")}
-      aria-hidden="true"
-    >
-      <GarlandArt className={styles.garland} bulbClassName={styles.bulb} />
-    </div>
-  );
-}
 
 /** Gorrito apoyado en la esquina del logo, por fuera del trazo. El link necesita position: relative. */
 export function Gorro() {

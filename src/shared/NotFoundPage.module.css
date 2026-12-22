@@ -1,7 +1,49 @@
+.page {
+  /* Lo leen el header y el pie compartidos. */
+  --content-w: min(1200px, calc(100% - 2 * clamp(20px, 4vw, 56px)));
+
+  min-height: 100%;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--header-h));
+  overflow: hidden;
+}
+
+.content {
+  position: relative;
+  width: var(--content-w);
+  margin: 0 auto;
+  padding: 40px 0 6vh;
+}
+
+.content h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  color: var(--text);
+  font-size: clamp(56px, 9.4vw, 148px);
+  line-height: 0.98;
+}
+
+.content p {
+  max-width: 32ch;
+  margin: 28px 0 36px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--space-3);
 }
 
@@ -10,8 +52,8 @@
 .secondary {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: var(--space-3) var(--space-5);
+  min-height: 52px;
+  padding: var(--space-3) var(--space-6);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-sm);
   font-weight: 600;
@@ -29,7 +71,7 @@
 }
 
 .secondary {
-  background: var(--bg-panel-raised);
+  background: var(--bg);
   color: var(--text);
 }
 
@@ -46,4 +88,24 @@
 .primary:active,
 .secondary:active {
   transform: scale(0.97);
+}
+
+@media (max-width: 899.98px) {
+  .main {
+    align-items: flex-start;
+  }
+
+  .content {
+    /* Abajo queda lugar para el pin y la ruta cortada. */
+    padding: clamp(40px, 9svh, 88px) 0 max(260px, 36svh);
+  }
+
+  .content h1 {
+    font-size: min(17vw, 120px);
+  }
+
+  .content p {
+    margin: 20px 0 28px;
+    font-size: var(--font-size-lead);
+  }
 }

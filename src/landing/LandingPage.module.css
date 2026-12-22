@@ -4,7 +4,9 @@
    Escritorio >= 900px, celular por debajo (el corte de todo el sitio). Los
    colores son los de tokens.css, con nombres cortos en .page. */
 
-.page {
+/* Lo que necesita la app recreada; `piezas` es para usarla fuera de la home. */
+.page,
+.piezas {
   --fondo: var(--bg);
   --tarjeta: var(--bg-panel);
   --panel: var(--bg-panel-raised);
@@ -21,6 +23,8 @@
   --titulo: var(--font-display);
   --cuerpo: var(--font-body);
   --barra: var(--header-h);
+}
+.page {
   --salida: cubic-bezier(0.23, 1, 0.32, 1);
   --cruce: cubic-bezier(0.77, 0, 0.175, 1);
   --margen: max(24px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
@@ -33,14 +37,14 @@
   /* clip y no hidden: hidden la vuelve contenedor de scroll. */
   overflow-x: clip;
 }
-:where(.page) * {
+:where(.page, .piezas) * {
   min-width: 0;
 }
 /* Solo el contenido: el header y el pie traen sus propios colores. */
 :where(.page main) a:not(.boton) {
   color: inherit;
 }
-:where(.page) svg {
+:where(.page, .piezas) svg {
   display: block;
   flex: none;
 }

@@ -1,7 +1,8 @@
-/* Porta css/legal.css: columna angosta de lectura, la gente escanea buscando una respuesta concreta. */
+/* Privacidad y términos: título grande, resumen y una columna de lectura con
+   el índice al costado (desplegable en el celular). */
 
 .page {
-  /* Lo leen el header y el pie compartidos con la landing y el showroom. */
+  /* Lo leen el header y el pie compartidos con el resto del sitio. */
   --content-w: min(1200px, calc(100% - 2 * clamp(20px, 4vw, 56px)));
 
   display: flex;
@@ -13,103 +14,225 @@
 
 .legal {
   flex: 1 0 auto;
-  width: 100%;
-  max-width: 720px;
+  width: var(--content-w);
   margin: 0 auto;
-  /* 20px a los costados: el mismo margen que el header en el celular. */
-  padding: var(--space-14) var(--space-5) 92px;
-}
-
-/* Mismo eyebrow que la landing y el showroom: punto menta + texto. */
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0 0 var(--space-3);
-  font-size: var(--font-size-base);
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
-.eyebrowDot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--brand);
-  box-shadow: 0 0 0 3px rgba(52, 227, 168, 0.18);
+  padding: clamp(48px, 8vw, 104px) 0 120px;
 }
 
 .legal h1 {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(28px, 4vw, 38px);
-  line-height: 1.15;
-  margin: 0 0 var(--space-2);
+  font-weight: 600;
+  letter-spacing: -0.045em;
   color: var(--text);
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 0.98;
+  text-wrap: balance;
 }
 
-.fecha {
-  font-size: var(--font-size-sm);
-  color: var(--text-faint);
-  margin: 0 0 28px;
+.intro,
+.columns {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 64px;
 }
 
-.resumen {
-  border-left: 2px solid var(--brand);
-  background: rgba(52, 227, 168, 0.06);
-  border-radius: 0 6px 6px 0;
-  padding: var(--space-4) var(--space-5);
-  margin: 0 0 36px;
+.intro {
+  margin: clamp(28px, 4vw, 48px) 0 clamp(48px, 6vw, 80px);
+}
+
+.intro p {
+  margin: 0;
+}
+
+.date {
+  white-space: pre-line;
   font-size: var(--font-size-md);
-  line-height: 1.65;
-  color: var(--text);
-}
-
-.legal h2 {
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
-  margin: var(--space-8) 0 var(--space-2);
-  color: var(--text);
-}
-
-.legal h3 {
-  font-size: var(--font-size-md);
-  margin: var(--space-5) 0 var(--space-1);
-  color: var(--brand);
-}
-
-.legal p,
-.legal li {
-  font-size: var(--font-size-md);
-  line-height: 1.72;
+  line-height: 1.5;
   color: var(--text-muted);
 }
 
-.legal p {
-  margin: 0 0 var(--space-3);
+.summary {
+  max-width: 34em;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-wrap: pretty;
 }
 
-.legal ul {
-  margin: 0 0 var(--space-3);
-  padding-left: var(--space-5);
+.summary strong {
+  font-weight: 700;
 }
 
-.legal li {
-  margin-bottom: var(--space-2);
+.columns {
+  padding-top: 48px;
+  border-top: 1px solid var(--border);
 }
 
-.legal strong {
+/* ---- Índice ---- */
+
+.index {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+  align-self: start;
+}
+
+.index ol,
+.indexMobile ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index a,
+.indexMobile a {
+  display: block;
+  padding: 9px 0;
+  font-size: var(--font-size-md);
+  line-height: 1.35;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.index a[aria-current] {
+  font-weight: 600;
   color: var(--text);
 }
 
-.legal a {
-  color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+  .index a:hover {
+    color: var(--text);
+  }
 }
 
-.nota {
-  margin-top: var(--space-10);
-  padding-top: var(--space-5);
+.indexMobile {
+  display: none;
+}
+
+/* ---- Texto ---- */
+
+.text {
+  max-width: 680px;
+}
+
+.text section {
+  scroll-margin-top: calc(var(--header-h) + 32px);
+}
+
+.text section + section {
+  margin-top: 64px;
+}
+
+.text h2 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.text h3 {
+  margin: var(--space-8) 0 var(--space-2);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.text p,
+.text li {
+  margin: 0 0 14px;
+  font-size: var(--font-size-lead);
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.text ul {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-5);
+}
+
+.text strong {
+  color: var(--text);
+}
+
+.text a {
+  color: var(--brand);
+  overflow-wrap: anywhere;
+}
+
+.text .note {
+  margin-top: 64px;
+  padding-top: var(--space-6);
   border-top: 1px solid var(--border);
-  font-size: var(--font-size-sm) !important;
-  color: var(--text-faint) !important;
+  font-size: var(--font-size-md);
+}
+
+@media (max-width: 899.98px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .date {
+    white-space: normal;
+  }
+
+  .columns {
+    display: block;
+    padding-top: 40px;
+    border: 0;
+  }
+
+  .index {
+    display: none;
+  }
+
+  .indexMobile {
+    display: block;
+    border-block: 1px solid var(--border);
+  }
+
+  .indexMobile summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .indexMobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .indexMobile summary svg {
+    transition: transform 180ms ease;
+  }
+
+  .indexMobile[open] summary svg {
+    transform: rotate(180deg);
+  }
+
+  .indexMobile ol {
+    padding-bottom: var(--space-3);
+  }
+
+  .indexMobile a {
+    padding: 11px 0;
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indexMobile summary svg {
+    transition: none;
+  }
 }

@@ -43,10 +43,10 @@ describe("WelcomePage", () => {
   it("muestra el titular y deja seguir a la web", () => {
     renderWelcome();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "¿Llega tu auto eléctrico? Fijate antes de salir."
+      "Llevá RouteEV en el celular."
     );
-    expect(screen.getByRole("link", { name: /continuar en la web/i })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: /ir a la web/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /seguir en la web/i })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /routeev/i })).toHaveAttribute("href", "/");
   });
 
   it("lleva cada badge a su tienda", () => {

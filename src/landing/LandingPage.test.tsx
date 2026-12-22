@@ -217,7 +217,7 @@ describe("LandingPage: la bienvenida al entrar al sitio", () => {
   // Con más margen que el segundo de siempre: la primera vez, la bienvenida
   // (un chunk aparte) se transforma en frío y puede tardar más.
   const welcome = () =>
-    screen.findByRole("dialog", { name: /¿llega tu auto eléctrico?/i }, { timeout: 5000 });
+    screen.findByRole("dialog", { name: /llevá routeev en el celular/i }, { timeout: 5000 });
   // Que la home ya esté y sin tapar: si la bienvenida se estuviera bajando,
   // la home tampoco estaría (esperan juntas).
   const expectHomeOpen = () => {
@@ -235,7 +235,7 @@ describe("LandingPage: la bienvenida al entrar al sitio", () => {
     expect(dialog).toHaveFocus();
     expect(document.body.style.overflow).toBe("hidden");
 
-    fireEvent.click(within(dialog).getByRole("link", { name: /continuar en la web/i }));
+    fireEvent.click(within(dialog).getByRole("link", { name: /seguir en la web/i }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(home.closest("[inert]")).toBeNull();
     // El scroll vuelve en la limpieza de un efecto, que puede llegar después.

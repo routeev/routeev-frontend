@@ -1,59 +1,105 @@
 /* Login y registro. Siempre oscuro (ver theme.ts). Escritorio >= 900px: el
-   fondo ocupa toda la pantalla y la tarjeta va a la derecha, donde no tapa la
-   ruta animada. Celular: el fondo en una franja de 200px bajo el header y el
-   formulario sube como una hoja. */
+   mapa a la izquierda, fijo, y el formulario en un panel a todo el alto a la
+   derecha. Celular: el mapa en una franja arriba, con el header encima, y el
+   formulario debajo. */
 
 .page {
-  --content-w: min(1200px, calc(100% - 2 * clamp(20px, 4vw, 56px)));
-  /* Detrás de la tarjeta, para que el grafo gris no compita con el
-     formulario. No llega a la ruta. */
-  --login-veil: radial-gradient(
-    ellipse 34% 70% at 80% 52%,
-    rgba(var(--bg-rgb), 0.72),
-    rgba(var(--bg-rgb), 0) 72%
-  );
-  /* Alias locales a los tokens del sistema (antes 20 / 24 / 16 px sueltos;
-     el --radius-sheet local tapaba el global). */
-  --radius-card: var(--radius-dialog);
+  --side: max(440px, 40%);
+  --pad: clamp(24px, 4vw, 56px);
   --radius-button: var(--radius-control);
 
   position: relative;
   min-height: 100dvh;
   overflow-x: clip;
-  background: var(--bg);
+  background: var(--bg-panel);
   color: var(--text);
   font-family: var(--font-body);
 }
 
-.bgWrap,
-.veil {
+/* ---- El mapa ---- */
+
+.mapSide {
   position: fixed;
-  inset: 0;
+  inset: 0 var(--side) 0 0;
+  overflow: hidden;
+  background: var(--bg);
   pointer-events: none;
 }
 
-.veil {
-  background: var(--login-veil);
+.map {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 100%;
+  aspect-ratio: 1000 / 760;
+  transform: translate(-51%, -49%);
 }
 
-/* ---- Header: logo, volver al inicio e idioma. Sin menú: entra todo. ---- */
+.map text {
+  font: 600 23px var(--font-body);
+  fill: var(--text);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 6px;
+}
+
+.routeEdge,
+.route {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.routeEdge {
+  stroke: var(--bg);
+  stroke-width: 13;
+}
+
+.route {
+  stroke: var(--brand);
+  stroke-width: 7;
+  stroke-dasharray: 1;
+}
+
+.origin {
+  fill: #ffffff;
+  stroke: var(--bg);
+  stroke-width: 4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .route {
+    animation: drawRoute 1500ms cubic-bezier(0.77, 0, 0.175, 1) both;
+  }
+}
+
+@keyframes drawRoute {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---- Header: el logo sobre el mapa; volver e idioma, sobre el panel ---- */
 
 .header {
-  position: relative;
+  position: absolute;
   z-index: 2;
+  inset: 0 0 auto;
   display: flex;
   align-items: center;
-  gap: var(--space-5);
-  width: var(--content-w);
   height: var(--header-h);
-  margin: 0 auto;
+  padding-left: var(--pad);
 }
 
 .headerEnd {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-2);
+  width: var(--side);
   margin-left: auto;
+  /* -12: el enlace trae su propio aire y así el texto queda alineado. */
+  padding: 0 var(--pad) 0 calc(var(--pad) - 12px);
 }
 
 .homeLink {
@@ -84,29 +130,23 @@
 
 .main {
   position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: var(--space-3);
-  width: var(--content-w);
-  min-height: calc(100dvh - var(--header-h));
-  margin: 0 auto;
-  padding: var(--space-6) 0 var(--space-4);
+  align-items: center;
+  width: var(--side);
+  min-height: 100dvh;
+  margin-left: auto;
+  padding: var(--header-h) var(--pad) var(--space-4);
 }
 
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  width: 400px;
-  max-width: 100%;
-  padding: var(--space-8);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--bg-panel);
-  box-shadow: var(--shadow-float);
+  width: 100%;
+  max-width: 400px;
+  margin: auto 0;
+  padding: var(--space-6) 0;
 }
 
 /* Iniciar sesión | Crear cuenta: dos links reales, la URL acompaña. */
@@ -198,8 +238,8 @@
 
 .title {
   margin: 0;
-  font: 600 var(--font-size-3xl)/1.15 var(--font-display);
-  letter-spacing: -0.025em;
+  font: 600 clamp(34px, 3vw, 44px) / 1.02 var(--font-display);
+  letter-spacing: -0.04em;
   text-wrap: balance;
   outline: none;
 }
@@ -310,7 +350,7 @@
 /* Inter 16: menos de 16px hace que iOS haga zoom al enfocar. */
 .input {
   width: 100%;
-  height: 48px;
+  height: 52px;
   padding: 0 var(--space-4);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
@@ -611,9 +651,13 @@
   }
 }
 
-/* El interruptor de temporada: en el header en escritorio, en el pie en el
-   celular (ver la media query de abajo). */
+/* El interruptor de temporada, en su propio renglón. */
 .footer > .footerSeason {
+  flex-basis: 100%;
+  justify-content: center;
+}
+
+.footerSeason:empty {
   display: none;
 }
 
@@ -626,72 +670,62 @@
 /* ---- Celular ---- */
 
 @media (max-width: 899.98px) {
-  /* El fondo en una franja bajo el header; scrollea con la página para que
-     con el teclado abierto se llegue a todo el formulario. */
-  .bgWrap {
-    position: absolute;
-    top: var(--header-h);
-    bottom: auto;
-    height: 200px;
+  .page {
+    --side: 100%;
+    --map-h: clamp(170px, 25svh, 240px);
   }
 
-  .veil {
-    display: none;
+  .mapSide {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--map-h);
+  }
+
+  /* Corrido hacia abajo para que Rivera no quede detrás del header. */
+  .map {
+    top: 34px;
+    width: max(560px, 120%);
+    height: auto;
+    transform: translateX(-53%);
   }
 
   .header {
     gap: var(--space-2);
-    width: auto;
     padding: 0 var(--space-4) 0 var(--space-5);
+  }
+
+  .headerEnd {
+    width: auto;
+    padding: 0;
   }
 
   .homeLong {
     display: none;
   }
 
-  .seasonHeader {
-    display: none;
-  }
-
-  .footer > .footerSeason {
-    display: flex;
-    flex-basis: 100%;
-    justify-content: center;
-    margin-bottom: var(--space-1);
-  }
-
   .homeShort {
     display: inline;
   }
 
-  /* La hoja: empieza en y=216 y tapa los últimos 40px de la franja. */
   .main {
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 0;
-    width: auto;
-    min-height: calc(100dvh - 216px);
-    margin-top: 160px;
-    padding: 24px 20px calc(8px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--border);
-    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
-    background: var(--bg-panel);
-    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
+    min-height: calc(100dvh - var(--map-h));
+    margin-top: 0;
+    padding: var(--space-6) 20px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .page::before {
+    content: "";
+    display: block;
+    height: var(--map-h);
   }
 
   .card {
-    width: 100%;
     max-width: 440px;
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
   }
 
   .footer {
-    width: 100%;
     margin-top: auto;
     padding-top: var(--space-6);
   }

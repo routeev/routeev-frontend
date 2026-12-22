@@ -1,12 +1,12 @@
 export const legal = {
-  eyebrow: "Legal",
+  onThisPage: "En esta página",
   privacy: {
     pageTitle: "Política de Privacidad",
     metaDescription:
       "Qué datos recoge RouteEV, para qué los usa, con qué proveedores los comparte, cuánto los conserva y cómo ejercer tus derechos según la Ley 18.331 de Uruguay.",
     lastUpdated: "Última actualización: 18 de diciembre de 2026",
     summary:
-      "En resumen: RouteEV te pide lo mínimo para que la aplicación funcione, no vende tus datos a nadie y no te muestra publicidad. Podés usar el showroom y calcular un viaje entero sin crear una cuenta.",
+      "RouteEV te pide lo mínimo para que la aplicación funcione, no vende tus datos a nadie y no te muestra publicidad. Podés usar el showroom y calcular un viaje entero sin crear una cuenta.",
     responsible: {
       heading: "Quién es responsable de tus datos",
       before:

@@ -8,11 +8,10 @@ export const shared = {
   },
   notFound: {
     metaTitle: "Page not found · RouteEV",
-    eyebrow: "Error 404",
-    title: "This page doesn't exist",
-    body: "The link may be mistyped, or the page may have moved.",
+    titleLines: ["No route", "this way."],
+    body: "The page you're looking for doesn't exist or has moved.",
     home: "Go to the home page",
-    showroom: "Browse the showroom",
+    showroom: "Browse electric cars",
   },
   siteFooter: {
     showroom: "Showroom",

@@ -25,14 +25,14 @@ function renderAt(path: string) {
 describe("NotFoundPage", () => {
   it("una dirección que no existe dice que no existe, no que algo falló", () => {
     renderAt("/perfil");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Esta página no existe");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Por acá no hay ruta.");
     expect(screen.queryByText("Algo salió mal")).not.toBeInTheDocument();
   });
 
-  it("ofrece volver al inicio y al showroom", () => {
+  it("ofrece volver al inicio y ver los autos", () => {
     renderAt("/cualquier/cosa");
     expect(screen.getByRole("link", { name: "Ir al inicio" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "Ver el showroom" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Ver autos eléctricos" })).toHaveAttribute(
       "href",
       "/showroom"
     );
