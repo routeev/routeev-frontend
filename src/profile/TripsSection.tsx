@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { useId, useState } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   CONSUMPTION_PERIODS,
@@ -15,17 +15,14 @@ import {
 } from "../api/route";
 import { listVehicles, type Vehicle } from "../api/vehicles";
 import { useTranslation } from "../i18n/LanguageProvider";
-import { IconArrowRight } from "../landing/landingIcons";
-import { IconBolt, IconChevronDown } from "../map/panelIcons";
+import { IconChevronDown } from "../map/panelIcons";
 import { Pino } from "../season/NavidadDecor";
-import { CertaintyLine } from "../shared/CertaintyLine";
 import { useFormat, type Format } from "../showroom/format";
 import { certaintyPointsFromRoute } from "./historyCertainty";
 import { LoadError } from "./parts";
-import { IconMap, IconNoRoute } from "./profileIcons";
+import { IconMap } from "./profileIcons";
 import styles from "./TripsSection.module.css";
 import ui from "./ui.module.css";
-import seg from "../map/panel.module.css";
 
 const HISTORY_PAGE = 10;
 
@@ -43,20 +40,13 @@ export function TripsSection() {
   const empty = !loading && !failed && !history.data?.length && !monthly.data?.length;
 
   return (
-    <section id="viajes" aria-labelledby="h-viajes" className={styles.section}>
-      <div className={styles.headText}>
-        <h2 id="h-viajes" className={styles.title}>
-          {tr.title}
-        </h2>
-        <p className={styles.subtitle}>{tr.subtitle}</p>
-      </div>
+    <section aria-labelledby="h-viajes">
+      <h2 id="h-viajes" className="sr-only">
+        {tr.title}
+      </h2>
 
       {loading ? (
-        <div role="status" className={styles.loading}>
-          <p className={ui.loadingText}>
-            <span className={ui.spinner} aria-hidden="true" />
-            {tr.loading}
-          </p>
+        <div role="status" aria-label={tr.loading} className={styles.loading}>
           <div className={`${ui.skeleton} ${styles.skeletonBig}`} />
           <div className={`${ui.skeleton} ${styles.skeletonRow}`} />
           <div className={`${ui.skeleton} ${styles.skeletonRow}`} />
@@ -67,25 +57,19 @@ export function TripsSection() {
           onRetry={() => queries.forEach((q) => q.isError && void q.refetch())}
         />
       ) : empty ? (
-        <div className={styles.empty}>
-          <div className={styles.emptyText}>
-            <Pino size={104} />
-            <span className={styles.emptyTitle}>{tr.emptyTitle}</span>
-            <span className={styles.emptyBody}>{tr.emptyBody}</span>
-          </div>
-          <Link to="/app" className={`${ui.outline} ${ui.small}`}>
+        <div className={ui.empty}>
+          <Pino size={104} />
+          <h3 className={ui.emptyTitle}>{tr.emptyTitle}</h3>
+          <p className={ui.emptyBody}>{tr.emptyBody}</p>
+          <Link to="/app" className={ui.primary}>
             {tr.goMap}
-            <IconArrowRight size={16} />
           </Link>
         </div>
       ) : (
-        <>
-          <Consumption history={history.data ?? []} vehicles={vehicles.data ?? []} />
-          <div className={styles.stats}>
-            <Months stats={monthly.data ?? []} />
-            {(byCar.data?.length ?? 0) >= 2 && <ByCar stats={byCar.data!} />}
-          </div>
-        </>
+        <Consumption history={history.data ?? []} vehicles={vehicles.data ?? []}>
+          <Months stats={monthly.data ?? []} />
+          {(byCar.data?.length ?? 0) >= 2 && <ByCar stats={byCar.data!} />}
+        </Consumption>
       )}
     </section>
   );
@@ -108,18 +92,18 @@ function Months({ stats }: { stats: MonthlyStat[] }) {
   if (!sorted.length) return null;
 
   return (
-    <div className={styles.monthCard}>
-      <div className={styles.previous}>
-        <h3 className={`${styles.cardTitle} ${styles.previousHeading}`}>{tr.byMonth}</h3>
+    <div>
+      <h3 className={styles.heading}>{tr.byMonth}</h3>
+      <ul className={styles.list}>
         {sorted.map((m) => (
-          <PreviousMonth key={m.month} stat={m} label={monthName(t, m.month)} f={f} />
+          <Month key={m.month} stat={m} label={monthName(t, m.month)} f={f} />
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
 
-function PreviousMonth({ stat, label, f }: { stat: MonthlyStat; label: string; f: Format }) {
+function Month({ stat, label, f }: { stat: MonthlyStat; label: string; f: Format }) {
   const { t } = useTranslation();
   const tr = t.profile.trips;
   const [open, setOpen] = useState(false);
@@ -131,7 +115,6 @@ function PreviousMonth({ stat, label, f }: { stat: MonthlyStat; label: string; f
     f.n(stat.trip_count),
     orDash(km, (v) => `${f.n(Math.round(v))} km`),
     orDash(stat.total_energy_kwh, (v) => `${f.n(v, 1)} kWh`),
-    orDash(cost, (v) => `$U ${f.n(Math.round(v))}`),
     f.n(stat.total_recharges),
     orDash(stat.avg_distance_km, (v) => `${f.n(Math.round(v))} km`),
     orDash(stat.avg_cost_uyu, (v) => `$U ${f.n(Math.round(v))}`),
@@ -139,20 +122,16 @@ function PreviousMonth({ stat, label, f }: { stat: MonthlyStat; label: string; f
   ];
 
   return (
-    <div className={styles.month}>
+    <li>
       <button
         type="button"
         className={styles.monthToggle}
         aria-expanded={open}
-        aria-controls={detailId}
+        aria-controls={open ? detailId : undefined}
         onClick={() => setOpen((v) => !v)}
       >
-        <span className={styles.monthLabel}>{label}</span>
-        <span className={styles.monthShort}>
-          {stat.trip_count} {tr.tripsCount(stat.trip_count)} ·{" "}
-          {orDash(km, (v) => `${f.n(Math.round(v))} km`)} ·{" "}
-          {orDash(cost, (v) => `$U ${f.n(Math.round(v))}`)}
-        </span>
+        <span>{label}</span>{" "}
+        <span className={styles.monthCost}>{orDash(cost, (v) => `$U ${f.n(Math.round(v))}`)}</span>
         <IconChevronDown size={18} />
       </button>
       {open && (
@@ -165,46 +144,37 @@ function PreviousMonth({ stat, label, f }: { stat: MonthlyStat; label: string; f
           ))}
         </dl>
       )}
-    </div>
+    </li>
   );
 }
 
-/** Kilómetros de cada auto, con una barra relativa al que más anduvo. */
+/** Lo que anduvo y gastó cada auto, en números. */
 function ByCar({ stats }: { stats: VehicleStat[] }) {
   const { t } = useTranslation();
   const tr = t.profile.trips;
   const f = useFormat();
-  const max = Math.max(...stats.map((s) => s.total_distance_km ?? 0), 1);
 
   return (
-    <div className={styles.byCar}>
-      <h3 className={styles.cardTitle}>{tr.byCar}</h3>
-      <ul className={styles.byCarList}>
+    <div>
+      <h3 className={styles.heading}>{tr.byCar}</h3>
+      <ul className={styles.list}>
         {stats.map((s) => {
           const km = s.total_distance_km ?? 0;
+          const cost = s.total_cost_uyu;
           // Con dos decimales: redondeado a pesos, $U 1,45 salía como "$ 1".
-          const perKm =
-            s.cost_uyu_per_km ?? (km && s.total_cost_uyu != null ? s.total_cost_uyu / km : null);
+          const perKm = s.cost_uyu_per_km ?? (km && cost != null ? cost / km : null);
           return (
-            <li key={s.vehicle_name} className={styles.byCarItem}>
-              <span className={styles.byCarHead}>
-                <span className={styles.byCarName}>{s.vehicle_name}</span>
-                <span className={styles.byCarKm}>
-                  {f.n(Math.round(km))}
-                  <span>km</span>
-                </span>
-              </span>
-              <span className={styles.bar} aria-hidden="true">
-                <span style={{ width: `${(km / max) * 100}%` }} />
-              </span>
-              <span className={styles.byCarLine}>
-                {tr.byCarLine(
-                  `${s.trip_count} ${tr.tripsCount(s.trip_count)}`,
-                  orDash(s.total_energy_kwh, (v) => f.n(v, 1)),
-                  orDash(s.total_cost_uyu, (v) => f.n(Math.round(v))),
-                  orDash(perKm, (v) => f.n(v, 2))
-                )}
-              </span>
+            <li key={s.vehicle_name} className={styles.byCar}>
+              <p>
+                <span>{s.vehicle_name}</span> <span>{f.n(Math.round(km))} km</span>
+              </p>
+              <p>
+                <span>
+                  {tr.tripsCount(s.trip_count)}
+                  {cost != null && `, $U ${f.n(Math.round(cost))}`}
+                </span>{" "}
+                {perKm != null && <span>{tr.perKm(f.n(perKm, 2))}</span>}
+              </p>
             </li>
           );
         })}
@@ -214,15 +184,23 @@ function ByCar({ stats }: { stats: VehicleStat[] }) {
 }
 
 /**
- * Consumo de un período (24 h, semana, mes, año, todo): cuatro cifras grandes
- * y los viajes de ese período. Las ventanas son móviles hacia atrás desde
+ * Consumo de un período (24 h, semana, mes, año, todo): lo que gastaste, sus
+ * cifras y los viajes. `children` va al costado (por mes y por auto). Las ventanas son móviles hacia atrás desde
  * ahora ("Mes" son los últimos 30 días); el mes calendario está en Months.
  */
-function Consumption({ history, vehicles }: { history: HistoryEntry[]; vehicles: Vehicle[] }) {
+function Consumption({
+  history,
+  vehicles,
+  children,
+}: {
+  history: HistoryEntry[];
+  vehicles: Vehicle[];
+  children: ReactNode;
+}) {
   const { t } = useTranslation();
   const tr = t.profile.trips;
   const f = useFormat();
-  const labelId = useId();
+  const periodsRef = useRef<HTMLDivElement>(null);
   const [period, setPeriod] = useState<ConsumptionPeriod>("30d");
   const [all, setAll] = useState(false);
   const q = useQuery({
@@ -234,124 +212,136 @@ function Consumption({ history, vehicles }: { history: HistoryEntry[]; vehicles:
   });
 
   // /history trae el resultado completo de los últimos 20: con eso esos
-  // viajes muestran su curva de batería. Los más viejos van sin ella.
+  // viajes dicen con cuánta batería llegaste. Los más viejos, solo con cuánta saliste.
   const full = new Map(history.map((h) => [h.id, h]));
   const trips = (q.data?.viajes ?? []).map((v) => full.get(v.id) ?? asHistoryEntry(v));
   const shown = all ? trips : trips.slice(0, HISTORY_PAGE);
   const tot = q.data?.totales;
 
+  function choose(p: ConsumptionPeriod) {
+    setPeriod(p);
+    setAll(false);
+  }
+
+  /** Como cualquier grupo de radios: las flechas pasan de uno a otro. */
+  function onPeriodKey(e: KeyboardEvent) {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const n = CONSUMPTION_PERIODS.length;
+    const i = (CONSUMPTION_PERIODS.indexOf(period) + step + n) % n;
+    choose(CONSUMPTION_PERIODS[i]!);
+    (periodsRef.current?.children[i] as HTMLElement | undefined)?.focus();
+  }
+
   return (
-    <div className={styles.consumption}>
-      <div className={styles.consumptionHead}>
-        <h3 className={styles.cardTitle} id={labelId}>
-          {tr.consumption}
-        </h3>
-        <div
-          role="radiogroup"
-          aria-labelledby={labelId}
-          className={`${seg.segmented} ${styles.periods}`}
-        >
-          {CONSUMPTION_PERIODS.map((p) => (
-            <button
-              key={p}
-              type="button"
-              role="radio"
-              aria-checked={period === p}
-              className={seg.segOption}
-              onClick={() => {
-                setPeriod(p);
-                setAll(false);
-              }}
-            >
-              {tr.periods[p]}
-            </button>
-          ))}
-        </div>
+    <>
+      <div
+        ref={periodsRef}
+        role="radiogroup"
+        aria-label={tr.consumption}
+        className={styles.periods}
+        onKeyDown={onPeriodKey}
+      >
+        {CONSUMPTION_PERIODS.map((p) => (
+          <button
+            key={p}
+            type="button"
+            role="radio"
+            aria-checked={period === p}
+            tabIndex={period === p ? 0 : -1}
+            className={styles.period}
+            onClick={() => choose(p)}
+          >
+            {tr.periods[p]}
+          </button>
+        ))}
       </div>
 
       {q.isError ? (
         <LoadError title={tr.error} onRetry={() => void q.refetch()} />
       ) : !tot ? (
-        <div
-          className={`${ui.skeleton} ${styles.skeletonBig}`}
-          role="status"
-          aria-label={tr.loading}
-        />
+        <div role="status" aria-label={tr.loading} className={styles.loading}>
+          <div className={`${ui.skeleton} ${styles.skeletonBig}`} />
+        </div>
+      ) : tot.viajes === 0 ? (
+        <p className={styles.periodEmpty}>{tr.periodEmpty(tr.periodsLong[period])}</p>
       ) : (
-        <>
-          <div className={styles.bigFigures4} aria-busy={q.isPlaceholderData}>
-            <div className={styles.bigFigure}>
-              <span className={styles.bigValue}>{f.n(tot.viajes)}</span>
-              <span className={styles.bigLabel}>{tr.tripsCount(tot.viajes)}</span>
-            </div>
-            <div className={styles.bigFigure}>
-              <span className={styles.bigValue}>
+        <div className={styles.summary} aria-busy={q.isPlaceholderData}>
+          <p className={styles.spent}>
+            {tr.spent}{" "}
+            <strong>
+              <small>$U</small>
+              {f.n(Math.round(tot.costo_uyu))}
+            </strong>
+          </p>
+          <dl className={styles.figures}>
+            <div>
+              <dt>{tr.traveled}</dt>
+              <dd>
                 {f.n(Math.round(tot.km))}
                 <span className={ui.unitSmall}>km</span>
-              </span>
-              <span className={styles.bigLabel}>{tr.traveled}</span>
+              </dd>
             </div>
-            <div className={styles.bigFigure}>
-              <span className={styles.bigValue}>
+            <div>
+              <dt>{tr.energy}</dt>
+              <dd>
                 {f.n(tot.kwh, tot.kwh < 100 ? 1 : 0)}
                 <span className={ui.unitSmall}>kWh</span>
-              </span>
-              <span className={styles.bigLabel}>{tr.energy}</span>
+              </dd>
             </div>
-            <div className={styles.bigFigure}>
-              <span className={styles.bigValue}>
-                <span className={ui.unitBefore}>$U</span>
-                {f.n(Math.round(tot.costo_uyu))}
-              </span>
-              <span className={styles.bigLabel}>{tr.spent}</span>
+            <div>
+              <dt>{tr.tripsLabel}</dt>
+              <dd>{f.n(tot.viajes)}</dd>
             </div>
-          </div>
-          <p className={styles.monthLine}>
-            {tot.viajes === 0
-              ? tr.periodEmpty(tr.periodsLong[period])
-              : tr.efficiency(
-                  orDash(tot.kwh_100km, (v) => f.n(v, 1)),
-                  orDash(tot.costo_uyu_km, (v) => f.n(v, 2)),
-                  tr.stops(tot.recargas)
-                )}
+            <div>
+              <dt>{tr.chargesLabel}</dt>
+              <dd>{f.n(tot.recargas)}</dd>
+            </div>
+          </dl>
+          <p className={styles.efficiency}>
+            {tr.efficiency(
+              orDash(tot.kwh_100km, (v) => f.n(v, 1)),
+              orDash(tot.costo_uyu_km, (v) => f.n(v, 2))
+            )}
           </p>
-          {tot.viajes > 0 && <p className={styles.estimated}>{tr.estimated}</p>}
-
-          {trips.length > 0 && (
-            <div className={styles.history}>
-              <div className={styles.historyHead}>
-                <span className={styles.historyCount}>{tr.historyCount(tot.viajes)}</span>
-              </div>
-              <ul className={styles.historyList}>
-                {shown.map((entry) => (
-                  <Trip
-                    key={entry.id}
-                    entry={entry}
-                    vehicle={vehicles.find((v) => v.id === entry.vehicle_id)}
-                  />
-                ))}
-              </ul>
-              {!all && trips.length > HISTORY_PAGE && (
-                <button
-                  type="button"
-                  className={`${ui.outline} ${ui.small} ${styles.more}`}
-                  onClick={() => setAll(true)}
-                >
-                  {tr.showMore}
-                </button>
-              )}
-              {(all || trips.length <= HISTORY_PAGE) && q.data!.mas_viajes && (
-                <p className={styles.estimated}>{tr.moreTrips(trips.length)}</p>
-              )}
-            </div>
-          )}
-        </>
+        </div>
       )}
-    </div>
+
+      <div className={styles.columns}>
+        {tot && trips.length > 0 && (
+          <div className={styles.trips}>
+            <h3 className={styles.heading}>{tr.tripsCount(tot.viajes)}</h3>
+            <ul className={styles.list}>
+              {shown.map((entry) => (
+                <Trip
+                  key={entry.id}
+                  entry={entry}
+                  vehicle={vehicles.find((v) => v.id === entry.vehicle_id)}
+                />
+              ))}
+            </ul>
+            {!all && trips.length > HISTORY_PAGE && (
+              <button
+                type="button"
+                className={`${ui.textAction} ${styles.more}`}
+                onClick={() => setAll(true)}
+              >
+                {tr.showMore}
+              </button>
+            )}
+            {(all || trips.length <= HISTORY_PAGE) && q.data!.mas_viajes && (
+              <p className={styles.moreNote}>{tr.moreTrips(trips.length)}</p>
+            )}
+          </div>
+        )}
+        <div className={styles.aside}>{children}</div>
+      </div>
+    </>
   );
 }
 
-/** Un viaje de la lista de consumo con la forma que espera Trip (sin `result`: va sin curva). */
+/** Un viaje de la lista de consumo con la forma que espera Trip (sin `result`: no se sabe con cuánta batería llegó). */
 function asHistoryEntry(v: ConsumptionTrip): HistoryEntry {
   return {
     id: v.id,
@@ -387,98 +377,67 @@ function Trip({ entry, vehicle }: { entry: HistoryEntry; vehicle: Vehicle | unde
     capacity && entry.start_battery_kwh != null
       ? Math.round((entry.start_battery_kwh / capacity) * 100)
       : null;
-  const meta = [vehicle?.name, startPct != null ? tr.leftWith(startPct) : null]
-    .filter(Boolean)
-    .join(" · ");
   const points =
     entry.result?.astar && capacity && entry.start_battery_kwh != null
       ? certaintyPointsFromRoute(entry.result.astar, entry.start_battery_kwh, capacity)
       : [];
   const endPct = points.length ? Math.round(points[points.length - 1]!.batteryPct) : null;
 
-  const minutes = entry.trip_time_min;
-  const hours = minutes != null ? Math.floor(minutes / 60) : 0;
+  const battery =
+    startPct == null
+      ? null
+      : endPct == null
+        ? tr.leftWith(startPct)
+        : tr.leftAndArrived(startPct, endPct);
+  const meta = [vehicle?.name, battery].filter(Boolean).join(", ");
+
+  const minutes = entry.trip_time_min != null ? Math.round(entry.trip_time_min) : null;
+  const hours = Math.floor((minutes ?? 0) / 60);
 
   return (
     <li className={styles.trip}>
-      <span className={styles.tripDate}>
-        <span className={styles.tripDay}>{day}</span>
-        <span className={styles.tripTime}>{time}</span>
-      </span>
-      <span className={styles.tripRoute}>
-        <span className={styles.tripPlaces}>
-          <span>{from}</span>
-          <IconArrowRight size={16} />
-          <span className="sr-only">{tr.to}</span>
-          <span>{to}</span>
-        </span>
-        {meta && <span className={styles.tripMeta}>{meta}</span>}
-      </span>
-
-      {noRoute ? (
-        <span className={styles.tripFail}>
-          <span className={styles.chipDanger}>
-            <IconNoRoute />
-            {tr.noRoute}
-          </span>
-          <span className={styles.tripFailBody}>{tr.noRouteBody}</span>
-        </span>
-      ) : (
-        <>
-          <span className={styles.tripFigures}>
-            <span className={styles.figure}>
-              {f.n(Math.round(entry.distance_km!))}
-              <span className={styles.figureUnit}>km</span>
-            </span>
+      <time dateTime={entry.created_at} className={styles.date}>
+        {day} <span>{time}</span>
+      </time>
+      <div>
+        <h4 className={styles.places}>{tr.route(from, to)}</h4>
+        {noRoute ? (
+          <p className={styles.noRoute}>
+            <strong>{tr.noRoute}.</strong> {tr.noRouteBody}
+          </p>
+        ) : (
+          <p className={styles.tripFigures}>
+            <span>{f.n(Math.round(entry.distance_km!))} km</span>{" "}
             {minutes != null && (
-              <span className={styles.figure}>
-                {hours > 0 ? (
-                  <>
-                    {hours}
-                    <span className={styles.figureHour}>h</span>
-                    {String(Math.round(minutes) % 60).padStart(2, "0")}
-                  </>
-                ) : (
-                  <>
-                    {Math.round(minutes)}
-                    <span className={styles.figureUnit}> min</span>
-                  </>
-                )}
+              <span>
+                {hours > 0
+                  ? `${hours} h ${String(minutes % 60).padStart(2, "0")}`
+                  : `${minutes} min`}
               </span>
-            )}
+            )}{" "}
             {entry.costo_uyu_total != null && (
-              <span className={styles.figure}>
-                <span className={styles.figureUnitBefore}>$U</span>
-                {f.n(Math.round(entry.costo_uyu_total))}
-              </span>
-            )}
+              <span>$U {f.n(Math.round(entry.costo_uyu_total))}</span>
+            )}{" "}
             {entry.recharge_count > 0 ? (
-              <span className={styles.chipWarn}>
-                <IconBolt size={13} />
-                {tr.stops(entry.recharge_count)}
-              </span>
+              <span className={styles.charges}>{tr.stops(entry.recharge_count)}</span>
             ) : (
-              <span className={styles.noStops}>{tr.noStops}</span>
+              <span className={styles.noCharges}>{tr.noStops}</span>
             )}
-          </span>
-          {points.length >= 2 && startPct != null && endPct != null && (
-            <span className={styles.spark}>
-              <CertaintyLine points={points} scale="micro" ariaLabel={tr.spark(startPct, endPct)} />
-            </span>
-          )}
-          {/* Un link de verdad: /app busca el viaje por id (ver
-              useReplayFromHistory), así se puede abrir en otra pestaña. */}
-          {entry.id != null && (
-            <Link
-              to={`/app?viaje=${entry.id}`}
-              className={`${ui.outline} ${ui.small} ${styles.view}`}
-              aria-label={tr.viewMapLabel(from, to)}
-            >
-              <IconMap />
-              {tr.viewMap}
-            </Link>
-          )}
-        </>
+          </p>
+        )}
+        {meta && <p className={styles.battery}>{meta}</p>}
+      </div>
+      {/* Un link de verdad: /app busca el viaje por id (ver
+          useReplayFromHistory), así se puede abrir en otra pestaña. */}
+      {!noRoute && entry.id != null && (
+        <Link
+          to={`/app?viaje=${entry.id}`}
+          className={`${ui.textAction} ${styles.view}`}
+          aria-label={tr.viewMapLabel(from, to)}
+        >
+          <IconMap size={18} />
+          <span>{tr.viewMap}</span>
+        </Link>
       )}
     </li>
   );

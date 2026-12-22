@@ -1,5 +1,5 @@
-/* Diálogo de alta. Escritorio: 600px centrado. Celular: pantalla completa con
-   el pie de botones fijo. */
+/* Diálogo de alta y edición. Computadora: 560px centrado. Celular: hoja que
+   sube desde abajo, con los botones fijos al pie. */
 
 .overlay {
   position: fixed;
@@ -8,59 +8,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-8);
+  padding: var(--space-6);
   background: var(--overlay);
 }
 
 .dialog {
   display: flex;
   flex-direction: column;
-  width: 600px;
+  width: 560px;
   max-width: 100%;
-  max-height: 100%;
+  max-height: min(780px, 100%);
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-dialog);
-  background: var(--bg-panel);
-  box-shadow: var(--shadow-float);
+  background: var(--bg);
 }
 
 .head {
   display: flex;
   flex: none;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
-  border-bottom: 1px solid var(--border);
-}
-
-.headText {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.step {
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  color: var(--text-muted);
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 22px 16px 6px 28px;
 }
 
 .title {
   margin: 0;
-  font: 600 var(--font-size-2xl)/1.2 var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-6);
-  min-height: 0;
-  overflow: auto;
-  padding: var(--space-6);
+  font: 600 var(--font-size-section)/1.15 var(--font-display);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 
 .form {
@@ -70,60 +47,40 @@
   min-height: 0;
 }
 
-.form .body {
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   gap: var(--space-5);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 28px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
-/* ---- Paso 1 ---- */
-
-.searchLabel {
-  display: block;
-  margin: 0;
-  font-size: var(--font-size-md);
-  font-weight: 600;
-  color: var(--text);
+/* Que ninguna pieza se achique para entrar: lo que sobra se scrollea. */
+.body > * {
+  flex: none;
 }
 
-.searchIcon {
-  position: absolute;
-  top: 15px;
-  left: 14px;
-  color: var(--text-muted);
-  pointer-events: none;
-}
-
-.searchInput {
-  padding-left: 44px;
-}
-
-.hint {
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
-}
+/* ---- Buscar el modelo ---- */
 
 .results {
-  display: flex;
-  flex-direction: column;
   margin: -12px 0 0;
   padding: 0;
-  overflow: hidden;
   list-style: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
 }
 
 .result {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  min-height: 60px;
-  padding: var(--space-3) var(--space-4);
-  background: var(--bg-panel);
+  gap: var(--space-4);
+  min-height: 64px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
   cursor: pointer;
-}
-
-.result + .result {
-  border-top: 1px solid var(--border);
 }
 
 .result:hover,
@@ -135,87 +92,58 @@
   box-shadow: inset 2px 0 0 var(--brand);
 }
 
-.resultThumb {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 56px;
-  height: 35px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xs);
-  background: var(--bg-sunken);
-  color: var(--border-strong);
-}
-
-.resultThumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .resultText {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 2px;
   min-width: 0;
 }
 
 .resultName {
-  font-size: var(--font-size-md);
-  font-weight: 600;
+  font: 600 var(--font-size-lead)/1.3 var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 .resultSub {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .resultRange {
-  font: 500 var(--font-size-lead)/1 var(--font-display);
+  font: 600 var(--font-size-2xl)/1 var(--font-display);
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .noResults {
-  margin: -12px 0 0;
-  padding: var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-  font-size: var(--font-size-base);
+  margin: -6px 0 0;
+  font-size: var(--font-size-lg);
   line-height: 1.5;
   color: var(--text-muted);
 }
 
 .other {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  margin-top: var(--space-2);
 }
 
 .otherTitle {
-  font-size: var(--font-size-base);
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.ways {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-3);
+  margin: 0 0 var(--space-1);
+  font: 600 var(--font-size-md)/1.4 var(--font-body);
 }
 
 .way {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-control);
-  background: var(--bg-panel);
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
   color: var(--text);
   font: inherit;
   text-align: left;
@@ -224,7 +152,8 @@
 
 @media (hover: hover) and (pointer: fine) {
   .way:hover {
-    border-color: var(--brand);
+    border-color: var(--border);
+    background: var(--overlay-hover);
   }
 }
 
@@ -236,16 +165,15 @@
 .wayText {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
 }
 
 .wayTitle {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-lg);
   font-weight: 600;
 }
 
 .waySub {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   font-weight: 400;
   line-height: 1.45;
   color: var(--text-muted);
@@ -254,21 +182,17 @@
 .iaBusy {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
 }
 
 .iaThumb {
   flex: none;
-  width: 72px;
-  height: 45px;
+  width: 88px;
+  height: 55px;
   overflow: hidden;
-  border: 1px solid var(--border);
   border-radius: var(--radius-control);
-  background: var(--bg-fill);
+  background: var(--bg-panel);
 }
 
 .iaThumb img {
@@ -279,7 +203,6 @@
 
 .iaBusyText {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: 3px;
 }
@@ -287,134 +210,110 @@
 .iaBusyTitle {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: var(--font-size-md);
+  gap: 10px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
 }
 
 .iaBusySub {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   color: var(--text-muted);
 }
 
 .iaError {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
+  padding-top: var(--space-2);
 }
 
 .iaErrorActions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-2) var(--space-6);
 }
 
-/* ---- Paso 2 ---- */
-
-.preview {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.previewPhoto {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 112px;
-  height: 70px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-}
-
-.previewPhoto img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.previewText {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.previewTitle {
-  font-size: var(--font-size-base);
-  font-weight: 600;
-}
-
-.previewBody {
-  font-size: var(--font-size-sm);
-  line-height: 1.45;
-  color: var(--text-muted);
-}
+/* ---- Revisar los datos ---- */
 
 .estimate {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
+  gap: var(--space-4);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
 }
 
 .estimateLabel {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
   color: var(--text-muted);
 }
 
 .estimateValue {
-  font: 500 var(--font-size-3xl)/1 var(--font-display);
-  letter-spacing: -0.02em;
+  font: 600 var(--font-size-5xl)/1 var(--font-display);
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-/* Al editar: que corregir el consumo no reescribe los viajes ya hechos. */
-/* Conector de carga rápida: tres opciones en columna, también en el celular
-   (cada una lleva su aclaración, no entra en una fila). */
+/* La del medio es la del consumo, y su unidad («kWh/100 km») es la más larga. */
+.figures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+}
+
 .connector {
-  display: flex;
   min-width: 0;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
+  margin: var(--space-1) 0 0;
   padding: 0;
   border: 0;
 }
 
 .connector legend {
   padding: 0;
-  margin-bottom: 2px;
-}
-
-.connectorHint {
-  margin: 0 0 var(--space-1);
-  font-size: var(--font-size-sm);
-  line-height: 1.45;
-  color: var(--text-muted);
+  margin-bottom: var(--space-1);
 }
 
 .connectorOption {
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.connectorOption > svg {
+  flex: none;
+}
+
+/* El radio de verdad queda tapando la fila, invisible: el foco y el teclado son los suyos. */
+.connectorOption input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
   cursor: pointer;
 }
 
 .connectorOption:has(input:checked) {
   border-color: var(--brand);
+  border-radius: var(--radius-control);
   background: var(--brand-soft);
+}
+
+.connectorOption:has(input:checked) > svg,
+.connectorOption:has(input:checked) .connectorName {
+  color: var(--brand-text);
 }
 
 .connectorOption:has(input:focus-visible) {
@@ -422,58 +321,45 @@
   outline-offset: 2px;
 }
 
-/* El input global (base.css) lleva width: 100%, padding y borde de campo de
-   texto: sin anularlos, el radio se come todo el ancho y el texto queda en
-   una tira de un par de letras. */
-.connectorOption input {
-  flex: none;
-  width: auto;
-  margin: 3px 0 0;
-  padding: 0;
-  accent-color: var(--brand);
-}
-
-/* "Llevo un cable Tipo 2": una tarjeta como las del conector, con su tilde. */
-/* Doble clase a propósito: le gana al `.row` de Checkbox.module.css (inline-flex,
-   centrado) sin depender del orden en que Vite junte las hojas. */
-.cable.cable {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-  cursor: pointer;
-}
-
-/* El tilde, alineado con la primera línea del texto. */
-.cable > span[aria-hidden] {
-  margin-top: 3px;
-}
-
 .connectorText {
   display: flex;
-  min-width: 0;
+  flex: 1;
   flex-direction: column;
-  gap: 2px;
+  min-width: 0;
 }
 
 .connectorName {
-  font-size: var(--font-size-md);
-  font-weight: 500;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
   color: var(--text);
 }
 
 .connectorSub {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   line-height: 1.4;
   color: var(--text-muted);
 }
 
+.dot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-control);
+  border-radius: 50%;
+}
+
+.connectorOption:has(input:checked) .dot {
+  border: 6px solid var(--brand);
+}
+
+.cable {
+  gap: var(--space-6);
+}
+
+/* Al editar: que corregir el consumo no reescribe los viajes ya hechos. */
 .editNote {
   margin: 0;
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-base);
   line-height: 1.45;
   color: var(--text-muted);
 }
@@ -481,38 +367,54 @@
 .foot {
   display: flex;
   flex: none;
-  flex-wrap: wrap-reverse;
-  justify-content: flex-end;
-  gap: var(--space-2);
-  padding: 16px 24px calc(16px + env(safe-area-inset-bottom));
+  gap: 10px;
+  padding: 14px 28px 18px;
   border-top: 1px solid var(--border);
-  background: var(--bg-panel);
 }
 
-@media (max-width: 899.98px) {
+.foot > :last-child {
+  flex: 1;
+}
+
+@media (max-width: 719.98px) {
   .overlay {
-    align-items: stretch;
-    padding: 0;
+    align-items: flex-end;
+    padding: 24px 0 0;
   }
 
   .dialog {
     width: 100%;
     height: 100%;
+    max-height: none;
     border: 0;
-    border-radius: 0;
-    box-shadow: none;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  }
+
+  .head {
+    padding: 18px 10px 4px 20px;
+  }
+
+  .title {
+    font-size: 23px;
   }
 
   .body {
-    padding: var(--space-5);
+    padding: 10px 20px 24px;
+  }
+
+  .figures {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
   }
 
   .foot {
-    padding-right: var(--space-5);
-    padding-left: var(--space-5);
+    padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
   }
+}
 
+@media (max-width: 359.98px) {
   .foot > * {
-    flex: 1 1 140px;
+    padding: 0 14px;
+    font-size: var(--font-size-md);
   }
 }

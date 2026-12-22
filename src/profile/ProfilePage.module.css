@@ -1,14 +1,9 @@
-/* El perfil: una columna de identidad + índice a la izquierda (sticky) y las
-   secciones a la derecha. Por debajo de 900px, todo en una columna y el
-   índice como segmentado de anclas. */
+/* El perfil: quién sos, tres pestañas y la que elegiste. Sin tarjetas: lo que
+   separa una cosa de otra es el espacio y una línea fina, como en el mapa. */
 
 .page {
   /* Lo lee el header: mismo ancho que en la landing, el showroom y los legales. */
   --content-w: min(1200px, calc(100% - 2 * clamp(20px, 4vw, 56px)));
-  /* Alias locales a los tokens del sistema (antes 16 / 20 / 16 px sueltos;
-     el --radius-dialog local tapaba el global). */
-  --radius-card: var(--radius-dialog);
-  --radius-button: var(--radius-control);
 
   display: flex;
   flex-direction: column;
@@ -24,45 +19,32 @@
   }
 }
 
-.shell {
-  display: grid;
+.main {
   flex: 1 0 auto;
-  grid-template-columns: 232px minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(32px, 4vw, 56px);
-  width: var(--content-w);
+  width: min(1080px, var(--content-w));
   margin: 0 auto;
-  padding: var(--space-10) 0 var(--space-6);
+  padding-bottom: var(--space-24);
 }
 
-/* ---- Identidad e índice ---- */
-
-.aside {
-  position: sticky;
-  top: 104px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
+/* ---- Quién sos ---- */
 
 .identity {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
+  align-items: center;
+  gap: 18px;
+  padding: 44px 0 26px;
 }
 
 .avatar {
   display: grid;
   flex: none;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   overflow: hidden;
-  border: 1px solid var(--border);
   border-radius: 50%;
   background: var(--bg-fill);
-  font: 600 var(--font-size-3xl)/1 var(--font-display);
+  font: 600 var(--font-size-section)/1 var(--font-display);
 }
 
 .avatar img {
@@ -73,6 +55,7 @@
 
 .identityText {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: var(--space-1);
   min-width: 0;
@@ -80,96 +63,75 @@
 
 .name {
   margin: 0;
-  font: 600 var(--font-size-section)/1.15 var(--font-display);
-  letter-spacing: -0.02em;
+  font: 600 32px/1.1 var(--font-display);
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
 
 .username {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 
-.sectionNav {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.add {
+  flex: none;
 }
 
-.sectionLink {
+/* ---- Pestañas: las mismas del panel del mapa ---- */
+
+.tabs {
+  display: flex;
+  gap: var(--space-8);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  min-height: 44px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-control);
-  font-size: var(--font-size-md);
-  font-weight: 500;
+  min-height: 50px;
+  margin-bottom: -1px;
+  border-bottom: 3px solid transparent;
+  font: 600 18px/1 var(--font-display);
+  letter-spacing: -0.02em;
   color: var(--text-muted);
   text-decoration: none;
-  transition:
-    background 0.15s,
-    color 0.15s;
+  white-space: nowrap;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .sectionLink:hover {
-    background: var(--overlay-hover);
+  .tab:hover {
     color: var(--text);
   }
 }
 
-.sectionLink[aria-current="true"] {
-  background: var(--bg-fill);
+.tab[aria-current] {
+  border-color: var(--brand);
   color: var(--text);
-}
-
-.sectionLink > svg {
-  flex: none;
-}
-
-.sectionLabel {
-  flex: 1;
-}
-
-.sectionCount {
-  font: 500 var(--font-size-sm)/1 var(--font-display);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-}
-
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-14);
-  min-width: 0;
 }
 
 /* ---- Pie ---- */
 
 .footer {
-  margin-top: var(--space-6);
   border-top: 1px solid var(--border);
 }
 
 .footerInner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
+  gap: var(--space-5);
   width: var(--content-w);
+  min-height: 68px;
   margin: 0 auto;
-  padding: 16px 0 calc(20px + env(safe-area-inset-bottom));
-  font-size: var(--font-size-sm);
+  padding-bottom: env(safe-area-inset-bottom);
+  font-size: var(--font-size-base);
   color: var(--text-muted);
 }
 
 .footerNav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-5);
+  gap: var(--space-5);
 }
 
 .footerNav a {
@@ -182,77 +144,58 @@
 
 @media (hover: hover) and (pointer: fine) {
   .footerNav a:hover {
-    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 
 /* ---- Celular ---- */
 
-@media (max-width: 899.98px) {
-  .page {
-    --content-w: calc(100% - 40px);
-  }
-
-  .shell {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    padding: var(--space-6) 0 var(--space-4);
-  }
-
-  .aside {
-    position: static;
-    gap: var(--space-4);
+@media (max-width: 719.98px) {
+  .main {
+    padding-bottom: 72px;
   }
 
   .identity {
-    flex-direction: row;
-    align-items: center;
+    gap: 14px;
+    padding: 26px 0 14px;
   }
 
   .avatar {
-    width: 56px;
-    height: 56px;
-    font-size: var(--font-size-2xl);
+    width: 52px;
+    height: 52px;
+    font-size: 21px;
   }
 
   .name {
-    font-size: var(--font-size-2xl);
+    font-size: 25px;
   }
 
-  .sectionNav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-1);
-    padding: var(--space-1);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-control);
-    background: var(--bg-sunken);
+  .username {
+    font-size: var(--font-size-md);
   }
 
-  .sectionLink {
-    justify-content: center;
-    gap: var(--space-1);
-    padding: 0 var(--space-2);
-    border-radius: var(--radius-control);
-    font-size: var(--font-size-base);
-    font-weight: 600;
-    line-height: 1.2;
-    text-align: center;
-  }
-
-  .sectionLink > svg,
-  .sectionCount {
+  .add {
     display: none;
   }
 
-  .sectionLabel {
-    flex: none;
+  .tabs {
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .tab {
+    min-height: 48px;
+    font-size: var(--font-size-lg);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sectionLink {
-    transition: none;
+@media (max-width: 359.98px) {
+  .tab {
+    font-size: var(--font-size-md);
+  }
+
+  .footerNav {
+    gap: var(--space-3);
   }
 }

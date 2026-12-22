@@ -19,8 +19,7 @@ import { useTranslation } from "../i18n/LanguageProvider";
 import { cloudinaryResize } from "../shared/cloudinaryResize";
 import { resizePhotoForUpload } from "../shared/resizePhoto";
 import { toast } from "../shared/toastStore";
-import { ErrorNotice, Field, LoadError, OkNotice } from "./parts";
-import { IconWarning } from "./profileIcons";
+import { ConfirmDialog, ErrorNotice, Field, LoadError, OkNotice } from "./parts";
 import styles from "./AccountSection.module.css";
 import ui from "./ui.module.css";
 
@@ -258,13 +257,10 @@ export function AccountSection() {
 
   return (
     <>
-      <section id="cuenta" aria-labelledby="h-cuenta" className={styles.section}>
-        <div className={styles.headText}>
-          <h2 id="h-cuenta" className={styles.title}>
-            {ac.title}
-          </h2>
-          <p className={styles.subtitle}>{ac.subtitle}</p>
-        </div>
+      <section aria-labelledby="h-cuenta" className={styles.section}>
+        <h2 id="h-cuenta" className="sr-only">
+          {ac.title}
+        </h2>
 
         {me.isPending ? (
           <div
@@ -276,26 +272,22 @@ export function AccountSection() {
           <LoadError title={ac.error} onRetry={() => void me.refetch()} />
         ) : (
           <ul className={styles.rows}>
-            <li className={styles.row}>
-              <div className={styles.rowView}>
-                <span className={styles.avatar}>
+            <li>
+              <div className={styles.row}>
+                <span className={styles.label}>{ac.photo}</span>
+                <span className={styles.avatar} aria-hidden="true">
                   {user.photo_url ? (
                     <img src={cloudinaryResize(user.photo_url, 96) ?? user.photo_url} alt="" />
                   ) : (
                     (user.display_name || user.username).charAt(0).toUpperCase()
                   )}
                 </span>
-                <span className={styles.rowText}>
-                  <span className={styles.rowLabel}>{ac.photo}</span>
-                  <span className={styles.rowValue}>
-                    {user.photo_url ? ac.photoSet : ac.photoNone}
-                  </span>
-                </span>
-                <span className={styles.rowActions}>
+                <span className={styles.actions}>
                   {user.photo_url && (
                     <button
                       type="button"
-                      className={styles.removeButton}
+                      className={`${ui.textAction} ${ui.textPlain}`}
+                      aria-label={ac.removePhoto}
                       disabled={removePhoto.isPending}
                       onClick={() => removePhoto.mutate()}
                     >
@@ -304,7 +296,8 @@ export function AccountSection() {
                   )}
                   <button
                     type="button"
-                    className={`${ui.outline} ${ui.small}`}
+                    className={ui.textAction}
+                    aria-label={user.photo_url ? ac.changeLabel(ac.photo) : undefined}
                     disabled={uploadPhoto.isPending}
                     onClick={() => photoInput.current?.click()}
                   >
@@ -442,7 +435,6 @@ export function AccountSection() {
                 submitLabel={t.profile.common.save}
                 onSubmit={onSavePassword}
                 onCancel={() => close("password")}
-                wide
                 fields={
                   <>
                     {field("current", ac.currentPassword, {
@@ -482,25 +474,23 @@ interface RowProps {
   children: ReactNode;
 }
 
-/** La fila de un dato: label, valor y "Cambiar"; al editar, su formulario en el lugar. */
+/** La fila de un dato: qué es, su valor y "Cambiar"; al editar, su formulario en el lugar. */
 function Row({ editing, label, value, muted = false, buttonId, onEdit, children }: RowProps) {
   const { t } = useTranslation();
   const ac = t.profile.account;
   return (
-    <li className={editing ? styles.rowEditing : styles.row}>
+    <li>
       {editing ? (
         children
       ) : (
-        <div className={styles.rowView}>
-          <span className={styles.rowText}>
-            <span className={styles.rowLabel}>{label}</span>
-            <span className={muted ? styles.rowValueMuted : styles.rowValue}>{value}</span>
-          </span>
-          <span className={styles.rowActions}>
+        <div className={styles.row}>
+          <span className={styles.label}>{label}</span>
+          <span className={muted ? styles.valueMuted : styles.value}>{value}</span>
+          <span className={styles.actions}>
             <button
               id={buttonId}
               type="button"
-              className={`${ui.outline} ${ui.small}`}
+              className={ui.textAction}
               aria-label={ac.changeLabel(label)}
               onClick={onEdit}
             >
@@ -518,8 +508,6 @@ interface EditFormProps {
   title: string;
   body?: ReactNode;
   fields: ReactNode;
-  /** Contraseña: tres campos en fila en escritorio. */
-  wide?: boolean;
   submitLabel: string;
   onSubmit: (e: FormEvent) => void;
   onCancel: () => void;
@@ -534,7 +522,6 @@ function EditForm({
   title,
   body,
   fields,
-  wide,
   submitLabel,
   onSubmit,
   onCancel,
@@ -548,12 +535,7 @@ function EditForm({
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate aria-labelledby={titleId}>
       <div className={styles.formHead}>
-        {step && (
-          <p className={ui.eyebrow}>
-            <span className={ui.eyebrowDot} aria-hidden="true" />
-            {step}
-          </p>
-        )}
+        {step && <p className={styles.step}>{step}</p>}
         <h3 id={titleId} className={styles.formTitle}>
           {title}
         </h3>
@@ -561,7 +543,7 @@ function EditForm({
       </div>
       {apiError && <ErrorNotice>{apiError}</ErrorNotice>}
       <div role="status">{info && <OkNotice mail>{info}</OkNotice>}</div>
-      <div className={wide ? styles.fieldsWide : styles.fields}>{fields}</div>
+      <div className={styles.fields}>{fields}</div>
       <div className={styles.formActions}>
         <button type="submit" className={ui.primary} disabled={busy} aria-busy={busy}>
           {busy && <span className={ui.spinnerOnAccent} aria-hidden="true" />}
@@ -587,102 +569,69 @@ function EditForm({
 
 /**
  * Cerrar la sesión en todos los dispositivos (routeev-backend#63). Pide
- * confirmación en el lugar, igual que Eliminar cuenta, porque saca también de
- * este navegador. Espera al servidor: si el pedido no llega, no se cerró nada en
+ * confirmación, igual que Eliminar cuenta, porque saca también de este
+ * navegador. Espera al servidor: si el pedido no llega, no se cerró nada en
  * los otros dispositivos y la sesión de acá sigue abierta.
  */
 function LogoutAll() {
   const { t } = useTranslation();
   const s = t.profile.sessions;
-  const navigate = useNavigate();
-  const [confirming, setConfirming] = useState(false);
-  const cancelRef = useRef<HTMLButtonElement>(null);
-  const startRef = useRef<HTMLButtonElement>(null);
-  const returnFocus = useRef(false);
-
-  useEffect(() => {
-    if (confirming) cancelRef.current?.focus();
-    else if (returnFocus.current) startRef.current?.focus();
-    returnFocus.current = false;
-  }, [confirming]);
-
-  const cerrar = useMutation({
-    mutationFn: logoutAll,
-    onSuccess: () => {
-      clearSession();
-      navigate("/");
-    },
-  });
-
   return (
-    <section id="sesiones" aria-labelledby="h-sesiones" className={styles.sessions}>
-      <div className={styles.headText}>
-        <h2 id="h-sesiones" className={styles.sessionsTitle}>
-          {s.title}
-        </h2>
-        <p className={styles.subtitle}>{s.body}</p>
-      </div>
-      {confirming ? (
-        <div role="alert" className={styles.sessionsConfirm}>
-          <p className={styles.sessionsSure}>{s.sure}</p>
-          {cerrar.isError && <ErrorNotice>{message(cerrar.error, s.error)}</ErrorNotice>}
-          <div className={styles.formActions}>
-            <button
-              ref={cancelRef}
-              type="button"
-              className={`${ui.outline} ${styles.dangerCancel}`}
-              onClick={() => {
-                returnFocus.current = true;
-                cerrar.reset();
-                setConfirming(false);
-              }}
-            >
-              {t.profile.common.cancel}
-            </button>
-            <button
-              type="button"
-              className={ui.dangerFill}
-              disabled={cerrar.isPending}
-              aria-busy={cerrar.isPending}
-              onClick={() => cerrar.mutate()}
-            >
-              {cerrar.isPending && <span className={ui.spinnerOnDanger} aria-hidden="true" />}
-              {s.confirm}
-            </button>
-          </div>
-        </div>
-      ) : (
-        <button
-          ref={startRef}
-          type="button"
-          className={`${ui.outline} ${styles.dangerStart}`}
-          onClick={() => setConfirming(true)}
-        >
-          {s.button}
-        </button>
-      )}
-    </section>
+    <FinalAction
+      id="sesiones"
+      title={s.title}
+      body={s.body}
+      button={s.button}
+      buttonClass={ui.outline!}
+      confirmTitle={s.confirmTitle}
+      confirmBody={s.sure}
+      confirmLabel={s.confirm}
+      fallbackError={s.error}
+      action={logoutAll}
+    />
   );
 }
 
-/** Al final de todo y aparte: lo peligroso se ve peligroso recién cuando hace falta. */
+/** Al final de todo: lo peligroso se ve peligroso recién cuando hace falta. */
 function DeleteAccount() {
   const { t } = useTranslation();
   const d = t.profile.deleteAccount;
+  return (
+    <FinalAction
+      id="eliminar"
+      title={d.title}
+      body={d.body}
+      button={d.button}
+      buttonClass={`${ui.textAction} ${ui.textDanger}`}
+      confirmTitle={d.confirmTitle}
+      confirmBody={d.sure}
+      confirmLabel={d.confirm}
+      fallbackError={d.error}
+      action={deleteMyAccount}
+    />
+  );
+}
+
+interface FinalActionProps {
+  id: string;
+  title: string;
+  body: string;
+  button: string;
+  buttonClass: string;
+  confirmTitle: string;
+  confirmBody: string;
+  confirmLabel: string;
+  fallbackError: string;
+  action: () => Promise<unknown>;
+}
+
+/** Algo que termina la sesión: se confirma, se espera al servidor y se vuelve al inicio. */
+function FinalAction(props: FinalActionProps) {
+  const { id, action, fallbackError } = props;
   const navigate = useNavigate();
   const [confirming, setConfirming] = useState(false);
-  const cancelRef = useRef<HTMLButtonElement>(null);
-  const startRef = useRef<HTMLButtonElement>(null);
-  const returnFocus = useRef(false);
-
-  useEffect(() => {
-    if (confirming) cancelRef.current?.focus();
-    else if (returnFocus.current) startRef.current?.focus();
-    returnFocus.current = false;
-  }, [confirming]);
-
-  const remove = useMutation({
-    mutationFn: deleteMyAccount,
+  const run = useMutation({
+    mutationFn: () => action(),
     onSuccess: () => {
       clearSession();
       navigate("/");
@@ -690,54 +639,29 @@ function DeleteAccount() {
   });
 
   return (
-    <section id="eliminar" aria-labelledby="h-eliminar" className={styles.danger}>
-      <div className={styles.headText}>
-        <h2 id="h-eliminar" className={styles.dangerTitle}>
-          {d.title}
+    <section aria-labelledby={`h-${id}`} className={styles.final}>
+      <div>
+        <h2 id={`h-${id}`} className={styles.formTitle}>
+          {props.title}
         </h2>
-        <p className={styles.subtitle}>{d.body}</p>
+        <p className={styles.finalBody}>{props.body}</p>
       </div>
-      {confirming ? (
-        <div role="alert" className={styles.dangerConfirm}>
-          <p className={styles.dangerSure}>
-            <IconWarning />
-            {d.sure}
-          </p>
-          {remove.isError && <ErrorNotice>{message(remove.error, d.error)}</ErrorNotice>}
-          <div className={styles.formActions}>
-            <button
-              ref={cancelRef}
-              type="button"
-              className={`${ui.outline} ${styles.dangerCancel}`}
-              onClick={() => {
-                returnFocus.current = true;
-                remove.reset();
-                setConfirming(false);
-              }}
-            >
-              {t.profile.common.cancel}
-            </button>
-            <button
-              type="button"
-              className={ui.dangerFill}
-              disabled={remove.isPending}
-              aria-busy={remove.isPending}
-              onClick={() => remove.mutate()}
-            >
-              {remove.isPending && <span className={ui.spinnerOnDanger} aria-hidden="true" />}
-              {d.confirm}
-            </button>
-          </div>
-        </div>
-      ) : (
-        <button
-          ref={startRef}
-          type="button"
-          className={`${ui.dangerOutline} ${styles.dangerStart}`}
-          onClick={() => setConfirming(true)}
-        >
-          {d.button}
-        </button>
+      <button type="button" className={props.buttonClass} onClick={() => setConfirming(true)}>
+        {props.button}
+      </button>
+      {confirming && (
+        <ConfirmDialog
+          title={props.confirmTitle}
+          body={props.confirmBody}
+          confirmLabel={props.confirmLabel}
+          error={run.isError ? message(run.error, fallbackError) : null}
+          busy={run.isPending}
+          onCancel={() => {
+            run.reset();
+            setConfirming(false);
+          }}
+          onConfirm={() => run.mutate()}
+        />
       )}
     </section>
   );
