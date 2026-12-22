@@ -62,13 +62,19 @@ function WelcomeOverlay({ onContinue }: { onContinue: () => void }) {
 
 // Pasa por detrás de los teléfonos y llega arriba a la derecha.
 function routeBehindPhones(width: number, height: number): StrokeLayout {
-  const small = window.innerWidth < 900;
+  if (window.innerWidth >= 900) {
+    return { x: width * 0.88, y: height * 0.19, scale: height / 300, pin: 2.8, width: 44 };
+  }
+  // La misma cuenta que --k en .phones: si al costado no entra el pin, asoma
+  // por arriba del segundo teléfono.
+  const k = Math.min(0.62, (height - 32) / 830, (width - 62) / 780);
+  const beside = (width - 780 * k - 14) / 2 > 40;
   return {
-    x: width * (small ? 0.9 : 0.88),
-    y: height * (small ? 0.3 : 0.19),
-    scale: height / (small ? 210 : 300),
-    pin: small ? 1.5 : 2.8,
-    width: small ? 22 : 44,
+    x: width * (beside ? 0.9 : 0.78),
+    y: beside ? height * 0.3 : (height - 830 * k) / 2 - 6,
+    scale: height / 210,
+    pin: beside ? 1.5 : 1.1,
+    width: 22,
   };
 }
 
@@ -154,7 +160,7 @@ function Welcome({ onContinue }: WelcomePageProps) {
       </div>
 
       <div className={styles.stage} aria-hidden="true">
-        <RouteStroke layout={routeBehindPhones} className={styles.stroke} />
+        <RouteStroke layout={routeBehindPhones} />
         <div className={[landing.piezas, styles.phones].join(" ")}>
           <div className={styles.phone}>
             <Iphone />

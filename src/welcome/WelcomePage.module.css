@@ -1,6 +1,7 @@
 /* Bienvenida. Regla dura: sin scroll y con los teléfonos enteros. En
-   escritorio, el texto a la izquierda y el campo verde a la derecha; en el
-   celular el verde ocupa lo que queda abajo y los teléfonos se ajustan a él. */
+   escritorio, el texto a la izquierda y el teléfono a la derecha, sobre el
+   mismo fondo y con el camino verde por detrás; en el celular los teléfonos
+   van abajo y se ajustan al lugar que queda. */
 
 .page {
   display: grid;
@@ -123,19 +124,14 @@
   }
 }
 
-/* ---- El campo verde ---- */
+/* ---- Los teléfonos y el camino ---- */
 
 .stage {
   position: relative;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background: var(--brand);
   container-type: size;
-}
-
-.stage .stroke {
-  color: var(--bg);
 }
 
 .phones {
