@@ -7,13 +7,13 @@ export const CONTACT_EMAIL = "contacto@routeev.uy";
 
 interface LandingFooterProps {
   /** Cada página linkea a las otras, no a sí misma. */
-  page?: "landing" | "showroom" | "legal";
+  page: "showroom" | "legal";
   /** Una línea chica debajo (de dónde salen los datos, las fotos). */
   note?: string;
 }
 
-/** Pie de las páginas públicas (landing, showroom, legales). Lee --content-w de la página. */
-export function LandingFooter({ page = "landing", note }: LandingFooterProps) {
+/** Pie del showroom y las legales (la home tiene HomeFooter). Lee --content-w de la página. */
+export function LandingFooter({ page, note }: LandingFooterProps) {
   const { t } = useTranslation();
   const f = t.shared.siteFooter;
   // En /privacidad y /terminos (las dos son page="legal") cada una saca su
@@ -34,7 +34,7 @@ export function LandingFooter({ page = "landing", note }: LandingFooterProps) {
             <span className={styles.copy}>© {new Date().getFullYear()}</span>
           </div>
           <nav aria-label={t.landing.footer.ariaLabel} className={styles.nav}>
-            {page !== "landing" && <Link to="/">{t.landing.nav.home}</Link>}
+            <Link to="/">{t.landing.nav.home}</Link>
             {page !== "showroom" && <Link to="/showroom">{f.showroom}</Link>}
             {pathname !== "/privacidad" && <Link to="/privacidad">{f.privacy}</Link>}
             {pathname !== "/terminos" && <Link to="/terminos">{f.terms}</Link>}

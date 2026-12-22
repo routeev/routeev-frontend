@@ -31,143 +31,154 @@ export const landing = {
     createAccount: "Crear cuenta",
     createFreeAccount: "Crear cuenta gratis",
   },
+  // La home. "\n" es el corte de renglón de los títulos en escritorio.
+  home: {
+    skip: "Ir a cómo funciona",
+    cta: "Calcular mi viaje",
+    enter: "Entrar",
+    logoLabel: "RouteEV, inicio",
+    links: {
+      howItWorks: "Cómo funciona",
+      inCar: "En el auto",
+      cars: "Autos eléctricos",
+      help: "Ayuda",
+    },
+  },
   hero: {
-    eyebrow: "Planificador de viajes en auto eléctrico · Uruguay",
-    titleLead: "¿Llega tu auto eléctrico?",
-    titleAccent: "Fijate antes de salir.",
-    subtitle:
-      "Elegí tu auto, marcá origen y destino y te decimos dónde cargar, cuánto tardás y cuánto sale. Sobre el mapa vial real de Uruguay.",
-    cta: "Probar con mi auto",
-    ctaSignup: "o crear cuenta gratis",
-    ctaApp: "o seguir en la app",
-    note: "Sin cuenta: elegís el modelo y calculás el viaje.",
-    appLink: "¿Preferís el celular? Bajá la app",
-    // El viaje de ejemplo del mapa (src/landing/ejemploViaje.ts).
-    mapAria:
-      "Ejemplo de viaje de Montevideo a Rivera: 507 km, 1 parada de carga en Paso de los Toros, llegás con 18 %",
-    vehicle: "BYD Dolphin · salís con 100 %",
-    stops: "Paradas",
+    question: "¿Llega tu auto\neléctrico?",
+    answer: "Fijate antes\nde salir.",
+    subtitle: "Dónde cargar, cuánto tardás y cuánto sale. En todo Uruguay.",
   },
-  stores: {
-    scanToGet: "Escaneá para bajar la app",
-    qrAlt: "Código QR para bajar la app",
-  },
-  data: {
-    title: "Hecho con datos reales",
-    body: "Nada de promedios: el cálculo usa la red vial y los cargadores que existen.",
-    departments: "departamentos, todo el país",
-    operators: "operadores de carga, UTE y privados",
-    models: "modelos de auto eléctrico precargados",
-  },
-  battery: {
-    title: "La autonomía real no es la del folleto.",
-    body: "Con cuánta batería salís cambia el viaje entero. RouteEV hace la cuenta con tu modelo y el mapa vial real, y te dice dónde parar.",
-    question: "Probá: ¿con cuánta batería salís?",
-    sample: "BYD Dolphin · calculado con RouteEV",
+  // El viaje real de tripRoute.ts, en la app recreada.
+  trip: {
+    title: "Cómo funciona: un viaje de Montevideo a Rivera",
+    steps: [
+      "Elegís a\ndónde vas.",
+      "Sabés\nsi llegás.",
+      "Parás donde\nconviene.",
+      "Manejás\ntranquilo.",
+    ],
+    summary:
+      "La app RouteEV calcula el viaje de Montevideo a Rivera en un BYD Dolphin que sale con 100 % de batería. Son 507 km en 6 h 55 min, con un costo estimado de $ 1.546. Hace una parada de 40 minutos en ANCAP Paso de los Toros, donde carga 64 % por $ 587, y llega a Rivera con 19 %.",
+    whereTo: "¿A dónde vas?",
+    vehicle: "Vehículo",
+    vehicleSpecs: "60,5 kWh · 350 km de autonomía",
+    batteryAtStart: "Batería al salir",
+    carAndCharge: "BYD Dolphin · 100 %",
+    edit: "Editar",
     arriveWith: "Llegás con",
     goodMargin: "Con margen",
-    lowMargin: "Margen bajo",
-    goodMarginMessage: "Llegás con margen para moverte allá.",
-    lowMarginMessage: "Llegás con poco margen. Manejá a 90 km/h o menos para no quedarte corto.",
-    time: "Tiempo",
-    cost: "Costo",
-    stops: "Paradas de carga",
-    routeAria: (stops: number) =>
-      `Ruta Montevideo a Rivera con ${stops} ${stops === 1 ? "parada" : "paradas"} de carga`,
+    goodMarginMessage: "Llegás con batería de sobra para moverte allá.",
+    time: "Tiempo estimado",
+    cost: "Costo estimado",
+    totalCost: "≈ $ 1.546",
+    stops: "Paradas de carga · 1",
+    stopCharge: "+64 %",
+    stopChargeLabel: "Cargás",
+    stopTimeLabel: "Tiempo",
+    stopCostLabel: "Costo",
+    live: "En viaje",
+    ofKm: "de 507 km",
+    travelled: "Recorrido",
+    battery: "Batería",
+    elapsed: "Tiempo",
+    speed: "Velocidad",
+    film: {
+      destination: "Rivera",
+      percent: (n: number) => `${n} %`,
+      onRoute: "En ruta...",
+      charging: "Cargando en ANCAP Paso de los Toros",
+      arrived: "Llegaste a destino",
+      calculate: "Calcular ruta",
+      calculating: "Calculando ruta…",
+      start: "Iniciar viaje",
+      cancel: "Cancelar viaje",
+      pause: "Pausar",
+      resume: "Seguir",
+      replay: "Volver a verla",
+    },
   },
-  howItWorks: {
-    title: "Cuatro pasos, sin cuenta.",
-    body: "Es lo mismo que hacés en el showroom: entrás y en un minuto sabés si llegás.",
-    pickCar: {
-      title: "Elegí tu auto",
-      body: "Buscalo entre 600+ modelos y mirá su ficha.",
-    },
-    setPoints: {
-      title: "Marcá origen y destino",
-      body: "Escribí una dirección o tocá el mapa.",
-    },
-    calculate: {
-      title: "Calculamos la ruta",
-      body: "Por rutas reales, con las paradas de carga que hacen falta.",
-    },
-    arrive: {
-      title: "Mirá con cuánto llegás",
-      body: "Batería al llegar, tiempo y costo del viaje.",
-    },
-    oneStop: "1 parada",
-    goodMargin: "Con margen",
+  chargers: {
+    question: "¿Hay lugar para cargar?",
+    answer: "Fijate.",
+    summary:
+      "Ficha de una estación de ejemplo con cuatro picos. El pico 1, CCS2, DC, 60 kW, está libre. El pico 2, igual, termina de cargar y queda libre. El pico 3, CCS2, DC, 60 kW, no está disponible. El pico 4, Tipo 2, AC, 22 kW, está libre. Quedan 3 de 4 libres.",
+    station: "Estación de ejemplo",
+    plugs: "Picos",
+    plug: (n: number) => `Pico ${n}`,
+    type2: "Tipo 2",
+    freeCount: (n: number) => `${n} de 4 libres`,
+    free: "Libre",
+    charging: "Cargando",
+    unavailable: "No disponible",
+    account: "Con tu cuenta ves cada pico: libre, cargando o fuera de servicio.",
+    reviews: "Reseñas",
+    photos: "Fotos",
+    shops: "Comercios cerca",
+  },
+  networks: {
+    title: "Siete redes.\nUn solo mapa.",
+    subtitle: "Más de 300 estaciones en todo Uruguay, sin buscar red por red.",
+    listLabel: "Estaciones por red",
+    all: "Todas",
+    others: "Otros privados",
+    station: "estación",
+    stations: "estaciones",
+  },
+  inCar: {
+    title: "También en la pantalla de tu auto.",
+    summary:
+      "RouteEV en la pantalla de un auto, en Android Auto y en Apple CarPlay, con los cargadores cerca sobre el mapa: Evergo Shopping Tres Cruces, a 0,6 km, 50 kW, aproximadamente $ 19,52 por kWh, y Parking MP 18 de Setiembre, a 1,0 km, 7,4 kW, Tipo 2, privado.",
+    nearbyChargers: "Cargadores cerca",
+    tabNearby: "Cerca",
+    tabDepartments: "Departamentos",
+    tabTrip: "Tu viaje",
+    fast: "0,6 km · 50 kW",
+    fastPrice: "≈ $ 19,52/kWh",
+    slow: "1,0 km · 7,4 kW · Tipo 2",
+    slowTag: "Privado",
+  },
+  getApp: {
+    title: "Llegaste.\nAhora\nel tuyo.",
+    summary:
+      "La app en un iPhone, con el resultado del viaje de Montevideo a Rivera, y en un Android, con los picos libres de una estación de ejemplo.",
   },
   faq: {
-    title: "Dudas antes de salir.",
-    body: "Lo que más nos preguntan sobre el cálculo, los datos y la cuenta.",
+    title: "Dudas",
     items: [
       {
-        question: "¿RouteEV es gratis?",
-        answer: "Sí. Planificar un viaje no tiene costo, ni en la web ni en la app del celular.",
+        question: "¿Es gratis?",
+        answer: "Sí. Planificar un viaje no tiene costo, ni en la web ni en la app.",
       },
       {
-        question: "¿Necesito crear una cuenta?",
+        question: "¿Necesito una cuenta?",
         answer:
-          "No. En el showroom elegís el modelo y calculás un viaje sin registrarte. La cuenta sirve para guardar tus autos y tu historial de viajes.",
+          "No para calcular un viaje. La cuenta sirve para guardar tus autos y tu historial, y para ver qué picos están libres.",
       },
       {
         question: "¿De dónde salen los datos?",
         answer:
-          "La red vial es la de OpenStreetMap. Las 300+ estaciones de carga son las de UTE y de operadores privados, y los 600+ modelos usan las especificaciones de fábrica.",
+          "Las rutas son las de OpenStreetMap. Los cargadores, los de UTE Mueve, eONE, DISA EVE Move, Evergo, DMC Mobility, Mobility Recharge, UMT y otros privados. Los autos usan las especificaciones de fábrica.",
       },
       {
-        question: "¿Qué tan exacta es la estimación?",
+        question: "¿Qué tan exacto es?",
         answer:
-          "Es una referencia calculada con tu modelo y el mapa vial real. La batería con la que llegás cambia con la velocidad, el clima y la carga del auto, así que dejá siempre un margen.",
+          "Es una referencia. La batería con la que llegás cambia con la velocidad, el clima y la carga del auto: dejá siempre un margen.",
       },
       {
-        question: "¿Cómo se calcula el costo del viaje?",
+        question: "¿Veo si un cargador está libre?",
         answer:
-          "Con la tarifa que publica cada operador de carga. Si una parada es en un operador que no publica su tarifa, te avisamos y esa recarga queda fuera del total.",
+          "Sí, con tu cuenta, en casi todas las estaciones. Es un dato de terceros y cambia rápido: si dependés de esa carga, tené una alternativa.",
       },
       {
-        question: "Mi auto no aparece en la lista, ¿qué hago?",
+        question: "¿Cómo se calcula el costo?",
         answer:
-          "Escribinos con la marca, el modelo y el año. Mientras tanto podés calcular con un modelo de batería parecida.",
-      },
-      {
-        question: "¿Puedo ver si un cargador está libre antes de llegar?",
-        answer:
-          "Sí, con tu cuenta iniciada. En casi todas las estaciones, de UTE y privadas, la ficha muestra si cada pico está libre, cargando o fuera de servicio, junto con la fuente y hace cuánto se leyó. Es un dato de terceros y cambia rápido, así que si dependés de esa carga, tené una alternativa.",
-      },
-      {
-        question: "Encontré un cargador que no funciona",
-        answer:
-          "Abrí la ficha de la estación en el mapa y reportá su estado. El aviso les sirve a quienes pasen después.",
-      },
-      {
-        question: "¿Qué hacen con mis datos?",
-        answer:
-          "Guardamos lo necesario para tu cuenta: tus autos y tu historial de viajes. Si nos pedís borrarla, eliminamos todo eso.",
-        privacyLink: "Leer la política de privacidad",
+          "Con la tarifa que publica cada red. Si una no la publica, te avisamos y esa recarga queda fuera del total.",
       },
     ],
-    contact: {
-      label: "Contacto",
-      title: "¿No está tu duda? Escribinos y te contesta alguien del equipo.",
-      topicsAria: "Escribir sobre un tema",
-      // Cada tema abre el correo con ese asunto.
-      topics: ["Mi auto no aparece", "Un dato está mal", "Otra consulta"],
-      copyEmail: "Copiar el correo",
-      emailCopied: "Correo copiado.",
-      instagram: "@routeev.uy en Instagram",
-      cta: "Escribinos",
-    },
-  },
-  closing: {
-    title: "Probalo con tu auto.",
-    webLabel: "En la web",
-    webBody: "Entrás al showroom, elegís el modelo y calculás un viaje. Sin cuenta.",
-    webCta: "Calcular un viaje",
-    phoneLabel: "En tu celular",
-    phoneBody: "Planificá desde el celular y seguí el viaje mientras manejás.",
   },
   footer: {
+    farewell: "Buen viaje.",
     ariaLabel: "Pie de página",
   },
 };

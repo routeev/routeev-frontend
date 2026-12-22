@@ -47,24 +47,6 @@ export function IconMenu({ size = 22 }: IconProps) {
   );
 }
 
-export function IconMonitor({ size = 18 }: IconProps) {
-  return (
-    <svg {...svgProps(size)}>
-      <rect x="3" y="4" width="18" height="12" rx="2" />
-      <path d="M8 20h8M12 16v4" />
-    </svg>
-  );
-}
-
-export function IconPhone({ size = 18 }: IconProps) {
-  return (
-    <svg {...svgProps(size)}>
-      <rect x="7" y="3" width="10" height="18" rx="2.5" />
-      <path d="M11 18h2" />
-    </svg>
-  );
-}
-
 export function IconInstagram({ size = 20 }: IconProps) {
   return (
     <svg {...svgProps(size)}>
@@ -75,22 +57,11 @@ export function IconInstagram({ size = 20 }: IconProps) {
   );
 }
 
-// Preguntas y contacto (Faq.tsx).
-
 export function IconMail({ size = 18 }: IconProps) {
   return (
     <svg {...svgProps(size)}>
       <rect x="3" y="5" width="18" height="14" rx="2.5" />
       <path d="M3.5 7.5l8.5 6 8.5-6" />
-    </svg>
-  );
-}
-
-export function IconCopy({ size = 16 }: IconProps) {
-  return (
-    <svg {...svgProps(size)}>
-      <rect x="9" y="9" width="12" height="12" rx="2.5" />
-      <path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H15" />
     </svg>
   );
 }

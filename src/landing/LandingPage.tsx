@@ -5,25 +5,23 @@ import { Link, useLocation } from "react-router-dom";
 import { getToken } from "../api/session";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { WelcomePage } from "../lazyPages";
-import { IconCheck } from "../map/panelIcons";
-import { HeroLights } from "../season/NavidadDecor";
 import { markWelcomeSeen, shouldShowWelcome } from "../welcome/welcomeGate";
-import { BatteryDemo } from "./BatteryDemo";
-import { Faq } from "./Faq";
-import { HeroMap } from "./HeroMap";
-import { HowItWorks } from "./HowItWorks";
-import { CONTACT_EMAIL, LandingFooter } from "./LandingFooter";
-import { LandingHeader } from "./LandingHeader";
-import { IconArrowRight, IconMonitor, IconPhone } from "./landingIcons";
-import { StoreRow } from "./StoreRow";
+import { Chargers } from "./Chargers";
+import { GetApp } from "./GetApp";
+import { HomeFaq } from "./HomeFaq";
+import { HomeFooter } from "./HomeFooter";
+import { HomeHeader } from "./HomeHeader";
+import { InCar } from "./InCar";
+import { CONTACT_EMAIL } from "./LandingFooter";
+import { Networks } from "./Networks";
+import { TripStory } from "./TripStory";
 import styles from "./LandingPage.module.css";
 
 /**
- * La home. Una idea por sección y el producto a la vista: el resultado de un
- * viaje se muestra con los mismos componentes de /app. Dos entradas, en este
- * orden: probar ya en el showroom (sin cuenta, en el hero) y bajar la app (en
- * el cierre). Siempre oscura, y sin animaciones que dependan del scroll ni
- * WebGL: es la página a la que más se llega desde celulares de gama media.
+ * La home: un viaje de Montevideo a Rivera contado de punta a punta. Arranca
+ * en el título, sigue en la app (TripStory) y termina en la descarga, con la
+ * misma línea verde. En el medio, qué más trae RouteEV. La entrada principal
+ * es el showroom, que calcula sin cuenta. Siempre oscura.
  *
  * Quien entra al sitio por acá por primera vez ve antes la bienvenida, encima
  * y a pantalla completa, y la tiene que cerrar para usar la home.
@@ -32,11 +30,11 @@ export function LandingPage() {
   const loggedIn = Boolean(getToken());
   const { t, lang } = useTranslation();
   const l = t.landing;
-  const numberFormat = new Intl.NumberFormat(lang === "es" ? "es-UY" : "en-US");
   const { hash, key } = useLocation();
   // "default" es la primera página de la visita: llegando desde otra del
   // sitio (Inicio en el showroom) ya entró, y no sale.
   const [welcome, setWelcome] = useState(() => shouldShowWelcome(loggedIn, key === "default"));
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Entrando desde otra página a una sección (/#app desde el menú del
   // showroom), ScrollRestoration busca el ancla mientras esta página todavía
@@ -47,17 +45,6 @@ export function LandingPage() {
     // Solo al montar.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  const stats = [
-    // Cifras a mano, contadas en routeev-backend (data/) el 10/12/2026. Los
-    // modelos van redondeados hacia abajo (604 versiones -> "600+") para no
-    // tener que tocarlos con cada auto nuevo. Los operadores con nombre son 7
-    // (UTE Mueve, eONE, DISA EVE Move, Evergo, DMC Mobility, Mobility
-    // Recharge, UMT): sin "+", que es el número justo.
-    { value: "19", plus: false, label: l.data.departments },
-    { value: "7", plus: false, label: l.data.operators },
-    { value: numberFormat.format(600), plus: true, label: l.data.models },
-  ];
 
   return (
     <div className={styles.page} inert={welcome}>
@@ -91,124 +78,27 @@ export function LandingPage() {
             index.html, para que venga en el HTML sin esperar al JavaScript. */}
       </Helmet>
 
-      <LandingHeader loggedIn={loggedIn} />
+      {/* <Link> y no <a href="#...">: ver la nota en LandingHeader. El foco se
+          mueve a mano, que ScrollRestoration solo lleva el scroll. */}
+      <Link
+        to="#como-funciona"
+        className={styles.salto}
+        onClick={() => document.getElementById("como-funciona")?.focus({ preventScroll: true })}
+      >
+        {l.home.skip}
+      </Link>
+      <HomeHeader loggedIn={loggedIn} menuOpen={menuOpen} onMenuChange={setMenuOpen} />
 
-      <main>
-        <section aria-labelledby="hero-titulo" className={styles.hero}>
-          <div className={styles.heroGlow} aria-hidden="true" />
-          <HeroLights />
-          <div className={styles.heroInner}>
-            <div className={styles.heroText}>
-              <span className={styles.eyebrow}>
-                <span className={styles.eyebrowDot} aria-hidden="true" />
-                {l.hero.eyebrow}
-              </span>
-              <h1 id="hero-titulo" className={styles.heroTitle}>
-                {l.hero.titleLead} <span className={styles.accent}>{l.hero.titleAccent}</span>
-              </h1>
-              <p className={styles.heroSub}>{l.hero.subtitle}</p>
-              <div className={styles.heroCtas}>
-                <div className={styles.ctaRow}>
-                  <Link to="/showroom" className={styles.ctaPrimary}>
-                    {l.hero.cta}
-                    <IconArrowRight />
-                  </Link>
-                  <Link
-                    to={loggedIn ? "/app" : "/login?crear=1"}
-                    className={[styles.underlineLink, styles.heroSecondary].join(" ")}
-                  >
-                    {loggedIn ? l.hero.ctaApp : l.hero.ctaSignup}
-                  </Link>
-                </div>
-                <span className={styles.heroNote}>
-                  <IconCheck size={16} />
-                  {l.hero.note}
-                </span>
-              </div>
-              {/* La app tiene su lugar entero (badges + QR) en el cierre; acá
-                  solo un link discreto que baja hasta ahí. <Link> y no
-                  <a href="#app">: ver la nota en LandingHeader. */}
-              <Link to="#app" className={styles.appLink}>
-                <IconPhone size={16} />
-                {l.hero.appLink}
-              </Link>
-            </div>
-
-            <HeroMap />
-          </div>
-        </section>
-
-        <section id="datos" aria-labelledby="datos-titulo" className={styles.data}>
-          <div className={styles.dataInner}>
-            <div className={styles.dataIntro}>
-              <h2 id="datos-titulo" className={styles.dataTitle}>
-                {l.data.title}
-              </h2>
-              <p className={styles.dataBody}>{l.data.body}</p>
-            </div>
-            <dl className={styles.stats}>
-              {stats.map((stat) => (
-                <div key={stat.label} className={styles.stat}>
-                  <dt className={styles.statLabel}>{stat.label}</dt>
-                  <dd className={styles.statValue}>
-                    {stat.value}
-                    {stat.plus && <span className={styles.statPlus}>+</span>}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <BatteryDemo />
-
-        <HowItWorks />
-
-        <Faq />
-
-        <section id="app" aria-labelledby="cierre-titulo" className={styles.closing}>
-          <div className={styles.closingGlow} aria-hidden="true" />
-          <div className={styles.closingInner}>
-            <h2 id="cierre-titulo" className={styles.closingTitle}>
-              {l.closing.title}
-            </h2>
-            <div className={styles.closingCards}>
-              <div className={styles.closingCard}>
-                <span className={styles.closingLabel}>
-                  <span className={styles.closingIcon}>
-                    <IconMonitor />
-                  </span>
-                  {l.closing.webLabel}
-                </span>
-                <p className={styles.closingBody}>{l.closing.webBody}</p>
-                <div className={styles.closingActions}>
-                  <Link to="/showroom" className={styles.ctaPrimary}>
-                    {l.closing.webCta}
-                    <IconArrowRight />
-                  </Link>
-                  <Link to={loggedIn ? "/app" : "/login?crear=1"} className={styles.underlineLink}>
-                    {loggedIn ? l.header.goToApp : l.header.createFreeAccount}
-                  </Link>
-                </div>
-              </div>
-              <div className={styles.closingCard}>
-                <span className={styles.closingLabel}>
-                  <span className={styles.closingIcon}>
-                    <IconPhone />
-                  </span>
-                  {l.closing.phoneLabel}
-                </span>
-                <p className={styles.closingBody}>{l.closing.phoneBody}</p>
-                <div className={styles.closingActions}>
-                  <StoreRow />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+      <main inert={menuOpen}>
+        <TripStory />
+        <Chargers />
+        <Networks />
+        <InCar />
+        <GetApp />
+        <HomeFaq />
       </main>
 
-      <LandingFooter />
+      <HomeFooter inert={menuOpen} />
 
       {/* Directo en el <body> para que el inert de la home no la alcance. Sin
           un Suspense propio: la home espera a que esté lista y no se ve un

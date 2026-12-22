@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation, type Lang } from "../i18n/LanguageProvider";
 import { IconClose } from "../map/panelIcons";
-import { Gorro } from "../season/NavidadDecor";
 import { SeasonSwitch } from "../season/SeasonSwitch";
 import { useMediaQuery } from "../shared/useMediaQuery";
 import { AccountMenu, MenuAccount, ThemeSeg } from "./HeaderAccount";
@@ -18,8 +17,8 @@ const LANGS: { code: Lang; short: string; name: string }[] = [
 
 const FOCUSABLE = "a[href], button:not([disabled])";
 
-// El link a la sección de la app (#app) va por <Link> y no por
-// <a href="#..."> a propósito: un <a> suelto lo toma el
+// Los links a una sección de la home (/#app acá, #dudas y demás en HomeHeader)
+// van por <Link> y no por <a href="#..."> a propósito: un <a> suelto lo toma el
 // <ScrollRestoration /> de routes.tsx como un "atrás" del navegador, restaura
 // el scroll de la entrada anterior (arriba de todo) y la página no se mueve.
 // Con <Link> es una navegación nueva, y ScrollRestoration lleva al ancla.
@@ -27,12 +26,10 @@ const FOCUSABLE = "a[href], button:not([disabled])";
 interface LandingHeaderProps {
   loggedIn: boolean;
   /**
-   * Quién lo usa. La landing linkea a sus propias secciones; el resto de las
-   * páginas (showroom, legales, /app y /profile) linkea a la landing, y cada
-   * una se marca como la página actual. /app y /profile suman el tema y la
-   * cuenta en vez de los botones de sesión.
+   * Quién lo usa: cada una se marca como la página actual. /app y /profile
+   * suman el tema y la cuenta en vez de los botones de sesión.
    */
-  page?: "landing" | "showroom" | "legal" | "app" | "profile";
+  page: "showroom" | "legal" | "app" | "profile";
 }
 
 interface NavItem {
@@ -42,11 +39,11 @@ interface NavItem {
 }
 
 /**
- * Header de todo el sitio: landing, showroom, legales, /app y /profile. En
+ * Header de showroom, legales, /app y /profile (la home tiene HomeHeader). En
  * escritorio, nav + idioma + cuenta en la barra; por debajo de 900px todo eso
  * pasa a un menú a pantalla completa. Mismo corte que el resto del sitio.
  */
-export function LandingHeader({ loggedIn, page = "landing" }: LandingHeaderProps) {
+export function LandingHeader({ loggedIn, page }: LandingHeaderProps) {
   const { t, lang, setLang } = useTranslation();
   const n = t.landing.nav;
   const [open, setOpen] = useState(false);
@@ -94,30 +91,26 @@ export function LandingHeader({ loggedIn, page = "landing" }: LandingHeaderProps
 
   const close = () => setOpen(false);
 
-  const landing = page === "landing";
   const withAccount = page === "app" || page === "profile";
   // En las pantallas con cuenta (mapa y perfil), sin Inicio ni Showroom:
   // ahí se va a planificar.
-  const nav: NavItem[] = landing
-    ? [{ to: "/showroom", label: n.showroom }]
-    : withAccount
-      ? [{ to: "/app", label: n.map, current: page === "app" }]
-      : [
-          { to: "/", label: n.home },
-          { to: "/showroom", label: n.showroom, current: page === "showroom" },
-        ];
+  const nav: NavItem[] = withAccount
+    ? [{ to: "/app", label: n.map, current: page === "app" }]
+    : [
+        { to: "/", label: n.home },
+        { to: "/showroom", label: n.showroom, current: page === "showroom" },
+      ];
   // En escritorio "Mi perfil" vive en el menú de la cuenta; en el celular es
   // un link más.
   const menu: NavItem[] = withAccount
     ? [...nav, { to: "/profile", label: t.nav.myProfile, current: page === "profile" }]
-    : [...nav, { to: landing ? "#app" : "/#app", label: n.getApp }];
+    : [...nav, { to: "/#app", label: n.getApp }];
 
   return (
     <>
       <header className={styles.header}>
         <div className={styles.inner}>
           <Link to="/" className={styles.logo} aria-label="RouteEV">
-            {landing && <Gorro />}
             <img src="/apple-touch-icon.png" alt="" width={30} height={30} />
             <span>
               Route<span className={styles.accent}>EV</span>

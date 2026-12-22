@@ -5,7 +5,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { LanguageProvider } from "../i18n/LanguageProvider";
-import { GOOGLE_PLAY_URL } from "../welcome/stores";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../welcome/stores";
 import { LandingPage } from "./LandingPage";
 
 function renderLanding(entries = ["/"]) {
@@ -41,126 +41,116 @@ describe("LandingPage", () => {
     expect(titles[0]).toHaveTextContent("¿Llega tu auto eléctrico? Fijate antes de salir.");
   });
 
-  it("preguntas frecuentes antes del cierre, con la primera abierta y el contacto por correo", () => {
+  it("las secciones van en orden y la descarga conserva el ancla del resto del sitio", () => {
     renderLanding();
-    const faq = screen.getByRole("region", { name: "Dudas antes de salir." });
-    const questions = within(faq).getAllByRole("heading", { level: 3 });
-    expect(questions).toHaveLength(9);
-    expect(questions[0]).toHaveTextContent("¿RouteEV es gratis?");
+    const sections = [...document.querySelectorAll("main section")].map((s) => s.id);
+    // La primera es Inicio, sin ancla propia.
+    expect(sections).toEqual(["", "como-funciona", "picos", "redes", "en-el-auto", "app", "dudas"]);
+  });
+
+  it("cuenta el viaje en texto, y la película queda fuera del árbol accesible", () => {
+    renderLanding();
+    const trip = screen.getByRole("region", { name: /un viaje de Montevideo a Rivera/ });
+    expect(within(trip).getByText(/Son 507 km en 6 h 55 min/)).toBeInTheDocument();
+    expect(
+      within(trip)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent)
+    ).toEqual([
+      "Elegís a dónde vas.",
+      "Sabés si llegás.",
+      "Parás donde conviene.",
+      "Manejás tranquilo.",
+    ]);
+    expect(within(trip).queryByText("Calcular ruta", { ignore: "[aria-hidden] *" })).toBeNull();
+  });
+
+  it("la estación de los picos dice que es de ejemplo", () => {
+    renderLanding();
+    const chargers = screen.getByRole("region", { name: /^¿Hay lugar para cargar\?\s+Fijate\.$/ });
+    expect(within(chargers).getByText("Estación de ejemplo")).toBeInTheDocument();
+    expect(within(chargers).getByText("2 de 4 libres")).toBeInTheDocument();
+  });
+
+  it("las seis dudas se abren de a una", () => {
+    renderLanding();
+    const faq = screen.getByRole("region", { name: "Dudas" });
     const items = faq.querySelectorAll("details");
-    expect(items[0]).toHaveAttribute("open");
-    expect(items[1]).not.toHaveAttribute("open");
-    expect(within(faq).getByRole("link", { name: "Mi auto no aparece" })).toHaveAttribute(
-      "href",
-      "mailto:contacto@routeev.uy?subject=Mi%20auto%20no%20aparece"
-    );
-    expect(within(faq).getByRole("link", { name: /^escribinos$/i })).toHaveAttribute(
-      "href",
-      "mailto:contacto@routeev.uy"
-    );
-    expect(within(faq).getByRole("button", { name: "Copiar el correo" })).toBeInTheDocument();
-    // Va después de los pasos y antes del cierre.
-    const sections = [...document.querySelectorAll("main > section")].map((s) => s.id);
-    expect(sections.slice(-3)).toEqual(["como-funciona", "preguntas", "app"]);
+    expect(items).toHaveLength(6);
+    for (const item of items) {
+      expect(item).toHaveAttribute("name", "dudas");
+      expect(item).not.toHaveAttribute("open");
+    }
   });
 
-  it("sin sesión: el showroom como entrada principal y la cuenta como secundaria", () => {
+  it("sin sesión: calcular el viaje en el showroom y entrar", () => {
     renderLanding();
-    expect(screen.getByRole("link", { name: /probar con mi auto/i })).toHaveAttribute(
-      "href",
-      "/showroom"
-    );
-    expect(screen.getByRole("link", { name: /o crear cuenta gratis/i })).toHaveAttribute(
-      "href",
-      "/login?crear=1"
-    );
-    expect(screen.getByRole("link", { name: /^iniciar sesión$/i })).toHaveAttribute(
-      "href",
-      "/login"
-    );
-    expect(screen.getByRole("link", { name: /^crear cuenta$/i })).toHaveAttribute(
-      "href",
-      "/login?crear=1"
-    );
+    const plan = screen.getAllByRole("link", { name: "Calcular mi viaje" });
+    expect(plan).toHaveLength(2);
+    for (const link of plan) expect(link).toHaveAttribute("href", "/showroom");
+    expect(screen.getByRole("link", { name: "Entrar" })).toHaveAttribute("href", "/login");
   });
 
-  it("con sesión: 'Ir a la app' en vez de iniciar sesión y crear cuenta", () => {
+  it("con sesión: 'Ir a la app' en vez de entrar", () => {
     localStorage.setItem("routeev_token", "fake-token");
     renderLanding();
-    for (const link of screen.getAllByRole("link", { name: /ir a la app/i })) {
-      expect(link).toHaveAttribute("href", "/app");
-    }
-    expect(screen.getByRole("link", { name: /o seguir en la app/i })).toHaveAttribute(
-      "href",
-      "/app"
-    );
-    expect(screen.queryByRole("link", { name: /^iniciar sesión$/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /crear cuenta/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ir a la app" })).toHaveAttribute("href", "/app");
+    expect(screen.queryByRole("link", { name: "Entrar" })).not.toBeInTheDocument();
   });
 
-  it("muestra las tres cifras reales", () => {
+  it("la descarga lleva a las dos tiendas", () => {
     renderLanding();
-    const data = screen.getByRole("region", { name: "Hecho con datos reales" });
-    for (const value of ["19", "7", "600"]) {
-      expect(within(data).getByText(value)).toBeInTheDocument();
-    }
-  });
-
-  it("el hero muestra un viaje resuelto sobre el mapa, contado en texto", () => {
-    renderLanding();
-    expect(
-      screen.getByRole("figure", {
-        name: "Ejemplo de viaje de Montevideo a Rivera: 507 km, 1 parada de carga en Paso de los Toros, llegás con 18 %",
-      })
-    ).toBeInTheDocument();
-  });
-
-  // El hero es del producto: las tiendas van solo en el cierre, y desde el
-  // hero hay un link que baja hasta ahí.
-  it("las tiendas están en el cierre, con un link desde el hero", () => {
-    renderLanding();
-    const closing = within(screen.getByRole("region", { name: "Probalo con tu auto." }));
-    expect(closing.getByRole("link", { name: /google play/i })).toHaveAttribute(
+    const app = within(screen.getByRole("region", { name: "Llegaste. Ahora el tuyo." }));
+    expect(app.getByRole("link", { name: /app store/i })).toHaveAttribute("href", APP_STORE_URL);
+    expect(app.getByRole("link", { name: /google play/i })).toHaveAttribute(
       "href",
       GOOGLE_PLAY_URL
     );
-    expect(closing.getByRole("link", { name: /app store/i })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /google play/i })).toHaveLength(1);
-    expect(screen.getByRole("link", { name: /preferís el celular/i })).toHaveAttribute(
-      "href",
-      "/#app"
-    );
   });
 
-  it("la batería de salida cambia el resultado del viaje", () => {
+  it("el pie tiene el contacto y los legales", () => {
     renderLanding();
-    const demo = within(
-      screen.getByRole("region", { name: "La autonomía real no es la del folleto." })
+    const footer = within(screen.getByRole("contentinfo"));
+    expect(footer.getByRole("link", { name: "contacto@routeev.uy" })).toHaveAttribute(
+      "href",
+      "mailto:contacto@routeev.uy"
     );
-    const route = () => demo.getByRole("img", { name: /ruta montevideo a rivera/i });
-    expect(demo.getByRole("button", { name: "100%" })).toHaveAttribute("aria-pressed", "true");
-    expect(route()).toHaveAccessibleName("Ruta Montevideo a Rivera con 1 parada de carga");
-    expect(demo.getByText("Con margen")).toBeInTheDocument();
+    expect(footer.getByRole("link", { name: "Privacidad" })).toHaveAttribute("href", "/privacidad");
+    expect(footer.getByRole("link", { name: "Términos" })).toHaveAttribute("href", "/terminos");
+  });
 
-    fireEvent.click(demo.getByRole("button", { name: "80%" }));
-    expect(demo.getByRole("button", { name: "80%" })).toHaveAttribute("aria-pressed", "true");
-    // El motor agrega una parada para llegar igual con margen.
-    expect(route()).toHaveAccessibleName("Ruta Montevideo a Rivera con 2 paradas de carga");
-    expect(demo.getByText("Con margen")).toBeInTheDocument();
+  it("elegir una red enciende solo sus estaciones", () => {
+    renderLanding();
+    const networks = screen.getByRole("list", { name: "Estaciones por red" });
+    const all = within(networks).getByRole("button", { name: /^Todas/ });
+    const ute = within(networks).getByRole("button", { name: /^UTE Mueve/ });
+    const lit = () =>
+      [...document.querySelectorAll("#redes path[data-on]")].map((p) => p.getAttribute("data-on"));
+    expect(all).toHaveAttribute("aria-pressed", "true");
+    expect(lit()).toEqual([]);
 
-    fireEvent.click(demo.getByRole("button", { name: "60%" }));
-    expect(route()).toHaveAccessibleName("Ruta Montevideo a Rivera con 2 paradas de carga");
-    expect(demo.getByText("Sarandí Grande")).toBeInTheDocument();
+    fireEvent.click(ute);
+    expect(ute).toHaveAttribute("aria-pressed", "true");
+    expect(all).toHaveAttribute("aria-pressed", "false");
+    expect(lit().filter((on) => on === "true")).toHaveLength(1);
+
+    // El total es la suma de las redes.
+    const counts = within(networks)
+      .getAllByRole("button")
+      .map((b) => Number(b.querySelector("b")?.textContent));
+    expect(counts.slice(1).reduce((a, b) => a + b, 0)).toBe(counts[0]);
   });
 
   it("cambia el idioma desde el header", async () => {
     renderLanding();
     fireEvent.click(screen.getByRole("button", { name: "English" }));
     // El inglés se baja aparte: hasta que llega, la página sigue en español.
-    await waitFor(() =>
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-        "Will your EV make it? Check before you leave."
-      )
+    await waitFor(
+      () =>
+        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+          "Will your EV make it? Check before you leave."
+        ),
+      { timeout: 4000 }
     );
     expect(screen.getByRole("button", { name: "English" })).toHaveAttribute("aria-pressed", "true");
   });
@@ -181,11 +171,13 @@ describe("LandingPage", () => {
 
     const menu = screen.getByRole("dialog", { name: "Menú" });
     expect(toggle).toHaveAttribute("aria-expanded", "true");
-    expect(within(menu).getByRole("link", { name: /showroom/i })).toHaveFocus();
-    expect(within(menu).getByRole("link", { name: /bajar la app/i })).toHaveAttribute(
+    expect(within(menu).getByRole("link", { name: "Cómo funciona" })).toHaveFocus();
+    expect(within(menu).getByRole("link", { name: "Autos eléctricos" })).toHaveAttribute(
       "href",
-      "/#app"
+      "/showroom"
     );
+    expect(within(menu).getByRole("link", { name: "Entrar" })).toHaveAttribute("href", "/login");
+    expect(document.querySelector("main")).toHaveAttribute("inert");
     expect(document.body.style.overflow).toBe("hidden");
 
     fireEvent.keyDown(document, { key: "Escape" });
@@ -230,13 +222,15 @@ describe("LandingPage: la bienvenida al entrar al sitio", () => {
   // la home tampoco estaría (esperan juntas).
   const expectHomeOpen = () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /probar con mi auto/i }).closest("[inert]")).toBeNull();
+    expect(
+      screen.getAllByRole("link", { name: "Calcular mi viaje" })[0]!.closest("[inert]")
+    ).toBeNull();
   };
 
   it("tapa la home hasta que se sigue en la web, y no vuelve a salir en esa visita", async () => {
     const { unmount } = renderLanding();
     const dialog = await welcome();
-    const home = screen.getByRole("link", { name: /probar con mi auto/i });
+    const home = screen.getAllByRole("link", { name: "Calcular mi viaje" })[0]!;
     expect(home.closest("[inert]")).not.toBeNull();
     expect(dialog).toHaveFocus();
     expect(document.body.style.overflow).toBe("hidden");
