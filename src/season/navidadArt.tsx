@@ -9,6 +9,8 @@
 // Es verano en Uruguay: nada de nieve. La idea es la de la app -- una ruta con
 // paradas de carga -- vestida de fiesta.
 
+import { useId } from "react";
+
 const LUZ = "#ffd27a";
 const VERDE = "var(--brand)";
 const VIOLETA = "var(--point-dest)";
@@ -171,6 +173,65 @@ export function GorroArt({ className }: { className?: string }) {
       <path d="M4 17C6 7 13 2 21 4c2 .5 3 3 2.5 6L22 17z" fill={VIOLETA} />
       <rect x="2" y="15" width="22" height="5" rx="2.5" fill="#f3f0fa" />
       <circle cx="24" cy="10.5" r="3" fill="#f3f0fa" />
+    </svg>
+  );
+}
+
+// Foquitos de la guirnalda en un tramo de 288px: dos ondas de cable de 144.
+// `y` es la altura del cable en ese punto (una parábola de 12px de caída).
+const FOCOS = [
+  { x: 24, y: 6.7, color: VERDE },
+  { x: 72, y: 12, color: LUZ },
+  { x: 120, y: 6.7, color: VIOLETA },
+  { x: 168, y: 6.7, color: LUZ },
+  { x: 216, y: 12, color: VERDE },
+  { x: 264, y: 6.7, color: VIOLETA },
+];
+
+/** Luces de patio en verano. El dibujo se repite a lo ancho; uno de cada dos focos titila. */
+export function GuirnaldaArt({
+  className,
+  alternate,
+  off,
+}: {
+  className?: string;
+  alternate?: string;
+  off: boolean;
+}) {
+  const id = useId();
+  const tramo = { width: 288, height: 34, patternUnits: "userSpaceOnUse" as const };
+  const focos = (resto: number) =>
+    FOCOS.filter((_, i) => i % 2 === resto).map(({ x, y, color }) => (
+      <g key={x} transform={`translate(${x} ${y})`}>
+        <circle cy="9" r="9" fill={color} opacity="0.16" />
+        <path d="M0 4C3 4 4 7 4 9.5a4 4 0 0 1-8 0C-4 7-3 4 0 4z" fill={color} stroke="var(--bg)" />
+        <rect x="-2" y="-0.5" width="4" height="5" rx="1" fill="var(--border-strong)" />
+      </g>
+    ));
+  return (
+    <svg
+      className={className}
+      data-off={off || undefined}
+      data-adorno="guirnalda"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <pattern id={`${id}a`} {...tramo}>
+          <path
+            d="M0 0Q72 24 144 0Q216 24 288 0"
+            fill="none"
+            stroke="var(--border-strong)"
+            strokeWidth="1.5"
+          />
+          {focos(0)}
+        </pattern>
+        <pattern id={`${id}b`} {...tramo}>
+          {focos(1)}
+        </pattern>
+      </defs>
+      <rect width="100%" height="34" fill={`url(#${id}a)`} />
+      <rect width="100%" height="34" fill={`url(#${id}b)`} className={alternate} />
     </svg>
   );
 }

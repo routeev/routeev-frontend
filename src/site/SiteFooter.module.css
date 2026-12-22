@@ -26,6 +26,11 @@
   white-space: nowrap;
 }
 
+/* «Felices fiestas.» es más larga: entra en el mismo ancho. */
+.long {
+  font-size: calc(min(1200px, 100cqw - 2 * var(--margen)) * 0.15);
+}
+
 .footer ul {
   margin: 0;
   padding: 0;

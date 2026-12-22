@@ -78,7 +78,7 @@ export function TripStory() {
               <StopMarker />
             </g>
             <g data-p="rivera">
-              <DestinationPin flag />
+              <DestinationPin flag festive />
               <text className={styles.lugar} x="21" y="-16">
                 Rivera
               </text>

@@ -145,7 +145,7 @@ Entre paréntesis, los usos actuales de cada una.
 | Chip en la parada del viaje | **Sí.** Chip de 26 px con su fuente y hora, en el resultado de la web y del móvil, solo cuando hay dato. Nunca bloquea el viaje. |
 | Oficial y comunidad | **El oficial arriba, la comunidad abajo.** El chip muestra siempre el estado oficial; el reporte de la comunidad va aparte, con su hora, y dura 6 h. El móvil se alinea a la web. |
 | Banner sin conexión (móvil) | **Aviso naranja**, con el componente Aviso. |
-| Cifras del sitio | **Redondeo fijo:** «600+» modelos y «300+» estaciones en todos los textos. Se actualizan a mano cuando cambie el orden de magnitud. |
+| Cifras del sitio | **Redondeo fijo:** «600+» versiones de autos (modelos hay menos: 342 al 22/12/2026) y «300+» estaciones en todos los textos. Se actualizan a mano cuando cambie el orden de magnitud. |
 
 Con estas decisiones, los componentes marcados *(propuesta)* en Figma (Pin de estación, chip de 26 y Reporte de la comunidad) pasan a ser el diseño acordado.
 

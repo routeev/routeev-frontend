@@ -4,7 +4,7 @@ import { useTranslation, type Lang } from "../i18n/LanguageProvider";
 import { IconCarScreen, IconHelp, IconMenuTwo, IconSteps, IconTrip } from "../landing/homeIcons";
 import { IconUser } from "../landing/landingIcons";
 import { IconCar, IconClose } from "../map/panelIcons";
-import { Gorro } from "../season/NavidadDecor";
+import { Gorro, Guirnalda } from "../season/NavidadDecor";
 import { SeasonSwitch } from "../season/SeasonSwitch";
 import { useMediaQuery } from "../shared/useMediaQuery";
 import { AccountMenu, MenuAccount, ThemeSeg } from "./HeaderAccount";
@@ -249,6 +249,7 @@ export function SiteHeader({ loggedIn, page }: SiteHeaderProps) {
             {open ? <IconClose size={24} /> : <IconMenuTwo />}
           </button>
         </div>
+        {page !== "app" && <Guirnalda hidden={scrolled || open} />}
       </header>
 
       {open && (

@@ -12,6 +12,47 @@
   pointer-events: none;
 }
 
+/* Cuelga del borde de abajo del header (position: fixed o sticky). */
+.guirnalda {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 34px;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.guirnalda[data-off] {
+  opacity: 0;
+}
+
+/* Tres veces y se queda prendida: nada se mueve para siempre. */
+.titila {
+  animation: titila 1.4s ease-in-out 3;
+}
+
+@keyframes titila {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 899px) {
+  /* Más chica: en el celular el título de la home empieza ahí nomás. */
+  .guirnalda {
+    width: 156.25%;
+    transform: scale(0.64);
+    transform-origin: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titila {
+    animation: none;
+  }
+}
+
 .pino {
   display: block;
   flex: none;

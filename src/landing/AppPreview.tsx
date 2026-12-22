@@ -2,6 +2,7 @@ import { Fragment, type ReactNode, type Ref } from "react";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { ConnectorIcon } from "../map/connectorIcons";
 import { IconCheck } from "../map/panelIcons";
+import { useSeason } from "../season/season";
 import styles from "./LandingPage.module.css";
 
 /**
@@ -42,7 +43,15 @@ export function MapLabel({ text, className, firstLineRef }: MapLabelProps) {
 }
 
 /** El destino: mismo pin violeta con bandera que en /app. */
-export function DestinationPin({ flag = false }: { flag?: boolean }) {
+export function DestinationPin({
+  flag = false,
+  festive = false,
+}: {
+  flag?: boolean;
+  /** En la home, durante la edición Navidad la bandera es una estrella. */
+  festive?: boolean;
+}) {
+  const star = useSeason() !== null && festive;
   return (
     <>
       <path
@@ -51,7 +60,13 @@ export function DestinationPin({ flag = false }: { flag?: boolean }) {
         stroke="#131c28"
         strokeWidth="2"
       />
-      {flag && (
+      {star && (
+        <path
+          d="M0-32.5l3 6.2 6.8.9-5 4.700 1.300 6.700L0-17.300l-6.100 3.300 1.300-6.700-5-4.700 6.800-.9z"
+          fill="#ffd27a"
+        />
+      )}
+      {flag && !star && (
         <path
           d="M-4-15v-14M-4-29h9l-2 3.5 2 3.5h-9"
           fill="none"

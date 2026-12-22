@@ -63,8 +63,7 @@ export const profile = {
     reviewTitle: "Revisá los datos",
     searchLabel: "Buscá el modelo",
     searchPlaceholder: "Dolphin, Leaf, Model 3",
-    // Sin cantidad: este catálogo trae cada versión por separado y el número
-    // no coincidiría con los 600+ modelos que dice el resto del sitio.
+    // Sin cantidad: ya la dice el resto del sitio (600+ versiones).
     searchHint: "Está todo el catálogo del showroom. Escribí al menos 3 letras.",
     results: "Modelos que coinciden",
     resultSpecs: (kwh: string, kw: string) => `${kwh} kWh, carga hasta ${kw} kW`,

@@ -139,7 +139,7 @@ export const map = {
         useCars: "Usar el del auto",
       },
       noVehicleTitle: "Todavía no cargaste ningún auto",
-      noVehicleBody: "Elegilo entre 600+ modelos en tu perfil. Es un minuto.",
+      noVehicleBody: "Elegilo entre 600+ versiones en tu perfil. Es un minuto.",
       calculating: "Calculando ruta…",
       calculatingNote: "Buscando paradas de carga en el camino.",
       calculatingSlow: "Está tardando más de lo normal. Seguimos calculando.",

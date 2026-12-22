@@ -2,18 +2,12 @@ import type { ReactNode } from "react";
 import type { Parada, SimulateResult } from "../api/showroom";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { IconAlert, IconCheck } from "../map/panelIcons";
+import { arrivalTone } from "../shared/arrivalTone";
 import { useFormat, type Format } from "./format";
 import { IconXCircle } from "./showroomIcons";
 import { numerarParadas, type TramoInfo } from "./simulationTimeline";
 import { textoTarifa } from "./tarifaTexto";
 import styles from "./SimulationResult.module.css";
-
-type Tone = "ok" | "low" | "crit";
-
-/** Con margen desde 15 %, como en el mapa; margen bajo de 10 a 14 %; crítico por debajo. */
-function toneOf(pct: number): Tone {
-  return pct >= 15 ? "ok" : pct >= 10 ? "low" : "crit";
-}
 
 interface SimulationResultProps {
   result: SimulateResult;
@@ -50,7 +44,7 @@ export function SimulationResult({
 
   const d = result.detalle;
   const pct = Math.round(result.bateria_llegada_pct);
-  const tone = toneOf(pct);
+  const tone = arrivalTone(pct);
   // Las paradas numeradas en el orden en que se hacen: la ida y después la vuelta.
   const stops = numerarParadas(tramos);
   const roundTrip = d.tramos.length > 1;

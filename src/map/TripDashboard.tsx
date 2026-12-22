@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Clima } from "../api/route";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { consumoTexto } from "../profile/numbers";
+import { arrivalTone } from "../shared/arrivalTone";
 import { Switch } from "../shared/Switch";
 import { formatDiaMes, formatDuration, formatMoneda, formatUyu } from "../shared/format";
 import { AUTO_LOCATE_ZOOM } from "./mapConstants";
@@ -41,17 +42,6 @@ function enumerar(partes: string[], y: string): string {
   return partes.length < 2
     ? (partes[0] ?? "")
     : `${partes.slice(0, -1).join(", ")} ${y} ${partes[partes.length - 1]}`;
-}
-
-/**
- * Margen al llegar, con umbrales fijos: menos de 5 % es crítico siempre, menos
- * de 15 % es poco. Fijos a propósito, y no el margen de seguridad que haya
- * pedido el backend: la etiqueta tiene que significar lo mismo en todos los
- * viajes para que alguien aprenda a leerla de un vistazo.
- */
-type Tone = "ok" | "low" | "crit";
-function toneFor(pct: number): Tone {
-  return pct >= 15 ? "ok" : pct >= 5 ? "low" : "crit";
 }
 
 interface TripDashboardProps {
@@ -102,7 +92,7 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   // pedida); si no, la estimada acá. Los replays del historial no la traen.
   const bateria = result.bateria ?? null;
   const arrivalPct = bateria?.llegada_pct ?? summary?.arrivalPct ?? null;
-  const tone = arrivalPct != null ? toneFor(arrivalPct) : null;
+  const tone = arrivalPct != null ? arrivalTone(arrivalPct) : null;
   const toneText = { ok: ui.textAccent, low: ui.textWarn, crit: ui.textDanger };
 
   // Las notas del backend sobre el margen no se pierden: van debajo del
