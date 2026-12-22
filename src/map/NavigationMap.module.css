@@ -64,61 +64,41 @@
   fill: var(--on-pin);
 }
 
-/* Radar fijo sobre la ruta: misma camara en circulo rojo que el mapa de
-   planificacion, mismo criterio de tamano que .stopMarker.
+/* Radar fijo sobre la ruta: la misma píldora blanca con borde rojo que en el
+   mapa de planificación, más grande porque se mira de reojo manejando.
 
-   `absolute` y NO `relative`: esta clase va en el MISMO elemento que
-   maplibre posiciona (.maplibregl-marker, position: absolute + transform),
-   y con especificidad empatada gana el ORDEN de los stylesheets, que cambia
-   entre dev y el build de prod. Cuando este archivo quedaba despues,
-   `relative` pisaba el `absolute` de maplibre y los radares entraban al
-   flujo normal del contenedor: se apilaban en columna y cada marker quedaba
-   ~26px mas abajo que el anterior, acumulativo -- la diagonal de radares
-   "en el agua" del reporte real, con captura. `absolute` dice lo mismo que
-   maplibre gane quien gane, y sigue siendo containing block para el cartel
-   de limite (.radarSpeed), que era el unico motivo del `relative`. */
+   `absolute` y NO `relative`: esta clase va en el MISMO elemento que maplibre
+   posiciona (.maplibregl-marker, position: absolute + transform), y con
+   especificidad empatada gana el ORDEN de los stylesheets, que cambia entre
+   dev y el build de prod. Con `relative` los radares entraban al flujo normal
+   y se apilaban en diagonal (reporte real, con captura). */
 .radarMarker {
   position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  background: var(--danger);
-  border-radius: 50%;
-  border: 2px solid rgba(0, 0, 0, 0.4);
-  box-shadow: 0 0 10px rgba(239, 91, 91, 0.6);
+  gap: 5px;
+  box-sizing: border-box;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  background: #ffffff;
+  border: 3.5px solid var(--radar);
+  border-radius: 16px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  color: #131c28;
 }
 
 .radarMarker svg {
-  width: 14px;
-  height: 14px;
-  fill: #2b0b0b;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
 }
 
-/* Mini cartel de limite (circulo blanco, aro rojo, numero): el formato de la
-   señal real de velocidad, debajo de la camara. Absoluto para que el ancla
-   del marcador siga siendo el centro de la camara, no el conjunto. Colores
-   literales a proposito: son los de la señal fisica, no tokens del tema. */
+/* La velocidad máxima, al lado de la cámara. */
 .radarSpeed {
-  position: absolute;
-  top: calc(100% + 2px);
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 2px;
-  background: #ffffff;
-  border: 2.5px solid #d13f3f;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-body);
-  font-variant-numeric: tabular-nums;
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 1;
-  color: #182029;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  padding-right: 2px;
+  font: 700 var(--font-size-lg)/1 var(--font-display);
+  letter-spacing: -0.02em;
 }

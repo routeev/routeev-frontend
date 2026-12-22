@@ -4,13 +4,13 @@
   align-items: center;
   gap: var(--space-1);
   min-height: 44px;
-  margin: -8px 0 0 -8px;
+  margin: -10px 0 6px -8px;
   padding: 0 var(--space-3) 0 var(--space-2);
   border: 0;
   border-radius: var(--radius-control);
   background: transparent;
-  font: 600 var(--font-size-base)/1 var(--font-body);
-  color: var(--brand-text);
+  font: 600 var(--font-size-md)/1 var(--font-body);
+  color: var(--text);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -25,109 +25,152 @@
   outline-offset: 2px;
 }
 
-.titleBlock {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
 .title {
   margin: 0;
-  font: 600 var(--font-size-2xl)/1.2 var(--font-display);
-  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  font: 600 27px/1.1 var(--font-display);
+  letter-spacing: -0.03em;
   text-wrap: balance;
   color: var(--text);
 }
 
 .subtitle {
-  margin: 0;
-  font: 400 var(--font-size-base)/1.4 var(--font-body);
+  margin: 5px 0 14px;
+  font: 400 var(--font-size-md)/1.45 var(--font-body);
   color: var(--text-muted);
 }
 
-/* ---- Conectores ---- */
+.rating {
+  margin-left: 12px;
+  white-space: nowrap;
+  color: var(--text);
+}
 
+.power {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 18px 0 16px;
+  font: 400 var(--font-size-lg)/1.3 var(--font-body);
+  color: var(--text-muted);
+}
+
+.power strong {
+  margin-left: -2px;
+  font: 600 60px/0.86 var(--font-display);
+  letter-spacing: -0.065em;
+  color: var(--text);
+}
+
+/* Mismas filas que los picos en vivo (StationPicos.module.css). */
 .connectors {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-bottom: 1px solid var(--border);
 }
 
-.connector {
-  display: flex;
+.connectors li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-3);
-  min-height: 52px;
-  padding: var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--border);
+  gap: 14px;
+  min-height: 58px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
 }
 
 .connectorIcon {
   display: grid;
   place-items: center;
-  color: var(--text-muted);
 }
 
-.connectorType {
-  flex: 1;
-  min-width: 0;
-  font: 500 var(--font-size-base)/1.3 var(--font-body);
-  color: var(--text);
+.connectors b {
+  display: block;
+  font: 600 var(--font-size-md)/1.3 var(--font-body);
+}
+
+.connectors small {
+  font: 400 var(--font-size-sm)/1.3 var(--font-body);
+  color: var(--text-muted);
 }
 
 .connectorCount {
-  margin-left: var(--space-1);
-  font-weight: 400;
+  font: 400 var(--font-size-base)/1.3 var(--font-body);
   color: var(--text-muted);
 }
 
-.connectorKw {
-  font: 500 var(--font-size-md)/1 var(--font-display);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.noCable {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0 0;
+  font: 400 var(--font-size-base)/1.45 var(--font-body);
+  color: var(--warning-text);
 }
 
-.connectorKw > span {
-  font-size: var(--font-size-xs);
+.noCable svg {
+  flex: none;
+  margin-top: 1px;
 }
 
-/* ---- Ficha ----
-   Filas de dato (sistema: «Fila de dato»): etiqueta a la izquierda, valor a
-   la derecha y un separador entre filas, que ayuda a seguir cada par cuando
-   el valor ocupa varias líneas. */
+.section {
+  margin-top: 32px;
+}
 
 .info {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: var(--space-4);
-  margin: 0;
-  padding: var(--space-1) var(--space-4);
-  font: 400 var(--font-size-base)/1.45 var(--font-body);
-}
-
-.info dt,
-.info dd {
-  padding: var(--space-3) 0;
+  margin: 6px 0 0;
   border-bottom: 1px solid var(--border);
 }
 
-.info dt:last-of-type,
-.info dd:last-of-type {
-  border-bottom: 0;
+.info > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 11px 0;
+  border-top: 1px solid var(--border);
+  font: 400 var(--font-size-md)/1.45 var(--font-body);
+}
+
+.info > div:first-child {
+  border-top: 0;
 }
 
 .info dt {
-  font-size: var(--font-size-sm);
+  flex: none;
   color: var(--text-muted);
 }
 
 .info dd {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-weight: 600;
   color: var(--text);
-  text-wrap: pretty;
 }
 
-.coords {
-  font: 500 var(--font-size-sm)/1.45 var(--font-body);
-  font-variant-numeric: tabular-nums;
+.info a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+
+.stores {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+@media (max-width: 860px) {
+  .title {
+    font-size: 25px;
+  }
+
+  .power {
+    margin: 14px 0 12px;
+  }
+
+  .power strong {
+    font-size: 54px;
+  }
 }

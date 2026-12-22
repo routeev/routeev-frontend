@@ -4,7 +4,8 @@ import { useTranslation } from "../i18n/LanguageProvider";
 import { SiteHeader } from "../site/SiteHeader";
 import { useMediaQuery } from "../shared/useMediaQuery";
 import { MapCanvas } from "./MapCanvas";
-import { MapPanel } from "./MapPanel";
+import { MapPanel, type PanelTab } from "./MapPanel";
+import { MapLegend } from "./MapLegend";
 import type { NavChargeStop, NavRadar } from "./NavigationMap";
 import { useMapStore } from "./mapStore";
 import { useBottomSheet } from "./useBottomSheet";
@@ -20,7 +21,9 @@ import styles from "./MapPage.module.css";
 // prende. Mismo patrón que lazyPages.tsx para las pantallas enteras.
 // El import de tipos de arriba es `import type` a propósito: se borra al
 // compilar, así que no mete el módulo real en este chunk.
-const NavigationMap = lazy(() => import("./NavigationMap").then((m) => ({ default: m.NavigationMap })));
+const NavigationMap = lazy(() =>
+  import("./NavigationMap").then((m) => ({ default: m.NavigationMap }))
+);
 
 // Referencia estable para "sin ruta calculada todavía": un `?? []` inline en
 // el selector de Zustand crearía un array NUEVO en cada llamada, y con eso
@@ -39,6 +42,7 @@ export function MapPage() {
   const [mapNotice, setMapNotice] = useState<MapNotice>(null);
   const handleMapNotice = (msg: string | null, severity: "error" | "warn" = "error") =>
     setMapNotice(msg ? { message: msg, variant: severity } : null);
+  const [tab, setTab] = useState<PanelTab>("trip");
   const loaders = useMapLoaders();
   const liveTrip = useLiveTrip();
   const calc = useCalculateRoute();
@@ -52,6 +56,7 @@ export function MapPage() {
   const routeCoords = result?.astar.route_coords ?? EMPTY_ROUTE;
   const picking = useMapStore((s) => s.picking);
   const stopPicking = useMapStore((s) => s.stopPicking);
+  const fichaAbierta = useMapStore((s) => s.selectedStationId != null);
 
   // Paradas de carga y radares del plan, resueltos a lat/lon para el modo
   // navegación (NavigationMap recibe datos listos, no lee el store). La
@@ -121,6 +126,7 @@ export function MapPage() {
           calc={calc}
           mapNotice={mapNotice}
           loaders={loaders}
+          onTabChange={setTab}
         />
 
         <main className={styles.mainArea}>
@@ -144,6 +150,12 @@ export function MapPage() {
               <MapCanvas liveTripPosition={liveTrip.ui.livePosition} onMapError={handleMapNotice} />
             )}
           </div>
+          {/* En el celular el mapa es chico: solo con la lista de estaciones, porque
+              con una elegida taparía su cartel. */}
+          {!liveTrip.ui.active &&
+            !result &&
+            !picking &&
+            (!isSheet || (tab === "stations" && !fichaAbierta)) && <MapLegend />}
           {picking && (
             // Sobre el mapa y no en el panel: en el celular la hoja puede
             // estar colapsada, y esta píldora es la única señal de que el mapa

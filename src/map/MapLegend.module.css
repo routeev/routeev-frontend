@@ -1,0 +1,61 @@
+.legend {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  /* Sobre el mapa y debajo de «Tocá el mapa para marcar» (1100). */
+  z-index: 1000;
+  max-width: 220px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  font: 400 var(--font-size-base)/1.4 var(--font-body);
+  color: var(--text);
+  pointer-events: none;
+}
+
+.legend p {
+  margin: 0 0 4px;
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.legend ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.legend i {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+@media (max-width: 860px) {
+  .legend {
+    top: 10px;
+    bottom: auto;
+    left: 10px;
+    padding: 7px 10px;
+    font-size: var(--font-size-xs);
+  }
+
+  .legend p {
+    margin: 0;
+    font-size: var(--font-size-xs);
+  }
+
+  .legend li {
+    gap: 6px;
+    min-height: 20px;
+  }
+}

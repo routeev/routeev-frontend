@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Clima, EstacionPoi } from "../api/route";
+import type { Clima } from "../api/route";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { consumoTexto } from "../profile/numbers";
 import { Switch } from "../shared/Switch";
@@ -7,32 +7,40 @@ import { formatDiaMes, formatDuration, formatMoneda, formatUyu } from "../shared
 import { AUTO_LOCATE_ZOOM } from "./mapConstants";
 import { ComoLlegar } from "./ComoLlegar";
 import { NavegarRutaCompleta } from "./NavegarRutaCompleta";
-import { useMapStore, selectedVehicle, batteryPctToKwh, vehicleForResult, tramoActivo } from "./mapStore";
+import {
+  useMapStore,
+  selectedVehicle,
+  batteryPctToKwh,
+  vehicleForResult,
+  tramoActivo,
+} from "./mapStore";
 import { etiquetaDeTramo, totalParaRotular } from "./viaje";
+import { nombreCorto } from "./nombreCorto";
 import {
   IconAlert,
   IconBlocked,
   IconBolt,
-  IconCheck,
   IconChevronDown,
   IconClose,
-  IconEdit,
+  IconMode,
   IconNavigate,
+  IconRoundTrip,
+  IconWind,
 } from "./panelIcons";
+import { radaresEnRuta, verEnElMapa } from "./radares";
+import { TripStop } from "./TripStop";
 import { getRadarVibrationEnabled, setRadarVibrationEnabled } from "./radarAlertPrefs";
-import { findStationDetail, pctOfCapacity, hayPeajeSinMonto, summarizeTrip } from "./tripStats";
+import { findStationDetail, hayPeajeSinMonto, summarizeTrip } from "./tripStats";
 import type { LiveTripUi } from "./useLiveTrip";
-import { BatteryCells } from "./BatteryCells";
-import { StationStatusChip } from "./StationStatusChip";
 import { useStationStatus } from "./useStationStatus";
 import ui from "./panel.module.css";
 import styles from "./TripDashboard.module.css";
 
-// Precio unitario ($/min) con dos decimales es-UY. El mapa no importa nada del
-// showroom (donde vive num()) y no vale la pena cruzar módulos por una línea:
-// mismo criterio de formato, helper local.
-function precioUnitario(valor: number): string {
-  return valor.toLocaleString("es-UY", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** «a, b y c», para los desgloses en una sola línea. */
+function enumerar(partes: string[], y: string): string {
+  return partes.length < 2
+    ? (partes[0] ?? "")
+    : `${partes.slice(0, -1).join(", ")} ${y} ${partes[partes.length - 1]}`;
 }
 
 /**
@@ -53,8 +61,8 @@ interface TripDashboardProps {
 /**
  * La pestaña "Viaje" con una ruta calculada: lo que la persona viene a
  * preguntar ("¿llego, con cuánto?") primero y en grande, después tiempo y
- * costo (con su desglose a un toque), y las paradas. Iniciar o cancelar viven
- * en el pie fijo.
+ * costo, el clima y el recorrido con sus paradas. Los datos que se miran de a
+ * ratos (distancia, radares) van plegados. Iniciar o cancelar viven en el pie.
  */
 export function TripDashboard({ liveTrip }: TripDashboardProps) {
   const { t, lang } = useTranslation();
@@ -65,6 +73,8 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   const stations = useMapStore((s) => s.stations);
   const startBatteryPct = useMapStore((s) => s.startBatteryPct);
   const clearResult = useMapStore((s) => s.clearResult);
+  const selectStation = useMapStore((s) => s.selectStation);
+  const leafletMap = useMapStore((s) => s.leafletMap);
   const tramos = useMapStore((s) => s.tramos);
   const resumenViaje = useMapStore((s) => s.resumenViaje);
   const idaYVueltaViaje = useMapStore((s) => s.idaYVuelta);
@@ -94,8 +104,6 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   const arrivalPct = bateria?.llegada_pct ?? summary?.arrivalPct ?? null;
   const tone = arrivalPct != null ? toneFor(arrivalPct) : null;
   const toneText = { ok: ui.textAccent, low: ui.textWarn, crit: ui.textDanger };
-  const toneCells = { ok: "positive", low: "warning", crit: "danger" } as const;
-  const toneSoft = { ok: styles.adviceOk, low: styles.adviceLow, crit: styles.adviceCrit };
 
   // Las notas del backend sobre el margen no se pierden: van debajo del
   // consejo. "No hay plan que respete el margen" y la reserva por no tener
@@ -121,59 +129,37 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   // allá no hay dónde enchufar. Contesta la pregunta que sigue a "¿llego?".
   const cargador = result.cargador_destino ?? null;
 
-  // Respaldo por parada. Alineado 1 a 1 con recharges igual que los costos, con
-  // el node_id de respaldo por si los largos no coinciden.
-  const respaldos = result.respaldo_paradas?.paradas;
-  const respaldoDe = (i: number, nodeId: number | string) => {
-    const fila =
-      respaldos && respaldos.length === primary.recharges.length
-        ? respaldos[i]
-        : respaldos?.find((p) => p.node_id === String(nodeId));
-    return fila?.respaldo ?? null;
-  };
-
-  // Comercios a pie desde cada parada. Los que no entran en el rato de ESTA
-  // parada van al final y atenuados: saberlos igual sirve.
-  const poisDe = (i: number): EstacionPoi[] => {
-    const listas = primary.breakdown.recargas_pois;
-    if (!listas || listas.length !== primary.recharges.length) return [];
-    return [...listas[i]!].sort(
-      (a, b) => Number(b.entra_en_la_parada) - Number(a.entra_en_la_parada)
-    );
-  };
-
-  // Avisos de cada parada para este auto (códigos de la API, ver
-  // breakdown.recargas_avisos). Solo se muestran los que la interfaz sabe decir:
-  // un código nuevo de una API más reciente se ignora en vez de mostrarse crudo.
-  const avisosDe = (i: number): (keyof typeof td.stopCard.avisos)[] => {
-    const listas = primary.breakdown.recargas_avisos;
-    if (!listas || listas.length !== primary.recharges.length) return [];
-    return (listas[i] ?? []).filter(
-      (codigo): codigo is keyof typeof td.stopCard.avisos => codigo in td.stopCard.avisos
-    );
-  };
-
   // Desglose del costo. costo_uyu_recargas presente significa que
   // costo_uyu_energia es SOLO lo cargado en casa y las recargas en ruta van
   // cotizadas aparte, con el tarifario de cada operador.
   const bd = primary.breakdown;
-  const tollsText = hayPeajeSinMonto(bd)
-    ? bd.peaje_uyu > 0
-      ? td.cost.tollsPartialAmount(formatUyu(bd.peaje_uyu))
-      : td.cost.tollsNoAmount
-    : formatUyu(bd.peaje_uyu);
   const sinTarifa = bd.recargas_sin_tarifa ?? 0;
-  const costParts =
-    bd.costo_uyu_recargas != null
-      ? [
-          { label: pt.costParts.home, value: formatUyu(bd.costo_uyu_energia) },
-          { label: pt.costParts.recharges, value: formatUyu(bd.costo_uyu_recargas) },
-          { label: pt.costParts.tolls, value: tollsText },
+  const cp = pt.costParts;
+  const conMonto = (n: number) => Math.round(n) > 0;
+  const costLine = enumerar(
+    [
+      conMonto(bd.costo_uyu_energia) &&
+        (bd.costo_uyu_recargas != null ? cp.home : cp.energy)(formatUyu(bd.costo_uyu_energia)),
+      conMonto(bd.costo_uyu_recargas ?? 0) && cp.recharges(formatUyu(bd.costo_uyu_recargas!)),
+      conMonto(bd.peaje_uyu) &&
+        cp.tolls(formatUyu(bd.peaje_uyu), Math.max(1, summary?.tollCount ?? 1)),
+      hayPeajeSinMonto(bd) && (bd.peaje_uyu > 0 ? cp.tollsPartial : cp.tollsUnknown),
+    ].filter((p): p is string => typeof p === "string"),
+    pt.and
+  );
+  const timeLine = summary
+    ? enumerar(
+        [
+          { texto: pt.timeParts.driving, min: summary.drivingMin },
+          { texto: pt.timeParts.traffic, min: summary.trafficMin },
+          { texto: pt.timeParts.charging, min: summary.chargingMin },
         ]
-      : [
-          { label: pt.costParts.energy, value: formatUyu(bd.costo_uyu_energia) },
-          { label: pt.costParts.tolls, value: tollsText },
-        ];
+          .filter((p) => Math.round(p.min) > 0)
+          .map((p) => p.texto(formatDuration(p.min))),
+        pt.and
+      )
+    : "";
+  const radares = result.astar.found ? radaresEnRuta(primary) : [];
 
   const progressPct = live.totalKm > 0 ? Math.min(100, (live.distanceKm / live.totalKm) * 100) : 0;
   const liveBatteryPct = Math.max(
@@ -204,16 +190,29 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   // paradas de carga. Solo si TODAS las paradas traen su ubicación (un replay del historial anterior
   // a la v2 no la trae): con una de menos, el recorrido que se abriría no sería el del plan.
   const coordsRuta = primary.route_coords;
-  const paradasNav = primary.recharges.flatMap((r) => (r.lat != null && r.lon != null ? [{ lat: r.lat, lon: r.lon }] : []));
+  const paradasNav = primary.recharges.flatMap((r) =>
+    r.lat != null && r.lon != null ? [{ lat: r.lat, lon: r.lon }] : []
+  );
   const rutaParaNavegar =
     result.astar.found && coordsRuta.length >= 2 && paradasNav.length === primary.recharges.length
       ? {
           origen: { lat: coordsRuta[0]![0], lon: coordsRuta[0]![1] },
           paradas: paradasNav,
-          destino: { lat: coordsRuta[coordsRuta.length - 1]![0], lon: coordsRuta[coordsRuta.length - 1]![1] },
+          destino: {
+            lat: coordsRuta[coordsRuta.length - 1]![0],
+            lon: coordsRuta[coordsRuta.length - 1]![1],
+          },
         }
       : null;
   const tl = td.legs;
+  // La vuelta sale con la batería con la que llegó el tramo anterior, no con la
+  // que se puso al planificar. Sin ese dato no se dice nada.
+  const salidaPct =
+    tramoMirado > 0
+      ? (tramos?.[tramoMirado - 1]?.result.bateria?.llegada_pct ?? null)
+      : startBatteryPct;
+  const origenCorto = nombreCorto(result.origin) ?? result.origin.name;
+  const destinoCorto = nombreCorto(result.destination) ?? result.destination.name;
   // Con el viaje unido, lo que se elige es la ida o la vuelta; sin él (una API anterior), cada tramo.
   const tramoLabel = (i: number) => {
     const e = etiquetaDeTramo(
@@ -229,86 +228,71 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   return (
     <>
       <div className={ui.body}>
-        {tramos && tramoMirado >= 0 && (tramos.length > 1 || (resumenViaje != null && !resumenViaje.completo)) && (
-          <div className={styles.legs}>
-            {/* Un viaje con paradas es UNO: sin ida y vuelta no hay nada que elegir. */}
-            {tramos.length > 1 && (
-            <div role="radiogroup" aria-label={tl.label} className={ui.segmented}>
-              {tramos.map((tramo, i) => (
-                <button
-                  key={tramo.payload?.plan_id ?? i}
-                  type="button"
-                  role="radio"
-                  aria-checked={i === tramoMirado}
-                  className={ui.segOption}
-                  // Con el viaje en marcha no se cambia de tramo: se termina el que está.
-                  disabled={live.active}
-                  onClick={() => selectTramo(i)}
-                >
-                  {tramoLabel(i)}
-                </button>
-              ))}
-            </div>
-            )}
-            {resumenViaje && (
-              <p className={ui.muted}>
-                {resumenViaje.completo
-                  ? (idaYVueltaViaje && tramos.length === 2 ? tl.summary : tl.summaryStops)(
-                      formatDuration(resumenViaje.tiempo_total_min),
-                      tl.recharges(resumenViaje.recargas),
-                      formatUyu(resumenViaje.costo_uyu_total)
-                    )
-                  : tl.incomplete}
-              </p>
-            )}
-            {tramos.length > 1 && <p className={ui.muted}>{tl.hint}</p>}
-          </div>
-        )}
-        <div className={styles.header}>
-          <div className={styles.headRow}>
-            <div className={styles.headText}>
-              <span className={styles.eyebrow}>
-                {pt.yourTrip}
-                {replaySuffix ?? ""}
-              </span>
-              <h2 className={styles.route}>
-                <span>{result.origin.name}</span>
-                {/* La flecha va con el destino: con nombres largos, sola en
-                    una línea no se entendía de dónde a dónde. */}
-                <span>
-                  <span className={styles.arrow} aria-hidden="true">
-                    →{" "}
-                  </span>
-                  {result.destination.name}
-                </span>
-              </h2>
-            </div>
-            {!live.active && (
-              <button
-                type="button"
-                className={[ui.linkAction, styles.edit].join(" ")}
-                onClick={clearResult}
-              >
-                <IconEdit />
-                {pt.edit}
-              </button>
-            )}
-          </div>
-          {summary && result.modo && (
-            <div className={styles.mode}>
-              <span className={styles.modePill}>
-                <span className="sr-only">{td.tripMode.label}: </span>
-                <IconCheck size={14} strokeWidth={2} />
-                {t.map.routeInput.routeMode[result.modo]}
-              </span>
-              <p className={ui.muted}>{td.tripMode[result.modo]}</p>
-              {result.consumo_propio_kwh_km != null && (
-                <p className={ui.muted}>{td.ownConsumption(consumoTexto(num, result.consumo_propio_kwh_km))}</p>
+        {tramos &&
+          tramoMirado >= 0 &&
+          (tramos.length > 1 || (resumenViaje != null && !resumenViaje.completo)) && (
+            <div className={styles.legs}>
+              {/* Un viaje con paradas es UNO: sin ida y vuelta no hay nada que elegir. */}
+              {tramos.length > 1 && (
+                <div role="radiogroup" aria-label={tl.label} className={ui.segmented}>
+                  {tramos.map((tramo, i) => (
+                    <button
+                      key={tramo.payload?.plan_id ?? i}
+                      type="button"
+                      role="radio"
+                      aria-checked={i === tramoMirado}
+                      className={ui.segOption}
+                      // Con el viaje en marcha no se cambia de tramo: se termina el que está.
+                      disabled={live.active}
+                      onClick={() => selectTramo(i)}
+                    >
+                      {tramoLabel(i)}
+                    </button>
+                  ))}
+                </div>
               )}
-              {result.clima?.aplicado && <ClimaEnRuta clima={result.clima} num={num} />}
+              {resumenViaje && (
+                <p className={ui.muted}>
+                  {resumenViaje.completo
+                    ? (idaYVueltaViaje && tramos.length === 2 ? tl.summary : tl.summaryStops)(
+                        formatDuration(resumenViaje.tiempo_total_min),
+                        tl.recharges(resumenViaje.recargas),
+                        formatUyu(resumenViaje.costo_uyu_total)
+                      )
+                    : tl.incomplete}
+                </p>
+              )}
+              {tramos.length > 1 && <p className={ui.muted}>{tl.hint}</p>}
             </div>
           )}
+        <div className={styles.header}>
+          <h2 className={styles.route}>{pt.title(origenCorto, destinoCorto)}</h2>
+          {!live.active && (
+            <button
+              type="button"
+              className={[ui.linkAction, styles.edit].join(" ")}
+              onClick={clearResult}
+            >
+              {pt.edit}
+            </button>
+          )}
         </div>
+        {replaySuffix && <p className={ui.muted}>{replaySuffix}</p>}
+        {summary && result.modo && (
+          <p className={styles.mode}>
+            <span className={styles.modeName}>
+              <IconMode mode={result.modo} size={20} />
+              <span className="sr-only">{td.tripMode.label}: </span>
+              <span>{t.map.routeInput.routeMode[result.modo]}</span>
+            </span>
+            {idaYVueltaViaje && tramoMirado >= 0 && (
+              <span className={styles.modeName}>
+                <IconRoundTrip />
+                <span className={styles.roundTrip}>{t.map.routeInput.roundTrip.roundTrip}</span>
+              </span>
+            )}
+          </p>
+        )}
 
         {/* El viaje terminó pero no se pudo guardar: es dato real de un
             recorrido que ya ocurrió y no se puede volver a producir. */}
@@ -428,394 +412,237 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
               </section>
             )}
 
-            <div className={[ui.card, styles.arrive].join(" ")}>
-              <div className={styles.arriveHead}>
-                <span>{pt.arriveWith}</span>
-                {tone && <span className={toneText[tone]}>{pt.tone[tone]}</span>}
-              </div>
-              {arrivalPct != null ? (
-                <span className={styles.arriveValue}>
-                  {num(arrivalPct)}
-                  <span className={styles.arriveUnit}>%</span>
-                </span>
-              ) : (
-                <span className={styles.arriveValue}>
-                  {num(summary.arrivalKwh, 1)}
-                  <span className={styles.arriveUnit}>kWh</span>
-                </span>
-              )}
+            <div className={styles.arrive}>
+              <p className={styles.label}>{pt.arriveWith}</p>
+              <p className={[styles.arriveValue, tone ? toneText[tone] : ""].join(" ")}>
+                {arrivalPct != null ? num(arrivalPct) : num(summary.arrivalKwh, 1)}
+                <span className={styles.arriveUnit}>{arrivalPct != null ? "%" : "kWh"}</span>
+              </p>
               {arrivalPct != null && tone && (
-                <BatteryCells pct={arrivalPct} tone={toneCells[tone]} />
-              )}
-              {tone && (
-                <div className={[styles.advice, toneSoft[tone]].join(" ")}>
-                  {tone === "ok" ? <IconCheck size={18} /> : <IconAlert size={18} />}
-                  <span>
-                    {pt.advice[tone]}
-                    {marginNotes && <span className={styles.adviceNote}>{marginNotes}</span>}
-                  </span>
+                <div className={styles.arriveBar} data-tone={tone} aria-hidden="true">
+                  <span
+                    style={{ transform: `scaleX(${Math.max(0, Math.min(100, arrivalPct)) / 100})` }}
+                  />
                 </div>
               )}
-              {!tone && marginNotes && <p className={ui.muted}>{marginNotes}</p>}
-              {/* Decirlo es mas honesto que dejarlo ambiguo: el calculo usa
-                  distancia, pendiente y velocidad, nada de clima. El viento es
-                  la variable que mas mueve el consumo en ruta y no la
-                  modelamos. Va pegado al porcentaje de llegada, que es el
-                  numero del que alguien se fia para salir. Espejo de lo que ya
-                  salio en el movil (feedback del 2/11/2026). */}
-              <p className={ui.muted}>{pt.noWeather}</p>
+              {tone && <p className={styles.arriveAdvice}>{pt.advice[tone]}</p>}
+              {marginNotes && <p className={ui.muted}>{marginNotes}</p>}
             </div>
 
-            <div className={styles.detailsGrid}>
-              <details className={[ui.card, styles.details].join(" ")}>
-                <summary className={styles.summary}>
-                  <span className={styles.summaryValue}>{formatDuration(summary.timeMin)}</span>
-                  <span className={styles.summaryLabel}>
-                    {pt.time}
-                    <span className={styles.chevron}>
-                      <IconChevronDown size={14} />
-                    </span>
-                  </span>
-                </summary>
-                <dl className={styles.parts}>
-                  {[
-                    { label: pt.timeParts.driving, min: summary.drivingMin },
-                    { label: pt.timeParts.traffic, min: summary.trafficMin },
-                    { label: pt.timeParts.charging, min: summary.chargingMin },
-                  ].map((p) => (
-                    <div key={p.label} className={styles.partRow}>
-                      <dt>{p.label}</dt>
-                      <dd>{formatDuration(p.min)}</dd>
-                    </div>
-                  ))}
+            <dl className={styles.two}>
+              <div>
+                <dt>{pt.time}</dt>
+                <dd className={styles.twoValue}>{formatDuration(summary.timeMin)}</dd>
+                <dd className={ui.muted}>{timeLine}</dd>
+              </div>
+              <div>
+                <dt>{pt.cost}</dt>
+                <dd className={styles.twoValue}>≈ {formatUyu(summary.costUyu)}</dd>
+                <dd className={ui.muted}>{costLine}</dd>
+                {sinTarifa > 0 && <dd className={ui.textWarn}>{pt.withoutTariff(sinTarifa)}</dd>}
+              </div>
+            </dl>
+            {/* Viaje a Argentina o Brasil: el total en la moneda de allá. Ausente
+                (undefined) en un viaje de Uruguay; null si no hay cotización. */}
+            {bd.costo_otra_moneda !== undefined && (
+              <div className={styles.otherCurrency}>
+                <dl className={styles.rows}>
+                  <div>
+                    <dt>
+                      {bd.costo_otra_moneda
+                        ? (pt.otherCurrency[bd.costo_otra_moneda.moneda] ??
+                          bd.costo_otra_moneda.moneda)
+                        : pt.otherCurrencyNoData}
+                    </dt>
+                    <dd>
+                      {bd.costo_otra_moneda
+                        ? pt.otherCurrencyValue(
+                            formatMoneda(bd.costo_otra_moneda.monto, bd.costo_otra_moneda.moneda),
+                            formatDiaMes(bd.costo_otra_moneda.fecha)
+                          )
+                        : "—"}
+                    </dd>
+                  </div>
                 </dl>
-              </details>
-              <details className={[ui.card, styles.details].join(" ")}>
-                <summary className={styles.summary}>
-                  <span className={styles.summaryValue}>
-                    <span className={styles.summaryPrefix}>≈ $</span>
-                    {num(summary.costUyu)}
-                  </span>
-                  <span className={styles.summaryLabel}>
-                    {pt.cost}
-                    <span className={styles.chevron}>
-                      <IconChevronDown size={14} />
-                    </span>
-                  </span>
-                </summary>
-                <dl className={styles.parts}>
-                  {costParts.map((p) => (
-                    <div key={p.label} className={styles.partRow}>
-                      <dt>{p.label}</dt>
-                      <dd>{p.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {sinTarifa > 0 && <p className={styles.partsNote}>{pt.withoutTariff(sinTarifa)}</p>}
-                {/* Viaje a Argentina o Brasil: el total en la moneda de allá. Ausente
-                    (undefined) en un viaje de Uruguay; null si no hay cotización. */}
-                {bd.costo_otra_moneda !== undefined && (
-                  <>
-                    <dl className={styles.parts}>
-                      <div className={styles.partRow}>
-                        <dt>
-                          {bd.costo_otra_moneda
-                            ? (pt.otherCurrency[bd.costo_otra_moneda.moneda] ?? bd.costo_otra_moneda.moneda)
-                            : pt.otherCurrencyNoData}
-                        </dt>
-                        <dd>
-                          {bd.costo_otra_moneda
-                            ? pt.otherCurrencyValue(
-                                formatMoneda(bd.costo_otra_moneda.monto, bd.costo_otra_moneda.moneda),
-                                formatDiaMes(bd.costo_otra_moneda.fecha)
-                              )
-                            : "—"}
-                        </dd>
-                      </div>
-                    </dl>
-                    {(sinTarifa > 0 || (bd.peajes_sin_tarifa ?? 0) > 0) && (
-                      <p className={styles.partsNote}>{pt.otherCurrencyPartial}</p>
-                    )}
-                  </>
+                {(sinTarifa > 0 || (bd.peajes_sin_tarifa ?? 0) > 0) && (
+                  <p className={ui.muted}>{pt.otherCurrencyPartial}</p>
                 )}
-              </details>
-            </div>
-
-            <div className={styles.stats}>
-              <div className={ui.metric}>
-                <span className={styles.statValue}>
-                  {num(summary.distanceKm)}
-                  <span className={ui.unit}>km</span>
-                </span>
-                <span className={ui.metricLabel}>{pt.distance}</span>
-              </div>
-              {summary.avgSpeedKmh !== null && (
-                <div className={ui.metric}>
-                  <span className={styles.statValue}>
-                    {Math.round(summary.avgSpeedKmh)}
-                    <span className={ui.unit}>km/h</span>
-                  </span>
-                  <span className={ui.metricLabel}>{pt.avgSpeed}</span>
-                </div>
-              )}
-              <div className={ui.metric}>
-                <span className={styles.statValue}>
-                  {num(summary.consumedKwh, 1)}
-                  <span className={ui.unit}>kWh</span>
-                </span>
-                <span className={ui.metricLabel}>{pt.batteryUsed}</span>
-              </div>
-              <div className={ui.metric}>
-                <span className={styles.statValue}>{summary.rechargeCount}</span>
-                <span className={ui.metricLabel}>{pt.stops}</span>
-              </div>
-              <div className={ui.metric}>
-                {summary.hasTolls ? (
-                  <span className={styles.statValue}>
-                    {summary.tollCount}
-                    <span className={ui.unit}>· {tollsText}</span>
-                  </span>
-                ) : (
-                  <span className={[styles.statValue, styles.statText].join(" ")}>
-                    {pt.noTolls}
-                  </span>
-                )}
-                <span className={ui.metricLabel}>{pt.tolls}</span>
-              </div>
-            </div>
-
-            {cargador && (
-              <div className={styles.destCharger}>
-                <span className={styles.destIcon}>
-                  <IconBolt />
-                </span>
-                <div className={styles.destText}>
-                  <span className={styles.smallLabel}>{pt.destinationCharger}</span>
-                  <span className={styles.destName}>{cargador.nombre}</span>
-                  <span className={styles.smallLabel}>
-                    {td.destinationCharger.distance(cargador.distancia_km_recta.toFixed(1))}
-                    {cargador.potencia_kw ? ` · ${Math.round(cargador.potencia_kw)} kW` : ""}
-                    {cargador.operador ? ` · ${cargador.operador}` : ""}
-                    {cargador.direccion ? ` · ${cargador.direccion}` : ""}
-                  </span>
-                  <span className={styles.smallLabel}>
-                    <ComoLlegar lat={cargador.lat} lon={cargador.lon} nombre={cargador.nombre} />
-                  </span>
-                  {/* No se disimula: si el más cercano está así de lejos, el
-                      problema no es el margen, es que ahí no hay dónde cargar. */}
-                  {cargador.demasiado_lejos && (
-                    <span className={ui.textWarn}>{td.destinationCharger.tooFar}</span>
-                  )}
-                </div>
               </div>
             )}
 
-            <section className={styles.stops} aria-labelledby="stops-title">
-              <h3 className={ui.sectionTitle} id="stops-title">
-                {pt.stopsTitle(primary.recharges.length)}
-              </h3>
-              {primary.recharges.length === 0 ? (
-                <p className={styles.noStops}>
-                  <span className={ui.textAccent}>
-                    <IconCheck size={18} />
+            {/* Una de las tres, siempre: el número de arriba es del que alguien se
+                fía para salir, y el viento es lo que más lo mueve en ruta. */}
+            {result.clima?.aplicado ? (
+              <ClimaEnRuta clima={result.clima} num={num} />
+            ) : (
+              <p className={styles.noWeather}>
+                {result.consumo_propio_kwh_km != null
+                  ? td.ownConsumption(consumoTexto(num, result.consumo_propio_kwh_km))
+                  : pt.noWeather}
+              </p>
+            )}
+
+            <section className={styles.journey} aria-label={pt.routeTitle}>
+              <ol className={styles.steps}>
+                <li>
+                  <span className={styles.markOrigin} aria-hidden="true" />
+                  <h3 className={styles.stepName}>{origenCorto}</h3>
+                  {salidaPct != null && <p className={ui.muted}>{pt.departWith(num(salidaPct))}</p>}
+                  {primary.recharges.length === 0 && <p className={ui.muted}>{pt.noStops}</p>}
+                </li>
+                {primary.recharges.map((rc, i) => (
+                  <TripStop
+                    key={i}
+                    indice={i}
+                    recarga={rc}
+                    ruta={primary}
+                    respaldos={result.respaldo_paradas?.paradas}
+                    detalle={findStationDetail(stations, rc.node_id)}
+                    vehicle={vehicle}
+                    estado={estadoDe(rc.node_id)}
+                    actualizado={estadoEnVivo?.actualizado ?? null}
+                    fuente={estadoEnVivo?.fuente ?? ""}
+                    num={num}
+                  />
+                ))}
+                <li>
+                  <span className={styles.markDest} aria-hidden="true" />
+                  <h3 className={styles.stepName}>{destinoCorto}</h3>
+                  {arrivalPct != null && (
+                    <p className={ui.muted}>{pt.arriveWithPct(num(arrivalPct))}</p>
+                  )}
+                </li>
+              </ol>
+
+              {cargador && (
+                <div className={styles.destCharger}>
+                  <span className={styles.destIcon} aria-hidden="true">
+                    <IconBolt size={20} />
                   </span>
-                  {pt.noStops}
-                </p>
-              ) : (
-                primary.recharges.map((rc, i) => {
-                  const detail = findStationDetail(stations, rc.node_id);
-                  const addedPct = pctOfCapacity(rc.added_kwh, vehicle);
-                  // recargas_costos viene alineado 1 a 1 con recharges, y la
-                  // misma estación puede aparecer dos veces (ida y vuelta).
-                  const costos = bd.recargas_costos;
-                  const rcTarifa =
-                    costos && costos.length === primary.recharges.length
-                      ? costos[i]
-                      : costos?.find((c) => c.node_id === String(rc.node_id));
-                  const respaldo = respaldoDe(i, rc.node_id);
-                  const pois = poisDe(i);
-                  const avisos = avisosDe(i);
-                  return (
-                    <div className={styles.stop} key={i}>
-                      <span className={styles.stopNum}>{i + 1}</span>
-                      <div className={styles.stopBody}>
-                        <div className={styles.stopTitle}>
-                          <span className={styles.stopName}>{rc.station_name}</span>
-                          {detail && <span className={styles.smallLabel}>{detail.direccion}</span>}
-                        </div>
-                        {/* Estado en vivo de la parada, con su fuente y su hora.
-                            Sin dato no se dibuja nada y nunca bloquea el viaje
-                            (ver StationStatusChip). */}
-                        <StationStatusChip
-                          compact
-                          estado={estadoDe(rc.node_id)}
-                          actualizado={estadoEnVivo?.actualizado ?? null}
-                          fuente={estadoEnVivo?.fuente ?? ""}
-                        />
-                        <div className={ui.metrics3}>
-                          <div className={ui.metric}>
-                            <span className={styles.stopValue}>
-                              {addedPct !== null
-                                ? `+${num(addedPct)} %`
-                                : `+${num(rc.added_kwh, 1)} kWh`}
-                            </span>
-                            <span className={styles.stopLabel}>{pt.stopAdd}</span>
-                          </div>
-                          <div className={ui.metric}>
-                            <span className={styles.stopValue}>{formatDuration(rc.time_min)}</span>
-                            <span className={styles.stopLabel}>{pt.stopTime}</span>
-                          </div>
-                          <div className={ui.metric}>
-                            {rcTarifa?.costo_uyu != null ? (
-                              <span className={styles.stopValue}>
-                                {formatUyu(rcTarifa.costo_uyu)}
-                              </span>
-                            ) : (
-                              <span className={styles.stopNoRate}>{pt.noRate}</span>
-                            )}
-                            <span className={styles.stopLabel}>{pt.stopCost}</span>
-                          </div>
-                        </div>
-                        <dl className={styles.stopRows}>
-                          {avisos.length > 0 && (
-                            <div>
-                              <dt>{pt.notice}</dt>
-                              <dd className={ui.textWarn}>
-                                {avisos.map((codigo) => (
-                                  <span key={codigo} className={styles.stopNotice}>
-                                    {td.stopCard.avisos[codigo]}
-                                  </span>
-                                ))}
-                              </dd>
-                            </div>
-                          )}
-                          {detail && (
-                            <div>
-                              <dt>{pt.charger}</dt>
-                              <dd>
-                                {detail.potencia_kw} kW · {detail.tipo_conector}
-                              </dd>
-                            </div>
-                          )}
-                          {/* Estación de Argentina o Brasil: la fuente se muestra
-                              siempre (Open Charge Map pide atribución visible) y se
-                              dice que nadie la verificó. */}
-                          {rc.afuera && (
-                            <div>
-                              <dt>{pt.abroadSource}</dt>
-                              <dd>
-                                {rc.afuera.fuente_url ? (
-                                  <a href={rc.afuera.fuente_url} target="_blank" rel="noopener noreferrer">
-                                    {rc.afuera.atribucion ?? rc.afuera.fuente}
-                                  </a>
-                                ) : (
-                                  (rc.afuera.atribucion ?? rc.afuera.fuente)
-                                )}
-                                {!rc.afuera.verificada && <span className={ui.textWarn}> · {pt.abroadUnverified}</span>}
-                              </dd>
-                            </div>
-                          )}
-                          {/* lat/lon opcionales: un replay del historial
-                              guardado antes de la v2 no los trae. */}
-                          {rc.lat != null && rc.lon != null && (
-                            <div>
-                              <dt>{t.map.directions.label}</dt>
-                              <dd>
-                                <ComoLlegar lat={rc.lat} lon={rc.lon} nombre={rc.station_name} />
-                              </dd>
-                            </div>
-                          )}
-                          {/* Ocupación: informativa (corre si te quedás
-                              enchufado sin cargar), no está sumada en ningún costo. */}
-                          {rcTarifa?.tarifa_conocida &&
-                            rcTarifa.ocupacion_uyu_min != null &&
-                            rcTarifa.ocupacion_tolerancia_min != null && (
-                              <div>
-                                <dt>{pt.fee}</dt>
-                                <dd className={ui.textWarn}>
-                                  {td.stopCard.occupationValue(
-                                    precioUnitario(rcTarifa.ocupacion_uyu_min),
-                                    rcTarifa.ocupacion_tolerancia_min
-                                  )}
-                                </dd>
-                              </div>
-                            )}
-                          {/* Franja horaria (UMT): si llegás en la franja cara,
-                              avisarlo con cuánto saldría en la más barata. */}
-                          {rcTarifa?.tarifa_en_franja_cara &&
-                            rcTarifa.tarifa_franja_min_uyu_kwh != null && (
-                              <div>
-                                <dt>{pt.hora}</dt>
-                                <dd className={ui.textWarn}>
-                                  {td.stopCard.horarioCaroValue(
-                                    precioUnitario(rcTarifa.tarifa_franja_min_uyu_kwh)
-                                  )}
-                                </dd>
-                              </div>
-                            )}
-                          {/* Si este cargador no funciona, ¿a dónde se va? Para
-                              cuando estás ahí es tarde para decidirlo. */}
-                          {respaldo && (
-                            <div>
-                              <dt>{pt.backup}</dt>
-                              <dd>
-                                {td.stopCard.backupValue(
-                                  respaldo.nombre,
-                                  respaldo.distancia_km_ruta ?? respaldo.distancia_km_recta,
-                                  respaldo.demasiado_lejos,
-                                  respaldo.distancia_km_ruta != null
-                                )}
-                                {/* Lo que pidió Esteban: llegar a un cargador
-                                    que no anda, con la batería justa, y tener
-                                    que reescribir la dirección del otro. */}
-                                <span className={styles.backupLinks}>
-                                  <ComoLlegar
-                                    lat={respaldo.lat}
-                                    lon={respaldo.lon}
-                                    nombre={respaldo.nombre}
-                                  />
-                                </span>
-                              </dd>
-                            </div>
-                          )}
-                          {pois.length > 0 && (
-                            <div>
-                              <dt>{pt.nearby}</dt>
-                              <dd>
-                                <ul className={styles.pois}>
-                                  {pois.map((p, j) => (
-                                    <li
-                                      key={j}
-                                      className={p.entra_en_la_parada ? undefined : styles.poiFar}
-                                    >
-                                      {p.nombre}
-                                      <span className={styles.poiMeta}>
-                                        {" "}
-                                        · {td.stopCard.poiCategoria[p.categoria]} ·{" "}
-                                        {td.stopCard.poiDist(p.dist_m)}
-                                        {!p.entra_en_la_parada &&
-                                          ` · ${td.stopCard.poiParadaLarga}`}
-                                      </span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </dd>
-                            </div>
-                          )}
-                        </dl>
-                      </div>
-                    </div>
-                  );
-                })
+                  <p className={ui.muted}>
+                    {pt.destinationCharger(nombreCorto(result.destination))}
+                  </p>
+                  <h3 className={styles.stepName}>{cargador.nombre}</h3>
+                  <p className={ui.muted}>
+                    {td.destinationCharger.distance(num(cargador.distancia_km_recta, 1))}{" "}
+                    {[
+                      cargador.potencia_kw ? `${Math.round(cargador.potencia_kw)} kW` : null,
+                      cargador.operador,
+                      cargador.direccion,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
+                  {/* No se disimula: si el más cercano está así de lejos, el
+                      problema no es el margen, es que ahí no hay dónde cargar. */}
+                  {cargador.demasiado_lejos ? (
+                    <p className={[styles.destNote, ui.textWarn].join(" ")}>
+                      {td.destinationCharger.tooFar}
+                    </p>
+                  ) : (
+                    cargador.cubierto_por_la_reserva &&
+                    reservaAplicada && <p className={styles.destNote}>{pt.destinationReachable}</p>
+                  )}
+                  <p className={styles.destLinks}>
+                    {findStationDetail(stations, cargador.node_id) && !live.active && (
+                      <button
+                        type="button"
+                        className={ui.linkAction}
+                        onClick={() => selectStation(cargador.node_id)}
+                      >
+                        {pt.seeStation}
+                      </button>
+                    )}
+                    <ComoLlegar lat={cargador.lat} lon={cargador.lon} nombre={cargador.nombre} />
+                  </p>
+                </div>
               )}
-              {rutaParaNavegar && (
+            </section>
+
+            {rutaParaNavegar && (
+              <div className={styles.fullRoute}>
                 <NavegarRutaCompleta
                   origen={rutaParaNavegar.origen}
                   paradas={rutaParaNavegar.paradas}
                   destino={rutaParaNavegar.destino}
                 />
+              </div>
+            )}
+
+            <div className={styles.folds}>
+              {radares.length > 0 && (
+                <details className={ui.fold}>
+                  <summary>
+                    {pt.radars(radares.length)}
+                    <IconChevronDown />
+                  </summary>
+                  <ol className={styles.radars}>
+                    {radares.map((r, i) => (
+                      <li key={i}>
+                        <button
+                          type="button"
+                          // Con el viaje en marcha el mapa es el de navegación, que sigue al auto.
+                          disabled={live.active}
+                          onClick={() => verEnElMapa(leafletMap, r)}
+                        >
+                          <span className={styles.radarSign} aria-hidden="true">
+                            {r.maxspeed_kmh ?? "?"}
+                          </span>
+                          <span className={styles.radarText}>
+                            <span className={styles.radarName}>{r.nombre}</span>
+                            <span className={ui.muted}>{pt.radarKm(num(r.km))}</span>
+                          </span>
+                          <span className="sr-only">
+                            {r.maxspeed_kmh != null ? pt.radarMax(r.maxspeed_kmh) : pt.radarNoMax}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
               )}
-            </section>
+              <details className={ui.fold}>
+                <summary>
+                  {pt.moreData}
+                  <IconChevronDown />
+                </summary>
+                <dl className={styles.rows}>
+                  <div>
+                    <dt>{pt.distance}</dt>
+                    <dd>{num(summary.distanceKm)} km</dd>
+                  </div>
+                  {summary.avgSpeedKmh !== null && (
+                    <div>
+                      <dt>{pt.avgSpeed}</dt>
+                      <dd>{Math.round(summary.avgSpeedKmh)} km/h</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>{pt.batteryUsed}</dt>
+                    <dd>{num(summary.consumedKwh, 1)} kWh</dd>
+                  </div>
+                  <div>
+                    <dt>{pt.tolls}</dt>
+                    <dd>{summary.hasTolls ? summary.tollCount || "—" : pt.noTolls}</dd>
+                  </div>
+                </dl>
+              </details>
+            </div>
+
+            {/* Interruptor y no casilla: es una preferencia que vale en el momento
+                (sistema: «Switch»). Acá, antes de arrancar y durante el viaje, y no
+                en una pantalla de ajustes: es la única del viaje en vivo. */}
+            {canStart && (
+              <Switch
+                className={styles.radarToggle}
+                checked={radarVibrationEnabled}
+                onChange={(checked) => {
+                  setRadarVibrationEnabled(checked);
+                  setRadarVibrationEnabledState(checked);
+                }}
+                label={td.live.radarVibration}
+              />
+            )}
           </>
         )}
       </div>
@@ -855,19 +682,6 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
               </button>
             </div>
           )}
-          {/* Vive acá (antes de arrancar y durante el viaje) en vez de en una
-              pantalla de ajustes: es la única preferencia del viaje en vivo. */}
-          {/* Interruptor y no casilla: es una preferencia que vale en el
-              momento (sistema: «Switch»). */}
-          <Switch
-            className={styles.radarToggle}
-            checked={radarVibrationEnabled}
-            onChange={(checked) => {
-              setRadarVibrationEnabled(checked);
-              setRadarVibrationEnabledState(checked);
-            }}
-            label={td.live.radarVibration}
-          />
         </div>
       )}
     </>
@@ -895,11 +709,17 @@ function ClimaEnRuta({
   const pct = Math.round(clima.total_pct);
   const cambio = pct >= 1 ? w.more(num(pct)) : pct <= -1 ? w.less(num(-pct)) : w.same;
   return (
-    <p className={ui.muted} data-testid="clima-en-ruta">
-      {w.line(viento, w.temp(num(clima.temperatura_c)), cambio)}{" "}
-      <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
-        {w.source}
-      </a>
-    </p>
+    <div className={styles.weather} data-testid="clima-en-ruta">
+      <IconWind />
+      <div>
+        <p className={styles.weatherLine}>{w.line(viento, w.temp(num(clima.temperatura_c)))}</p>
+        <p className={ui.muted}>
+          {cambio}{" "}
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+            {w.source}
+          </a>
+        </p>
+      </div>
+    </div>
   );
 }

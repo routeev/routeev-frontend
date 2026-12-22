@@ -9,19 +9,18 @@ import { useActiveTheme } from "../theme/useActiveTheme";
 import type { Theme } from "../theme/theme";
 import { basemapStyleForTheme, completarImagenesFaltantes } from "./basemap";
 import { MAP_ROUTE_COLORS } from "./mapColors";
+import { RADAR_SVG } from "./markerIcons";
 import styles from "./NavigationMap.module.css";
 
 const NAV_ZOOM = 17;
 const NAV_PITCH = 60;
 
-// Mismos trazados que markerIcons.ts (BOLT_SVG/RADAR_SVG): este mapa no es
+// Mismo trazado que markerIcons.ts (el del radar se importa): este mapa no es
 // Leaflet y no puede reusar esos DivIcon, pero el dibujo tiene que ser EL
 // MISMO que la persona ya vio en el mapa de planificacion -- un simbolo
 // nuevo para la misma cosa obligaria a re-aprenderlo manejando.
 const BOLT_SVG =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2 4.5 13.4h6.1L10.2 22l8.9-11.6h-6.3L13.2 2Z"/></svg>';
-const RADAR_SVG =
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="12.5" height="9" rx="1.6"/><path d="M16 11.3 20.6 8.4a.85.85 0 0 1 1.3.72v7.76a.85.85 0 0 1-1.3.72L16 14.7Z"/><circle cx="9.75" cy="12.5" r="2.5" fill="#2b0b0b"/></svg>';
 // Bajado de 900 probando en un celular real: con el intervalo real de
 // watchPosition (varios segundos entre fixes, no uno fijo), una animación
 // tan larga no llegaba a asentarse antes del próximo fix -- la cámara
@@ -35,7 +34,10 @@ function routeToGeoJSON(coords: [number, number][]): GeoJSON.Feature<GeoJSON.Lin
   return {
     type: "Feature",
     properties: {},
-    geometry: { type: "LineString", coordinates: coords.map(([lat, lon]): [number, number] => [lon, lat]) },
+    geometry: {
+      type: "LineString",
+      coordinates: coords.map(([lat, lon]): [number, number] => [lon, lat]),
+    },
   };
 }
 
@@ -94,7 +96,13 @@ interface NavigationMapProps {
  * distinto (MapLibre GL) en vez de una capa más del mapa de planificación
  * (MapCanvas.tsx), que se sigue usando para todo lo demás.
  */
-export function NavigationMap({ position, heading, routeCoords, chargeStops, radars }: NavigationMapProps) {
+export function NavigationMap({
+  position,
+  heading,
+  routeCoords,
+  chargeStops,
+  radars,
+}: NavigationMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markerRef = useRef<maplibregl.Marker | null>(null);
@@ -136,7 +144,9 @@ export function NavigationMap({ position, heading, routeCoords, chargeStops, rad
   useEffect(() => {
     if (!containerRef.current) return;
     const startCoords = initialPositionRef.current ?? routeCoordsRef.current[0];
-    const startLngLat: [number, number] = startCoords ? [startCoords[1], startCoords[0]] : [-56.16, -34.9];
+    const startLngLat: [number, number] = startCoords
+      ? [startCoords[1], startCoords[0]]
+      : [-56.16, -34.9];
 
     const map = new maplibregl.Map({
       container: containerRef.current,
@@ -162,7 +172,9 @@ export function NavigationMap({ position, heading, routeCoords, chargeStops, rad
     el.className = styles.marker;
     el.innerHTML =
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 20 12 16 4 20 12 2Z" /></svg>';
-    const marker = new maplibregl.Marker({ element: el, rotationAlignment: "viewport" }).setLngLat(startLngLat);
+    const marker = new maplibregl.Marker({ element: el, rotationAlignment: "viewport" }).setLngLat(
+      startLngLat
+    );
     if (initialPositionRef.current) marker.addTo(map);
     markerRef.current = marker;
 
@@ -176,7 +188,9 @@ export function NavigationMap({ position, heading, routeCoords, chargeStops, rad
       destEl.className = styles.destinationMarker;
       destEl.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 8 12 8 12s8-6.75 8-12c0-4.42-3.58-8-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" /></svg>';
-      new maplibregl.Marker({ element: destEl, anchor: "bottom" }).setLngLat([destCoords[1], destCoords[0]]).addTo(map);
+      new maplibregl.Marker({ element: destEl, anchor: "bottom" })
+        .setLngLat([destCoords[1], destCoords[0]])
+        .addTo(map);
     }
 
     map.on("load", () => {
@@ -220,14 +234,19 @@ export function NavigationMap({ position, heading, routeCoords, chargeStops, rad
     const map = mapRef.current;
     if (!map) return;
     const markers: maplibregl.Marker[] = [];
-    const markerElement = (className: string, svg: string, title: string, speedKmh?: number | null) => {
+    const markerElement = (
+      className: string,
+      svg: string,
+      title: string,
+      speedKmh?: number | null
+    ) => {
       const el = document.createElement("div");
       el.className = className;
       el.innerHTML = svg;
       el.title = title;
       if (speedKmh != null) {
-        // Mini cartel de limite pegado bajo la camara: manejando no hay hover
-        // que valga, el limite tiene que leerse en el mapa mismo.
+        // Al lado de la camara: manejando no hay hover que valga, el limite
+        // tiene que leerse en el mapa mismo.
         const chip = document.createElement("span");
         chip.className = styles.radarSpeed;
         chip.textContent = String(speedKmh);
@@ -237,12 +256,17 @@ export function NavigationMap({ position, heading, routeCoords, chargeStops, rad
     };
     for (const stop of chargeStops) {
       const el = markerElement(styles.stopMarker, BOLT_SVG, stop.name);
-      markers.push(new maplibregl.Marker({ element: el }).setLngLat([stop.lon, stop.lat]).addTo(map));
+      markers.push(
+        new maplibregl.Marker({ element: el }).setLngLat([stop.lon, stop.lat]).addTo(map)
+      );
     }
     for (const radar of radars) {
-      const title = radar.maxspeedKmh != null ? `${radar.name} · ${radar.maxspeedKmh} km/h` : radar.name;
+      const title =
+        radar.maxspeedKmh != null ? `${radar.name}, ${radar.maxspeedKmh} km/h` : radar.name;
       const el = markerElement(styles.radarMarker, RADAR_SVG, title, radar.maxspeedKmh);
-      markers.push(new maplibregl.Marker({ element: el }).setLngLat([radar.lon, radar.lat]).addTo(map));
+      markers.push(
+        new maplibregl.Marker({ element: el }).setLngLat([radar.lon, radar.lat]).addTo(map)
+      );
     }
     return () => markers.forEach((m) => m.remove());
   }, [chargeStops, radars]);

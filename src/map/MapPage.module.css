@@ -1,7 +1,7 @@
 .page {
-  /* El header ocupa todo el ancho: el logo se alinea con el borde del panel
-     flotante (16px, ver MapPanel.module.css). */
-  --content-w: calc(100% - 32px);
+  /* El header ocupa todo el ancho: el logo se alinea con el contenido del
+     panel. */
+  --content-w: calc(100% - 48px);
 
   display: flex;
   flex-direction: column;
@@ -16,24 +16,24 @@
   }
 }
 
-/* El área debajo de la barra superior: el mapa la ocupa entera y el panel
-   (MapPanel) flota encima. --panel-w: 400 en pantallas anchas, 372 si no. */
+/* El área debajo de la barra superior: el panel (MapPanel) a la izquierda y el
+   mapa en lo que queda. */
 .layout {
-  --panel-w: 372px;
+  --panel-w: 420px;
   flex: 1;
   min-height: 0;
   position: relative;
 }
 
-@media (min-width: 1280px) {
+@media (max-width: 1099.98px) {
   .layout {
-    --panel-w: 400px;
+    --panel-w: 380px;
   }
 }
 
 .mainArea {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 var(--panel-w);
 }
 
 .navigationMapFallback {
@@ -66,7 +66,7 @@
    poco para un dedo. Escopado a .mapWrap para no tocar el mapa del showroom. */
 .mapWrap :global(.leaflet-bar) {
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   box-shadow: var(--shadow-float);
 }
@@ -93,13 +93,13 @@
 }
 
 /* "Tocá el mapa para marcar el origen/destino": píldora arriba del mapa,
-   centrada en lo que queda a la derecha del panel. z-index sobre los 1000
+   centrada. z-index sobre los 1000
    de los controles de Leaflet. El contenedor solo ubica y centra (y deja
    pasar los toques al mapa); la píldora es lo que se ve. */
 .pickBar {
   position: absolute;
   top: 16px;
-  left: calc(var(--panel-w) + 32px);
+  left: 72px;
   right: 72px;
   z-index: 1100;
   display: flex;
@@ -170,8 +170,14 @@
      empieza (--sheet-h, la posición en la que quedó, no el arrastre en curso:
      redimensionar Leaflet en cada movimiento del dedo no aporta). Los
      ResizeObserver de MapCanvas reencuadran el recorrido al cambiar. */
+  /* 20px por debajo de la hoja: rellena el hueco de sus puntas redondeadas. */
   .mainArea {
-    bottom: var(--sheet-h, 0px);
+    inset: 0;
+    bottom: calc(var(--sheet-h, 20px) - 20px);
+  }
+
+  .mapWrap :global(.leaflet-bottom) {
+    bottom: 20px;
   }
 
   .pickBar {

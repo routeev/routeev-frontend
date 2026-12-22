@@ -2,6 +2,7 @@ import { Marker, Popup } from "react-leaflet";
 import { useTranslation } from "../../i18n/LanguageProvider";
 import { destinationIcon, originIcon, stopIcon } from "../markerIcons";
 import { useMapStore } from "../mapStore";
+import { Cartel, CARTEL } from "./Cartel";
 
 export function OriginDestinationMarkers() {
   const { t } = useTranslation();
@@ -14,20 +15,25 @@ export function OriginDestinationMarkers() {
     <>
       {originNode && (
         <Marker position={[originNode.lat, originNode.lon]} icon={originIcon()} zIndexOffset={500}>
-          <Popup>
-            <b>{om.origin}</b>
-            <br />
-            {originNode.name}
+          <Popup {...CARTEL}>
+            <Cartel titulo={originNode.name}>
+              <p>{om.origin}</p>
+            </Cartel>
           </Popup>
         </Marker>
       )}
       {paradas.map((p, i) =>
         p.point ? (
-          <Marker key={p.key} position={[p.point.lat, p.point.lon]} icon={stopIcon(i + 1)} zIndexOffset={400}>
-            <Popup>
-              <b>{om.stop(i + 1)}</b>
-              <br />
-              {p.point.name}
+          <Marker
+            key={p.key}
+            position={[p.point.lat, p.point.lon]}
+            icon={stopIcon(i + 1)}
+            zIndexOffset={400}
+          >
+            <Popup {...CARTEL}>
+              <Cartel titulo={p.point.name}>
+                <p>{om.stop(i + 1)}</p>
+              </Cartel>
             </Popup>
           </Marker>
         ) : null
@@ -38,10 +44,10 @@ export function OriginDestinationMarkers() {
           icon={destinationIcon()}
           zIndexOffset={500}
         >
-          <Popup>
-            <b>{om.destination}</b>
-            <br />
-            {destinationNode.name}
+          <Popup {...CARTEL}>
+            <Cartel titulo={destinationNode.name}>
+              <p>{om.destination}</p>
+            </Cartel>
           </Popup>
         </Marker>
       )}

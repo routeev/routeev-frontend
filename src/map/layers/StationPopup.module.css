@@ -24,44 +24,81 @@
   line-height: 1.5;
 }
 
-/* Vistazo rapido del marcador (StationsLayer): el detalle completo (mismas
-   filas que .detail arriba, mas reseñas) vive ahora en StationDetailPanel,
-   asi que este popup solo necesita dar lo justo para reconocer la estacion
-   y una razon para clickear -- no repetir la ficha entera. */
-.teaser {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 180px;
+/* ---- El cartel que se abre al tocar un pin (Cartel.tsx) ---- */
+
+.popup :global(.leaflet-popup-content-wrapper) {
+  border-color: var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg) !important;
 }
 
-.teaserName {
-  font-size: var(--font-size-sm);
-  color: var(--text);
+.popup :global(.leaflet-popup-tip) {
+  background: var(--bg) !important;
 }
 
-.teaserMeta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--font-size-xs);
+.popup :global(.leaflet-popup-content) {
+  margin: 14px 16px;
+  font: 400 var(--font-size-base)/1.45 var(--font-body);
+}
+
+.cartel p {
+  margin: 0;
   color: var(--text-muted);
 }
 
-.teaserMeta :global(.mono-num) {
+.titulo {
+  display: block;
+  /* Lugar para la cruz de cerrar. */
+  padding-right: 14px;
+  overflow-wrap: anywhere;
+  font: 600 17px/1.25 var(--font-display);
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 
-.teaserAddress {
-  font-size: var(--font-size-xs);
-  color: var(--text-faint);
-  line-height: 1.4;
+.cartel .dato {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--text);
 }
 
-.teaserHint {
-  margin-top: var(--space-1);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--border-soft);
-  font-size: var(--font-size-2xs);
-  color: var(--brand);
+.estado {
+  margin-top: 10px;
+}
+
+.conectores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.conectores li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.conectores span {
+  color: var(--text-muted);
+}
+
+@media (max-width: 860px) {
+  .popup :global(.leaflet-popup-content) {
+    margin: 11px 13px;
+  }
+
+  .estado {
+    margin-top: 6px;
+  }
+
+  .conectores {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
 }

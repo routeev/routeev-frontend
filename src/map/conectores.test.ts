@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { corriente, describirConector, formaConector } from "./conectores";
+import { corriente, formaConector } from "./conectores";
 
 describe("corriente", () => {
   it("decide por el tipo, como tarifas.es_dc del backend", () => {
@@ -27,14 +27,5 @@ describe("formaConector", () => {
     expect(formaConector("CHAdeMO")).toBe("chademo");
     expect(formaConector("Schuko")).toBeNull();
     expect(formaConector(null)).toBeNull();
-  });
-});
-
-describe("describirConector", () => {
-  it("arma tipo · AC/DC · potencia, salteando lo que falta", () => {
-    expect(describirConector("CCS2", 60)).toBe("CCS2 · DC · 60 kW");
-    expect(describirConector("Tipo 2", 22)).toBe("Tipo 2 · AC · 22 kW");
-    expect(describirConector("CCS2", null)).toBe("CCS2 · DC");
-    expect(describirConector("Raro", null)).toBe("Raro");
   });
 });

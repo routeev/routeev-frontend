@@ -21,7 +21,10 @@ const AC = ["TIPO 2", "TYPE 2", "SCHUKO", "MENNEKES"];
 /** En la red uruguaya no hay alterna por encima de 43 kW. */
 const POTENCIA_MINIMA_DC_KW = 50;
 
-export function corriente(tipo: string | null | undefined, potenciaKw?: number | null): Corriente | null {
+export function corriente(
+  tipo: string | null | undefined,
+  potenciaKw?: number | null
+): Corriente | null {
   const t = (tipo ?? "").toUpperCase();
   if (DC.some((d) => t.includes(d))) return "DC";
   if (AC.some((a) => t.includes(a))) return "AC";
@@ -37,11 +40,4 @@ export function formaConector(tipo: string | null | undefined): FormaConector | 
   if (t === "GB/T" || t === "GBT") return "gbt";
   if (t === "CHADEMO") return "chademo";
   return null;
-}
-
-/** «CCS2 · DC · 60 kW»: lo que se lee debajo del número de pico. */
-export function describirConector(tipo: string | null | undefined, potenciaKw?: number | null): string {
-  return [tipo || "—", corriente(tipo, potenciaKw), potenciaKw != null ? `${potenciaKw} kW` : null]
-    .filter(Boolean)
-    .join(" · ");
 }

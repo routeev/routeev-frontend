@@ -1,39 +1,70 @@
-/* Una fila del bloque origen/destino (ver PlanView.module.css .odCard). La
-   tarjeta es una grilla: columna 1 las viñetas, columna 2 estas filas,
-   columna 3 el botón de invertir. Fila 1 origen, fila 2 destino, filas 3 y 4
-   los mensajes de cada campo cuando los hay. */
+/* Una fila del bloque Desde/Hasta (ver PlanView.module.css .odCard): viñeta a la
+   izquierda, rótulo arriba del campo y un botón a la derecha. El hueco de la
+   derecha es para el botón de invertir, que es de la tarjeta. */
 
 .row {
-  grid-column: 2;
-  display: flex;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 40px;
   align-items: center;
-  gap: 2px;
-  min-width: 0;
-  height: 52px;
+  padding: 9px 66px 9px 16px;
 }
 
-.rowOrigin {
-  grid-row: 1;
-  border-bottom: 1px solid var(--border);
+.stop,
+.destination {
+  border-top: 1px solid var(--border);
 }
 
-.rowDest {
-  grid-row: 2;
+.mark {
+  grid-row: 1 / 3;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+}
+
+.origin .mark {
+  border: 4px solid var(--point-origin);
+  border-radius: 50%;
+}
+
+.destination .mark {
+  border-radius: 2px;
+  background: var(--point-dest);
+  transform: rotate(45deg) scale(0.86);
+}
+
+.stop .mark {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: -3px;
+  border: 1.5px solid var(--text-muted);
+  border-radius: 50%;
+  font: 600 var(--font-size-xs)/1 var(--font-body);
+  color: var(--text);
+}
+
+.label {
+  grid-column: 2;
+  margin: 0;
+  font: 400 var(--font-size-base)/1.4 var(--font-body);
+  color: var(--text-muted);
 }
 
 /* Reset de la regla global de input (base.css): acá el campo no lleva caja
    propia, la caja es la tarjeta entera. */
 .input {
-  flex: 1;
+  grid-column: 2;
+  width: 100%;
   min-width: 0;
-  width: auto;
-  height: 44px;
+  height: 28px;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
-  font: 500 var(--font-size-md)/1 var(--font-body);
+  font: 600 var(--font-size-lead)/1.4 var(--font-body);
   color: var(--text);
+  text-overflow: ellipsis;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -46,25 +77,26 @@
   outline: none;
 }
 
-/* El foco del teclado se marca en la fila entera, no en un input sin borde. */
-.row:has(.input:focus-visible) {
+/* El foco se marca en la fila entera, no en un input sin borde. */
+.row:has(.input:focus) {
   box-shadow: inset 0 -2px 0 var(--brand);
 }
 
 .input::placeholder {
-  color: var(--text-faint);
+  color: var(--text-muted);
+  font-weight: 500;
+  opacity: 1;
 }
 
-/* En mobile base.css sube los inputs a 16px para que iOS no haga zoom al
-   enfocarlos; acá ya es 15px en escritorio y se respeta ese mínimo. */
 @media (max-width: 640px) {
   .input {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-lead);
   }
 }
 
 .iconBtn {
-  flex: none;
+  grid-column: 3;
+  grid-row: 1 / 3;
   width: 40px;
   height: 44px;
   padding: 0;
@@ -97,137 +129,91 @@
 .list {
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
-  right: 0;
+  left: -1px;
+  right: -1px;
   z-index: 20;
+  max-height: 344px;
   margin: 0;
-  padding: var(--space-1);
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-panel);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-dialog);
-  box-shadow: var(--shadow-float);
-  max-height: 300px;
+  padding: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  list-style: none;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  scrollbar-width: thin;
 }
 
 .item {
-  display: flex;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 12px;
   align-items: center;
-  gap: var(--space-3);
-  min-height: 48px;
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-xs);
-  font: 500 var(--font-size-md)/1.2 var(--font-body);
+  min-height: 58px;
+  padding: 8px 14px;
   color: var(--text);
   cursor: pointer;
 }
 
-.item:hover,
-.itemActive {
-  background: var(--overlay-hover);
+.item + .item {
+  border-top: 1px solid var(--border);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+  }
+}
+
+.itemActive,
+.itemActive:hover {
+  background: color-mix(in srgb, var(--brand) 13%, transparent);
 }
 
 .itemIcon {
-  flex: none;
   display: grid;
-  place-items: center;
   color: var(--text-muted);
 }
 
-.itemGeocode {
-  margin-top: var(--space-1);
-  border-top: 1px solid var(--border);
-  border-radius: 0 0 var(--radius-xs) var(--radius-xs);
-  color: var(--brand-text);
-  font-size: var(--font-size-base);
-}
-
-.itemGeocode .itemIcon {
-  color: var(--brand-text);
-}
-
 .itemEmpty {
-  color: var(--text-faint);
-  font-size: var(--font-size-base);
-  font-weight: 400;
+  display: block;
+  padding-block: 18px;
+  color: var(--text-muted);
+  font-size: var(--font-size-md);
   cursor: default;
 }
 
 .itemBody {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
-}
-
-.itemMain {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
   min-width: 0;
 }
 
 .itemTitle {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: block;
+  overflow-wrap: anywhere;
+  font: 600 var(--font-size-lg)/1.3 var(--font-body);
 }
 
 .itemDetail {
-  font: 400 var(--font-size-sm)/1.2 var(--font-body);
+  display: block;
+  font: 400 var(--font-size-sm)/1.4 var(--font-body);
   color: var(--text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-/* Qué es cada sugerencia: departamento, ciudad o calle (ver map/lugares.ts). */
+/* Qué es cada sugerencia: departamento, ciudad, calle o dirección. */
 .kind {
-  flex-shrink: 0;
-  margin-left: auto;
-  height: 20px;
-  padding: 0 var(--space-2);
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-chip);
-  font: 500 var(--font-size-xs)/1 var(--font-body);
-  color: var(--text-muted);
-}
-
-.kindDepartment {
-  border-color: var(--brand);
+  font: 600 var(--font-size-sm)/1.3 var(--font-body);
   color: var(--brand-text);
-}
-
-.kindCity,
-.kindStreet {
-  color: var(--text-muted);
 }
 
 /* ---- Mensaje del campo ("Encontrado: ...", errores de geocodificación) ---- */
 
 .result {
-  grid-column: 1 / -1;
   margin: 0;
-  padding: var(--space-2) var(--space-1) var(--space-2);
-  border-top: 1px solid var(--border);
-  font: 400 var(--font-size-sm)/1.45 var(--font-body);
+  padding: 0 16px 10px 46px;
+  font: 400 var(--font-size-base)/1.45 var(--font-body);
   color: var(--text-muted);
   text-wrap: pretty;
-}
-
-.resultOrigin {
-  grid-row: 3;
-}
-
-.resultDest {
-  grid-row: 4;
 }
 
 .resultWarn {

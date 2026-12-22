@@ -13,7 +13,9 @@ vi.mock("./useStationStatus", () => ({
   useStationStatus: () => ({ datos: null, estadoDe: () => null }),
 }));
 vi.mock("./pointName", () => ({ nameInBackground: vi.fn(() => Promise.resolve()) }));
-vi.mock("../api/stationReviews", () => ({ listStationReviewSummaries: vi.fn(() => Promise.resolve({})) }));
+vi.mock("../api/stationReviews", () => ({
+  listStationReviewSummaries: vi.fn(() => Promise.resolve({})),
+}));
 
 const STATION = {
   node_id: "station_ute_ancap_florida",
@@ -56,7 +58,7 @@ describe("StationDetailPanel -- Ir hasta acá desde mi ubicación", () => {
       </QueryClientProvider>
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /ir hasta acá desde mi ubicación/i }));
+    fireEvent.click(screen.getByRole("button", { name: /ir desde mi ubicación/i }));
 
     expect(useMapStore.getState().destinationNode?.name).toBe("ANCAP Florida");
     expect(useMapStore.getState().originNode).not.toBeNull();
@@ -84,7 +86,8 @@ describe("StationDetailPanel -- con qué se paga", () => {
       ...STATION,
       pago: {
         app: "UTE Mueve",
-        android_url: "https://play.google.com/store/apps/details?id=movilidad.ute.com.ute_movilidad_app",
+        android_url:
+          "https://play.google.com/store/apps/details?id=movilidad.ute.com.ute_movilidad_app",
         ios_url: "https://apps.apple.com/uy/app/id1463591379",
       },
     } as Station);
@@ -96,7 +99,9 @@ describe("StationDetailPanel -- con qué se paga", () => {
     // Sale de la app: pestaña nueva, y sin pasarle window.opener a la tienda.
     expect(android.getAttribute("target")).toBe("_blank");
     expect(android.getAttribute("rel")).toContain("noopener");
-    expect(screen.getByRole("link", { name: "iPhone" }).getAttribute("href")).toContain("apps.apple.com");
+    expect(screen.getByRole("link", { name: "iPhone" }).getAttribute("href")).toContain(
+      "apps.apple.com"
+    );
   });
 
   it("sin datos de pago no muestra la fila: null es 'no sabemos', no 'gratis'", () => {
@@ -122,12 +127,16 @@ describe("StationDetailPanel -- cómo llegar (N1)", () => {
     renderPanel();
 
     expect(screen.getByText("Cómo llegar")).toBeTruthy();
-    const waze = screen.getByRole("link", { name: "Cómo llegar a ANCAP Florida con Waze (se abre aparte)" });
+    const waze = screen.getByRole("link", {
+      name: "Cómo llegar a ANCAP Florida con Waze (se abre aparte)",
+    });
     expect(waze.getAttribute("href")).toBe("https://waze.com/ul?ll=-34.0994,-56.2142&navigate=yes");
     expect(waze.getAttribute("target")).toBe("_blank");
     expect(waze.getAttribute("rel")).toContain("noopener");
     expect(
-      screen.getByRole("link", { name: "Cómo llegar a ANCAP Florida con Google Maps (se abre aparte)" })
+      screen.getByRole("link", {
+        name: "Cómo llegar a ANCAP Florida con Google Maps (se abre aparte)",
+      })
     ).toBeTruthy();
   });
 
@@ -136,10 +145,15 @@ describe("StationDetailPanel -- cómo llegar (N1)", () => {
     expect(screen.queryByRole("link", { name: /Mapas de Apple/ })).toBeNull();
     cleanup();
 
-    vi.stubGlobal("navigator", { ...navigator, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" });
+    vi.stubGlobal("navigator", {
+      ...navigator,
+      userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)",
+    });
     renderPanel();
     expect(
-      screen.getByRole("link", { name: "Cómo llegar a ANCAP Florida con Mapas de Apple (se abre aparte)" })
+      screen.getByRole("link", {
+        name: "Cómo llegar a ANCAP Florida con Mapas de Apple (se abre aparte)",
+      })
     ).toBeTruthy();
   });
 });

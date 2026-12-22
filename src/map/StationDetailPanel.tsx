@@ -5,7 +5,7 @@ import { ComoLlegar } from "./ComoLlegar";
 import { AUTO_LOCATE_ZOOM } from "./mapConstants";
 import { corriente, formaConector } from "./conectores";
 import { ConnectorIcon } from "./connectorIcons";
-import { IconBack, IconNavigate, IconPlug } from "./panelIcons";
+import { IconAlert, IconBack, IconNavigate, IconPlug } from "./panelIcons";
 import { StationPhotos } from "./StationPhotos";
 import { StationPicos } from "./StationPicos";
 import { StationReviews } from "./StationReviews";
@@ -56,153 +56,144 @@ export function StationDetailPanel({ onCalculate, onGoTo }: StationDetailPanelPr
   }
 
   const connectors = station.conectores?.length
-    ? station.conectores.map((c) => ({
-        tipo: c.tipo,
-        type: tipoConCorriente(c.tipo, c.potencia_kw, c.con_cable === false ? sd.noCable : ""),
-        kw: c.potencia_kw,
-        count: c.cantidad,
-      }))
-    : [
-        {
-          tipo: station.tipo_conector,
-          type: tipoConCorriente(station.tipo_conector, station.potencia_kw, ""),
-          kw: station.potencia_kw,
-          count: 1,
-        },
-      ];
-  const maxKw = Math.max(station.potencia_kw, ...connectors.map((c) => c.kw));
-  const totalConnectors = connectors.reduce((sum, c) => sum + c.count, 0);
+    ? station.conectores
+    : [{ tipo: station.tipo_conector, potencia_kw: station.potencia_kw, cantidad: 1 }];
+  const sinCable = station.conectores?.some((c) => c.con_cable === false) ?? false;
+  const estado = estadoDe(station.node_id);
+  const maxKw = Math.max(station.potencia_kw, ...connectors.map((c) => c.potencia_kw));
   const summary = summariesQuery.data?.[String(station.node_id)];
   const ratingText =
     summary && summary.count > 0 && summary.avg_rating != null
-      ? `${summary.avg_rating.toLocaleString(lang === "es" ? "es-UY" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ★`
-      : "—";
-  const subtitle = [station.departamento, station.operador].filter(Boolean).join(" · ");
+      ? `${summary.avg_rating.toLocaleString(lang === "es" ? "es-UY" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ★ (${summary.count})`
+      : null;
+  const subtitle = [station.departamento, station.operador].filter(Boolean).join(", ");
 
   return (
     <>
       <div className={ui.body}>
-        <div className={ui.group}>
-          <button type="button" className={styles.back} onClick={goBack}>
-            <IconBack />
-            {sp.back}
-          </button>
-          <div className={styles.titleBlock}>
-            <h2 className={styles.title}>{station.nombre}</h2>
-            {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
-          </div>
-          {/* Lo primero que decide si esta parada sirve. Sin dato no se dibuja
-              nada (ver StationStatusChip). */}
-          <StationStatusChip
-            estado={estadoDe(station.node_id)}
-            actualizado={estadoEnVivo?.actualizado ?? null}
-            fuente={estadoEnVivo?.fuente ?? ""}
-          />
-        </div>
-
-        {/* Estado pico por pico, cuando la fuente lo da por conector. Sin
-            picos no se dibuja nada (ver StationPicos). */}
-        <StationPicos
-          estado={estadoDe(station.node_id)}
+        <button type="button" className={styles.back} onClick={goBack}>
+          <IconBack />
+          {sp.back}
+        </button>
+        <h2 className={styles.title}>{station.nombre}</h2>
+        <p className={styles.subtitle}>
+          {subtitle}
+          {ratingText && (
+            <span className={styles.rating}>
+              <span className="sr-only">{sp.rating}: </span>
+              {ratingText}
+            </span>
+          )}
+        </p>
+        {/* Lo primero que decide si esta parada sirve. Sin dato no se dibuja
+            nada (ver StationStatusChip). */}
+        <StationStatusChip
+          estado={estado}
           actualizado={estadoEnVivo?.actualizado ?? null}
           fuente={estadoEnVivo?.fuente ?? ""}
         />
+        <p className={styles.power}>
+          <strong>{maxKw}</strong> <span>{sp.maxPower}</span>
+        </p>
 
-        {/* Lo primero que se ve: reconocer el lugar al llegar (ver StationPhotos). */}
-        <StationPhotos nodeId={String(station.node_id)} />
-
-        <div className={ui.metrics3}>
-          <div className={ui.metric}>
-            <span className={ui.metricValue}>
-              {maxKw}
-              <span className={ui.unit}>kW</span>
-            </span>
-            <span className={ui.metricLabel}>{sp.maxPower}</span>
-          </div>
-          <div className={ui.metric}>
-            <span className={ui.metricValue}>{totalConnectors}</span>
-            <span className={ui.metricLabel}>{sp.connectors}</span>
-          </div>
-          <div className={ui.metric}>
-            <span className={ui.metricValue}>{ratingText}</span>
-            <span className={ui.metricLabel}>{sp.rating}</span>
-          </div>
-        </div>
-
-        <div className={ui.card}>
-          <ul className={styles.connectors}>
+        {/* Pico por pico cuando la fuente lo da; si no, los conectores que
+            tiene la estación, con el mismo dibujo y sin estado. */}
+        {estado?.picos?.length ? (
+          <StationPicos
+            estado={estado}
+            actualizado={estadoEnVivo?.actualizado ?? null}
+            fuente={estadoEnVivo?.fuente ?? ""}
+          />
+        ) : (
+          <ul className={styles.connectors} aria-label={sp.connectorsTitle}>
             {connectors.map((c, i) => (
-              <li key={i} className={styles.connector}>
+              <li key={i}>
                 <span className={styles.connectorIcon}>
                   {/* El frente del conector cuando lo tenemos dibujado; si no, el enchufe genérico. */}
-                  {formaConector(c.tipo) ? <ConnectorIcon tipo={c.tipo} /> : <IconPlug />}
+                  {formaConector(c.tipo) ? <ConnectorIcon tipo={c.tipo} size={26} /> : <IconPlug />}
                 </span>
-                <span className={styles.connectorType}>
-                  {c.type}
-                  <span className={styles.connectorCount}>×{c.count}</span>
+                <span>
+                  <b>{c.tipo}</b>
+                  <small>
+                    {[corriente(c.tipo, c.potencia_kw), `${c.potencia_kw} kW`]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </small>
                 </span>
-                <span className={styles.connectorKw}>
-                  {c.kw}
-                  <span className={ui.unit}>kW</span>
-                </span>
+                <span className={styles.connectorCount}>{sp.connectors(c.cantidad)}</span>
               </li>
             ))}
           </ul>
+        )}
+        {sinCable && (
+          <p className={styles.noCable}>
+            <IconAlert size={18} />
+            {t.map.tripDashboard.stopCard.avisos.sin_cable}
+          </p>
+        )}
+
+        <section className={styles.section}>
+          <h3 className={ui.sectionTitle}>{sp.info}</h3>
           <dl className={styles.info}>
-            <dt>{sd.address}</dt>
-            <dd>{station.direccion}</dd>
+            <div>
+              <dt>{sd.address}</dt>
+              <dd>{station.direccion}</dd>
+            </div>
             {/* Al lado de la dirección, que es lo que hasta ahora había que
-                copiar a mano en Waze. "Ir acá" (abajo) planifica con RouteEV;
+                copiar a mano en Waze. El botón de abajo planifica con RouteEV;
                 esto es para manejar. */}
-            <dt>{t.map.directions.label}</dt>
-            <dd>
-              <ComoLlegar lat={station.lat} lon={station.lon} nombre={station.nombre} />
-            </dd>
-            {station.departamento && (
-              <>
-                <dt>{sd.department}</dt>
-                <dd>{station.departamento}</dd>
-              </>
-            )}
-            <dt>{sd.operator}</dt>
-            <dd>{station.operador}</dd>
-            {/* Lo que alguien parado frente al cargador necesita saber y la
-                app no le decia: con qué se paga ahí y dónde bajarlo. Va al
-                lado del operador porque NO son lo mismo (Mobility se paga con
-                la app de EVE). Los dos links, porque en la web no sabemos qué
-                teléfono tiene. Sin datos no se muestra nada: un null es "no
-                sabemos", no "es gratis". */}
+            <div>
+              <dt>{t.map.directions.label}</dt>
+              <dd>
+                <ComoLlegar lat={station.lat} lon={station.lon} nombre={station.nombre} />
+              </dd>
+            </div>
+            {/* Lo que alguien parado frente al cargador necesita saber: con qué
+                se paga ahí y dónde bajarlo. NO es lo mismo que el operador
+                (Mobility se paga con la app de EVE). Los dos links, porque en
+                la web no sabemos qué teléfono tiene. Sin datos no se muestra
+                nada: un null es "no sabemos", no "es gratis". */}
             {station.pago && (
-              <>
+              <div>
                 <dt>{sd.payWith}</dt>
                 <dd>
                   {station.pago.app}
-                  {" · "}
-                  <a href={station.pago.android_url} target="_blank" rel="noopener noreferrer">
-                    {sd.getOnAndroid}
-                  </a>
-                  {" · "}
-                  <a href={station.pago.ios_url} target="_blank" rel="noopener noreferrer">
-                    {sd.getOnIphone}
-                  </a>
+                  <span className={styles.stores}>
+                    <a href={station.pago.android_url} target="_blank" rel="noopener noreferrer">
+                      {sd.getOnAndroid}
+                    </a>
+                    <a href={station.pago.ios_url} target="_blank" rel="noopener noreferrer">
+                      {sd.getOnIphone}
+                    </a>
+                  </span>
                 </dd>
-              </>
+              </div>
             )}
-            <dt>{sd.coordinates}</dt>
-            <dd className={styles.coords}>
-              {station.lat.toFixed(4)}, {station.lon.toFixed(4)}
-            </dd>
+            <div>
+              <dt>{sd.coordinates}</dt>
+              <dd>
+                {station.lat.toFixed(4)}, {station.lon.toFixed(4)}
+              </dd>
+            </div>
             {station.nota && (
-              <>
+              <div>
                 <dt>{sp.note}</dt>
                 <dd>{station.nota}</dd>
-              </>
+              </div>
             )}
           </dl>
-        </div>
+        </section>
 
-        <StationStatusReport nodeId={String(station.node_id)} />
-        <StationReviews nodeId={String(station.node_id)} />
+        {/* Reconocer el lugar al llegar (ver StationPhotos). */}
+        <div className={styles.section}>
+          <StationPhotos nodeId={String(station.node_id)} />
+        </div>
+        <div className={styles.section}>
+          <StationStatusReport nodeId={String(station.node_id)} />
+        </div>
+        <div className={styles.section}>
+          <StationReviews nodeId={String(station.node_id)} />
+        </div>
       </div>
 
       <div className={ui.foot}>
@@ -223,10 +214,4 @@ export function StationDetailPanel({ onCalculate, onGoTo }: StationDetailPanelPr
       </div>
     </>
   );
-}
-
-/** «CCS2 · DC», con el aviso de cable al final si corresponde. Sin AC/DC cuando no se sabe. */
-function tipoConCorriente(tipo: string, kw: number, sufijo: string): string {
-  const c = corriente(tipo, kw);
-  return `${tipo}${c ? ` · ${c}` : ""}${sufijo}`;
 }

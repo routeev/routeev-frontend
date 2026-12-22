@@ -72,7 +72,7 @@ describe("MapPanel", () => {
 
     expect(screen.getByRole("tab", { name: /viaje/i })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: /estaciones/i })).toHaveTextContent("1");
-    expect(screen.getByPlaceholderText("¿Desde dónde salís?")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("¿De dónde salís?")).toBeInTheDocument();
   });
 
   it("elegir un cargador en el mapa abre su detalle en Estaciones", () => {

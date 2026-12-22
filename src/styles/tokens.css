@@ -80,6 +80,8 @@
   /* Texto sobre --danger-fill y su hover (5,8:1); iguales en los dos temas. */
   --danger-fill-hover: #b83636;
   --on-danger: #ffffff;
+  /* Rojo de la señal de velocidad: el de la señal física, igual en los dos temas. */
+  --radar: #d13f3f;
   /* Fondo detrás de los diálogos. */
   --overlay: rgba(4, 7, 10, 0.66);
   --live-text: #6cb8ff;

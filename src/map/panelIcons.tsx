@@ -240,3 +240,64 @@ export function IconNavigate({ size = 18 }: IconProps) {
 
 export const STAR_PATH =
   "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z";
+
+/** Qué es cada sugerencia de Desde/Hasta: departamento (mapa), ciudad, calle. */
+export function IconDepartment({ size = 22 }: IconProps) {
+  return (
+    <svg {...svgProps(size)}>
+      <path d="M9 4L3 6.5V20l6-2.5 6 2.5 6-2.5V4l-6 2.5zM9 4v13.5M15 6.5V20" />
+    </svg>
+  );
+}
+
+export function IconCity({ size = 22 }: IconProps) {
+  return (
+    <svg {...svgProps(size)}>
+      <path d="M4 20V9l6-3v14M10 20V4l10 4v12M3 20h18M14 11h2M14 15h2M7 12v.01M7 16v.01" />
+    </svg>
+  );
+}
+
+export function IconStreet({ size = 22 }: IconProps) {
+  return (
+    <svg {...svgProps(size)}>
+      <path d="M8 4L5 20M16 4l3 16M12 5v2.5M12 11v2.5M12 17v2.5" />
+    </svg>
+  );
+}
+
+const MODE_PATHS = {
+  eficiente:
+    "M12 20.5V11M12 20.5c-5 0-8-3-8-8.5 5 0 8 3 8 8.5zM12 13c0-5 3-8.5 8-8.5C20 10 17 13 12 13z",
+  rapido: "M12 7.5V12l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z",
+  economico:
+    "M12 3v18M16.5 7.2C15.5 5.9 14 5.3 12 5.3c-2.6 0-4.5 1.2-4.5 3.2 0 4.4 9.3 2.2 9.3 6.8 0 2-2 3.4-4.8 3.4-2.3 0-4.1-.8-5-2.3",
+} as const;
+
+/** El dibujo de cada tipo de viaje: hojas, reloj y plata. */
+export function IconMode({
+  mode,
+  size = 24,
+}: IconProps & { mode: "eficiente" | "rapido" | "economico" }) {
+  return (
+    <svg {...svgProps(size, 1.8)}>
+      <path d={MODE_PATHS[mode]} />
+    </svg>
+  );
+}
+
+export function IconRoundTrip({ size = 20 }: IconProps) {
+  return (
+    <svg {...svgProps(size, 1.8)}>
+      <path d="M4 9h14M14 5l4 4-4 4M20 15H6M10 11l-4 4 4 4" />
+    </svg>
+  );
+}
+
+export function IconWind({ size = 26 }: IconProps) {
+  return (
+    <svg {...svgProps(size, 1.8)}>
+      <path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2.5 2.5 0 1 1-2.5 2.5" />
+    </svg>
+  );
+}
