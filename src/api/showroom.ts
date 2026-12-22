@@ -157,6 +157,9 @@ export interface Destino {
   id: string;
   nombre: string;
   departamento: string;
+  /** Para marcarla en el mapa del simulador. */
+  lat?: number;
+  lon?: number;
 }
 
 export interface SimulateRequest {
@@ -260,7 +263,10 @@ export function showroomLookupAi(consulta: string): Promise<ShowroomFicha> {
   // El campo se llama "query" en ShowroomLookupRequest (schemas.py); mandarlo
   // como "consulta" devolvía 422 ("Field required, Extra inputs are not
   // permitted") y rompía el botón "Identificarlo con IA".
-  return apiFetch<ShowroomFicha>("/api/showroom/lookup-ai", { method: "POST", body: { query: consulta } });
+  return apiFetch<ShowroomFicha>("/api/showroom/lookup-ai", {
+    method: "POST",
+    body: { query: consulta },
+  });
 }
 
 export function showroomDestinos(): Promise<Destino[]> {

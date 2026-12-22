@@ -11,7 +11,7 @@ const SLOW_MS = 8000;
 
 /**
  * Mientras baja el catálogo: la forma de lo que viene (título, buscador,
- * tarjetas de marcas) en vez de una página vacía. Recién si tarda se explica
+ * lista de marcas) en vez de una página vacía. Recién si tarda se explica
  * por qué: la API duerme cuando nadie la usa y despertar le lleva cerca de un
  * minuto.
  */
@@ -30,16 +30,11 @@ export function CatalogLoading() {
         {slow ? t.showroom.states.loadingSlow : t.showroom.states.loading}
       </span>
       <div aria-hidden="true" className={styles.skeleton}>
-        <div className={styles.skEyebrow} />
         <div className={styles.skTitle} />
-        <div className={styles.skLine} />
         <div className={styles.skSearch} />
         <div className={styles.skGrid}>
-          {Array.from({ length: 8 }, (_, i) => (
-            <div key={i} className={styles.skCard}>
-              <div className={styles.skCardName} />
-              <div className={styles.skCardSub} />
-            </div>
+          {Array.from({ length: 24 }, (_, i) => (
+            <div key={i} />
           ))}
         </div>
       </div>

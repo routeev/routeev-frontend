@@ -162,7 +162,7 @@ function AiFound({ model, href }: { model: ShowroomModel; href: string }) {
         <span className={styles.aiFoundMain}>
           <span className={styles.aiFoundName}>
             {model.marca} {model.linea || model.modelo}
-            <span className={[ui.pill, ui.pillSmall].join(" ")}>{t.showroom.card.ai}</span>
+            <span className={ui.pill}>{t.showroom.card.ai}</span>
           </span>
           <span className={styles.aiFoundSpec}>
             {f.n(model.bateria_kwh, 1)} kWh · {f.n(model.potencia_carga_kw)} kW

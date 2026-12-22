@@ -72,7 +72,6 @@ const MODELS: ShowroomModel[] = [
     potencia_carga_kw: 40,
   }),
   model({ id: "rr-spectre", marca: "Rolls-Royce", modelo: "Spectre", autonomia_aprox_km: 466 }),
-  // Una marca grande, para las destacadas (8 modelos o más).
   ...Array.from({ length: 8 }, (_, i) =>
     model({
       id: `audi-${i}`,
@@ -170,24 +169,29 @@ describe("ShowroomPage", () => {
   });
 
   describe("índice de marcas", () => {
-    it("un solo h1, las marcas grandes destacadas y todas de la A a la Z", async () => {
+    it("un solo h1, cuánto hay en el catálogo y todas las marcas", async () => {
       renderAt("/showroom");
       expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(
-        "Buscá tu auto eléctrico y mirá sus números de verdad."
+        "Buscá tu auto eléctrico."
       );
       expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-
-      const featured = screen
-        .getByRole("heading", { name: "Las que más modelos tienen" })
-        .closest("section")!;
+      expect(screen.getByText(/^12 modelos de 3 marcas/)).toBeInTheDocument();
+      const all = screen.getByRole("heading", { name: "Las 3 marcas" }).closest("section")!;
       expect(
-        within(featured)
+        within(all)
           .getAllByRole("link")
           .map((a) => a.getAttribute("href"))
-      ).toEqual(["/showroom/audi"]);
-      expect(
-        screen.getByRole("heading", { name: "Las 3 marcas, de la A a la Z" })
-      ).toBeInTheDocument();
+      ).toEqual(["/showroom/audi", "/showroom/byd", "/showroom/rolls-royce/spectre"]);
+    });
+
+    it("los ejemplos llevan a su ficha o a su marca; el que no está no aparece", async () => {
+      renderAt("/showroom");
+      expect(await screen.findByRole("link", { name: "Dolphin" })).toHaveAttribute(
+        "href",
+        "/showroom/byd/dolphin"
+      );
+      expect(screen.getByRole("link", { name: "Audi" })).toHaveAttribute("href", "/showroom/audi");
+      expect(screen.queryByRole("link", { name: "Kwid" })).not.toBeInTheDocument();
     });
 
     it("una marca con un solo modelo va directo a su ficha, con el nombre del modelo", async () => {
@@ -195,12 +199,6 @@ describe("ShowroomPage", () => {
       const row = await screen.findByRole("link", { name: /Rolls-Royce/ });
       expect(row).toHaveAttribute("href", "/showroom/rolls-royce/spectre");
       expect(row).toHaveTextContent("Spectre");
-    });
-
-    it("las letras sin marcas quedan deshabilitadas", async () => {
-      renderAt("/showroom");
-      expect(await screen.findByRole("button", { name: "Marcas con A" })).toBeEnabled();
-      expect(screen.getByRole("button", { name: "Marcas con Z" })).toBeDisabled();
     });
   });
 
@@ -216,9 +214,7 @@ describe("ShowroomPage", () => {
         "href",
         "/showroom/byd/dolphin"
       );
-      expect(
-        screen.queryByRole("heading", { name: "Las que más modelos tienen" })
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("heading", { name: "Las 3 marcas" })).not.toBeInTheDocument();
       await waitFor(() => expect(router.state.location.search).toBe("?q=dolphin"));
     });
 
@@ -244,9 +240,7 @@ describe("ShowroomPage", () => {
     it("borrar la búsqueda vuelve al índice", async () => {
       const router = renderAt("/showroom?q=dolphin");
       fireEvent.click(await screen.findByRole("button", { name: "Borrar búsqueda" }));
-      expect(
-        await screen.findByRole("heading", { name: "Las que más modelos tienen" })
-      ).toBeInTheDocument();
+      expect(await screen.findByRole("heading", { name: "Las 3 marcas" })).toBeInTheDocument();
       await waitFor(() => expect(router.state.location.search).toBe(""));
     });
   });
@@ -255,7 +249,7 @@ describe("ShowroomPage", () => {
     it("sus modelos ordenados por autonomía, y el filtro de carga rápida", async () => {
       renderAt("/showroom/byd");
       expect(await screen.findByRole("heading", { level: 1, name: "BYD" })).toBeInTheDocument();
-      expect(screen.getByText("3 modelos · 4 versiones")).toBeInTheDocument();
+      expect(screen.getByText("3 modelos, 4 versiones")).toBeInTheDocument();
 
       const names = () =>
         screen.getAllByRole("link", { name: /^BYD / }).map((a) => a.getAttribute("aria-label"));
@@ -273,6 +267,10 @@ describe("ShowroomPage", () => {
         "aria-checked",
         "true"
       );
+      // La línea y el número pasan a ser del dato elegido.
+      expect(
+        screen.getByRole("link", { name: "BYD Seal, 16,0 kWh cada 100 km" })
+      ).toBeInTheDocument();
     });
 
     it("una marca que no existe lo dice, con salida al índice", async () => {
@@ -295,7 +293,7 @@ describe("ShowroomPage", () => {
       ).toBeInTheDocument();
       expect(screen.getByText("Acá también se lo conoce como E2.")).toBeInTheDocument();
 
-      const versions = screen.getByRole("radiogroup", { name: /Viene en 2 versiones/ });
+      const versions = screen.getByRole("radiogroup", { name: "Elegí tu versión" });
       expect(within(versions).getByRole("radio", { checked: true })).toHaveTextContent("60,4 kWh");
 
       fireEvent.click(within(versions).getByRole("radio", { name: /Base/ }));
@@ -303,10 +301,10 @@ describe("ShowroomPage", () => {
       expect(within(versions).getByRole("radio", { checked: true })).toHaveTextContent("Base");
     });
 
-    it("los costos y la tabla de carga llegan con la ficha de la versión", async () => {
+    it("los costos y los tiempos de carga llegan con la ficha de la versión", async () => {
       renderAt("/showroom/byd/dolphin");
-      expect(await screen.findByText("A precio de casa: $U 6,50 el kWh.")).toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: /Cargar del 10 % al 80 %/ })).toBeInTheDocument();
+      expect(await screen.findByText(/A precio de casa: \$U 6,50 el kWh\./)).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Del 10 % al 80 %" })).toBeInTheDocument();
       expect(api.showroomModel).toHaveBeenCalledWith("byd-dolphin-60", expect.any(AbortSignal));
     });
 
@@ -330,11 +328,13 @@ describe("ShowroomPage", () => {
       const submit = await screen.findByRole("button", { name: "Calcular viaje" });
       await waitFor(() => expect(screen.getByLabelText("Hasta")).toHaveValue("riv"));
 
-      fireEvent.click(screen.getByRole("button", { name: "Menos batería" }));
+      fireEvent.change(screen.getByRole("slider", { name: "Batería al salir" }), {
+        target: { value: "90" },
+      });
       expect(api.showroomSimulate).not.toHaveBeenCalled();
 
       fireEvent.click(submit);
-      expect(await screen.findByText("Llegás con")).toBeInTheDocument();
+      expect(await screen.findByText("Llegás a Rivera con")).toBeInTheDocument();
       expect(api.showroomSimulate).toHaveBeenCalledTimes(1);
       expect(api.showroomSimulate).toHaveBeenCalledWith({
         origin_id: "mvd",
@@ -343,7 +343,7 @@ describe("ShowroomPage", () => {
         bateria_inicial_pct: 90,
         ida_y_vuelta: false,
       });
-      expect(screen.getByText("Con margen")).toBeInTheDocument();
+      expect(screen.getByText("Con margen.")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Volver a calcular" })).toBeInTheDocument();
 
       fireEvent.click(screen.getByRole("switch", { name: /Ida y vuelta/ }));
@@ -351,6 +351,21 @@ describe("ShowroomPage", () => {
         screen.getByText("Cambiaste datos: esto es del cálculo anterior.")
       ).toBeInTheDocument();
       expect(api.showroomSimulate).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      [15, "Con margen."],
+      [14, "Margen bajo."],
+      [9, "Margen crítico."],
+    ])("con %i % al llegar dice «%s»", async (pct, label) => {
+      const [result] = SIMULATION.resultados;
+      vi.mocked(api.showroomSimulate).mockResolvedValue({
+        resultados: [{ ...result!, bateria_llegada_pct: pct }],
+      });
+      renderAt("/showroom/byd/dolphin");
+      await waitFor(() => expect(screen.getByLabelText("Hasta")).toHaveValue("riv"));
+      fireEvent.click(screen.getByRole("button", { name: "Calcular viaje" }));
+      expect(await screen.findByText(label)).toBeInTheDocument();
     });
 
     it("no simula con el mismo origen y destino", async () => {

@@ -1,26 +1,16 @@
 /* Showroom. Escritorio >= 900px, celular por debajo (el corte de todo el
-   sitio). Siempre oscuro. Header y footer son los de la landing y leen
-   --content-w de acá. */
+   sitio). Siempre oscuro. */
 
 .page {
-  /* Igual que la landing: 1200px de tope y un margen de 20 a 56px.
-     --gutter aparte para lo que va de borde a borde en el celular (filas,
-     barra de letras): el 100% de --content-w se resuelve donde se usa, así
-     que no sirve para calcular cuánto salirse del contenido. */
+  /* Lo leen el header y el pie compartidos con el resto del sitio. */
   --gutter: clamp(20px, 4vw, 56px);
   --content-w: min(1200px, calc(100% - 2 * var(--gutter)));
-  /* Propios de esta página, sobre los de tokens.css: el resplandor del
-     hero, las letras sin marcas del índice (no necesitan AA) y las flechitas
-     de la miga de pan y los separadores punteados. */
-  --glow: rgba(52, 227, 168, 0.08);
-  --text-disabled: #3c4756;
-  --chevron: #5b6673;
 
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  /* clip y no hidden: hidden la vuelve contenedor de scroll y el header y la
-     barra de letras dejan de quedar pegados arriba. */
+  /* clip y no hidden: hidden la vuelve contenedor de scroll y el header deja
+     de quedar pegado arriba. */
   overflow-x: clip;
   background: var(--bg);
   color: var(--text);
@@ -31,5 +21,5 @@
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
-  padding-bottom: var(--space-24);
+  padding-bottom: 120px;
 }

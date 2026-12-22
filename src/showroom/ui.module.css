@@ -88,34 +88,18 @@
   }
 }
 
-/* Etiqueta "IA" y de cantidad de versiones. */
+/* Etiqueta "IA". */
 .pill {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: var(--space-1);
-  height: 24px;
-  padding: 0 var(--space-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-chip);
-  background: rgba(var(--bg-rgb), 0.82);
-  font-size: var(--font-size-xs);
-  font-weight: 500;
-  white-space: nowrap;
-  color: var(--text);
-}
-
-.pillStrong {
-  border-color: var(--border-strong);
-  font-weight: 600;
-}
-
-.pillSmall {
   height: 20px;
   padding: 0 var(--space-2);
-  border-color: var(--border-strong);
-  font-size: var(--font-size-2xs);
-  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-chip);
+  font: 600 var(--font-size-2xs)/1 var(--font-body);
+  white-space: nowrap;
+  color: var(--text);
 }
 
 .unit {
@@ -125,9 +109,31 @@
   color: var(--text-muted);
 }
 
-.prefix {
-  margin-right: 3px;
-  font-size: 0.55em;
-  font-weight: 500;
-  color: var(--text-muted);
+/* Título de una marca o de un modelo. --title-size es el tamaño de la vista y
+   --title-chars (fitTitle.ts) lo achica cuando el nombre no entra. */
+.bigTitle {
+  --title-w: min(1200px, calc(100vw - 2 * var(--gutter)));
+
+  min-width: 0;
+  margin: 0;
+  font: 600 var(--title-size) / 0.9 var(--font-display);
+  font-size: min(var(--title-size), calc(var(--title-w) / (var(--title-chars) * 0.58)));
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* El interruptor del sistema con la perilla adelante del texto. */
+.switch {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  width: auto;
+}
+
+.switch > span:first-child {
+  flex: 0 1 auto;
+}
+
+.switch > span:first-child > span {
+  font-size: var(--font-size-md);
 }
