@@ -13,10 +13,10 @@ import {
 } from "../api/auth";
 import { ApiError } from "../api/client";
 import { setSession } from "../api/session";
-import { useTranslation, type Lang } from "../i18n/LanguageProvider";
+import { useTranslation } from "../i18n/LanguageProvider";
 import { IconInstagram } from "../landing/landingIcons";
-import { Gorro } from "../season/NavidadDecor";
 import { SeasonSwitch } from "../season/SeasonSwitch";
+import { LanguageSwitch, SiteLogo } from "../site/SiteHeader";
 import { GraphBackground } from "../shared/GraphBackground";
 import {
   IconAlert,
@@ -72,16 +72,11 @@ const MIN_PASSWORD = 10;
 // La API a veces tarda cerca de un minuto en despertar: pasado esto, se avisa.
 const SLOW_AFTER_MS = 6000;
 
-const LANGS: { code: Lang; short: string; name: string }[] = [
-  { code: "es", short: "ES", name: "Español" },
-  { code: "en", short: "EN", name: "English" },
-];
-
 const EMPTY: Values = { email: "", name: "", pass: "", pass2: "", code: "" };
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const { t, lang, setLang } = useTranslation();
+  const { t, lang } = useTranslation();
   const a = t.auth;
   const [searchParams, setSearchParams] = useSearchParams();
   const signupUrl = searchParams.get("crear") === "1";
@@ -413,13 +408,7 @@ export function LoginPage() {
       <div className={styles.veil} aria-hidden="true" />
 
       <header className={styles.header}>
-        <Link to="/" className={styles.logo} aria-label={a.header.logoLabel}>
-          <Gorro />
-          <img src="/apple-touch-icon.png" alt="" width={30} height={30} />
-          <span>
-            Route<span className={styles.accent}>EV</span>
-          </span>
-        </Link>
+        <SiteLogo hat />
         <div className={styles.headerEnd}>
           <SeasonSwitch className={styles.seasonHeader} />
           <Link to="/" className={styles.homeLink}>
@@ -427,20 +416,7 @@ export function LoginPage() {
             <span className={styles.homeLong}>{a.header.backHome}</span>
             <span className={styles.homeShort}>{a.header.backHomeShort}</span>
           </Link>
-          <div role="group" aria-label={a.header.language} className={styles.langSeg}>
-            {LANGS.map((l) => (
-              <button
-                key={l.code}
-                type="button"
-                lang={l.code}
-                aria-pressed={lang === l.code}
-                aria-label={l.name}
-                onClick={() => setLang(l.code)}
-              >
-                {l.short}
-              </button>
-            ))}
-          </div>
+          <LanguageSwitch />
         </div>
       </header>
 

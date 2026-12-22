@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "../i18n/LanguageProvider";
-import { CONTACT_EMAIL } from "../landing/LandingFooter";
+import { CONTACT_EMAIL } from "../site/SiteFooter";
 import { LegalLayout } from "./LegalLayout";
 import styles from "./LegalLayout.module.css";
 

@@ -4,10 +4,8 @@ export const auth = {
     titleSignup: "RouteEV · Create account",
   },
   header: {
-    logoLabel: "RouteEV, go to home",
     backHome: "Back to home",
     backHomeShort: "Home",
-    language: "Language",
   },
   mode: {
     label: "Sign in or create an account",

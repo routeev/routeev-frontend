@@ -1,28 +1,37 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "../i18n/LanguageProvider";
+import { IconCarScreen, IconDocument, IconHelp, IconShield, IconSteps } from "../landing/homeIcons";
+import { IconInstagram, IconMail } from "../landing/landingIcons";
 import { IconCar } from "../map/panelIcons";
-import { HomeLogo } from "./HomeHeader";
-import { IconCarScreen, IconDocument, IconHelp, IconShield, IconSteps } from "./homeIcons";
-import { CONTACT_EMAIL } from "./LandingFooter";
-import { IconInstagram, IconMail } from "./landingIcons";
-import styles from "./LandingPage.module.css";
+import { SiteLogo } from "./SiteHeader";
+import styles from "./SiteFooter.module.css";
 
-/** El pie de la home. Las demás páginas públicas usan LandingFooter. */
-export function HomeFooter({ inert }: { inert?: boolean }) {
+export const CONTACT_EMAIL = "contacto@routeev.uy";
+
+interface SiteFooterProps {
+  /** La home se despide a lo grande; en las demás el pie arranca en el contacto. */
+  home?: boolean;
+  /** Una línea chica debajo (de dónde salen los datos, las fotos). */
+  note?: string;
+}
+
+/** El pie de las páginas públicas. Lee --content-w de la página. */
+export function SiteFooter({ home = false, note }: SiteFooterProps) {
   const { t } = useTranslation();
   const f = t.landing.footer;
   const { links } = t.landing.home;
   const site = t.shared.siteFooter;
+  const section = (hash: string) => (home ? hash : `/${hash}`);
 
   return (
-    <footer className={styles.pagina} inert={inert}>
-      <div className={styles.ancho}>
-        <p className={styles.despedida}>{f.farewell}</p>
-        <div className={styles.cierre}>
-          <ul className={styles.contacto}>
+    <footer className={home ? `${styles.footer} ${styles.home}` : styles.footer}>
+      <div className={styles.inner}>
+        {home && <p className={styles.farewell}>{f.farewell}</p>}
+        <div className={styles.main}>
+          <ul className={styles.contact}>
             <li>
               <a href={`mailto:${CONTACT_EMAIL}`}>
-                <IconMail size={22} />
+                <IconMail size={28} />
                 {CONTACT_EMAIL}
               </a>
             </li>
@@ -33,21 +42,21 @@ export function HomeFooter({ inert }: { inert?: boolean }) {
                 rel="noopener noreferrer"
                 aria-label={`${site.instagram}: @routeev.uy`}
               >
-                <IconInstagram size={22} />
+                <IconInstagram size={28} />
                 @routeev.uy
               </a>
             </li>
           </ul>
-          <nav aria-label={f.ariaLabel}>
+          <nav aria-label={f.ariaLabel} className={styles.nav}>
             <ul>
               <li>
-                <Link to="#como-funciona">
+                <Link to={section("#como-funciona")}>
                   <IconSteps />
                   {links.howItWorks}
                 </Link>
               </li>
               <li>
-                <Link to="#en-el-auto">
+                <Link to={section("#en-el-auto")}>
                   <IconCarScreen />
                   {links.inCar}
                 </Link>
@@ -59,7 +68,7 @@ export function HomeFooter({ inert }: { inert?: boolean }) {
                 </Link>
               </li>
               <li>
-                <Link to="#dudas">
+                <Link to={section("#dudas")}>
                   <IconHelp />
                   {links.help}
                 </Link>
@@ -68,7 +77,7 @@ export function HomeFooter({ inert }: { inert?: boolean }) {
           </nav>
         </div>
         <div className={styles.legal}>
-          <HomeLogo />
+          <SiteLogo />
           <span className={styles.copy}>© {new Date().getFullYear()} RouteEV</span>
           <Link to="/privacidad">
             <IconShield />
@@ -79,6 +88,7 @@ export function HomeFooter({ inert }: { inert?: boolean }) {
             {site.terms}
           </Link>
         </div>
+        {note && <p className={styles.note}>{note}</p>}
       </div>
     </footer>
   );

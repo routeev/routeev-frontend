@@ -238,7 +238,8 @@ describe("LandingPage: la bienvenida al entrar al sitio", () => {
     fireEvent.click(within(dialog).getByRole("link", { name: /continuar en la web/i }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(home.closest("[inert]")).toBeNull();
-    expect(document.body.style.overflow).toBe("");
+    // El scroll vuelve en la limpieza de un efecto, que puede llegar después.
+    await waitFor(() => expect(document.body.style.overflow).toBe(""));
     expect(sessionStorage.getItem("routeev_welcome_seen")).toBe("1");
 
     unmount();

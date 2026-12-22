@@ -1,30 +1,30 @@
 /* La home. Un solo archivo para todas sus secciones porque comparten piezas:
    la app recreada sale en el viaje, los picos y los teléfonos.
 
-   Escritorio >= 900px, celular por debajo (el corte de todo el sitio). Usa el
-   tema oscuro de siempre un poco más claro: por eso declara sus propios
-   colores en .page y no toca los de tokens.css. */
+   Escritorio >= 900px, celular por debajo (el corte de todo el sitio). Los
+   colores son los de tokens.css, con nombres cortos en .page. */
 
 .page {
-  --fondo: #131c28;
-  --tarjeta: #1b2635;
-  --panel: #223042;
-  --elevado: #2a394b;
-  --borde: #36475c;
-  --texto: #e9eef3;
-  --texto2: #a9b6c5;
-  --verde: #34e3a8;
-  --sobre-verde: #06231d;
-  --naranja: #f2a154;
-  --vivo: #3aa0ff;
-  --destino: #b18cf2;
-  --rojo: #ef5b5b;
+  --fondo: var(--bg);
+  --tarjeta: var(--bg-panel);
+  --panel: var(--bg-panel-raised);
+  --elevado: var(--border-soft);
+  --borde: var(--border);
+  --texto: var(--text);
+  --texto2: var(--text-muted);
+  --verde: var(--brand);
+  --sobre-verde: var(--on-brand);
+  --naranja: var(--warning);
+  --vivo: var(--live);
+  --destino: var(--point-dest);
+  --rojo: var(--danger);
   --titulo: var(--font-display);
   --cuerpo: var(--font-body);
-  --barra: 76px;
+  --barra: var(--header-h);
   --salida: cubic-bezier(0.23, 1, 0.32, 1);
   --cruce: cubic-bezier(0.77, 0, 0.175, 1);
   --margen: max(24px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --content-w: min(1200px, 100% - 2 * var(--margen));
   color-scheme: dark;
   min-height: 100%;
   background: var(--fondo);
@@ -36,7 +36,8 @@
 :where(.page) * {
   min-width: 0;
 }
-:where(.page) a:not(.boton, .salto) {
+/* Solo el contenido: el header y el pie traen sus propios colores. */
+:where(.page main) a:not(.boton) {
   color: inherit;
 }
 :where(.page) svg {
@@ -55,7 +56,7 @@
   position: fixed;
   left: 16px;
   top: -80px;
-  z-index: 60;
+  z-index: 1300;
   padding: 12px 16px;
   border-radius: 8px;
   background: var(--verde);
@@ -66,7 +67,7 @@
   top: 12px;
 }
 .ancho {
-  width: min(1200px, 100% - 2 * var(--margen));
+  width: var(--content-w);
   margin-inline: auto;
 }
 
@@ -88,177 +89,6 @@
 }
 .boton:active {
   transform: scale(0.97);
-}
-
-/* ---------- Header ---------- */
-.header {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 40;
-  height: var(--barra);
-  border-bottom: 1px solid transparent;
-  background: var(--fondo);
-  transition:
-    background-color 200ms ease,
-    border-color 200ms ease;
-}
-.header.solido {
-  background: var(--tarjeta);
-  border-color: var(--borde);
-}
-.header.menuAbierto {
-  background: var(--fondo);
-  border-color: var(--elevado);
-}
-.header .ancho {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  gap: 20px;
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  font: 700 26px/1 var(--titulo);
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
-.logo img {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: block;
-}
-.logo b {
-  color: var(--verde);
-  font-weight: inherit;
-}
-.entrar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 14px;
-  font-size: 16px;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-  color: var(--texto);
-  cursor: pointer;
-  transition: color 150ms ease;
-}
-.acciones {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-}
-.idioma {
-  display: flex;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--texto2);
-  border: 1px solid var(--borde);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.idioma button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 38px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-}
-.idioma button:focus-visible {
-  outline-offset: -2px;
-}
-.idioma [aria-pressed="true"] {
-  background: var(--elevado);
-  color: var(--texto);
-}
-.header .boton {
-  height: 48px;
-  padding: 0 22px;
-  margin-left: 10px;
-  font-size: 16px;
-}
-.header .idioma {
-  border: 0;
-  border-radius: 0;
-  font-size: 14px;
-}
-.header .idioma button {
-  width: 32px;
-  height: 44px;
-}
-.header .idioma [aria-pressed="true"] {
-  background: none;
-  text-decoration: underline;
-  text-decoration-color: var(--verde);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-.abrir {
-  display: none;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin: 0 -12px 0 auto;
-  padding: 0;
-  border: 0;
-  background: none;
-}
-.menu {
-  position: fixed;
-  inset: var(--barra) 0 0;
-  z-index: 39;
-  display: flex;
-  flex-direction: column;
-  padding: 12px var(--margen) calc(20px + env(safe-area-inset-bottom, 0px));
-  background: var(--fondo);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-.menu a:not(.boton) {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 68px;
-  border-bottom: 1px solid var(--elevado);
-  font: 500 25px/1.1 var(--titulo);
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  cursor: pointer;
-}
-.menu nav svg {
-  color: var(--verde);
-}
-.menuPie {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: auto 0 16px;
-  padding-top: 24px;
-}
-.menu .menuPie a:not(.boton) {
-  min-height: 44px;
-  border: 0;
-  font: 500 16px/1 var(--cuerpo);
-  gap: 10px;
-}
-.menu .idioma button {
-  width: 48px;
-  height: 44px;
-}
-.menu .boton {
-  height: 56px;
 }
 
 /* ---------- Inicio ---------- */
@@ -804,10 +634,7 @@ h1 {
 
 @media (hover: hover) and (pointer: fine) {
   .boton:hover {
-    background: #63e9cb;
-  }
-  .entrar:hover {
-    color: var(--verde);
+    background: var(--brand-hover);
   }
   .control:hover {
     color: var(--texto);
@@ -815,22 +642,7 @@ h1 {
 }
 @media (max-width: 899.98px) {
   .page {
-    --barra: 56px;
     --margen: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
-  }
-  .acciones {
-    display: none;
-  }
-  .abrir {
-    display: grid;
-  }
-  .logo {
-    gap: 10px;
-    font-size: 23px;
-  }
-  .logo img {
-    width: 36px;
-    height: 36px;
   }
   .inicio {
     --t: min(15.2vw, 11.2svh, 104px);
@@ -1588,10 +1400,13 @@ h1 {
 /* ---------- Descarga ---------- */
 .descarga {
   position: relative;
-  height: max(100svh, 720px);
-  max-height: 980px;
+  /* --e: la escala de los teléfonos. Entran enteros: si la pantalla es baja,
+     la sección crece en vez de cortarlos. */
+  --e: 0.8;
+  --alto: calc(830px * var(--e));
+  --baja: 40px;
+  height: max(min(100svh, 980px), var(--barra) + var(--alto) + var(--baja) + 88px);
   overflow: hidden;
-  --e: 0.84;
 }
 .descarga .trazo > path {
   stroke-dashoffset: 1;
@@ -1658,7 +1473,7 @@ h1 {
 .tel {
   position: absolute;
   left: 0;
-  top: max(110px, 100% - 650px);
+  top: calc(var(--barra) + (100% - var(--barra) - var(--alto) - var(--baja)) / 2);
   width: 390px;
   height: 830px;
   transform-origin: 0 0;
@@ -1678,8 +1493,8 @@ h1 {
 .tel.and {
   border-radius: 34px;
   padding: 9px;
-  top: max(190px, 100% - 565px);
-  transform: translate(-245px, 0) scale(var(--e));
+  margin-top: var(--baja);
+  transform: translate(-260px, 0) scale(var(--e));
   box-shadow:
     0 0 0 1px #05080c,
     0 0 0 4px var(--elevado),
@@ -1818,8 +1633,12 @@ h1 {
 .ios .hoja {
   top: 324px;
 }
+/* La hoja mide lo que ocupan los picos; el mapa llena el resto. */
 .and .hoja {
-  top: 208px;
+  padding-bottom: 28px;
+}
+.and .mini {
+  height: 480px;
 }
 .tel .cabeza {
   display: flex;
@@ -1919,101 +1738,17 @@ h1 {
   height: auto;
 }
 
-/* ---------- Pie ---------- */
-.pagina {
-  padding: 112px 0 calc(36px + env(safe-area-inset-bottom, 0px));
-  container-type: inline-size;
-}
-.despedida {
-  margin: 0;
-  font: 600 calc(min(1200px, 100cqw - 2 * var(--margen)) * 0.214)/0.95 var(--titulo);
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-  margin-left: -0.035em;
-}
-.pagina ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.cierre {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 48px;
-  margin: 72px 0 88px;
-}
-.pagina li a,
-.legal a:not(.logo) {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  text-decoration: none;
-  transition: color 150ms ease;
-}
-.pagina li svg {
-  color: var(--verde);
-}
-.contacto a {
-  min-height: 56px !important;
-  gap: 16px !important;
-  font: 500 30px/1.2 var(--titulo);
-  letter-spacing: -0.02em;
-}
-.contacto svg {
-  width: 28px;
-  height: 28px;
-}
-.pagina nav ul {
-  display: grid;
-  grid-template-columns: auto auto;
-  column-gap: 56px;
-  row-gap: 12px;
-}
-.pagina nav a {
-  font-size: 18px;
-  font-weight: 500;
-}
-.legal {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--elevado);
-  color: var(--texto2);
-  font-size: 15px;
-}
-.legal a:not(.logo) {
-  gap: 8px;
-  font-weight: 500;
-}
-.legal .logo {
-  color: var(--texto);
-}
-.legal .copy {
-  margin-right: auto;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .listaRedes button:hover {
     color: var(--texto);
   }
-  .dudas summary:hover,
-  .pagina li a:hover,
-  .legal a:hover {
+  .dudas summary:hover {
     color: var(--verde);
   }
 }
 @media (min-width: 900px) and (max-width: 1339px) {
   .descarga {
     --e: 0.66;
-  }
-  .tel {
-    top: max(110px, 100% - 520px);
-  }
-  .tel.and {
-    top: max(180px, 100% - 450px);
   }
   .tel.ios {
     transform: translate(-515px, 0) scale(var(--e));
@@ -2023,6 +1758,17 @@ h1 {
   }
   .tiendas {
     flex-direction: column;
+  }
+}
+@media (min-width: 1340px) and (max-height: 859.98px) {
+  .descarga {
+    --e: 0.7;
+  }
+  .tel.ios {
+    transform: translate(-524px, 0) scale(var(--e));
+  }
+  .tel.and {
+    transform: translate(-233px, 0) scale(var(--e));
   }
 }
 @media (min-width: 900px) and (max-width: 1199px) {
@@ -2191,12 +1937,13 @@ h1 {
   }
   .descarga {
     height: auto;
-    max-height: none;
     --e: 0.72;
+    --baja: 56px;
   }
   .descarga .ancho {
     display: block;
     padding-top: 104px;
+    padding-bottom: 72px;
   }
   .descarga h2 {
     --t: min(15.2vw, 104px);
@@ -2214,54 +1961,17 @@ h1 {
     position: relative;
     right: auto;
     width: 100%;
-    height: 575px;
+    height: calc(var(--alto) + var(--baja));
     margin-top: 48px;
   }
   .tel {
     top: 0;
-  }
-  .tel.and {
-    top: 70px;
   }
   .tel.ios {
     transform: scale(var(--e));
   }
   .tel.and {
     transform: translateX(300px) scale(var(--e));
-  }
-  .pagina {
-    padding-top: 80px;
-  }
-  .cierre {
-    flex-direction: column;
-    gap: 36px;
-    margin: 40px 0 48px;
-  }
-  .contacto a {
-    font-size: min(6.4vw, 30px);
-  }
-  .pagina nav {
-    width: 100%;
-  }
-  .pagina nav ul {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 12px;
-    row-gap: 4px;
-  }
-  .pagina nav a {
-    font-size: 16px;
-  }
-  .legal {
-    flex-wrap: wrap;
-    gap: 4px 24px;
-  }
-  .legal .logo {
-    width: 100%;
-    margin-bottom: 8px;
-  }
-  .legal .copy {
-    order: 3;
-    width: 100%;
   }
 }
 @media (max-width: 384px) {
@@ -2288,15 +1998,11 @@ h1 {
   .descarga {
     --e: 0.62;
   }
-  .telefonos {
-    height: 470px;
-  }
   .tel.ios {
     z-index: 1;
   }
   .tel.and {
     left: 100%;
-    top: 56px;
     transform: scale(var(--e)) translateX(-100%);
   }
 }
@@ -2304,16 +2010,10 @@ h1 {
   .descarga {
     --e: 0.55;
   }
-  .telefonos {
-    height: 418px;
-  }
 }
 @media (max-width: 359.98px) {
   .descarga {
     --e: 0.5;
-  }
-  .telefonos {
-    height: 380px;
   }
 }
 @media (min-width: 600px) and (max-width: 899.98px) {
@@ -2327,11 +2027,6 @@ h1 {
   }
   .tel.and {
     transform: translateX(285px) scale(var(--e));
-  }
-}
-@media (max-width: 359px) {
-  .pagina nav ul {
-    grid-template-columns: 1fr;
   }
 }
 /* Movimiento reducido: el final, quieto, con las cuatro frases */

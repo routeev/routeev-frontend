@@ -4,10 +4,8 @@ export const auth = {
     titleSignup: "RouteEV · Crear cuenta",
   },
   header: {
-    logoLabel: "RouteEV, ir al inicio",
     backHome: "Volver al inicio",
     backHomeShort: "Inicio",
-    language: "Idioma",
   },
   // El control segmentado de arriba de la tarjeta (solo en esos dos pasos).
   mode: {

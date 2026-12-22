@@ -6,7 +6,7 @@ import { getUsername } from "../api/session";
 import { getMe, nombreParaMostrar } from "../api/user";
 import { listVehicles } from "../api/vehicles";
 import { useTranslation } from "../i18n/LanguageProvider";
-import { LandingHeader } from "../landing/LandingHeader";
+import { SiteHeader } from "../site/SiteHeader";
 import { cloudinaryResize } from "../shared/cloudinaryResize";
 import { AccountSection } from "./AccountSection";
 import { CarsSection } from "./CarsSection";
@@ -76,7 +76,7 @@ export function ProfilePage() {
         <meta name="robots" content="noindex" />
       </Helmet>
 
-      <LandingHeader loggedIn page="profile" />
+      <SiteHeader loggedIn page="profile" />
 
       <div className={styles.shell}>
         <aside className={styles.aside}>

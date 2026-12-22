@@ -17,6 +17,13 @@
   color: var(--text);
 }
 
+/* En la app el header es más bajo: el espacio es del mapa y de los datos. */
+@media (min-width: 900px) {
+  .page {
+    --header-h: 64px;
+  }
+}
+
 .shell {
   display: grid;
   flex: 1 0 auto;

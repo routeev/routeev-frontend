@@ -16,9 +16,6 @@ export const landing = {
     showroom: "Showroom",
     // /app y /profile.
     map: "Map",
-    light: "Light",
-    dark: "Dark",
-    getApp: "Get the app",
     here: "You are here",
     menu: "Menu",
     openMenu: "Open menu",
@@ -27,9 +24,7 @@ export const landing = {
   },
   header: {
     goToApp: "Go to the app",
-    login: "Log in",
     createAccount: "Create account",
-    createFreeAccount: "Create a free account",
   },
   // La home. "\n" es el corte de renglón de los títulos en escritorio.
   home: {

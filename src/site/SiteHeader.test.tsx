@@ -4,7 +4,7 @@ import { RouterProvider, createMemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getMe } from "../api/user";
 import { LanguageProvider } from "../i18n/LanguageProvider";
-import { LandingHeader } from "./LandingHeader";
+import { SiteHeader } from "./SiteHeader";
 
 vi.mock("../api/user", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../api/user")>()),
@@ -15,8 +15,8 @@ function renderHeader(page: "app" | "profile") {
   const router = createMemoryRouter(
     [
       { path: "/", element: <p>Landing</p> },
-      { path: "/app", element: <LandingHeader loggedIn page="app" /> },
-      { path: "/profile", element: <LandingHeader loggedIn page="profile" /> },
+      { path: "/app", element: <SiteHeader loggedIn page="app" /> },
+      { path: "/profile", element: <SiteHeader loggedIn page="profile" /> },
     ],
     { initialEntries: [`/${page}`] }
   );
@@ -30,7 +30,7 @@ function renderHeader(page: "app" | "profile") {
   return router;
 }
 
-describe("LandingHeader en las pantallas con cuenta", () => {
+describe("SiteHeader en las pantallas con cuenta", () => {
   beforeEach(() => {
     localStorage.clear();
     localStorage.setItem("routeev_token", "fake-token");
@@ -118,5 +118,67 @@ describe("LandingHeader en las pantallas con cuenta", () => {
     expect(within(menu).getByRole("group", { name: "Tema" })).toBeInTheDocument();
     expect(await within(menu).findByText("Marcela Pérez")).toBeInTheDocument();
     expect(within(menu).getByRole("button", { name: "Cerrar sesión" })).toBeInTheDocument();
+  });
+});
+
+describe("SiteHeader en las páginas públicas", () => {
+  function renderPublic(page: "showroom" | "legal", loggedIn = false) {
+    localStorage.clear();
+    const router = createMemoryRouter([
+      {
+        path: "*",
+        element: (
+          <>
+            <SiteHeader loggedIn={loggedIn} page={page} />
+            <main>Contenido</main>
+          </>
+        ),
+      },
+    ]);
+    render(
+      <LanguageProvider>
+        <RouterProvider router={router} />
+      </LanguageProvider>
+    );
+  }
+
+  it("en las legales, lo mismo que en la home: entrar y calcular el viaje", () => {
+    renderPublic("legal");
+    expect(screen.getByRole("link", { name: "Entrar" })).toHaveAttribute("href", "/login");
+    expect(screen.getByRole("link", { name: "Calcular mi viaje" })).toHaveAttribute(
+      "href",
+      "/showroom"
+    );
+  });
+
+  it("en el showroom no ofrece ir al showroom, sino crear la cuenta", () => {
+    renderPublic("showroom");
+    expect(screen.queryByRole("link", { name: "Calcular mi viaje" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Crear cuenta" })).toHaveAttribute(
+      "href",
+      "/login?crear=1"
+    );
+  });
+
+  it("en el showroom con sesión, un solo botón: volver a la app", () => {
+    renderPublic("showroom", true);
+    expect(screen.getAllByRole("link", { name: "Ir a la app" })).toHaveLength(1);
+    expect(screen.queryByRole("link", { name: "Entrar" })).not.toBeInTheDocument();
+  });
+
+  it("el menú lleva a las secciones de la home y tapa la página mientras está abierto", () => {
+    renderPublic("showroom");
+    const main = screen.getByText("Contenido");
+    fireEvent.click(screen.getByRole("button", { name: "Abrir menú" }));
+    const menu = screen.getByRole("dialog", { name: "Menú" });
+    expect(within(menu).getByRole("link", { name: "Ayuda" })).toHaveAttribute("href", "/#dudas");
+    expect(within(menu).getByRole("link", { name: /autos eléctricos/i })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+    expect(main).toHaveAttribute("inert");
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(main).not.toHaveAttribute("inert");
   });
 });

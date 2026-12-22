@@ -9,11 +9,11 @@ import { IconChevronDown } from "../map/panelIcons";
 import { cloudinaryResize } from "../shared/cloudinaryResize";
 import { setTheme, type Theme } from "../theme/theme";
 import { useActiveTheme } from "../theme/useActiveTheme";
-import { IconLogout, IconMoon, IconSun, IconUser } from "./landingIcons";
-import styles from "./LandingHeader.module.css";
+import { IconLogout, IconMoon, IconSun, IconUser } from "../landing/landingIcons";
+import styles from "./SiteHeader.module.css";
 
 // Lo que el header suma en las pantallas con cuenta (/app y /profile): el
-// tema y la cuenta. Aparte de LandingHeader.tsx porque solo ahí hace falta
+// tema y la cuenta. Aparte de SiteHeader.tsx porque solo ahí hace falta
 // pedir /api/users/me.
 
 function useAccount() {
@@ -67,41 +67,18 @@ const THEMES: { code: Theme; Icon: typeof IconSun }[] = [
 ];
 
 /**
- * Claro / oscuro, segmentado como el idioma. Lee el tema aplicado (no un
+ * Claro / oscuro, en la barra y en el menú del celular. Lee el tema aplicado (no un
  * estado propio): el de la barra y el del menú del celular nunca se
  * desincronizan.
  */
-export function ThemeSeg({ inMenu = false }: { inMenu?: boolean }) {
+export function ThemeSeg() {
   const { t } = useTranslation();
   const active = useActiveTheme();
   const label = (code: Theme) => (code === "light" ? t.common.lightMode : t.common.darkMode);
   const choose = (code: Theme) => setTheme(code);
 
-  if (inMenu) {
-    return (
-      <div className={styles.menuLang}>
-        <span id="menu-tema" className={styles.menuLangLabel}>
-          {t.common.themeSwitcherLabel}
-        </span>
-        <div role="group" aria-labelledby="menu-tema" className={styles.menuLangSeg}>
-          {THEMES.map(({ code, Icon }) => (
-            <button
-              key={code}
-              type="button"
-              aria-pressed={active === code}
-              onClick={() => choose(code)}
-            >
-              <Icon />
-              {code === "light" ? t.landing.nav.light : t.landing.nav.dark}
-            </button>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div role="group" aria-label={t.common.themeSwitcherLabel} className={styles.langSeg}>
+    <div role="group" aria-label={t.common.themeSwitcherLabel} className={styles.theme}>
       {THEMES.map(({ code, Icon }) => (
         <button
           key={code}
@@ -120,8 +97,8 @@ export function ThemeSeg({ inMenu = false }: { inMenu?: boolean }) {
 
 /**
  * La cuenta en la barra de escritorio: avatar + nombre, y al tocarlo Mi
- * perfil y Cerrar sesión. En /profile se marca como la página actual, con la
- * misma línea menta que un link del nav.
+ * perfil y Cerrar sesión. En /profile se marca como la página actual, con el
+ * mismo subrayado que un link del nav.
  */
 export function AccountMenu({ current }: { current: boolean }) {
   const { t } = useTranslation();
@@ -153,7 +130,8 @@ export function AccountMenu({ current }: { current: boolean }) {
       <button
         ref={buttonRef}
         type="button"
-        className={current ? styles.accountBtnCurrent : styles.accountBtn}
+        className={styles.accountBtn}
+        data-current={current || undefined}
         aria-expanded={open}
         aria-controls="menu-cuenta"
         onClick={() => setOpen((v) => !v)}
@@ -193,7 +171,7 @@ export function MenuAccount() {
   const { name, email, photoUrl, logout } = useAccount();
 
   return (
-    <div className={styles.menuActions}>
+    <>
       <div className={styles.menuAccount}>
         <Avatar name={name} photoUrl={photoUrl} size={40} />
         <span className={styles.menuAccountText}>
@@ -201,10 +179,10 @@ export function MenuAccount() {
           {email && <span className={styles.accountHeadEmail}>{email}</span>}
         </span>
       </div>
-      <button type="button" className={styles.menuOutline} onClick={logout}>
+      <button type="button" className={styles.menuLogout} onClick={logout}>
         <IconLogout />
         {t.nav.logout}
       </button>
-    </div>
+    </>
   );
 }

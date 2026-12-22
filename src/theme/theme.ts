@@ -36,7 +36,7 @@ export function getStoredTheme(): Theme {
 function syncThemeColorMeta(theme: Theme): void {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) return;
-  meta.setAttribute("content", theme === "light" ? "#eef1f4" : "#0a0e13");
+  meta.setAttribute("content", theme === "light" ? "#eef1f4" : "#131c28");
 }
 
 export function applyTheme(theme: Theme): void {

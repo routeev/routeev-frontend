@@ -5,14 +5,13 @@ import { Link, useLocation } from "react-router-dom";
 import { getToken } from "../api/session";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { WelcomePage } from "../lazyPages";
+import { CONTACT_EMAIL, SiteFooter } from "../site/SiteFooter";
+import { SiteHeader } from "../site/SiteHeader";
 import { markWelcomeSeen, shouldShowWelcome } from "../welcome/welcomeGate";
 import { Chargers } from "./Chargers";
 import { GetApp } from "./GetApp";
 import { HomeFaq } from "./HomeFaq";
-import { HomeFooter } from "./HomeFooter";
-import { HomeHeader } from "./HomeHeader";
 import { InCar } from "./InCar";
-import { CONTACT_EMAIL } from "./LandingFooter";
 import { Networks } from "./Networks";
 import { TripStory } from "./TripStory";
 import styles from "./LandingPage.module.css";
@@ -34,7 +33,6 @@ export function LandingPage() {
   // "default" es la primera página de la visita: llegando desde otra del
   // sitio (Inicio en el showroom) ya entró, y no sale.
   const [welcome, setWelcome] = useState(() => shouldShowWelcome(loggedIn, key === "default"));
-  const [menuOpen, setMenuOpen] = useState(false);
 
   // Entrando desde otra página a una sección (/#app desde el menú del
   // showroom), ScrollRestoration busca el ancla mientras esta página todavía
@@ -78,7 +76,7 @@ export function LandingPage() {
             index.html, para que venga en el HTML sin esperar al JavaScript. */}
       </Helmet>
 
-      {/* <Link> y no <a href="#...">: ver la nota en LandingHeader. El foco se
+      {/* <Link> y no <a href="#...">: ver la nota en SiteHeader. El foco se
           mueve a mano, que ScrollRestoration solo lleva el scroll. */}
       <Link
         to="#como-funciona"
@@ -87,9 +85,9 @@ export function LandingPage() {
       >
         {l.home.skip}
       </Link>
-      <HomeHeader loggedIn={loggedIn} menuOpen={menuOpen} onMenuChange={setMenuOpen} />
+      <SiteHeader loggedIn={loggedIn} page="home" />
 
-      <main inert={menuOpen}>
+      <main>
         <TripStory />
         <Chargers />
         <Networks />
@@ -98,7 +96,7 @@ export function LandingPage() {
         <HomeFaq />
       </main>
 
-      <HomeFooter inert={menuOpen} />
+      <SiteFooter home />
 
       {/* Directo en el <body> para que el inert de la home no la alcance. Sin
           un Suspense propio: la home espera a que esté lista y no se ve un
