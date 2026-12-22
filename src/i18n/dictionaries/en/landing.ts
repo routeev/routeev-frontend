@@ -31,144 +31,154 @@ export const landing = {
     createAccount: "Create account",
     createFreeAccount: "Create a free account",
   },
+  // La home. "\n" es el corte de renglón de los títulos en escritorio.
+  home: {
+    skip: "Skip to how it works",
+    cta: "Plan my trip",
+    enter: "Log in",
+    logoLabel: "RouteEV, home",
+    links: {
+      howItWorks: "How it works",
+      inCar: "In your car",
+      cars: "Electric cars",
+      help: "Help",
+    },
+  },
   hero: {
-    eyebrow: "Electric car trip planner · Uruguay",
-    titleLead: "Will your EV make it?",
-    titleAccent: "Check before you leave.",
-    subtitle:
-      "Pick your car, set your start and destination, and we’ll tell you where to charge, how long it takes and what it costs. On Uruguay’s real road map.",
-    cta: "Try it with my car",
-    ctaSignup: "or create a free account",
-    ctaApp: "or continue in the app",
-    note: "No account needed: pick the model and plan the trip.",
-    appLink: "Prefer your phone? Get the app",
-    // El viaje de ejemplo del mapa (src/landing/ejemploViaje.ts).
-    mapAria:
-      "Sample trip from Montevideo to Rivera: 507 km, 1 charging stop in Paso de los Toros, you arrive with 18%",
-    vehicle: "BYD Dolphin · leaving at 100%",
-    stops: "Stops",
+    question: "Will your EV\nmake it?",
+    answer: "Check before\nyou leave.",
+    subtitle: "Where to charge, how long it takes and what it costs. All across Uruguay.",
   },
-  stores: {
-    scanToGet: "Scan to get the app",
-    qrAlt: "QR code to get the app",
-  },
-  data: {
-    title: "Built on real data",
-    body: "No averages: the calculation uses the road network and chargers that actually exist.",
-    departments: "departments, the whole country",
-    operators: "charging operators, UTE and private",
-    models: "electric car models preloaded",
-  },
-  battery: {
-    title: "Real range isn’t the brochure range.",
-    body: "How much charge you leave with changes the whole trip. RouteEV runs the numbers with your model and the real road map, and tells you where to stop.",
-    question: "Try it: how much charge do you leave with?",
-    sample: "BYD Dolphin · calculated with RouteEV",
+  // El viaje real de tripRoute.ts, en la app recreada.
+  trip: {
+    title: "How it works: a trip from Montevideo to Rivera",
+    steps: [
+      "Pick where\nyou’re going.",
+      "See if you’ll\nmake it.",
+      "Stop where\nit suits you.",
+      "Drive with\nno worries.",
+    ],
+    summary:
+      "The RouteEV app plans the trip from Montevideo to Rivera in a BYD Dolphin leaving with a 100% battery. It is 507 km in 6 h 55 min, with an estimated cost of 1,546 Uruguayan pesos. It makes one 40-minute stop at ANCAP Paso de los Toros, where it charges 64% for 587 pesos, and arrives in Rivera with 19%.",
+    whereTo: "Where are you going?",
+    vehicle: "Vehicle",
+    vehicleSpecs: "60.5 kWh · 350 km of range",
+    batteryAtStart: "Battery at departure",
+    carAndCharge: "BYD Dolphin · 100%",
+    edit: "Edit",
     arriveWith: "You arrive with",
     goodMargin: "Good margin",
-    lowMargin: "Low margin",
-    goodMarginMessage: "You arrive with enough margin to get around.",
-    lowMarginMessage:
-      "You arrive with little margin. Keep it at 90 km/h or less so you don’t fall short.",
-    time: "Time",
-    cost: "Cost",
-    stops: "Charging stops",
-    routeAria: (stops: number) =>
-      `Montevideo to Rivera route with ${stops} charging ${stops === 1 ? "stop" : "stops"}`,
+    goodMarginMessage: "You arrive with plenty of battery to get around.",
+    time: "Estimated time",
+    cost: "Estimated cost",
+    totalCost: "≈ $ 1,546",
+    stops: "Charging stops · 1",
+    stopCharge: "+64%",
+    stopChargeLabel: "Charge",
+    stopTimeLabel: "Time",
+    stopCostLabel: "Cost",
+    live: "On the way",
+    ofKm: "of 507 km",
+    travelled: "Travelled",
+    battery: "Battery",
+    elapsed: "Time",
+    speed: "Speed",
+    film: {
+      destination: "Rivera",
+      percent: (n: number) => `${n}%`,
+      onRoute: "On route...",
+      charging: "Charging at ANCAP Paso de los Toros",
+      arrived: "You have arrived",
+      calculate: "Plan route",
+      calculating: "Planning route…",
+      start: "Start trip",
+      cancel: "Cancel trip",
+      pause: "Pause",
+      resume: "Resume",
+      replay: "Watch again",
+    },
   },
-  howItWorks: {
-    title: "Four steps, no account.",
-    body: "It’s exactly what you do in the showroom: open it and within a minute you know if you’ll make it.",
-    pickCar: {
-      title: "Pick your car",
-      body: "Search among 600+ models and see its spec sheet.",
-    },
-    setPoints: {
-      title: "Set start and destination",
-      body: "Type an address or tap the map.",
-    },
-    calculate: {
-      title: "We calculate the route",
-      body: "On real roads, with the charging stops you need.",
-    },
-    arrive: {
-      title: "See what you arrive with",
-      body: "Battery on arrival, trip time and cost.",
-    },
-    oneStop: "1 stop",
-    goodMargin: "Good margin",
+  chargers: {
+    question: "Is a charger free?",
+    answer: "Check.",
+    summary:
+      "Page of a sample station with four chargers. Charger 1, CCS2, DC, 60 kW, is free. Charger 2, the same type, finishes charging and becomes free. Charger 3, CCS2, DC, 60 kW, is unavailable. Charger 4, Type 2, AC, 22 kW, is free. 3 of 4 are free.",
+    station: "Sample station",
+    plugs: "Chargers",
+    plug: (n: number) => `Charger ${n}`,
+    type2: "Type 2",
+    freeCount: (n: number) => `${n} of 4 free`,
+    free: "Free",
+    charging: "Charging",
+    unavailable: "Unavailable",
+    account: "With your account you see every charger: free, charging or out of service.",
+    reviews: "Reviews",
+    photos: "Photos",
+    shops: "Shops nearby",
+  },
+  networks: {
+    title: "Seven networks.\nOne map.",
+    subtitle: "Over 300 stations across Uruguay, without checking network by network.",
+    listLabel: "Stations by network",
+    all: "All",
+    others: "Other private",
+    station: "station",
+    stations: "stations",
+  },
+  inCar: {
+    title: "On your car’s screen too.",
+    summary:
+      "RouteEV on a car screen, in Android Auto and Apple CarPlay, with nearby chargers on the map: Evergo Shopping Tres Cruces, 0.6 km away, 50 kW, about 19.52 pesos per kWh, and Parking MP 18 de Setiembre, 1.0 km away, 7.4 kW, Type 2, private.",
+    nearbyChargers: "Nearby chargers",
+    tabNearby: "Nearby",
+    tabDepartments: "Departments",
+    tabTrip: "Your trip",
+    fast: "0.6 km · 50 kW",
+    fastPrice: "≈ $ 19.52/kWh",
+    slow: "1.0 km · 7.4 kW · Type 2",
+    slowTag: "Private",
+  },
+  getApp: {
+    title: "Arrived.\nYour\nturn.",
+    summary:
+      "The app on an iPhone, with the result of the trip from Montevideo to Rivera, and on an Android phone, with the free chargers at a sample station.",
   },
   faq: {
-    title: "Questions before you go.",
-    body: "What people ask us most about the calculation, the data and the account.",
+    title: "FAQ",
     items: [
       {
-        question: "Is RouteEV free?",
-        answer: "Yes. Planning a trip costs nothing, on the web or in the phone app.",
+        question: "Is it free?",
+        answer: "Yes. Planning a trip costs nothing, on the web or in the app.",
       },
       {
         question: "Do I need an account?",
         answer:
-          "No. In the showroom you pick a model and plan a trip without signing up. An account lets you save your cars and your trip history.",
+          "Not to plan a trip. An account lets you save your cars and your history, and see which chargers are free.",
       },
       {
         question: "Where does the data come from?",
         answer:
-          "The road network is OpenStreetMap’s. The 300+ charging stations are UTE’s and private operators’, and the 600+ models use factory specifications.",
+          "The roads are OpenStreetMap’s. The chargers are those of UTE Mueve, eONE, DISA EVE Move, Evergo, DMC Mobility, Mobility Recharge, UMT and other private operators. Cars use factory specifications.",
       },
       {
-        question: "How accurate is the estimate?",
+        question: "How accurate is it?",
         answer:
-          "It’s a reference calculated with your model and the real road map. The charge you arrive with changes with speed, weather and how loaded the car is, so always leave a margin.",
+          "It’s a reference. The battery you arrive with changes with speed, weather and how loaded the car is: always leave a margin.",
       },
       {
-        question: "How is the trip cost calculated?",
+        question: "Can I see if a charger is free?",
         answer:
-          "With the rate each charging operator publishes. If a stop is at an operator that doesn’t publish its rate, we tell you and that charge is left out of the total.",
+          "Yes, with your account, at almost every station. It’s third-party data and it changes fast: if you depend on that charge, have a backup.",
       },
       {
-        question: "My car isn’t on the list. What do I do?",
+        question: "How is the cost calculated?",
         answer:
-          "Write to us with the make, model and year. In the meantime you can plan with a model that has a similar battery.",
-      },
-      {
-        question: "Can I see if a charger is free before I get there?",
-        answer:
-          "Yes, when you’re signed in. For almost every station, UTE and private, the station page shows whether each charger is free, charging or out of service, along with the source and how long ago it was read. It’s third-party data and it changes fast, so if you depend on that charge, have a backup.",
-      },
-      {
-        question: "I found a charger that doesn’t work",
-        answer:
-          "Open the station’s page on the map and report its status. The report helps whoever comes next.",
-      },
-      {
-        question: "What do you do with my data?",
-        answer:
-          "We keep what your account needs: your cars and your trip history. If you ask us to delete it, we remove all of that.",
-        privacyLink: "Read the privacy policy",
+          "With the rate each network publishes. If one doesn’t publish it, we tell you and that charge is left out of the total.",
       },
     ],
-    contact: {
-      label: "Contact",
-      title: "Can’t find your question? Write to us and someone on the team will answer.",
-      topicsAria: "Write about a topic",
-      // Cada tema abre el correo con ese asunto.
-      topics: ["My car isn’t listed", "Something is wrong", "Another question"],
-      copyEmail: "Copy the email address",
-      emailCopied: "Email address copied.",
-      instagram: "@routeev.uy on Instagram",
-      cta: "Write to us",
-    },
-  },
-  closing: {
-    title: "Try it with your car.",
-    webLabel: "On the web",
-    webBody: "Open the showroom, pick your model and plan a trip. No account needed.",
-    webCta: "Plan a trip",
-    phoneLabel: "On your phone",
-    phoneBody: "Plan from your phone and follow the trip while you drive.",
   },
   footer: {
+    farewell: "Safe trip.",
     ariaLabel: "Footer",
   },
 };
