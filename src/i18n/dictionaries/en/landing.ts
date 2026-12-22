@@ -2,10 +2,10 @@ export const landing = {
   meta: {
     title: "RouteEV — Plan electric car trips across Uruguay",
     description:
-      "Find out if your electric car can make it, and where to stop and charge, on the real road map of Uruguay and its 300+ charging stations from UTE and private operators. 600+ preloaded models, no account needed.",
+      "Find out if your electric car can make it, and where to stop and charge, on the real road map of Uruguay and its 300+ charging stations from UTE and private operators. 600+ preloaded car versions, no account needed.",
     ogTitle: "Will your electric car make it? Check before you go.",
     ogDescription:
-      "Choose from 600+ models, set your origin and destination, and RouteEV tells you if you'll make it, where to charge, and what it costs. On the real map of Uruguay.",
+      "Choose from 600+ electric car versions, set your origin and destination, and RouteEV tells you if you'll make it, where to charge, and what it costs. On the real map of Uruguay.",
     jsonLdDescription:
       "Trip planner for electric vehicles in Uruguay: calculates whether your car will make it, where to stop and charge, and how much it costs, on the country's real road map.",
   },
@@ -174,6 +174,7 @@ export const landing = {
   },
   footer: {
     farewell: "Safe trip.",
+    farewellNavidad: "Happy holidays.",
     ariaLabel: "Footer",
   },
 };

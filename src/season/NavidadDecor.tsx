@@ -1,4 +1,4 @@
-import { GorroArt, PinoArt, RegaloArt } from "./navidadArt";
+import { GorroArt, GuirnaldaArt, PinoArt, RegaloArt } from "./navidadArt";
 import { useSeason } from "./season";
 import styles from "./NavidadDecor.module.css";
 
@@ -11,6 +11,16 @@ import styles from "./NavidadDecor.module.css";
 export function Gorro() {
   if (!useSeason()) return null;
   return <GorroArt className={styles.gorro} />;
+}
+
+/**
+ * Luces colgadas del borde del header, en todo el sitio menos en el mapa.
+ * Titilan unos segundos al entrar y quedan prendidas. `hidden`: con la página
+ * bajada o el menú abierto taparían el contenido.
+ */
+export function Guirnalda({ hidden }: { hidden: boolean }) {
+  if (!useSeason()) return null;
+  return <GuirnaldaArt className={styles.guirnalda} off={hidden} alternate={styles.titila} />;
 }
 
 /** Reemplaza al ícono neutro de un estado vacío. */

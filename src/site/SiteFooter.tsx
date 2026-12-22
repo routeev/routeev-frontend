@@ -3,6 +3,7 @@ import { useTranslation } from "../i18n/LanguageProvider";
 import { IconCarScreen, IconDocument, IconHelp, IconShield, IconSteps } from "../landing/homeIcons";
 import { IconInstagram, IconMail } from "../landing/landingIcons";
 import { IconCar } from "../map/panelIcons";
+import { useSeason } from "../season/season";
 import { SiteLogo } from "./SiteHeader";
 import styles from "./SiteFooter.module.css";
 
@@ -19,6 +20,7 @@ interface SiteFooterProps {
 export function SiteFooter({ home = false, note }: SiteFooterProps) {
   const { t } = useTranslation();
   const f = t.landing.footer;
+  const navidad = useSeason() !== null;
   const { links } = t.landing.home;
   const site = t.shared.siteFooter;
   const section = (hash: string) => (home ? hash : `/${hash}`);
@@ -26,7 +28,11 @@ export function SiteFooter({ home = false, note }: SiteFooterProps) {
   return (
     <footer className={home ? `${styles.footer} ${styles.home}` : styles.footer}>
       <div className={styles.inner}>
-        {home && <p className={styles.farewell}>{f.farewell}</p>}
+        {home && (
+          <p className={navidad ? `${styles.farewell} ${styles.long}` : styles.farewell}>
+            {navidad ? f.farewellNavidad : f.farewell}
+          </p>
+        )}
         <div className={styles.main}>
           <ul className={styles.contact}>
             <li>

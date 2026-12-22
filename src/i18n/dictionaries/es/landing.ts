@@ -2,10 +2,10 @@ export const landing = {
   meta: {
     title: "RouteEV — Planificá viajes en auto eléctrico por Uruguay",
     description:
-      "Calculá si tu auto eléctrico llega, y dónde parar a cargar, sobre el mapa vial real de Uruguay y sus 300+ estaciones de carga de UTE y de operadores privados. 600+ modelos precargados, sin crear cuenta.",
+      "Calculá si tu auto eléctrico llega, y dónde parar a cargar, sobre el mapa vial real de Uruguay y sus 300+ estaciones de carga de UTE y de operadores privados. 600+ versiones de autos precargadas, sin crear cuenta.",
     ogTitle: "¿Llega tu auto eléctrico? Fijate antes de salir.",
     ogDescription:
-      "Elegí entre 600+ modelos, marcá origen y destino, y RouteEV te dice si llegás, dónde cargar y cuánto sale. Sobre el mapa real de Uruguay.",
+      "Elegí entre 600+ versiones de autos eléctricos, marcá origen y destino, y RouteEV te dice si llegás, dónde cargar y cuánto sale. Sobre el mapa real de Uruguay.",
     jsonLdDescription:
       "Planificador de viajes para vehículos eléctricos en Uruguay: calcula si tu auto llega, dónde parar a cargar y cuánto cuesta, sobre el mapa vial real del país.",
   },
@@ -174,6 +174,7 @@ export const landing = {
   },
   footer: {
     farewell: "Buen viaje.",
+    farewellNavidad: "Felices fiestas.",
     ariaLabel: "Pie de página",
   },
 };

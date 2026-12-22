@@ -89,7 +89,7 @@ export function GetApp() {
         <path ref={pathRef} pathLength="1" />
         <g ref={pinRef}>
           <g className={styles.meta}>
-            <DestinationPin flag />
+            <DestinationPin flag festive />
           </g>
         </g>
       </svg>
