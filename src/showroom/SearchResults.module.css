@@ -17,7 +17,7 @@
 
 .title {
   margin: 0;
-  font: 600 clamp(30px, 3.4vw, 46px) / 1.05 var(--font-display);
+  font: 600 clamp(27px, 2.8vw, 38px) / 1.05 var(--font-display);
   letter-spacing: -0.045em;
   overflow-wrap: anywhere;
 }

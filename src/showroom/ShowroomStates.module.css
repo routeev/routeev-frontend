@@ -8,19 +8,19 @@
   min-height: 100vh;
   width: var(--content-w);
   margin: 0 auto;
-  padding: clamp(48px, 8vw, 104px) 0 0;
+  padding: clamp(44px, 6vw, 80px) 0 0;
 }
 
 .skTitle {
   width: min(720px, 86%);
-  height: clamp(94px, 17.6vw, 258px);
-  margin-bottom: clamp(32px, 4vw, 52px);
+  height: clamp(82px, 13.7vw, 196px);
+  margin-bottom: clamp(28px, 3vw, 40px);
   border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
 .skSearch {
-  height: clamp(64px, 7vw, 88px);
+  height: clamp(58px, 5.4vw, 72px);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--bg-panel);
@@ -30,7 +30,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0 32px;
-  margin-top: clamp(56px, 8vw, 112px);
+  margin-top: clamp(48px, 6vw, 84px);
 }
 
 .skGrid div {
@@ -49,7 +49,7 @@
 .center {
   width: var(--content-w);
   margin: 0 auto;
-  padding: clamp(48px, 8vw, 104px) 0 0;
+  padding: clamp(44px, 6vw, 80px) 0 0;
 }
 
 .errorCard,
@@ -68,7 +68,7 @@
 .cardTitle {
   max-width: 16ch;
   margin: 0;
-  font: 600 clamp(40px, 7vw, 96px) / 0.98 var(--font-display);
+  font: 600 clamp(36px, 5.6vw, 76px) / 0.98 var(--font-display);
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
@@ -99,7 +99,7 @@
   }
 
   .skTitle {
-    height: min(27.4vw, 188px);
+    height: min(23.5vw, 157px);
   }
 
   .skGrid {

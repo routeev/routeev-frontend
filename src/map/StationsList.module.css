@@ -15,7 +15,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 54px;
+  height: 50px;
   margin: 0;
   padding: 0 16px;
   border: 1px solid var(--border-control);
@@ -128,7 +128,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
-  padding: 15px 0;
+  padding: 13px 0;
   border: 0;
   border-top: 1px solid var(--border);
   border-radius: 0;
@@ -183,7 +183,7 @@
 }
 
 .kw {
-  font: 600 28px/1 var(--font-display);
+  font: 600 24px/1 var(--font-display);
   letter-spacing: -0.03em;
   white-space: nowrap;
 }

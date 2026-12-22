@@ -12,7 +12,7 @@
 }
 
 .head h1 {
-  --title-size: clamp(72px, 13vw, 190px);
+  --title-size: clamp(60px, 8.6vw, 124px);
 
   line-height: 0.86;
 }
@@ -88,7 +88,7 @@
   }
 
   .head h1 {
-    --title-size: min(28vw, 150px);
+    --title-size: min(20vw, 112px);
   }
 
   .controls {

@@ -1,5 +1,5 @@
 .chart {
-  --photo: 132px;
+  --photo: 118px;
   --name: 210px;
   --value: 190px;
   --gap: 24px;
@@ -46,7 +46,7 @@
 .photo {
   display: grid;
   place-items: center;
-  height: 84px;
+  height: 74px;
   margin: 10px 0;
   overflow: hidden;
   border-radius: var(--radius-control);
@@ -66,7 +66,7 @@
 
 .name b {
   display: block;
-  font: 600 24px/1.1 var(--font-display);
+  font: 600 21px/1.1 var(--font-display);
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
@@ -126,7 +126,7 @@
 }
 
 .value b {
-  font: 600 23px/1.2 var(--font-display);
+  font: 600 20px/1.2 var(--font-display);
   letter-spacing: -0.03em;
   color: var(--text);
 }
@@ -174,7 +174,7 @@
 
   .name b,
   .value b {
-    font-size: 20px;
+    font-size: 19px;
   }
 
   .name small {

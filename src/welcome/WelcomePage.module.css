@@ -42,7 +42,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(40px, min(5vw, 10.5dvh), 84px);
+  font-size: clamp(36px, min(4.4vw, 9.4dvh), 72px);
   line-height: 0.98;
   letter-spacing: -0.045em;
 }
@@ -215,7 +215,7 @@
   }
 
   .title {
-    font-size: min(12.6vw, 7dvh, 68px);
+    font-size: min(11.2vw, 6.4dvh, 60px);
   }
 
   .subtitle {

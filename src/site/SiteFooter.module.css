@@ -21,14 +21,14 @@
 
 .farewell {
   margin: 0 0 72px -0.035em;
-  font: 600 calc(min(1200px, 100cqw - 2 * var(--margen)) * 0.214) / 0.95 var(--font-display);
+  font: 600 calc(min(1200px, 100cqw - 2 * var(--margen)) * 0.17) / 0.95 var(--font-display);
   letter-spacing: -0.055em;
   white-space: nowrap;
 }
 
 /* «Felices fiestas.» es más larga: entra en el mismo ancho. */
 .long {
-  font-size: calc(min(1200px, 100cqw - 2 * var(--margen)) * 0.15);
+  font-size: calc(min(1200px, 100cqw - 2 * var(--margen)) * 0.12);
 }
 
 .footer ul {

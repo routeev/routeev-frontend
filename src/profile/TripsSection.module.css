@@ -54,7 +54,7 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: end;
   gap: 28px 72px;
-  padding: 34px 0 40px;
+  padding: 28px 0 34px;
 }
 
 .summary[aria-busy="true"] {
@@ -70,7 +70,7 @@
 .spent strong {
   display: block;
   margin-top: 10px;
-  font: 600 72px/0.9 var(--font-display);
+  font: 600 58px/0.9 var(--font-display);
   letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
   color: var(--brand-text);
@@ -97,7 +97,7 @@
 
 .figures dd {
   margin: 4px 0 0;
-  font: 600 var(--font-size-3xl)/1.05 var(--font-display);
+  font: 600 var(--font-size-2xl)/1.05 var(--font-display);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -388,7 +388,7 @@
   }
 
   .spent strong {
-    font-size: 60px;
+    font-size: 52px;
   }
 
   .figures {
@@ -398,7 +398,7 @@
   }
 
   .figures dd {
-    font-size: var(--font-size-section);
+    font-size: var(--font-size-2xl);
   }
 
   .trip {
@@ -428,7 +428,7 @@
 
 @media (max-width: 359.98px) {
   .spent strong {
-    font-size: 52px;
+    font-size: 46px;
   }
 }
 

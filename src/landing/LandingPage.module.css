@@ -281,7 +281,7 @@ h1 {
   margin: 0;
   padding: 0;
   order: 2;
-  --f: min(5vw, 76px, (100svh - 190px)/9.6);
+  --f: min(4.5vw, 68px, (100svh - 190px)/9.6);
   font: 600 var(--f)/1 var(--titulo);
   letter-spacing: -0.04em;
 }
@@ -893,7 +893,7 @@ h1 {
 
 /* ---------- Picos libres ---------- */
 .picos {
-  --t: min(9vw, 114px);
+  --t: min(7.2vw, 92px);
   padding: 120px 0 128px;
 }
 .picos .ancho {
@@ -910,7 +910,7 @@ h1 {
   white-space: nowrap;
 }
 .picos .fijate {
-  --t: min(12vw, 148px);
+  --t: min(9vw, 112px);
   grid-column: 2;
   grid-row: 2;
   align-self: start;
@@ -1078,7 +1078,7 @@ h1 {
   column-gap: 64px;
 }
 .redes .gran {
-  --t: min(6vw, 76px);
+  --t: min(5.2vw, 66px);
 }
 /* Por encima del mapa, que se esfuma hacia este lado */
 .redesTexto {
@@ -1175,7 +1175,7 @@ h1 {
   padding: 120px 0 112px;
 }
 .enauto .gran {
-  --t: min(6.6vw, 84px);
+  --t: min(5.6vw, 72px);
   max-width: 10em;
   text-wrap: balance;
   margin-bottom: 72px;
@@ -1195,7 +1195,7 @@ h1 {
   align-items: center;
   gap: 0.28em;
   margin: 0;
-  font: 600 min(4.8vw, 60px)/1 var(--titulo);
+  font: 600 min(4vw, 50px)/1 var(--titulo);
   letter-spacing: -0.04em;
 }
 .sistema h3 svg {
@@ -1690,7 +1690,7 @@ h1 {
   interpolate-size: allow-keywords;
 }
 .dudas .gran {
-  --t: min(12vw, 148px);
+  --t: min(9vw, 112px);
   margin-bottom: 56px;
 }
 .dudas details {
@@ -1705,7 +1705,7 @@ h1 {
   justify-content: space-between;
   gap: 24px;
   padding: 26px 0;
-  font: 500 min(3.4vw, 38px)/1.15 var(--titulo);
+  font: 500 min(2.6vw, 29px)/1.15 var(--titulo);
   letter-spacing: -0.025em;
   cursor: pointer;
   list-style: none;
@@ -1927,7 +1927,7 @@ h1 {
     padding: 80px 0 88px;
   }
   .dudas .gran {
-    --t: min(19vw, 120px);
+    --t: min(15vw, 96px);
     margin-bottom: 32px;
   }
   .dudas summary {

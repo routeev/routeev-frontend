@@ -15,14 +15,14 @@
 }
 
 .verdict strong {
-  font: 600 clamp(104px, 14vw, 200px) / 0.78 var(--font-display);
+  font: 600 clamp(88px, 10vw, 144px) / 0.78 var(--font-display);
   letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
   color: var(--positive-text);
 }
 
 .verdict strong.no {
-  font-size: clamp(64px, 10vw, 140px);
+  font-size: clamp(56px, 7.6vw, 108px);
   line-height: 0.86;
   color: var(--danger-text);
 }
@@ -75,7 +75,7 @@
 
 .figures dd {
   margin: 6px 0 0;
-  font: 600 clamp(28px, 3vw, 42px) / 1 var(--font-display);
+  font: 600 clamp(26px, 2.5vw, 35px) / 1 var(--font-display);
   letter-spacing: -0.04em;
 }
 
@@ -147,7 +147,7 @@
 .stops h3,
 .stops p b {
   margin: 0;
-  font: 600 22px/1.2 var(--font-display);
+  font: 600 20px/1.2 var(--font-display);
   letter-spacing: -0.025em;
   color: var(--text);
 }
@@ -190,7 +190,7 @@
   }
 
   .figures dd {
-    font-size: 32px;
+    font-size: 28px;
   }
 
   .stops li {

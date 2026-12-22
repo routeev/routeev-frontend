@@ -29,7 +29,7 @@
   font-weight: 600;
   letter-spacing: -0.045em;
   color: var(--text);
-  font-size: clamp(56px, 9.4vw, 148px);
+  font-size: clamp(48px, 7.4vw, 112px);
   line-height: 0.98;
 }
 
