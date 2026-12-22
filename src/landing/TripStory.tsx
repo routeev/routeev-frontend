@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { IconCar, IconNavigate, IconRetry } from "../map/panelIcons";
 import { BatteryCells, DestinationPin, MapLabel, Stat, StopMarker, TripResult } from "./AppPreview";
-import { PlanTripLink } from "./HomeHeader";
+import { PlanTripLink } from "../site/SiteHeader";
 import { IconPause, IconPlay } from "./homeIcons";
 import uruguayMap from "./img/uruguay.webp";
 import styles from "./LandingPage.module.css";
@@ -41,7 +41,7 @@ export function TripStory() {
           </h1>
           <div className={styles.bajada}>
             <p>{hero.subtitle}</p>
-            <PlanTripLink />
+            <PlanTripLink className={styles.boton} />
           </div>
         </div>
       </section>

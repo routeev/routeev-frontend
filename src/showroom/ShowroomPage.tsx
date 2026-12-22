@@ -3,8 +3,8 @@ import { Helmet } from "react-helmet-async";
 import { Navigate, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { getToken } from "../api/session";
 import { useTranslation } from "../i18n/LanguageProvider";
-import { LandingFooter } from "../landing/LandingFooter";
-import { LandingHeader } from "../landing/LandingHeader";
+import { SiteFooter } from "../site/SiteFooter";
+import { SiteHeader } from "../site/SiteHeader";
 import { IndexBody, IndexHero } from "./BrandIndex";
 import { BrandPage } from "./BrandPage";
 import { linePath, type Catalog, type CatalogBrand, type CatalogLine } from "./catalog";
@@ -116,11 +116,11 @@ export function ShowroomPage() {
         query={searching ? query.trim() : ""}
         lang={lang}
       />
-      <LandingHeader loggedIn={loggedIn} page="showroom" />
+      <SiteHeader loggedIn={loggedIn} page="showroom" />
       <main id="contenido" className={styles.main}>
         {content}
       </main>
-      <LandingFooter page="showroom" note={t.showroom.footerNote} />
+      <SiteFooter note={t.showroom.footerNote} />
     </div>
   );
 }

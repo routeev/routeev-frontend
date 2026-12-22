@@ -182,7 +182,7 @@
 .letterBar {
   position: sticky;
   z-index: 10;
-  top: 64px;
+  top: var(--header-h);
   display: flex;
   flex-wrap: wrap;
   padding: var(--space-1) 0;
@@ -230,7 +230,7 @@
   padding-bottom: var(--space-5);
   break-inside: avoid;
   /* Header (64) + barra de letras (~53) + aire. */
-  scroll-margin-top: 132px;
+  scroll-margin-top: calc(var(--header-h) + 68px);
 }
 
 .groupLetter {
@@ -350,7 +350,7 @@
 
   /* Una sola fila que se corre con el dedo, de borde a borde. */
   .letterBar {
-    top: 56px;
+    top: var(--header-h);
     flex-wrap: nowrap;
     overflow-x: auto;
     margin: 0 calc(-1 * var(--gutter));

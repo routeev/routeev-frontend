@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { getToken } from "../api/session";
 import { useTranslation } from "../i18n/LanguageProvider";
-import { LandingFooter } from "../landing/LandingFooter";
-import { LandingHeader } from "../landing/LandingHeader";
+import { SiteFooter } from "../site/SiteFooter";
+import { SiteHeader } from "../site/SiteHeader";
 import styles from "./LegalLayout.module.css";
 
 interface LegalLayoutProps {
@@ -32,7 +32,7 @@ export function LegalLayout({ title, description, path, children }: LegalLayoutP
         <link rel="canonical" href={`https://routeev.uy${path}`} />
       </Helmet>
 
-      <LandingHeader loggedIn={Boolean(getToken())} page="legal" />
+      <SiteHeader loggedIn={Boolean(getToken())} page="legal" />
 
       <main className={styles.legal}>
         {/* Mismo patrón "eyebrow + título" que la landing y el showroom. */}
@@ -43,7 +43,7 @@ export function LegalLayout({ title, description, path, children }: LegalLayoutP
         {children}
       </main>
 
-      <LandingFooter page="legal" />
+      <SiteFooter />
     </div>
   );
 }

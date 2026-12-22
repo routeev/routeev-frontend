@@ -9,6 +9,13 @@
   overflow: hidden;
 }
 
+/* En la app el header es más bajo: el espacio es del mapa y de los datos. */
+@media (min-width: 900px) {
+  .page {
+    --header-h: 64px;
+  }
+}
+
 /* El área debajo de la barra superior: el mapa la ocupa entera y el panel
    (MapPanel) flota encima. --panel-w: 400 en pantallas anchas, 372 si no. */
 .layout {

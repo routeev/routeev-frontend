@@ -36,10 +36,6 @@
   background: var(--login-veil);
 }
 
-.accent {
-  color: var(--brand-text);
-}
-
 /* ---- Header: logo, volver al inicio e idioma. Sin menú: entra todo. ---- */
 
 .header {
@@ -49,28 +45,8 @@
   align-items: center;
   gap: var(--space-5);
   width: var(--content-w);
-  height: 64px;
+  height: var(--header-h);
   margin: 0 auto;
-}
-
-.logo {
-  /* Ancla del gorrito de temporada (src/season/NavidadDecor.tsx). */
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  font: 700 21px/1 var(--font-display);
-  letter-spacing: -0.02em;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.logo img {
-  display: block;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
 }
 
 .headerEnd {
@@ -104,36 +80,6 @@
   display: none;
 }
 
-.langSeg {
-  display: flex;
-  height: 44px;
-  overflow: hidden;
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-control);
-  background: rgba(var(--bg-rgb), 0.6);
-}
-
-.langSeg button {
-  min-width: 44px;
-  height: 42px;
-  padding: 0 var(--space-3);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--text-muted);
-  font: 600 var(--font-size-sm)/1 var(--font-body);
-  cursor: pointer;
-}
-
-.langSeg button[aria-pressed="true"] {
-  background: var(--bg-panel-raised);
-  color: var(--text);
-}
-
-.langSeg button:focus-visible {
-  outline-offset: -2px;
-}
-
 /* ---- La tarjeta ---- */
 
 .main {
@@ -145,7 +91,7 @@
   justify-content: center;
   gap: var(--space-3);
   width: var(--content-w);
-  min-height: calc(100dvh - 64px);
+  min-height: calc(100dvh - var(--header-h));
   margin: 0 auto;
   padding: var(--space-6) 0 var(--space-4);
 }
@@ -684,7 +630,7 @@
      con el teclado abierto se llegue a todo el formulario. */
   .bgWrap {
     position: absolute;
-    top: 56px;
+    top: var(--header-h);
     bottom: auto;
     height: 200px;
   }
@@ -696,19 +642,7 @@
   .header {
     gap: var(--space-2);
     width: auto;
-    height: 56px;
     padding: 0 var(--space-4) 0 var(--space-5);
-  }
-
-  .logo {
-    gap: var(--space-2);
-    font-size: var(--font-size-xl);
-  }
-
-  .logo img {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
   }
 
   .homeLong {
@@ -760,6 +694,13 @@
     width: 100%;
     margin-top: auto;
     padding-top: var(--space-6);
+  }
+}
+
+/* Con el logo grande, en 320px el idioma se salía del borde. */
+@media (max-width: 359.98px) {
+  .homeLink {
+    padding: 0;
   }
 }
 

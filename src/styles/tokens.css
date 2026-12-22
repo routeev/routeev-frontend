@@ -8,16 +8,19 @@
 --------------------------------------------------------------------------- */
 
 :root {
-  --bg: #0a0e13;
-  --bg-panel: #121821;
-  --bg-panel-raised: #1a212c;
-  --border: #232c38;
+  /* Los neutros oscuros son los de la home nueva (dic. 2026): azules y un
+     poco más claros que los del sitio estático. Todos los textos dan 4,5:1 o
+     más sobre --bg, --bg-panel, --bg-panel-raised y --bg-fill. */
+  --bg: #131c28;
+  --bg-panel: #1b2635;
+  --bg-panel-raised: #223042;
+  --border: #36475c;
   /* Divisores entre filas y secciones, y bordes de tarjetas suaves. */
-  --border-soft: #1a212c;
+  --border-soft: #2a394b;
 
   --text: #e9eef3;
-  --text-muted: #8b97a5;
-  --text-faint: #808d9d;
+  --text-muted: #a9b6c5;
+  --text-faint: #96a4b4;
 
   --accent-astar: #34e3a8;
   --accent-astar-dim: #1d7d5c;
@@ -36,7 +39,7 @@
      degradés que necesitan un alpha propio (un div.module.css no puede leer
      los canales de un var() hex a mano) -- evita que esos overlays queden
      pegados al negro cuando --bg pasa a claro. */
-  --bg-rgb: 10, 14, 19;
+  --bg-rgb: 19, 28, 40;
   /* Tinte de hover/resalte sutil sobre un panel: agrega luz en oscuro,
      agrega sombra en claro (agregar blanco sobre un fondo ya blanco no se
      nota). Mismo criterio para el shimmer de los skeletons. */
@@ -56,13 +59,13 @@
      falta para usarlo como texto, como fondo suave o como borde de un aviso,
      que con un solo valor por color no alcanzaba para llegar a AA en los dos
      temas. */
-  --bg-sunken: #0e131a;
+  --bg-sunken: #0f1722;
   /* Riel de una barra (progreso, batería, interruptor): la parte vacía. */
-  --bg-track: #1a212c;
+  --bg-track: #2a394b;
   /* Relleno neutro: el botón elegido de un selector, avatares, hovers,
      esqueletos de carga y chips. Hoy mismo color que --bg-track. */
-  --bg-fill: #1a212c;
-  --border-strong: #334050;
+  --bg-fill: #2a394b;
+  --border-strong: #4a5d75;
   --accent-text: #34e3a8;
   --accent-soft: rgba(52, 227, 168, 0.12);
   --warn: #f2a154;
@@ -160,7 +163,7 @@
   --surface-raised: var(--bg-panel-raised);
   /* Borde de controles (campo, casilla, switch apagado): 3:1 contra surface
      y bg-sunken. --border-strong no llega; por eso es un valor nuevo. */
-  --border-control: #66727f;
+  --border-control: #74859a;
 
   --brand: var(--accent-astar);
   --brand-hover: var(--button-primary-hover);
@@ -202,6 +205,16 @@
   --radius-round: 999px;
 
   --space-5: 20px;
+
+  /* Alto del header del sitio: lo usan lo que queda pegado debajo y los
+     scroll-margin. /app y /profile lo achican en escritorio. */
+  --header-h: 76px;
+}
+
+@media (max-width: 899.98px) {
+  :root {
+    --header-h: 56px;
+  }
 }
 
 /* -----------------------------------------------------------------------

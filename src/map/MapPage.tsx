@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "../i18n/LanguageProvider";
-import { LandingHeader } from "../landing/LandingHeader";
+import { SiteHeader } from "../site/SiteHeader";
 import { useMediaQuery } from "../shared/useMediaQuery";
 import { MapCanvas } from "./MapCanvas";
 import { MapPanel } from "./MapPanel";
@@ -112,7 +112,7 @@ export function MapPage() {
         <meta name="robots" content="noindex" />
       </Helmet>
 
-      <LandingHeader loggedIn page="app" />
+      <SiteHeader loggedIn page="app" />
 
       <div className={styles.layout} ref={layoutRef} style={layoutStyle}>
         <MapPanel

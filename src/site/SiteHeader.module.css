@@ -1,0 +1,464 @@
+/* Header de todo el sitio. Escritorio >= 900px: logo y acciones. Celular:
+   logo y botón de menú; el resto vive en .menu. El alto sale de --header-h
+   (tokens.css) y el ancho de --content-w, que declara cada página. */
+
+.header {
+  position: sticky;
+  top: 0;
+  /* Por encima del panel de /app (500), de los controles de Leaflet (1000) y
+     de la píldora "Tocá el mapa" (1100): el menú de la cuenta cuelga del
+     header y se abre sobre ellos. */
+  z-index: 1200;
+  flex: none;
+  height: var(--header-h);
+  border-bottom: 1px solid transparent;
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+/* En la home el primer cuadro va por detrás. */
+.fixed {
+  position: fixed;
+  right: 0;
+  left: 0;
+}
+
+.solid {
+  border-color: var(--border);
+  background: var(--bg-panel);
+}
+
+.withMenu {
+  border-color: var(--border-soft);
+  background: var(--bg);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  width: var(--content-w);
+  height: 100%;
+  margin: 0 auto;
+}
+
+.logo {
+  /* Ancla del gorrito de temporada (src/season/NavidadDecor.tsx). */
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  font: 700 26px/1 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.logo b {
+  font-weight: inherit;
+  color: var(--brand-text);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.textLink {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.textLink[aria-current="page"],
+.lang [aria-pressed="true"],
+.accountBtn[data-current] .accountName {
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.lang,
+.theme {
+  display: flex;
+}
+
+.lang button,
+.theme button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text-muted);
+  font: 600 var(--font-size-base)/1 var(--font-body);
+}
+
+.theme button {
+  width: 44px;
+}
+
+.lang [aria-pressed="true"],
+.theme [aria-pressed="true"] {
+  color: var(--text);
+}
+
+.theme [aria-pressed="true"] {
+  background: var(--bg-fill);
+}
+
+.lang button:focus-visible,
+.theme button:focus-visible {
+  outline-offset: -2px;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  margin-left: 10px;
+  padding: 0 22px;
+  border-radius: var(--radius-control);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms ease;
+}
+
+.primary:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .textLink:hover,
+  .lang button:hover,
+  .menuNav a:hover {
+    color: var(--brand-text);
+  }
+
+  .theme button:hover {
+    color: var(--text);
+  }
+
+  .primary:hover {
+    background: var(--brand-hover);
+  }
+}
+
+.toggle,
+.seasonMobile {
+  display: none;
+}
+
+/* ---- La cuenta, en /app y /profile ---- */
+
+.account {
+  position: relative;
+}
+
+.accountBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  margin-left: var(--space-1);
+  padding: 0 10px 0 6px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text);
+  font: 500 var(--font-size-lg)/1.2 var(--font-body);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .accountBtn:hover {
+    background: var(--overlay-hover);
+  }
+}
+
+.accountBtn > svg {
+  flex: none;
+  color: var(--text-muted);
+  transition: transform 0.15s;
+}
+
+.accountBtn[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.accountName {
+  max-width: 160px;
+  /* Lugar para el subrayado de la página actual, que overflow recortaría. */
+  padding: 8px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-fill);
+  color: var(--text);
+  font: 600 var(--font-size-sm)/1 var(--font-display);
+}
+
+.accountPanel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 260px;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-dialog);
+  background: var(--bg-panel-raised);
+  box-shadow: var(--shadow-float);
+}
+
+.accountHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.accountHeadName,
+.accountHeadEmail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountHeadName {
+  font: 600 var(--font-size-md)/1.25 var(--font-display);
+  color: var(--text);
+}
+
+.accountHeadEmail {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.accountItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font: 500 var(--font-size-md)/1 var(--font-body);
+  text-align: left;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .accountItem:hover {
+    background: var(--overlay-hover);
+  }
+}
+
+.accountItem svg {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.accountItem[aria-current="page"],
+.accountItem[aria-current="page"] svg {
+  color: var(--brand-text);
+}
+
+/* ---- El menú del celular: tapa la página entera debajo del header ---- */
+
+.menu {
+  position: fixed;
+  z-index: 1199;
+  inset: var(--header-h) 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px max(20px, env(safe-area-inset-right, 0px))
+    calc(20px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  background: var(--bg);
+  color: var(--text);
+}
+
+.menuNav a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 68px;
+  border-bottom: 1px solid var(--border-soft);
+  font: 500 25px/1.1 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.menuNav svg {
+  flex: none;
+  color: var(--brand-text);
+}
+
+.here {
+  margin-left: auto;
+  font: 500 var(--font-size-base)/1 var(--font-body);
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.menuPrefs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto 0 var(--space-4);
+  padding-top: var(--space-6);
+}
+
+/* Sin "Entrar" al lado (showroom con sesión), el idioma igual va a la derecha. */
+.menuPrefs > .lang {
+  margin-left: auto;
+}
+
+.menuEnter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.menu .lang button {
+  width: 48px;
+}
+
+.menu .primary {
+  flex: none;
+  height: 56px;
+  margin: 0;
+}
+
+/* Quién tiene la sesión abierta, arriba de "Cerrar sesión". */
+.menuAccount {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-soft);
+}
+
+.menuAccount .avatar {
+  font-size: var(--font-size-lg);
+}
+
+.menuAccountText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.menuLogout {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--text);
+  font: 600 var(--font-size-lg)/1 var(--font-body);
+}
+
+@media (max-width: 899.98px) {
+  .inner {
+    gap: var(--space-2);
+  }
+
+  .logo {
+    gap: 10px;
+    font-size: 23px;
+  }
+
+  .logo img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav,
+  .actions {
+    display: none;
+  }
+
+  .seasonMobile {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 -12px 0 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+  }
+
+  .seasonMobile + .toggle {
+    margin-left: 0;
+  }
+}
