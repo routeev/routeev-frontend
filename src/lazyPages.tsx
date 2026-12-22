@@ -29,6 +29,9 @@ export const PrivacyPage = lazy(() =>
 export const TermsPage = lazy(() =>
   import("./legal/TermsPage").then((m) => ({ default: m.TermsPage }))
 );
+export const DeleteAccountPage = lazy(() =>
+  import("./legal/DeleteAccountPage").then((m) => ({ default: m.DeleteAccountPage }))
+);
 export const NotFoundPage = lazy(() =>
   import("./shared/NotFoundPage").then((m) => ({ default: m.NotFoundPage }))
 );

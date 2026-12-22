@@ -151,7 +151,8 @@
   color: var(--text-muted);
 }
 
-.text ul {
+.text ul,
+.text ol {
   margin: 0 0 var(--space-4);
   padding-left: var(--space-5);
 }

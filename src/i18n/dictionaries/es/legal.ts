@@ -219,4 +219,57 @@ export const legal = {
     },
     note: "Este documento está escrito en lenguaje claro a propósito y describe cómo funciona el servicio. No sustituye asesoramiento legal.",
   },
+  deleteAccount: {
+    pageTitle: "Eliminar tu cuenta",
+    metaDescription:
+      "Cómo eliminar tu cuenta de RouteEV y todos tus datos: desde la app, desde la web o por correo, qué se borra y qué se conserva.",
+    lastUpdated: "Última actualización: 22 de diciembre de 2026",
+    summary:
+      "Podés eliminar tu cuenta de RouteEV y sus datos cuando quieras, desde la app, desde la web o por correo. No se puede deshacer.",
+    app: {
+      heading: "Desde la app",
+      steps: {
+        open: "Abrí RouteEV en tu celular, con la sesión iniciada, y entrá a «Perfil».",
+        tap: "Bajá hasta el final y tocá «Eliminar cuenta».",
+        confirm: "Confirmá. La cuenta se elimina en el momento.",
+      },
+    },
+    web: {
+      heading: "Desde la web",
+      intro: "No hace falta tener la app instalada.",
+      loginLink: "Iniciá sesión en routeev.uy",
+      loginAfter: " con la misma cuenta que usás en la app.",
+      open: "Entrá a tu perfil y abrí la pestaña «Mi cuenta».",
+      tap: "Al final de la página, elegí «Eliminar mi cuenta» y confirmá.",
+      signedInLink: "Ir a eliminar mi cuenta",
+    },
+    email: {
+      heading: "Por correo",
+      before: "Si no podés entrar a tu cuenta, escribinos a",
+      after:
+        "desde el correo con el que te registraste y pedinos que la eliminemos. Respondemos dentro de los plazos que fija la Ley 18.331.",
+      subject: "Eliminar mi cuenta de RouteEV",
+    },
+    deleted: {
+      heading: "Qué se borra",
+      items: {
+        account: "Tu cuenta: correo, nombre, nombre de usuario, contraseña y foto de perfil.",
+        vehicles: "Tus vehículos y sus fotos.",
+        history: "Tu historial de viajes.",
+        contributions:
+          "Lo que publicaste en las estaciones: reseñas, calificaciones, fotos y reportes de estado.",
+      },
+    },
+    kept: {
+      heading: "Qué se conserva",
+      body: "Las estadísticas de uso y los registros de errores. Se guardan con un número de usuario, nunca con tu correo ni tu nombre, y al eliminar la cuenta ese número ya no lleva a ninguna persona.",
+      privacyBefore: "El detalle está en la",
+      privacyLink: "Política de Privacidad",
+      privacyAfter: ".",
+    },
+    partial: {
+      heading: "Si querés borrar solo una parte",
+      body: "No hace falta eliminar la cuenta: podés borrar por separado tus vehículos, tu foto de perfil y tus reseñas y fotos de estaciones, desde la app o la web.",
+    },
+  },
 };

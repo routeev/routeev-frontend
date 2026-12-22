@@ -19,7 +19,7 @@
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "https://api.routeev.uy/sitemap.xml" },
     {
-      "source": "/:pagina(login|app|profile|privacidad|terminos|bienvenida)",
+      "source": "/:pagina(login|app|profile|privacidad|terminos|eliminar-cuenta|bienvenida)",
       "destination": "/index.html"
     },
     { "source": "/showroom/:marca?/:linea?", "destination": "/index.html" }

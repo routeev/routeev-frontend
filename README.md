@@ -96,6 +96,7 @@ src/
 | `/app` | Mapa, ruteo y seguimiento de viaje en vivo |
 | `/profile` | Cuenta, vehículos e historial |
 | `/privacidad`, `/terminos` | Legales |
+| `/eliminar-cuenta` | Cómo eliminar la cuenta. Es la URL declarada en Google Play (Seguridad de los datos): no moverla |
 | `/bienvenida` | Pantalla de paso: descargar la app o seguir en la web |
 
 ## Cómo contribuir

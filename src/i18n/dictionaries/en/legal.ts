@@ -218,4 +218,56 @@ export const legal = {
     },
     note: "This document is deliberately written in plain language and describes how the service works. It doesn't replace legal advice.",
   },
+  deleteAccount: {
+    pageTitle: "Delete your account",
+    metaDescription:
+      "How to delete your RouteEV account and all your data: from the app, on the web, or by email, what gets deleted and what is kept.",
+    lastUpdated: "Last updated: December 22, 2026",
+    summary:
+      "You can delete your RouteEV account and its data whenever you want, from the app, on the web, or by email. This can't be undone.",
+    app: {
+      heading: "From the app",
+      steps: {
+        open: 'Open RouteEV on your phone, signed in, and go to "Profile".',
+        tap: 'Scroll to the bottom and tap "Delete account".',
+        confirm: "Confirm. The account is deleted right away.",
+      },
+    },
+    web: {
+      heading: "On the web",
+      intro: "You don't need to have the app installed.",
+      loginLink: "Sign in at routeev.uy",
+      loginAfter: " with the same account you use in the app.",
+      open: 'Go to your profile and open the "My account" tab.',
+      tap: 'At the bottom of the page, choose "Delete my account" and confirm.',
+      signedInLink: "Go to delete my account",
+    },
+    email: {
+      heading: "By email",
+      before: "If you can't access your account, write to us at",
+      after:
+        "from the email address you signed up with and ask us to delete it. We reply within the time limits set by Uruguay's Law 18.331.",
+      subject: "Delete my RouteEV account",
+    },
+    deleted: {
+      heading: "What gets deleted",
+      items: {
+        account: "Your account: email, name, username, password, and profile photo.",
+        vehicles: "Your vehicles and their photos.",
+        history: "Your trip history.",
+        contributions: "What you posted on stations: reviews, ratings, photos, and status reports.",
+      },
+    },
+    kept: {
+      heading: "What is kept",
+      body: "Usage statistics and error logs. They are stored with a user number, never with your email or your name, and once the account is deleted that number no longer leads to any person.",
+      privacyBefore: "The details are in the",
+      privacyLink: "Privacy Policy",
+      privacyAfter: ".",
+    },
+    partial: {
+      heading: "If you only want to delete some of it",
+      body: "You don't need to delete your account: you can separately delete your vehicles, your profile photo, and your station reviews and photos, from the app or the web.",
+    },
+  },
 };
