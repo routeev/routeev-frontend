@@ -1,73 +1,67 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { getUsername } from "../api/session";
 import { getMe, nombreParaMostrar } from "../api/user";
 import { listVehicles } from "../api/vehicles";
 import { useTranslation } from "../i18n/LanguageProvider";
+import { IconPlus } from "../map/panelIcons";
 import { SiteHeader } from "../site/SiteHeader";
 import { cloudinaryResize } from "../shared/cloudinaryResize";
 import { AccountSection } from "./AccountSection";
 import { CarsSection } from "./CarsSection";
-import { IconSectionAccount, IconSectionCars, IconSectionTrips } from "./profileIcons";
 import { TripsSection } from "./TripsSection";
 import styles from "./ProfilePage.module.css";
+import ui from "./ui.module.css";
 
-const SECTIONS = ["autos", "viajes", "cuenta"] as const;
-type SectionId = (typeof SECTIONS)[number];
+type SectionId = "autos" | "viajes" | "cuenta";
 
-/** La sección que se está leyendo, para marcarla en el índice. */
-function useActiveSection(): SectionId {
-  const [active, setActive] = useState<SectionId>("autos");
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const visible = new Map<string, boolean>();
-    // La franja de lectura: debajo del header y en la mitad de arriba.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) visible.set(entry.target.id, entry.isIntersecting);
-        const first = SECTIONS.find((id) => visible.get(id));
-        if (first) setActive(first);
-      },
-      { rootMargin: "-90px 0px -55% 0px" }
-    );
-    for (const id of SECTIONS) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
-    return () => observer.disconnect();
-  }, []);
-
-  return active;
+/** La pestaña que pide el ancla. #sesiones y #eliminar son partes de Mi cuenta. */
+function sectionFromHash(hash: string): SectionId {
+  const id = hash.slice(1);
+  if (id === "viajes") return "viajes";
+  if (id === "cuenta" || id === "sesiones" || id === "eliminar") return "cuenta";
+  return "autos";
 }
 
 /**
- * El perfil, en una sola página: Mis autos → Viajes y gasto → Mi cuenta →
- * Eliminar cuenta. En escritorio, a la izquierda la identidad y un índice que
- * acompaña el scroll; en el celular el índice es un segmentado de anclas
- * (#autos, #viajes, #cuenta).
+ * El perfil: quién sos y tres pestañas (Mis autos, Viajes y gasto, Mi cuenta).
+ * La pestaña vive en el ancla (#autos, #viajes, #cuenta), así que se puede
+ * enlazar y sobrevive a recargar. Se monta solo la que se está viendo.
  */
 export function ProfilePage() {
   const { t } = useTranslation();
   const p = t.profile;
+  const { hash } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const me = useQuery({ queryKey: ["me"], queryFn: getMe });
   const vehicles = useQuery({ queryKey: ["vehicles"], queryFn: listVehicles });
-  const active = useActiveSection();
-  const [addOnLoad] = useState(() => searchParams.get("agregar-vehiculo") === "1");
+  // `/profile?agregar-vehiculo=1`: el alta se abre sola al entrar.
+  const [adding, setAdding] = useState(() => searchParams.get("agregar-vehiculo") === "1");
+  const active = adding ? "autos" : sectionFromHash(hash);
 
   const username = me.data?.username ?? getUsername() ?? "";
   const name = nombreParaMostrar(me.data ?? { username }) || t.nav.fallbackUsername;
   const photo = me.data?.photo_url;
 
-  const sections: { id: SectionId; label: string; Icon: typeof IconSectionCars; count?: number }[] =
-    [
-      { id: "autos", label: p.sections.cars, Icon: IconSectionCars, count: vehicles.data?.length },
-      { id: "viajes", label: p.sections.trips, Icon: IconSectionTrips },
-      { id: "cuenta", label: p.sections.account, Icon: IconSectionAccount },
-    ];
+  const sections: { id: SectionId; label: string }[] = [
+    { id: "autos", label: p.sections.cars },
+    { id: "viajes", label: p.sections.trips },
+    { id: "cuenta", label: p.sections.account },
+  ];
+
+  function closeAdd() {
+    setAdding(false);
+    if (!searchParams.has("agregar-vehiculo")) return;
+    setSearchParams(
+      (prev) => {
+        prev.delete("agregar-vehiculo");
+        return prev;
+      },
+      { replace: true, preventScrollReset: true }
+    );
+  }
 
   return (
     <div className={styles.page}>
@@ -78,56 +72,54 @@ export function ProfilePage() {
 
       <SiteHeader loggedIn page="profile" />
 
-      <div className={styles.shell}>
-        <aside className={styles.aside}>
-          <div className={styles.identity}>
-            <span className={styles.avatar}>
-              {photo ? (
-                <img src={cloudinaryResize(photo, 160) ?? photo} alt="" />
-              ) : (
-                name.charAt(0).toUpperCase()
-              )}
-            </span>
-            <div className={styles.identityText}>
-              <h1 className={styles.name}>{name}</h1>
-              {username && <span className={styles.username}>@{username}</span>}
-            </div>
+      <main className={styles.main}>
+        <div className={styles.identity}>
+          <span className={styles.avatar} aria-hidden="true">
+            {photo ? (
+              <img src={cloudinaryResize(photo, 160) ?? photo} alt="" />
+            ) : (
+              name.charAt(0).toUpperCase()
+            )}
+          </span>
+          <div className={styles.identityText}>
+            <h1 className={styles.name}>{name}</h1>
+            {username && <span className={styles.username}>@{username}</span>}
           </div>
-          <nav aria-label={p.sections.label} className={styles.sectionNav}>
-            {sections.map(({ id, label, Icon, count }) => (
-              <Link
-                key={id}
-                to={{ hash: id }}
-                replace
-                className={styles.sectionLink}
-                aria-current={active === id ? "true" : undefined}
-              >
-                <Icon />
-                <span className={styles.sectionLabel}>{label}</span>
-                {count != null && <span className={styles.sectionCount}>{count}</span>}
-              </Link>
-            ))}
-          </nav>
-        </aside>
+          {/* En el celular el mismo botón va al final de la lista (CarsSection). */}
+          {active === "autos" && Boolean(vehicles.data?.length) && (
+            <button
+              type="button"
+              className={`${ui.primary} ${styles.add}`}
+              onClick={() => setAdding(true)}
+            >
+              <IconPlus size={18} />
+              {p.cars.add}
+            </button>
+          )}
+        </div>
 
-        <main className={styles.main}>
-          <CarsSection
-            addOnLoad={addOnLoad}
-            onAddClosed={() => {
-              if (!searchParams.has("agregar-vehiculo")) return;
-              setSearchParams(
-                (prev) => {
-                  prev.delete("agregar-vehiculo");
-                  return prev;
-                },
-                { replace: true, preventScrollReset: true }
-              );
-            }}
-          />
+        <nav aria-label={p.sections.label} className={styles.tabs}>
+          {sections.map(({ id, label }) => (
+            <Link
+              key={id}
+              to={{ hash: id }}
+              replace
+              className={styles.tab}
+              aria-current={active === id ? "page" : undefined}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        {active === "autos" ? (
+          <CarsSection adding={adding} onAdd={() => setAdding(true)} onAddClosed={closeAdd} />
+        ) : active === "viajes" ? (
           <TripsSection />
+        ) : (
           <AccountSection />
-        </main>
-      </div>
+        )}
+      </main>
 
       <footer className={styles.footer}>
         <div className={styles.footerInner}>

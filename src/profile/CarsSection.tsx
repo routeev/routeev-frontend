@@ -8,7 +8,7 @@ import {
   type Vehicle,
 } from "../api/vehicles";
 import { useTranslation } from "../i18n/LanguageProvider";
-import { IconCamera, IconCheck, IconPlus } from "../map/panelIcons";
+import { IconCamera, IconPlus } from "../map/panelIcons";
 import { Pino } from "../season/NavidadDecor";
 import { useSeason } from "../season/season";
 import { useMediaQuery } from "../shared/useMediaQuery";
@@ -24,36 +24,32 @@ import {
   marcarConectorNoticeVisto,
 } from "./conectorNotice";
 import { carFigures, carRange } from "./numbers";
-import { LoadError } from "./parts";
-import {
-  IconDots,
-  IconDotsVertical,
-  IconExternal,
-  IconImageOff,
-  IconPencil,
-  IconTrash,
-} from "./profileIcons";
-import { useModal } from "../shared/useModal";
+import { ConfirmDialog, LoadError } from "./parts";
+import { IconDots, IconImageOff, IconPencil, IconTrash } from "./profileIcons";
 import { useVehiclePhoto, vehiclePhotoQueryKey } from "./useVehiclePhoto";
 import styles from "./CarsSection.module.css";
 import ui from "./ui.module.css";
 
 const menuTriggerId = (id: number) => `auto-menu-${id}`;
 
+const editButtonId = (id: number) => `auto-editar-${id}`;
+/** Lo que abrió el diálogo: «Editar» en la computadora, el menú en el celular. */
+const openerOf = (id: number) =>
+  document.getElementById(editButtonId(id)) ?? document.getElementById(menuTriggerId(id));
+
 interface CarsSectionProps {
-  /** `/profile?agregar-vehiculo=1`: el alta se abre sola al entrar. */
-  addOnLoad: boolean;
+  /** El alta está abierta. La maneja la página, que tiene el otro botón de agregar. */
+  adding: boolean;
+  onAdd: () => void;
   onAddClosed: () => void;
 }
 
-export function CarsSection({ addOnLoad, onAddClosed }: CarsSectionProps) {
+export function CarsSection({ adding, onAdd, onAddClosed }: CarsSectionProps) {
   const { t } = useTranslation();
   const c = t.profile.cars;
   const queryClient = useQueryClient();
-  const isDesktop = useMediaQuery("(min-width: 900px)");
   const vehicles = useQuery({ queryKey: ["vehicles"], queryFn: listVehicles });
   const season = useSeason();
-  const [adding, setAdding] = useState(addOnLoad);
   const [deleting, setDeleting] = useState<Vehicle | null>(null);
   const [editing, setEditing] = useState<Vehicle | null>(null);
   const [avisoVisto, setAvisoVisto] = useState(conectorNoticeVisto);
@@ -106,11 +102,6 @@ export function CarsSection({ addOnLoad, onAddClosed }: CarsSectionProps) {
     fileRef.current?.click();
   }
 
-  function closeAdd() {
-    setAdding(false);
-    onAddClosed();
-  }
-
   const list = vehicles.data ?? [];
   const actions = {
     onPhoto: pickPhoto,
@@ -120,85 +111,56 @@ export function CarsSection({ addOnLoad, onAddClosed }: CarsSectionProps) {
   };
 
   return (
-    <section id="autos" aria-labelledby="h-autos" className={styles.section}>
-      <div className={styles.head}>
-        <div className={styles.headText}>
-          <h2 id="h-autos" ref={headRef} tabIndex={-1} className={styles.title}>
-            {c.title}
-          </h2>
-          <p className={styles.subtitle}>{c.subtitle}</p>
-        </div>
-        {list.length > 0 && (
-          <button
-            type="button"
-            className={`${ui.primary} ${ui.small}`}
-            onClick={() => setAdding(true)}
-          >
-            <IconPlus size={18} />
-            {c.add}
-          </button>
-        )}
-      </div>
+    <section aria-labelledby="h-autos">
+      <h2 id="h-autos" ref={headRef} tabIndex={-1} className="sr-only">
+        {c.title}
+      </h2>
 
       {vehicles.isPending ? (
-        <div role="status" aria-label={c.loading} className={styles.grid}>
-          <div className={`${ui.skeleton} ${styles.skeleton}`} />
-          <div className={`${ui.skeleton} ${styles.skeleton}`} />
+        <div role="status" aria-label={c.loading} className={styles.car}>
+          <div className={`${ui.skeleton} ${styles.skeletonPhoto}`} />
+          <div className={`${ui.skeleton} ${styles.skeletonText}`} />
         </div>
       ) : vehicles.isError ? (
         <LoadError title={c.error} onRetry={() => void vehicles.refetch()} />
       ) : list.length === 0 ? (
-        <div className={styles.empty}>
-          <span className={styles.emptyArt}>
-            {season ? <Pino /> : <CarOutline width={72} />}
-          </span>
-          <div className={styles.emptyText}>
-            <span className={styles.emptyTitle}>{c.emptyTitle}</span>
-            <span className={styles.emptyBody}>{c.emptyBody}</span>
-          </div>
-          <button type="button" className={ui.primary} onClick={() => setAdding(true)}>
+        <div className={ui.empty}>
+          <span className={ui.emptyArt}>{season ? <Pino /> : <CarOutline width={64} />}</span>
+          <h3 className={ui.emptyTitle}>{c.emptyTitle}</h3>
+          <p className={ui.emptyBody}>{c.emptyBody}</p>
+          <button type="button" className={ui.primary} onClick={onAdd}>
             <IconPlus size={18} />
             {c.addFirst}
           </button>
         </div>
-      ) : null}
-
-      {/* Una vez: quien tiene un GB/T no sabe que ahora puede marcarlo. */}
-      {!vehicles.isPending && !vehicles.isError && debeAvisarConector(list, avisoVisto) && (
-        <div role="note" className={`${ui.notice} ${ui.noticeOk} ${styles.connectorNotice}`}>
-          <span>{c.connectorNotice}</span>
-          <button
-            type="button"
-            className={`${ui.outline} ${ui.small}`}
-            onClick={() => {
-              marcarConectorNoticeVisto();
-              setAvisoVisto(true);
-            }}
-          >
-            <IconCheck size={16} />
-            {c.connectorNoticeOk}
-          </button>
-        </div>
-      )}
-
-      {vehicles.isPending || vehicles.isError || list.length === 0 ? null : isDesktop ? (
-        <ul className={styles.grid}>
-          {list.map((v) => (
-            <CarCard key={v.id} car={v} {...actions} />
-          ))}
-          <li className={styles.addTile}>
-            <button type="button" onClick={() => setAdding(true)}>
-              <IconPlus size={26} />
-              {c.add}
-            </button>
-          </li>
-        </ul>
       ) : (
-        <ul className={styles.rows}>
-          {list.map((v) => (
-            <CarRow key={v.id} car={v} {...actions} />
-          ))}
-        </ul>
+        <>
+          {/* Una vez: quien tiene un GB/T no sabe que ahora puede marcarlo. */}
+          {debeAvisarConector(list, avisoVisto) && (
+            <div role="note" className={styles.notice}>
+              <p>{c.connectorNotice}</p>
+              <button
+                type="button"
+                className={ui.textAction}
+                onClick={() => {
+                  marcarConectorNoticeVisto();
+                  setAvisoVisto(true);
+                }}
+              >
+                {c.connectorNoticeOk}
+              </button>
+            </div>
+          )}
+          <ul className={styles.list}>
+            {list.map((v) => (
+              <CarItem key={v.id} car={v} {...actions} />
+            ))}
+          </ul>
+          <button type="button" className={`${ui.primary} ${styles.add}`} onClick={onAdd}>
+            <IconPlus size={18} />
+            {c.add}
+          </button>
+        </>
       )}
 
       <input
@@ -215,19 +177,21 @@ export function CarsSection({ addOnLoad, onAddClosed }: CarsSectionProps) {
         }}
       />
 
-      {adding && <AddCarDialog existingNames={list.map((v) => v.name)} onClose={closeAdd} />}
+      {adding && <AddCarDialog existingNames={list.map((v) => v.name)} onClose={onAddClosed} />}
       {editing && (
         <AddCarDialog
           vehicle={editing}
           existingNames={list.filter((v) => v.id !== editing.id).map((v) => v.name)}
           onClose={() => setEditing(null)}
-          returnFocus={() => document.getElementById(menuTriggerId(editing.id)) ?? headRef.current}
+          returnFocus={() => openerOf(editing.id) ?? headRef.current}
         />
       )}
 
       {deleting && (
-        <ConfirmDeleteCar
-          car={deleting}
+        <ConfirmDialog
+          title={c.deleteTitle(deleting.name)}
+          body={c.deleteBody}
+          confirmLabel={c.delete}
           busy={remove.isPending}
           onCancel={() => setDeleting(null)}
           onConfirm={() => remove.mutate(deleting)}
@@ -247,160 +211,114 @@ interface CarProps {
   onDelete: (v: Vehicle) => void;
 }
 
-/** La foto propia, la del modelo del catálogo (con su crédito) o, si no hay ninguna, el contorno. */
+/** La foto propia, la del modelo del catálogo (con su crédito) o, si no hay ninguna, null. */
 function useCarPhoto(car: Vehicle) {
   const own = useVehiclePhoto(car.id, car.has_photo);
-  if (car.has_photo) return { src: own, own: true };
-  if (car.foto_modelo_url)
-    return { src: cloudinaryResize(car.foto_modelo_url, 600) ?? car.foto_modelo_url, own: false };
-  return { src: null, own: false };
+  if (car.has_photo) return own;
+  if (car.foto_modelo_url) return cloudinaryResize(car.foto_modelo_url, 760) ?? car.foto_modelo_url;
+  return null;
 }
 
-function Credit({ car, compact = false }: { car: Vehicle; compact?: boolean }) {
+/** El crédito de la foto del catálogo; la propia no lleva. */
+function Credit({ car }: { car: Vehicle }) {
   const { t } = useTranslation();
   const credit = car.foto_modelo_credito;
   if (car.has_photo || !car.foto_modelo_url) return null;
-  const text = [t.profile.cars.credit, credit?.autor, credit?.licencia].filter(Boolean).join(" · ");
+  const author = [credit?.autor, credit?.licencia].filter(Boolean).join(", ");
   return (
-    <span className={compact ? styles.creditCompact : styles.credit}>
-      <span>{text}</span>
-      {!compact && credit?.archivo_url && (
+    <p className={styles.credit}>
+      {t.profile.cars.credit}
+      {author && ": "}
+      {author && credit?.archivo_url ? (
         <a href={credit.archivo_url} target="_blank" rel="noopener noreferrer">
-          {t.profile.cars.original}
-          <IconExternal />
+          {author}
         </a>
+      ) : (
+        author
       )}
-    </span>
+    </p>
   );
 }
 
-function CarCard({ car, onPhoto, onRemovePhoto, onEdit, onDelete }: CarProps) {
+function CarItem(props: CarProps) {
+  const { car, onEdit } = props;
   const { t } = useTranslation();
   const c = t.profile.cars;
   const f = useFormat();
+  const wide = useMediaQuery("(min-width: 720px)");
   const photo = useCarPhoto(car);
   const range = carRange(car);
   const fig = carFigures(f, car);
 
   return (
-    <li className={styles.card}>
+    <li className={styles.car}>
       <div className={styles.photo}>
-        {photo.src ? (
-          <img src={photo.src} alt="" loading="lazy" />
+        {photo ? (
+          <img src={photo} alt="" loading="lazy" />
         ) : car.has_photo ? null : (
-          <span className={styles.noPhoto}>
-            <CarOutline width={64} />
-            <span>{c.noPhoto}</span>
-          </span>
+          <CarOutline width={64} />
         )}
-        {car.has_photo && <span className={styles.ownBadge}>{c.ownPhoto}</span>}
       </div>
-      <CarMenu
-        car={car}
-        vertical={false}
-        onPhoto={onPhoto}
-        onRemovePhoto={onRemovePhoto}
-        onEdit={onEdit}
-        onDelete={onDelete}
-      />
-      <div className={styles.body}>
-        <Credit car={car} />
-        <h3 className={styles.name}>{car.name}</h3>
-        <p className={styles.range}>
-          <span className={styles.rangeValue}>
-            {range == null ? "—" : f.n(range)}
-            <span className={ui.unitSmall}>km</span>
-          </span>
-          <span className={styles.rangeLabel}>{c.range}</span>
-        </p>
+      <div className={styles.text}>
+        <div className={styles.head}>
+          <h3 className={styles.name}>{car.name}</h3>
+          <p className={styles.range}>
+            <strong>{range == null ? "—" : f.n(range)}</strong> {c.range}
+          </p>
+        </div>
         <dl className={styles.specs}>
           <div>
             <dt>{c.battery}</dt>
-            <dd>
-              {fig.kwh}
-              <span>kWh</span>
-            </dd>
+            <dd>{fig.kwh} kWh</dd>
           </div>
           <div>
             <dt>{c.consumption}</dt>
-            <dd className={styles.cons}>
-              {fig.cons}
-              <span>kWh/100 km</span>
-            </dd>
+            <dd>{fig.cons} kWh/100 km</dd>
           </div>
           <div>
             <dt>{c.charging}</dt>
-            <dd>
-              {fig.kw}
-              <span>kW</span>
-            </dd>
+            <dd>{fig.kw} kW</dd>
+          </div>
+          {/* Siempre a la vista: quien tiene un GB/T ve "CCS2" y sabe que hay algo que corregir. */}
+          <div className={styles.connector}>
+            <dt>{c.connector}</dt>
+            <dd>{t.profile.add.connectors[car.conector ?? "ccs2"].name}</dd>
           </div>
         </dl>
-        {/* Siempre a la vista: quien tiene un GB/T ve "CCS2" y sabe que hay algo que corregir. */}
-        <p className={styles.connector}>
-          {c.connector(t.profile.add.connectors[car.conector ?? "ccs2"].name)}
-        </p>
+        <Credit car={car} />
       </div>
-    </li>
-  );
-}
-
-/** En el celular: la fila de la app mobile, con la autonomía grande a la derecha. */
-function CarRow({ car, onPhoto, onRemovePhoto, onEdit, onDelete }: CarProps) {
-  const { t } = useTranslation();
-  const f = useFormat();
-  const photo = useCarPhoto(car);
-  const range = carRange(car);
-  const fig = carFigures(f, car);
-
-  return (
-    <li className={styles.row}>
-      <span className={styles.thumb}>
-        {photo.src ? (
-          <img src={photo.src} alt="" loading="lazy" />
-        ) : car.has_photo ? null : (
-          <CarOutline width={34} />
+      <div className={styles.actions}>
+        {wide && (
+          <button
+            id={editButtonId(car.id)}
+            type="button"
+            className={`${ui.textAction} ${ui.textPlain}`}
+            aria-label={c.editLabel(car.name)}
+            onClick={() => onEdit(car)}
+          >
+            <IconPencil size={18} />
+            {c.edit}
+          </button>
         )}
-      </span>
-      <span className={styles.rowText}>
-        <span className={styles.rowName}>{car.name}</span>
-        <span className={styles.rowSub}>
-          {fig.kwh} kWh · {fig.kw} kW
-        </span>
-        <span className={styles.rowSub}>
-          {t.profile.cars.connector(t.profile.add.connectors[car.conector ?? "ccs2"].name)}
-        </span>
-        <Credit car={car} compact />
-      </span>
-      <span className={styles.rowRange}>
-        {range == null ? "—" : f.n(range)}
-        <span className={ui.unitSmall}>km</span>
-      </span>
-      <CarMenu
-        car={car}
-        vertical
-        onPhoto={onPhoto}
-        onRemovePhoto={onRemovePhoto}
-        onEdit={onEdit}
-        onDelete={onDelete}
-      />
+        <CarMenu {...props} withEdit={!wide} />
+      </div>
     </li>
   );
 }
 
 /**
- * "⋯": la foto y eliminar, fuera de la tarjeta. Menú de verdad: el foco entra
- * al primer ítem, las flechas recorren, Escape (o tocar afuera) lo cierra y el
+ * "⋯": la foto y eliminar (y editar en el celular, donde no entra el botón).
+ * Menú de verdad: el foco entra al primer ítem, las flechas recorren, Escape (o tocar afuera) lo cierra y el
  * foco vuelve al botón.
  */
 function CarMenu({
   car,
-  vertical,
+  withEdit,
   onPhoto,
   onRemovePhoto,
   onEdit,
   onDelete,
-}: CarProps & { vertical: boolean }) {
+}: CarProps & { withEdit: boolean }) {
   const { t } = useTranslation();
   const c = t.profile.cars;
   const [open, setOpen] = useState(false);
@@ -451,19 +369,19 @@ function CarMenu({
   }
 
   return (
-    <div ref={rootRef} className={vertical ? styles.menuRootRow : styles.menuRootCard}>
+    <div ref={rootRef} className={styles.menuRoot}>
       <button
         ref={triggerRef}
         id={menuTriggerId(car.id)}
         type="button"
-        className={vertical ? styles.menuTriggerRow : ui.iconButton}
+        className={ui.iconButton}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         aria-label={c.menu(car.name)}
         onClick={() => setOpen((v) => !v)}
       >
-        {vertical ? <IconDotsVertical /> : <IconDots />}
+        <IconDots size={22} />
       </button>
       {open && (
         <div
@@ -473,15 +391,17 @@ function CarMenu({
           aria-label={c.menu(car.name)}
           className={styles.menu}
         >
-          <button
-            type="button"
-            role="menuitem"
-            tabIndex={-1}
-            onClick={() => choose(() => onEdit(car))}
-          >
-            <IconPencil size={18} />
-            {c.edit}
-          </button>
+          {withEdit && (
+            <button
+              type="button"
+              role="menuitem"
+              tabIndex={-1}
+              onClick={() => choose(() => onEdit(car))}
+            >
+              <IconPencil size={18} />
+              {c.edit}
+            </button>
+          )}
           <button
             type="button"
             role="menuitem"
@@ -502,7 +422,6 @@ function CarMenu({
               {c.removePhoto}
             </button>
           )}
-          <span className={styles.menuSeparator} role="separator" />
           <button
             type="button"
             role="menuitem"
@@ -515,60 +434,6 @@ function CarMenu({
           </button>
         </div>
       )}
-    </div>
-  );
-}
-
-interface ConfirmDeleteCarProps {
-  car: Vehicle;
-  busy: boolean;
-  onCancel: () => void;
-  onConfirm: () => void;
-  returnFocus: () => HTMLElement | null;
-}
-
-/** Reemplaza al confirm() del navegador. El foco arranca en Cancelar. */
-function ConfirmDeleteCar({ car, busy, onCancel, onConfirm, returnFocus }: ConfirmDeleteCarProps) {
-  const { t } = useTranslation();
-  const c = t.profile.cars;
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const cancelRef = useRef<HTMLButtonElement>(null);
-  const titleId = useId();
-  const bodyId = useId();
-  useModal(dialogRef, onCancel, cancelRef, returnFocus);
-
-  return (
-    <div className={styles.overlay}>
-      <div
-        ref={dialogRef}
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={bodyId}
-        className={styles.confirm}
-      >
-        <h2 id={titleId} className={styles.confirmTitle}>
-          {c.deleteTitle(car.name)}
-        </h2>
-        <p id={bodyId} className={styles.confirmBody}>
-          {c.deleteBody}
-        </p>
-        <div className={styles.confirmActions}>
-          <button ref={cancelRef} type="button" className={ui.outline} onClick={onCancel}>
-            {t.profile.common.cancel}
-          </button>
-          <button
-            type="button"
-            className={ui.dangerFill}
-            onClick={onConfirm}
-            disabled={busy}
-            aria-busy={busy}
-          >
-            {busy && <span className={ui.spinnerOnDanger} aria-hidden="true" />}
-            {c.delete}
-          </button>
-        </div>
-      </div>
     </div>
   );
 }

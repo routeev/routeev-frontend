@@ -254,21 +254,40 @@ describe("ProfilePage", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: "Marcela Pérez" })
     ).toBeInTheDocument();
-    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(headings.slice(0, 5)).toEqual([
-      "Mis autos",
-      "Viajes y gasto",
-      "Mi cuenta",
-      "Sesiones abiertas",
-      "Eliminar cuenta",
-    ]);
-    const cars = document.getElementById("autos")!;
+    const cars = screen.getByRole("region", { name: "Mis autos" });
     expect(await within(cars).findByText("BYD Dolphin")).toBeInTheDocument();
     // 44,9 kWh ÷ 0,169 kWh/km.
     expect(within(cars).getByText("266")).toBeInTheDocument();
     expect(
-      within(cars).getByText("Foto de referencia · User 3204 · CC BY-SA 4.0")
+      within(cars).getByText("Foto de referencia: User 3204, CC BY-SA 4.0")
     ).toBeInTheDocument();
+  });
+
+  it("las pestañas muestran una sección por vez y viven en el ancla", async () => {
+    const router = renderProfile();
+    const tabs = await screen.findByRole("navigation", { name: "Secciones del perfil" });
+    expect(within(tabs).getByRole("link", { name: "Mis autos" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+
+    fireEvent.click(within(tabs).getByRole("link", { name: "Mi cuenta" }));
+    expect(router.state.location.hash).toBe("#cuenta");
+    expect(screen.getByRole("region", { name: "Mi cuenta" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Eliminar cuenta" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Mis autos" })).toBeNull();
+  });
+
+  it("agregar abre el alta desde el botón de arriba, y cerrarla devuelve el foco", async () => {
+    renderProfile();
+    await screen.findByText("BYD Dolphin");
+    const add = screen.getAllByRole("button", { name: "Agregar un auto" })[0]!;
+    add.focus();
+    fireEvent.click(add);
+    expect(screen.getByRole("dialog", { name: "Agregar un auto" })).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(add).toHaveFocus();
   });
 
   it("eliminar un auto pide confirmación propia, con el foco en Cancelar", async () => {
@@ -279,7 +298,7 @@ describe("ProfilePage", () => {
     expect(within(menu).getAllByRole("menuitem")[0]).toHaveFocus();
     fireEvent.click(within(menu).getByRole("menuitem", { name: "Eliminar auto" }));
 
-    const dialog = screen.getByRole("alertdialog", { name: "¿Eliminar «BYD Dolphin»?" });
+    const dialog = screen.getByRole("alertdialog", { name: "¿Eliminar BYD Dolphin?" });
     expect(within(dialog).getByRole("button", { name: "Cancelar" })).toHaveFocus();
     fireEvent.click(within(dialog).getByRole("button", { name: "Eliminar auto" }));
     await waitFor(() => expect(vehicles.deleteVehicle).toHaveBeenCalled());
@@ -293,11 +312,9 @@ describe("ProfilePage", () => {
     } as vehicles.Vehicle);
     renderProfile();
     fireEvent.click(await screen.findByRole("button", { name: "Más opciones para BYD Dolphin" }));
-    fireEvent.click(
-      within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar datos" })
-    );
+    fireEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar" }));
 
-    const dialog = screen.getByRole("dialog", { name: "Editar «BYD Dolphin»" });
+    const dialog = screen.getByRole("dialog", { name: "Editar BYD Dolphin" });
     // Directo al formulario: sin el paso de elegir de dónde salen los datos.
     expect(within(dialog).queryByRole("combobox")).not.toBeInTheDocument();
     expect(within(dialog).getByLabelText("Nombre")).toHaveFocus();
@@ -325,10 +342,8 @@ describe("ProfilePage", () => {
     vi.mocked(vehicles.updateVehicle).mockResolvedValue(DOLPHIN as vehicles.Vehicle);
     renderProfile();
     fireEvent.click(await screen.findByRole("button", { name: "Más opciones para BYD Dolphin" }));
-    fireEvent.click(
-      within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar datos" })
-    );
-    const dialog = screen.getByRole("dialog", { name: "Editar «BYD Dolphin»" });
+    fireEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar" }));
+    const dialog = screen.getByRole("dialog", { name: "Editar BYD Dolphin" });
 
     type("Nombre", "el auto de casa");
     fireEvent.click(within(dialog).getByRole("button", { name: "Guardar cambios" }));
@@ -351,10 +366,8 @@ describe("ProfilePage", () => {
     fireEvent.click(
       await screen.findByRole("button", { name: "Más opciones para El auto de casa" })
     );
-    fireEvent.click(
-      within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar datos" })
-    );
-    const dialog = screen.getByRole("dialog", { name: "Editar «El auto de casa»" });
+    fireEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar" }));
+    const dialog = screen.getByRole("dialog", { name: "Editar El auto de casa" });
 
     expect(within(dialog).getByLabelText("Batería")).toHaveValue("45,12");
     expect(within(dialog).getByLabelText("Consumo")).toHaveValue("14,55");
@@ -380,8 +393,8 @@ describe("ProfilePage", () => {
         HOME_CAR as vehicles.Vehicle,
       ]);
       renderProfile();
-      expect(await screen.findByText("Conector: GB/T, sin adaptador")).toBeInTheDocument();
-      expect(screen.getAllByText("Conector: CCS2")).toHaveLength(1);
+      expect(await screen.findByText("GB/T, sin adaptador")).toBeInTheDocument();
+      expect(screen.getAllByText("CCS2")).toHaveLength(1);
     });
 
     it("con todos los autos en CCS2 avisa una vez que se puede marcar GB/T, y cerrarlo queda guardado", async () => {
@@ -395,7 +408,7 @@ describe("ProfilePage", () => {
       // Al volver a entrar no aparece de nuevo.
       cleanup();
       renderProfile();
-      await screen.findAllByText("Conector: CCS2");
+      await screen.findAllByText("CCS2");
       expect(screen.queryByText(AVISO)).toBeNull();
     });
 
@@ -404,7 +417,7 @@ describe("ProfilePage", () => {
         { ...DOLPHIN, conector: "gbt_con_adaptador" } as vehicles.Vehicle,
       ]);
       renderProfile();
-      await screen.findByText("Conector: GB/T, con adaptador a CCS2");
+      await screen.findByText("GB/T, con adaptador a CCS2");
       expect(screen.queryByText(AVISO)).toBeNull();
     });
 
@@ -420,10 +433,8 @@ describe("ProfilePage", () => {
     vi.mocked(vehicles.updateVehicle).mockResolvedValue(DOLPHIN as vehicles.Vehicle);
     renderProfile();
     fireEvent.click(await screen.findByRole("button", { name: "Más opciones para BYD Dolphin" }));
-    fireEvent.click(
-      within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar datos" })
-    );
-    const dialog = screen.getByRole("dialog", { name: "Editar «BYD Dolphin»" });
+    fireEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar" }));
+    const dialog = screen.getByRole("dialog", { name: "Editar BYD Dolphin" });
 
     // Un auto de una API anterior al campo es CCS2.
     const grupo = within(dialog).getByRole("group", { name: "Conector de carga rápida" });
@@ -453,10 +464,8 @@ describe("ProfilePage", () => {
     vi.mocked(vehicles.updateVehicle).mockResolvedValue(DOLPHIN as vehicles.Vehicle);
     renderProfile();
     fireEvent.click(await screen.findByRole("button", { name: "Más opciones para BYD Dolphin" }));
-    fireEvent.click(
-      within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar datos" })
-    );
-    const dialog = screen.getByRole("dialog", { name: "Editar «BYD Dolphin»" });
+    fireEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar" }));
+    const dialog = screen.getByRole("dialog", { name: "Editar BYD Dolphin" });
     expect(
       within(dialog).getByRole("radio", { name: /GB\/T, con adaptador a CCS2/ })
     ).toBeChecked();
@@ -507,10 +516,8 @@ describe("ProfilePage", () => {
     async function abrirEdicion() {
       renderProfile();
       fireEvent.click(await screen.findByRole("button", { name: "Más opciones para BYD Dolphin" }));
-      fireEvent.click(
-        within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar datos" })
-      );
-      return screen.getByRole("dialog", { name: "Editar «BYD Dolphin»" });
+      fireEvent.click(within(screen.getByRole("menu")).getByRole("menuitem", { name: "Editar" }));
+      return screen.getByRole("dialog", { name: "Editar BYD Dolphin" });
     }
     const DATOS = {
       name: "BYD Dolphin",
@@ -522,7 +529,7 @@ describe("ProfilePage", () => {
     it("viene tildado (un auto de una API anterior lleva cable) y no se manda si no se toca", async () => {
       vi.mocked(vehicles.updateVehicle).mockResolvedValue(DOLPHIN as vehicles.Vehicle);
       const dialog = await abrirEdicion();
-      expect(within(dialog).getByRole("checkbox", { name: /Llevo un cable Tipo 2/ })).toBeChecked();
+      expect(within(dialog).getByRole("switch", { name: /Llevo un cable Tipo 2/ })).toBeChecked();
 
       fireEvent.click(within(dialog).getByRole("button", { name: "Guardar cambios" }));
       await waitFor(() => expect(vehicles.updateVehicle).toHaveBeenCalledWith(1, DATOS));
@@ -531,9 +538,9 @@ describe("ProfilePage", () => {
     it("destildarlo manda cable_tipo2: false", async () => {
       vi.mocked(vehicles.updateVehicle).mockResolvedValue(DOLPHIN as vehicles.Vehicle);
       const dialog = await abrirEdicion();
-      fireEvent.click(within(dialog).getByRole("checkbox", { name: /Llevo un cable Tipo 2/ }));
+      fireEvent.click(within(dialog).getByRole("switch", { name: /Llevo un cable Tipo 2/ }));
       expect(
-        within(dialog).getByRole("checkbox", { name: /Llevo un cable Tipo 2/ })
+        within(dialog).getByRole("switch", { name: /Llevo un cable Tipo 2/ })
       ).not.toBeChecked();
 
       fireEvent.click(within(dialog).getByRole("button", { name: "Guardar cambios" }));
@@ -549,7 +556,7 @@ describe("ProfilePage", () => {
       ]);
       vi.mocked(vehicles.updateVehicle).mockResolvedValue(DOLPHIN as vehicles.Vehicle);
       const dialog = await abrirEdicion();
-      const cable = within(dialog).getByRole("checkbox", { name: /Llevo un cable Tipo 2/ });
+      const cable = within(dialog).getByRole("switch", { name: /Llevo un cable Tipo 2/ });
       expect(cable).not.toBeChecked();
 
       fireEvent.click(cable);
@@ -573,7 +580,7 @@ describe("ProfilePage", () => {
       fireEvent.keyDown(search, { key: "ArrowDown" });
       fireEvent.keyDown(search, { key: "Enter" });
 
-      fireEvent.click(within(dialog).getByRole("checkbox", { name: /Llevo un cable Tipo 2/ }));
+      fireEvent.click(within(dialog).getByRole("switch", { name: /Llevo un cable Tipo 2/ }));
       fireEvent.click(within(dialog).getByRole("button", { name: "Agregar a mis autos" }));
 
       await waitFor(() =>
@@ -605,7 +612,7 @@ describe("ProfilePage", () => {
     expect(option).toHaveAttribute("aria-selected", "true");
     fireEvent.keyDown(search, { key: "Enter" });
 
-    expect(within(dialog).getByText("Paso 2 de 2 · Revisá los datos")).toBeInTheDocument();
+    expect(within(dialog).getByText("Revisá los datos")).toBeInTheDocument();
     // Con coma, como se escribe acá; y la autonomía estimada en vivo.
     expect(within(dialog).getByLabelText("Batería")).toHaveValue("61,4");
     expect(within(dialog).getByText("409")).toBeInTheDocument();
@@ -639,7 +646,7 @@ describe("ProfilePage", () => {
   });
 
   it("consumo por período: cifras del mes por defecto, la lista del período y el cambio a 24 h", async () => {
-    renderProfile();
+    renderProfile("/profile#viajes");
     const periods = await screen.findByRole("radiogroup", { name: "Tu consumo" });
     expect(within(periods).getByRole("radio", { name: "Mes" })).toHaveAttribute(
       "aria-checked",
@@ -647,8 +654,9 @@ describe("ProfilePage", () => {
     );
     expect(route.getConsumption).toHaveBeenCalledWith("30d");
     expect(await screen.findByText("107")).toBeInTheDocument();
+    expect(screen.getByText("Gastaste").textContent).toBe("Gastaste $U916");
     expect(
-      screen.getByText(/16,9 kWh cada 100 km · \$U 1,45 por km · 1 recarga/)
+      screen.getByText(/^16,9 kWh cada 100 km y \$U 1,45 por km\. Es un estimado/)
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Ver en el mapa el viaje de Montevideo a Rivera" })
@@ -658,6 +666,9 @@ describe("ProfilePage", () => {
       screen.getByRole("link", { name: "Ver en el mapa el viaje de Colonia a Carmelo" })
     ).toHaveAttribute("href", "/app?viaje=7");
 
+    // Con las flechas, como cualquier grupo de radios: Mes → Semana → 24 h.
+    fireEvent.keyDown(within(periods).getByRole("radio", { name: "Mes" }), { key: "ArrowLeft" });
+    expect(within(periods).getByRole("radio", { name: "Semana" })).toHaveFocus();
     fireEvent.click(within(periods).getByRole("radio", { name: "24 h" }));
     expect(
       await screen.findByText("No hiciste viajes en las últimas 24 horas.")
@@ -667,8 +678,8 @@ describe("ProfilePage", () => {
   });
 
   it("por mes y por auto: el costo por km con dos decimales", async () => {
-    renderProfile();
-    expect(await screen.findByText(/\$U 1,45 por km/)).toBeInTheDocument();
+    renderProfile("/profile#viajes");
+    expect(await screen.findByText("$U 1,45 por km")).toBeInTheDocument();
 
     const previous = screen.getByRole("button", { name: /Septiembre 2020/ });
     expect(previous).toHaveAttribute("aria-expanded", "false");
@@ -686,7 +697,7 @@ describe("ProfilePage", () => {
       ...ME,
       email: "marcela.perez@gmail.com",
     } as user.Me);
-    renderProfile();
+    renderProfile("/profile#cuenta");
     fireEvent.click(await screen.findByRole("button", { name: "Cambiar correo" }));
     expect(screen.getByText("Paso 1 de 2")).toBeInTheDocument();
     type("Correo nuevo", "marcela.perez@gmail.com");
@@ -700,7 +711,7 @@ describe("ProfilePage", () => {
   });
 
   it("contraseña: valida que coincidan antes de mandar", async () => {
-    renderProfile();
+    renderProfile("/profile#cuenta");
     fireEvent.click(await screen.findByRole("button", { name: "Cambiar contraseña" }));
     type("Contraseña actual", "clave-vieja-1");
     type("Contraseña nueva", "ruta-a-rivera");
@@ -714,7 +725,7 @@ describe("ProfilePage", () => {
 
   it("eliminar la cuenta pide un segundo paso y después cierra la sesión", async () => {
     vi.mocked(user.deleteMyAccount).mockResolvedValue(undefined);
-    const router = renderProfile();
+    const router = renderProfile("/profile#cuenta");
     fireEvent.click(await screen.findByRole("button", { name: "Eliminar mi cuenta" }));
     expect(screen.getByRole("button", { name: "Cancelar" })).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: "Sí, eliminar mi cuenta" }));
@@ -724,10 +735,8 @@ describe("ProfilePage", () => {
 
   it("cerrar sesión en todos los dispositivos pide confirmación y después saca de acá también", async () => {
     vi.mocked(auth.logoutAll).mockResolvedValue(undefined);
-    const router = renderProfile();
-    fireEvent.click(
-      await screen.findByRole("button", { name: "Cerrar sesión en todos los dispositivos" })
-    );
+    const router = renderProfile("/profile#cuenta");
+    fireEvent.click(await screen.findByRole("button", { name: "Cerrar en todos" }));
     expect(screen.getByRole("button", { name: "Cancelar" })).toHaveFocus();
     expect(auth.logoutAll).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Sí, cerrar en todos" }));
@@ -738,10 +747,8 @@ describe("ProfilePage", () => {
 
   it("si cerrar en todos falla, lo dice y la sesión de acá sigue abierta", async () => {
     vi.mocked(auth.logoutAll).mockRejectedValue(new Error("No se pudo conectar con el servidor."));
-    const router = renderProfile();
-    fireEvent.click(
-      await screen.findByRole("button", { name: "Cerrar sesión en todos los dispositivos" })
-    );
+    const router = renderProfile("/profile#cuenta");
+    fireEvent.click(await screen.findByRole("button", { name: "Cerrar en todos" }));
     fireEvent.click(screen.getByRole("button", { name: "Sí, cerrar en todos" }));
     expect(await screen.findByText("No se pudo conectar con el servidor.")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/profile");

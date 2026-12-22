@@ -6,23 +6,18 @@
 
 .primary,
 .outline,
-.dangerOutline,
 .dangerFill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 10px;
   min-height: 48px;
   padding: 0 var(--space-5);
-  border-radius: var(--radius-button);
-  font: 600 var(--font-size-md)/1.2 var(--font-body);
+  border-radius: var(--radius-control);
+  font: 600 var(--font-size-lg)/1.2 var(--font-body);
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background 0.15s,
-    border-color 0.15s,
-    color 0.15s;
 }
 
 .primary {
@@ -49,21 +44,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .outline:hover {
-    border-color: var(--brand);
-    color: var(--brand-text);
-  }
-}
-
-.dangerOutline {
-  border: 1px solid var(--danger-line);
-  background: transparent;
-  color: var(--danger-text);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .dangerOutline:hover {
-    border-color: var(--danger-line);
-    background: var(--danger-soft);
+    border-color: var(--text-muted);
   }
 }
 
@@ -85,31 +66,38 @@
   cursor: progress;
 }
 
-/* Botones chicos de las filas (Cambiar, Reintentar, Ver en el mapa). */
-.small {
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-control);
-  font-size: var(--font-size-base);
-}
-
-/* Acción terciaria en menta, sin caja (Reenviar código, Completar a mano). */
+/* Acción sin caja (Cambiar, Editar, Reintentar). */
 .textAction {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
   min-height: 44px;
-  padding: 0 var(--space-2);
+  padding: 0;
   border: 0;
+  border-radius: var(--radius-chip);
   background: none;
+  font: 600 var(--font-size-md)/1.2 var(--font-body);
   color: var(--brand-text);
-  font: 600 var(--font-size-base)/1.2 var(--font-body);
-  text-underline-offset: 3px;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .textAction:hover {
-    border-color: transparent;
     text-decoration: underline;
   }
+}
+
+.textPlain {
+  color: var(--text);
+}
+
+.textDanger {
+  color: var(--danger-text);
 }
 
 .iconButton {
@@ -119,23 +107,24 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--border-control);
+  border: 0;
   border-radius: var(--radius-control);
-  background: var(--bg-panel);
+  background: none;
   color: var(--text);
   cursor: pointer;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .iconButton:hover {
-    border-color: var(--text-muted);
+    background: var(--overlay-hover);
   }
 }
 
 /* ---- Spinner: aro de 16px, 0,8 s ---- */
 
 .spinner,
-.spinnerOnAccent {
+.spinnerOnAccent,
+.spinnerOnDanger {
   display: inline-block;
   flex: none;
   width: 16px;
@@ -151,16 +140,9 @@
   border-top-color: var(--on-brand);
 }
 
-/* Sobre el botón rojo lleno. */
 .spinnerOnDanger {
-  display: inline-block;
-  flex: none;
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.35);
   border-top-color: #fff;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
 }
 
 @keyframes spin {
@@ -169,15 +151,13 @@
   }
 }
 
-/* ---- Avisos: siempre ícono + texto ---- */
+/* ---- Avisos: ícono + texto, sin fondo ---- */
 
 .notice {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-control);
-  font-size: var(--font-size-base);
+  gap: 10px;
+  font-size: var(--font-size-md);
   line-height: 1.45;
 }
 
@@ -187,18 +167,10 @@
 }
 
 .noticeError {
-  border: 1px solid var(--danger-line);
-  background: var(--danger-soft);
-  color: var(--error-text);
-}
-
-.noticeError > svg {
   color: var(--danger-text);
 }
 
 .noticeOk {
-  border: 1px solid var(--border);
-  background: var(--positive-soft);
   color: var(--text);
 }
 
@@ -211,42 +183,37 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3) var(--space-5);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--danger-line);
-  border-radius: var(--radius-card);
-  background: var(--danger-soft);
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .loadErrorText {
   display: flex;
   flex: 1 1 280px;
   align-items: flex-start;
-  gap: var(--space-2);
+  gap: 10px;
   margin: 0;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
   line-height: 1.5;
-  color: var(--error-text);
+  color: var(--text-muted);
 }
 
 .loadErrorText > svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: 3px;
   color: var(--danger-text);
 }
 
 .loadErrorText strong {
   font-weight: 600;
-}
-
-.retry {
-  background: var(--bg-panel);
+  color: var(--text);
 }
 
 /* Bloque de carga del tamaño final, con pulso. */
 .skeleton {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   animation: pulse 1.4s ease-in-out infinite;
 }
@@ -257,13 +224,38 @@
   }
 }
 
-.loadingText {
+/* ---- Vacío ---- */
+
+.empty {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: var(--space-16) 0;
+}
+
+.emptyArt {
+  color: var(--brand-text);
+}
+
+.emptyTitle {
   margin: 0;
-  font-size: var(--font-size-base);
+  font: 600 30px/1.15 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.emptyBody {
+  max-width: 52ch;
+  margin: 0;
+  font-size: var(--font-size-lg);
+  line-height: 1.5;
   color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.empty > .primary {
+  margin-top: 14px;
 }
 
 /* ---- Campos ---- */
@@ -278,8 +270,8 @@
 .label {
   display: block;
   margin: 0;
-  font-size: var(--font-size-base);
-  font-weight: 500;
+  font-size: var(--font-size-md);
+  font-weight: 600;
   color: var(--text);
 }
 
@@ -288,71 +280,67 @@
   color: var(--text-muted);
 }
 
+/* El campo es la caja entera (ícono, texto y unidad); el <input> va sin borde. */
 .inputWrap {
-  position: relative;
-}
-
-/* 16px: menos hace que iOS haga zoom al enfocar. */
-.input {
-  width: 100%;
-  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
   padding: 0 var(--space-4);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-  color: var(--text);
-  font: 400 var(--font-size-lg)/1.2 var(--font-body);
-  font-variant-numeric: tabular-nums;
-  transition: border-color 0.15s;
+  background: var(--bg-panel);
+  color: var(--text-muted);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .input:hover {
-    border-color: var(--text-muted);
-  }
+.inputWrap > svg {
+  flex: none;
 }
 
-.input:focus-visible {
+.inputWrap:focus-within {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
+}
+
+.inputWrap:has([aria-invalid="true"]) {
+  border-color: var(--danger);
+}
+
+/* 17px: menos de 16 hace que iOS haga zoom al enfocar. */
+.input.input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 400 var(--font-size-lead)/1.2 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
 
 .input::placeholder {
   color: var(--text-faint);
 }
 
-.input[aria-invalid="true"],
-.input[aria-invalid="true"]:hover {
-  border-color: var(--danger);
+.input::-webkit-search-cancel-button {
+  display: none;
 }
 
-.inputCode {
-  max-width: 260px;
-  height: 56px;
-  font: 500 var(--font-size-2xl)/1 var(--font-body);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.42em;
-}
-
-/* La unidad dentro del campo, a la derecha. Lugar para la más larga: «kWh/100 km». */
-.inputWithUnit {
-  padding-right: var(--space-24);
+.input.inputCode {
+  font-size: var(--font-size-2xl);
+  letter-spacing: 0.3em;
 }
 
 .unit {
-  position: absolute;
-  top: 50%;
-  right: 14px;
+  flex: none;
   font-size: var(--font-size-base);
-  color: var(--text-muted);
-  pointer-events: none;
-  transform: translateY(-50%);
+  white-space: nowrap;
 }
 
 .msg {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-1);
   margin: 0;
   font-size: var(--font-size-base);
   line-height: 1.45;
@@ -360,47 +348,76 @@
   text-wrap: pretty;
 }
 
-.msg > svg {
-  flex: none;
-  margin-top: 1px;
-}
-
 .msgError {
   color: var(--danger-text);
 }
 
-/* ---- Eyebrow: punto menta + texto ---- */
+/* Unidad más chica al lado de una cifra grande. */
+.unitSmall {
+  margin-left: 0.3em;
+  font: 500 var(--font-size-base)/1 var(--font-body);
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
 
-.eyebrow {
+/* ---- Confirmación ---- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: center;
+  padding: var(--space-4);
+  background: var(--overlay);
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 480px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 26px 28px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-dialog);
+  background: var(--bg);
+}
+
+.confirmTitle {
   margin: 0;
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  color: var(--text-muted);
+  font: 600 var(--font-size-2xl)/1.2 var(--font-display);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
-.eyebrowDot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--brand);
-  box-shadow: 0 0 0 3px var(--brand-soft);
+.confirmBody {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: pretty;
 }
 
-/* Cifra grande con la unidad más chica y en gris. */
-.unitSmall {
-  margin-left: 3px;
-  font-size: 0.47em;
-  color: var(--text-muted);
+.confirmActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
 }
 
-.unitBefore {
-  margin-right: 3px;
-  font-size: 0.47em;
-  color: var(--text-muted);
+.confirmActions > .dangerFill {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 719.98px) {
+  .confirm {
+    padding: 22px 20px 20px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -409,13 +426,5 @@
   .spinnerOnDanger,
   .skeleton {
     animation: none;
-  }
-
-  .primary,
-  .outline,
-  .dangerOutline,
-  .dangerFill,
-  .input {
-    transition: none;
   }
 }

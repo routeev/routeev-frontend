@@ -1,584 +1,434 @@
-/* Viajes y gasto, sin tablas: este mes, meses anteriores para desplegar, por
-   auto y el historial como lista. Nada se scrollea de costado. */
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  scroll-margin-top: 88px;
-}
-
-.headText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.title {
-  margin: 0;
-  font: 600 var(--font-size-2xl)/1.2 var(--font-display);
-  letter-spacing: -0.02em;
-}
-
-.subtitle {
-  margin: 0;
-  font-size: var(--font-size-base);
-  line-height: 1.5;
-  color: var(--text-muted);
-}
+/* Viajes y gasto: elegís el período, ves cuánto gastaste y la lista de viajes.
+   Al costado (abajo en el celular), por mes y por auto. Sin tablas ni barras. */
 
 .loading {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  display: grid;
+  gap: var(--space-6);
+  padding-top: var(--space-8);
 }
 
 .skeletonBig {
-  height: 180px;
+  height: 150px;
 }
 
 .skeletonRow {
-  height: 76px;
+  height: 84px;
 }
 
-.empty {
+/* ---- Período ---- */
+
+.periods {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-5);
-  padding: var(--space-6);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-card);
-  background: var(--bg-panel);
+  gap: 26px;
+  padding-top: 26px;
 }
 
-.emptyText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  max-width: 440px;
+.period {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  font: 600 var(--font-size-lg)/1.2 var(--font-body);
+  color: var(--text-muted);
+  cursor: pointer;
 }
 
-.emptyTitle {
-  font: 600 var(--font-size-lead)/1.3 var(--font-display);
+@media (hover: hover) and (pointer: fine) {
+  .period:hover {
+    border-color: transparent;
+    color: var(--text);
+  }
 }
 
-.emptyBody {
-  font-size: var(--font-size-base);
-  line-height: 1.5;
+.period[aria-checked="true"] {
+  border-color: var(--brand);
+  color: var(--text);
+}
+
+/* ---- El resumen ---- */
+
+.summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 28px 72px;
+  padding: 34px 0 40px;
+}
+
+.summary[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.spent {
+  margin: 0;
+  font-size: var(--font-size-lg);
   color: var(--text-muted);
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-4);
+.spent strong {
+  display: block;
+  margin-top: 10px;
+  font: 600 72px/0.9 var(--font-display);
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-text);
+  white-space: nowrap;
 }
 
-/* Sin "Por auto" (un solo auto), el mes ocupa todo el ancho. */
-.stats > :only-child {
-  grid-column: 1 / -1;
+.spent small {
+  margin-right: 0.14em;
+  font-size: 0.45em;
+  letter-spacing: -0.02em;
 }
 
-.cardTitle {
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 48px;
   margin: 0;
-  font: 600 var(--font-size-lead)/1.3 var(--font-display);
 }
 
-/* ---- Este mes y anteriores ---- */
-
-.monthCard {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--bg-panel);
+.figures dt {
+  font-size: var(--font-size-base);
+  color: var(--text-muted);
 }
 
-.monthNow {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5);
-}
-
-.bigFigures {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.bigFigure {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.bigValue {
-  font: 500 var(--font-size-4xl)/1 var(--font-display);
-  letter-spacing: -0.03em;
+.figures dd {
+  margin: 4px 0 0;
+  font: 600 var(--font-size-3xl)/1.05 var(--font-display);
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.bigLabel {
-  font-size: var(--font-size-sm);
+.efficiency {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.periodEmpty {
+  margin: 0;
+  padding: 40px 0 56px;
+  font-size: var(--font-size-lg);
   color: var(--text-muted);
 }
 
-.monthLine {
+/* ---- Viajes y, al costado, por mes y por auto ---- */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 72px;
+}
+
+.trips {
+  min-width: 0;
+}
+
+.aside {
+  display: flex;
+  grid-column: 2;
+  flex-direction: column;
+  gap: 48px;
+  min-width: 0;
+}
+
+.heading {
   margin: 0;
-  font-size: var(--font-size-base);
-  line-height: 1.5;
+  padding-bottom: 14px;
+  font: 600 var(--font-size-xl)/1.2 var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li {
+  border-top: 1px solid var(--border);
+}
+
+.list > li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Toda la fila abre el mapa: el enlace se estira por encima (.view::after). */
+.trip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  gap: 0 18px;
+  padding: 18px 0;
+}
+
+.date {
+  font-size: var(--font-size-md);
+  line-height: 1.7;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- Consumo por período ---- */
-
-.consumption {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--bg-panel);
+.date span {
+  display: block;
+  font-size: var(--font-size-base);
 }
 
-.consumptionHead {
+.places {
+  margin: 0;
+  font: 600 19px/1.3 var(--font-display);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.tripFigures {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  gap: 4px 20px;
+  margin: 6px 0 0;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.periods {
-  flex: 0 1 420px;
+.tripFigures span {
+  white-space: nowrap;
 }
 
-.bigFigures4 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-3);
+.charges {
+  color: var(--warn-text);
 }
 
-.bigFigures4[aria-busy="true"] {
-  opacity: 0.6;
-}
-
-.estimated {
-  margin: -8px 0 0;
-  font-size: var(--font-size-sm);
+.noCharges {
+  font-weight: 400;
   color: var(--text-muted);
 }
 
-.consumption .history {
-  margin-top: var(--space-1);
+.battery {
+  margin: 6px 0 0;
+  font-size: var(--font-size-base);
+  line-height: 1.45;
+  color: var(--text-muted);
+  text-wrap: balance;
 }
 
-.previousHeading {
-  padding: var(--space-2) var(--space-3) var(--space-1);
-}
-
-.previous {
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-2);
-  border-top: 1px solid var(--border);
-}
-
-.previousTitle {
-  padding: var(--space-2) var(--space-3) var(--space-1);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
+.noRoute {
+  margin: 6px 0 0;
+  font-size: var(--font-size-md);
+  line-height: 1.45;
   color: var(--text-muted);
 }
 
-.month {
-  display: flex;
-  flex-direction: column;
+.noRoute strong {
+  font-weight: 600;
+  color: var(--danger-text);
 }
+
+.view {
+  align-self: center;
+}
+
+.view::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.view:focus-visible {
+  outline: none;
+}
+
+.view:focus-visible::after {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--radius-chip);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trip:has(.view:hover) .places {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+.more {
+  margin-top: var(--space-3);
+}
+
+.moreNote {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-base);
+  color: var(--text-muted);
+}
+
+/* ---- Por mes ---- */
 
 .monthToggle {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  min-height: 52px;
-  padding: 0 var(--space-3);
+  width: 100%;
+  min-height: 54px;
+  padding: 0;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: 0;
   background: none;
+  font: 600 var(--font-size-lg)/1.3 var(--font-body);
   color: var(--text);
-  font: inherit;
   text-align: left;
   cursor: pointer;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .monthToggle:hover {
-    background: var(--overlay-hover);
-  }
+.monthToggle > :first-child {
+  flex: 1;
+}
+
+.monthCost {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .monthToggle > svg {
   flex: none;
   color: var(--text-muted);
-  transition: transform 0.15s;
+  transition: transform 0.16s;
 }
 
 .monthToggle[aria-expanded="true"] > svg {
   transform: rotate(180deg);
 }
 
-.monthLabel {
-  flex: 1;
-  font-size: var(--font-size-md);
-  font-weight: 500;
-}
-
-.monthShort {
-  font: 500 var(--font-size-md)/1.2 var(--font-display);
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
 .monthDetail {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: var(--space-3) var(--space-3);
-  margin: 2px var(--space-3) var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
+  margin: 0;
+  padding-bottom: 14px;
+  font-size: var(--font-size-md);
 }
 
 .monthDetail div {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 6px 0;
 }
 
 .monthDetail dt {
-  font-size: var(--font-size-xs);
   color: var(--text-muted);
 }
 
 .monthDetail dd {
   margin: 0;
-  font: 500 var(--font-size-lg)/1.2 var(--font-display);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ---- Por auto ---- */
 
 .byCar {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--bg-panel);
+  padding: 14px 0;
 }
 
-.byCarList {
+.byCar p {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-4);
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.byCarItem {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.byCarHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.byCarName {
-  font-size: var(--font-size-md);
-  font-weight: 600;
-}
-
-.byCarKm {
-  font: 500 var(--font-size-md)/1 var(--font-display);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.byCarKm span {
-  margin-left: 2px;
-  font-size: var(--font-size-xs);
-  color: var(--text-muted);
-}
-
-.bar {
-  display: block;
-  height: 8px;
-  overflow: hidden;
-  border-radius: var(--radius-xs);
-  background: var(--bg-track);
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  border-radius: var(--radius-xs);
-  background: var(--brand);
-}
-
-.byCarLine {
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---- Historial ---- */
-
-.history {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.historyHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.historyCount {
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.historyList {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  background: var(--bg-panel);
-}
-
-.trip {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
-  min-height: 76px;
-  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
-}
-
-.trip + .trip {
-  border-top: 1px solid var(--border);
-}
-
-.tripDate {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 3px;
-  width: 64px;
-}
-
-.tripDay {
-  font: 600 var(--font-size-md)/1.2 var(--font-display);
-}
-
-.tripTime {
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.tripRoute {
-  display: flex;
-  flex: 1 1 220px;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.tripPlaces {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
   font-size: var(--font-size-lg);
   font-weight: 600;
-  line-height: 1.3;
-}
-
-.tripPlaces > svg {
-  color: var(--text-muted);
-}
-
-.tripMeta {
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
-}
-
-.tripFigures {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.figure {
-  font: 500 var(--font-size-lg)/1 var(--font-display);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 
-.figureUnit {
-  margin-left: 2px;
-  font-size: var(--font-size-xs);
+.byCar p + p {
+  margin-top: 3px;
+  font-size: var(--font-size-base);
+  font-weight: 400;
   color: var(--text-muted);
 }
 
-.figureHour {
-  margin: 0 2px;
-  font-size: var(--font-size-xs);
-  color: var(--text-muted);
-}
-
-.figureUnitBefore {
-  margin-right: 2px;
-  font-size: var(--font-size-xs);
-  color: var(--text-muted);
-}
-
-.chipWarn,
-.chipDanger {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  border-radius: var(--radius-chip);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.chipWarn {
-  height: 26px;
-  padding: 0 var(--space-2);
-  background: var(--warn-soft);
-  color: var(--warn-text);
-  font-size: var(--font-size-sm);
-}
-
-.chipDanger {
-  gap: var(--space-1);
-  height: 28px;
-  padding: 0 var(--space-3);
-  background: var(--danger-soft);
-  color: var(--danger-text);
-  font-size: var(--font-size-sm);
-}
-
-.noStops {
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
-  white-space: nowrap;
-}
-
-.spark {
-  display: block;
-  flex: none;
-}
-
-.view {
-  flex: none;
-  margin-left: auto;
-  white-space: nowrap;
-}
-
-.tripFail {
-  display: flex;
-  flex: 0 1 380px;
-  align-items: center;
-  gap: var(--space-2);
+.byCar p > :first-child {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.tripFailBody {
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
+.byCar p > :last-child {
+  white-space: nowrap;
 }
 
-.more {
-  align-self: center;
-}
-
-/* ---- Celular ---- */
-
-@media (max-width: 899.98px) {
-  .stats {
+@media (max-width: 1000px) {
+  .columns {
     grid-template-columns: minmax(0, 1fr);
+    gap: 52px;
   }
 
-  .bigFigures4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--space-5);
+  .aside {
+    grid-column: 1;
   }
+}
 
+@media (max-width: 719.98px) {
   .periods {
-    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+  }
+
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 26px 0 36px;
+  }
+
+  .spent strong {
+    font-size: 60px;
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .figures dd {
+    font-size: var(--font-size-section);
   }
 
   .trip {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: var(--space-2) var(--space-3);
-    padding: var(--space-4);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--space-3);
   }
 
-  .tripDate {
-    flex-direction: row;
-    align-items: baseline;
-    gap: var(--space-2);
-    width: 100%;
+  .date {
+    grid-column: 1 / -1;
+    font-size: var(--font-size-base);
+  }
+
+  .date span {
+    display: inline;
+    margin-left: var(--space-2);
   }
 
   .tripFigures {
-    flex: 1 1 auto;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
+    gap: 4px 16px;
   }
 
-  .spark {
+  /* Queda el ícono; el nombre entero del enlace está en su aria-label. */
+  .view span {
     display: none;
   }
+}
 
-  .view {
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .tripFail {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-1);
-    width: 100%;
+@media (max-width: 359.98px) {
+  .spent strong {
+    font-size: 52px;
   }
 }
 

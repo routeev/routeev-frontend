@@ -21,13 +21,12 @@ import {
   type Vehicle,
 } from "../api/vehicles";
 import { useTranslation } from "../i18n/LanguageProvider";
+import { ConnectorIcon } from "../map/connectorIcons";
 import { IconCamera, IconCheck, IconClose, IconSearch } from "../map/panelIcons";
-import { Checkbox } from "../shared/Checkbox";
-import { cloudinaryResize } from "../shared/cloudinaryResize";
 import { filterModelLabels } from "../shared/evModelSearch";
 import { resizePhotoForUpload } from "../shared/resizePhoto";
+import { Switch } from "../shared/Switch";
 import { toast } from "../shared/toastStore";
-import { CarOutline } from "../showroom/showroomIcons";
 import { useFormat } from "../showroom/format";
 import { consumoDePor100, consumoPor100, parseDecimal } from "./numbers";
 import { ErrorNotice, Field } from "./parts";
@@ -132,7 +131,6 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
   }, [step]);
 
   const iaPreview = useObjectUrl(iaFile);
-  const ownPreview = useObjectUrl(ownPhoto);
 
   const byLabel = useMemo(
     () => new Map((models.data ?? []).map((m) => [modelLabel(m), m])),
@@ -257,9 +255,9 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
     if (!name) found.name = a.errName;
     else if (existingNames.some((n) => n.toLowerCase() === name.toLowerCase()))
       found.name = a.errDuplicate;
-    if (!(parseDecimal(vals.kwh) >= 1)) found.kwh = a.errBattery;
-    if (!(consumoDePor100(parseDecimal(vals.cons)) >= 0.01)) found.cons = a.errConsumption;
-    if (!(parseDecimal(vals.kw) >= 1)) found.kw = a.errCharging;
+    if (!(parseDecimal(vals.kwh) >= 1)) found.kwh = a.errMin;
+    if (!(consumoDePor100(parseDecimal(vals.cons)) >= 0.01)) found.cons = a.errMin;
+    if (!(parseDecimal(vals.kw) >= 1)) found.kw = a.errMin;
     setErrors(found);
     setApiError(null);
     const first = ORDER.find((k) => found[k]);
@@ -289,12 +287,6 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
   // En kWh/km (lo que habla la API), aunque el campo se escriba en kWh cada 100 km.
   const cons = consumoDePor100(parseDecimal(vals.cons));
   const estimate = kwh > 0 && cons >= 0.01 ? f.n(Math.round(kwh / cons)) : "—";
-  const catalogPhoto = source === "catalog" && picked?.foto_url ? picked : null;
-  const credit = catalogPhoto
-    ? [catalogPhoto.foto_credito?.autor, catalogPhoto.foto_credito?.licencia]
-        .filter(Boolean)
-        .join(" · ")
-    : "";
 
   return (
     <div
@@ -311,14 +303,9 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
         className={styles.dialog}
       >
         <div className={styles.head}>
-          <div className={styles.headText}>
-            <span className={styles.step}>
-              {vehicle ? a.editStep : step === "form" ? a.step2 : a.step1}
-            </span>
-            <h2 id={titleId} className={styles.title}>
-              {vehicle ? a.editTitle(vehicle.name) : a.title}
-            </h2>
-          </div>
+          <h2 id={titleId} className={styles.title}>
+            {vehicle ? a.editTitle(vehicle.name) : step === "form" ? a.reviewTitle : a.title}
+          </h2>
           <button
             type="button"
             className={ui.iconButton}
@@ -332,13 +319,11 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
         {step === "pick" ? (
           <div className={styles.body}>
             <div className={ui.field}>
-              <label htmlFor={`${uid}-q`} className={styles.searchLabel}>
+              <label htmlFor={`${uid}-q`} className={ui.label}>
                 {a.searchLabel}
               </label>
               <div className={ui.inputWrap}>
-                <span className={styles.searchIcon} aria-hidden="true">
-                  <IconSearch size={18} />
-                </span>
+                <IconSearch size={20} />
                 <input
                   ref={searchRef}
                   id={`${uid}-q`}
@@ -350,14 +335,14 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
                   aria-activedescendant={active >= 0 ? optionId(active) : undefined}
                   aria-describedby={hintId}
                   autoComplete="off"
-                  className={`${ui.input} ${styles.searchInput}`}
+                  className={ui.input}
                   placeholder={a.searchPlaceholder}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyDown={onSearchKey}
                 />
               </div>
-              <span id={hintId} className={styles.hint}>
+              <span id={hintId} className="sr-only">
                 {a.searchHint}
               </span>
             </div>
@@ -373,22 +358,13 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
                     className={styles.result}
                     onClick={() => toForm("catalog", m)}
                   >
-                    <span className={styles.resultThumb}>
-                      {m.foto_url ? (
-                        <img
-                          src={cloudinaryResize(m.foto_url, 120) ?? m.foto_url}
-                          alt=""
-                          loading="lazy"
-                        />
-                      ) : (
-                        <CarOutline width={28} />
-                      )}
-                    </span>
                     <span className={styles.resultText}>
                       <span className={styles.resultName}>{modelLabel(m)}</span>
                       <span className={styles.resultSub}>
-                        {f.n(m.bateria_kwh, m.bateria_kwh % 1 ? 1 : 0)} kWh ·{" "}
-                        {f.n(m.potencia_carga_kw)} kW
+                        {a.resultSpecs(
+                          f.n(m.bateria_kwh, m.bateria_kwh % 1 ? 1 : 0),
+                          f.n(m.potencia_carga_kw, m.potencia_carga_kw % 1 ? 1 : 0)
+                        )}
                       </span>
                     </span>
                     <span className={styles.resultRange}>
@@ -406,7 +382,7 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
             )}
 
             <div className={styles.other}>
-              <span className={styles.otherTitle}>{a.otherWays}</span>
+              <h3 className={styles.otherTitle}>{a.otherWays}</h3>
               {identify.isPending ? (
                 <div role="status" className={styles.iaBusy}>
                   <span className={styles.iaThumb}>
@@ -426,7 +402,7 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
                     {iaError} {a.iaErrorHint}
                   </ErrorNotice>
                   <div className={styles.iaErrorActions}>
-                    <button type="button" className={`${ui.outline} ${ui.small}`} onClick={startIa}>
+                    <button type="button" className={ui.outline} onClick={startIa}>
                       <IconCamera size={16} />
                       {a.iaRetry}
                     </button>
@@ -490,28 +466,13 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
               )}
               {apiError && <ErrorNotice>{apiError}</ErrorNotice>}
 
-              {(catalogPhoto || (source === "ia" && ownPreview)) && (
-                <div className={styles.preview}>
-                  <span className={styles.previewPhoto}>
-                    <img
-                      src={
-                        catalogPhoto
-                          ? (cloudinaryResize(catalogPhoto.foto_url, 240) ?? catalogPhoto.foto_url)
-                          : ownPreview!
-                      }
-                      alt=""
-                    />
-                  </span>
-                  <span className={styles.previewText}>
-                    <span className={styles.previewTitle}>
-                      {catalogPhoto ? a.previewCatalog : a.previewOwn}
-                    </span>
-                    <span className={styles.previewBody}>
-                      {catalogPhoto ? a.previewCatalogBody(credit) : a.previewOwnBody}
-                    </span>
-                  </span>
-                </div>
-              )}
+              <div aria-live="polite" className={styles.estimate}>
+                <span className={styles.estimateLabel}>{a.rangeEstimate}</span>
+                <span className={styles.estimateValue}>
+                  {estimate}
+                  <span className={ui.unitSmall}>km</span>
+                </span>
+              </div>
 
               <Field
                 id={fieldId("name")}
@@ -524,42 +485,41 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
                 placeholder="Nissan Leaf"
                 maxLength={80}
               />
-              <Field
-                id={fieldId("kwh")}
-                label={a.battery}
-                value={vals.kwh}
-                onChange={(v) => setValue("kwh", v)}
-                error={errors.kwh}
-                inputMode="decimal"
-                unit="kWh"
-                placeholder={f.n(44.9, 1)}
-              />
-              <Field
-                id={fieldId("cons")}
-                label={a.consumption}
-                value={vals.cons}
-                onChange={(v) => setValue("cons", v)}
-                error={errors.cons}
-                inputMode="decimal"
-                unit="kWh/100 km"
-                placeholder={f.n(16.9, 1)}
-              />
-              <Field
-                id={fieldId("kw")}
-                label={a.charging}
-                value={vals.kw}
-                onChange={(v) => setValue("kw", v)}
-                error={errors.kw}
-                inputMode="decimal"
-                unit="kW"
-                placeholder="60"
-              />
+              <div className={styles.figures}>
+                <Field
+                  id={fieldId("kwh")}
+                  label={a.battery}
+                  value={vals.kwh}
+                  onChange={(v) => setValue("kwh", v)}
+                  error={errors.kwh}
+                  inputMode="decimal"
+                  unit="kWh"
+                  placeholder={f.n(44.9, 1)}
+                />
+                <Field
+                  id={fieldId("cons")}
+                  label={a.consumption}
+                  value={vals.cons}
+                  onChange={(v) => setValue("cons", v)}
+                  error={errors.cons}
+                  inputMode="decimal"
+                  unit="kWh/100 km"
+                  placeholder={f.n(16.9, 1)}
+                />
+                <Field
+                  id={fieldId("kw")}
+                  label={a.charging}
+                  value={vals.kw}
+                  onChange={(v) => setValue("kw", v)}
+                  error={errors.kw}
+                  inputMode="decimal"
+                  unit="kW"
+                  placeholder="60"
+                />
+              </div>
 
-              <fieldset className={styles.connector} aria-describedby={`${uid}-conn-hint`}>
+              <fieldset className={styles.connector}>
                 <legend className={ui.label}>{a.connector}</legend>
-                <p id={`${uid}-conn-hint`} className={styles.connectorHint}>
-                  {a.connectorHint}
-                </p>
                 {CONECTORES.map((c) => (
                   <label key={c} className={styles.connectorOption}>
                     <input
@@ -569,33 +529,23 @@ export function AddCarDialog({ existingNames, vehicle, onClose, returnFocus }: A
                       checked={conector === c}
                       onChange={() => setConector(c)}
                     />
+                    <ConnectorIcon tipo={c === "ccs2" ? "CCS2" : "GB/T"} size={26} />
                     <span className={styles.connectorText}>
                       <span className={styles.connectorName}>{a.connectors[c].name}</span>
                       <span className={styles.connectorSub}>{a.connectors[c].sub}</span>
                     </span>
+                    <span className={styles.dot} aria-hidden="true" />
                   </label>
                 ))}
               </fieldset>
 
-              <Checkbox
+              <Switch
                 className={styles.cable}
                 checked={cable}
                 onChange={setCable}
-                label={
-                  <span className={styles.connectorText}>
-                    <span className={styles.connectorName}>{a.cable}</span>
-                    <span className={styles.connectorSub}>{a.cableSub}</span>
-                  </span>
-                }
+                label={a.cable}
+                help={a.cableSub}
               />
-
-              <div aria-live="polite" className={styles.estimate}>
-                <span className={styles.estimateLabel}>{a.rangeEstimate}</span>
-                <span className={styles.estimateValue}>
-                  {estimate}
-                  <span className={ui.unitSmall}>km</span>
-                </span>
-              </div>
               {vehicle && <p className={styles.editNote}>{a.editNote}</p>}
             </div>
             <div className={styles.foot}>
