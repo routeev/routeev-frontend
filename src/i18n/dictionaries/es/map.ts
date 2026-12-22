@@ -549,7 +549,6 @@ export const map = {
     },
     stationsLayer: {
       chargeStop: (n: string) => `Parada de carga ${n}`,
-      legend: (source: string) => `Estado según ${source}`,
       abroadUnverified: "Sin verificar",
     },
   },

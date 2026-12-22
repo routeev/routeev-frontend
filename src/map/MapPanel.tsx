@@ -11,7 +11,7 @@ import type { BottomSheet } from "./useBottomSheet";
 import type { LiveTripUi } from "./useLiveTrip";
 import styles from "./MapPanel.module.css";
 
-export type PanelTab = "trip" | "stations";
+type PanelTab = "trip" | "stations";
 
 /** Mismo texto que arma useMapLoaders para la carga de estaciones. */
 const STATIONS_LOADER = "estaciones";
@@ -33,8 +33,6 @@ interface MapPanelProps {
   calc: { calculate: () => void; isPending: boolean; startedAt: number; error: string | null };
   mapNotice: { message: string; variant: "error" | "warn" } | null;
   loaders: { failed: string[]; retry: () => void };
-  /** Qué pestaña se está viendo: el mapa la usa para mostrar la referencia de colores. */
-  onTabChange?: (tab: PanelTab) => void;
 }
 
 /**
@@ -45,14 +43,7 @@ interface MapPanelProps {
  * Cada vista trae su cuerpo con scroll y su pie fijo (ver panel.module.css):
  * acá solo se elige cuál se muestra.
  */
-export function MapPanel({
-  sheet,
-  liveTrip,
-  calc,
-  mapNotice,
-  loaders,
-  onTabChange,
-}: MapPanelProps) {
+export function MapPanel({ sheet, liveTrip, calc, mapNotice, loaders }: MapPanelProps) {
   const { t } = useTranslation();
   const mp = t.map.panel;
   const [tab, setTab] = useState<PanelTab>("trip");
@@ -94,8 +85,6 @@ export function MapPanel({
       }
     });
   }, []);
-
-  useEffect(() => onTabChange?.(tab), [tab, onTabChange]);
 
   const picking = useMapStore((s) => s.picking);
   const alto = picking
