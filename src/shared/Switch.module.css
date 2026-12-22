@@ -18,6 +18,11 @@
   background: transparent;
 }
 
+.row:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
 /* La regla global button:active escala la fila entera; acá no. */
 .row:active {
   transform: none;

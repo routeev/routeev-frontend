@@ -4,45 +4,27 @@
    del pin en el mapa (punto, anillo, punto con raya). */
 
 .picos {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding-top: var(--space-2);
-}
-
-.head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
+  margin-top: 22px;
 }
 
 .title {
   margin: 0;
-  font: 600 var(--font-size-lg)/1.2 var(--font-display);
+  font: 600 19px/1.2 var(--font-display);
+  letter-spacing: -0.02em;
   color: var(--text);
-}
-
-.total {
-  font: 600 var(--font-size-base)/1.2 var(--font-body);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-}
-
-.total.hayLibres {
-  color: var(--positive-text);
 }
 
 /* Un tramo por pico; se reparten el ancho. */
 .barra {
   display: flex;
-  gap: 3px;
-  height: 8px;
+  gap: 4px;
+  height: 6px;
+  margin: 10px 0 12px;
 }
 
 .tramo {
   flex: 1 1 0;
-  border-radius: 2px;
+  border-radius: 9px;
   background: var(--bg-track);
 }
 
@@ -61,8 +43,8 @@
 .conectores {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
+  gap: 8px 20px;
+  margin: 0 0 16px;
   padding: 0;
   list-style: none;
 }
@@ -70,14 +52,13 @@
 .conector {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: var(--radius-chip);
-  background: var(--bg-fill);
-  font: 400 var(--font-size-sm)/1 var(--font-body);
-  font-variant-numeric: tabular-nums;
+  gap: 7px;
+  font: 400 var(--font-size-base)/1.45 var(--font-body);
   color: var(--text-muted);
+}
+
+.conector svg {
+  color: var(--text);
 }
 
 .conectorTipo {
@@ -85,29 +66,21 @@
   color: var(--text);
 }
 
-.lista {
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-  border: 1px solid var(--border);
-  overflow: hidden;
-}
-
 .filas {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-bottom: 1px solid var(--border);
 }
 
 .fila {
-  display: flex;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.filas .fila:last-child {
-  border-bottom: 0;
+  gap: 14px;
+  min-height: 58px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
 }
 
 /* Glifo de estado: mismas formas que la insignia del pin (markers.module.css). */
@@ -142,9 +115,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 20px;
-  height: 20px;
-  color: var(--text-muted);
+  width: 26px;
+  height: 26px;
+  color: var(--text);
 }
 
 .cual {
@@ -156,7 +129,7 @@
 }
 
 .n {
-  font: 600 var(--font-size-base)/1.2 var(--font-body);
+  font: 600 var(--font-size-md)/1.2 var(--font-body);
   color: var(--text);
 }
 
@@ -174,11 +147,14 @@
 }
 
 .estadoTexto {
-  font: 600 var(--font-size-base)/1.2 var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 var(--font-size-md)/1.2 var(--font-body);
 }
 
 .desde {
-  font: 400 var(--font-size-xs)/1.2 var(--font-body);
+  font: 400 var(--font-size-sm)/1.2 var(--font-body);
   color: var(--text-muted);
 }
 
@@ -201,9 +177,12 @@
 .more {
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: 48px;
+  padding: 0;
   border: 0;
-  border-top: 1px solid var(--border-soft);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   background: transparent;
   font: 600 var(--font-size-base)/1 var(--font-body);
   color: var(--text);
@@ -212,7 +191,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .more:hover {
-    background: var(--hover);
+    color: var(--brand-text);
   }
 }
 
@@ -222,7 +201,7 @@
 }
 
 .nota {
-  margin: 0;
-  font: 400 var(--font-size-xs)/1.4 var(--font-body);
-  color: var(--text-faint);
+  margin: 10px 0 0;
+  font: 400 var(--font-size-sm)/1.45 var(--font-body);
+  color: var(--text-muted);
 }

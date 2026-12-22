@@ -1,6 +1,6 @@
 export const map = {
   replay: {
-    suffix: (date: string) => ` · viaje del ${date}`,
+    suffix: (date: string) => `Viaje del ${date}`,
   },
   // Abrir un cargador en la app con la que se maneja (ComoLlegar.tsx).
   directions: {
@@ -15,7 +15,8 @@ export const map = {
       aria: (app: string, scope: string) => `Navegar con ${app}: ${scope} (se abre aparte)`,
       noteWithStops:
         "Google Maps abre todo el recorrido con las paradas de carga, pero puede elegir otro camino entre ellas. Waze y Mapas de Apple abren solo hasta la primera parada.",
-      noteNoStops: "Este viaje no necesita cargar: se abre completo. Google Maps puede elegir otro camino.",
+      noteNoStops:
+        "Este viaje no necesita cargar: se abre completo. Google Maps puede elegir otro camino.",
       tooMany: "Son más paradas de las que acepta Google Maps. Waze abre solo hasta la primera.",
     },
   },
@@ -24,17 +25,19 @@ export const map = {
     // acá va solo qué significó para ESTA ruta.
     tripMode: {
       label: "Tipo de viaje",
-      eficiente: "Equilibra el tiempo con el gasto de batería.",
-      rapido: "Prioriza llegar antes, aunque gaste más batería.",
-      economico: "Prioriza gastar menos plata en las recargas.",
+      eficiente: "Equilibra el tiempo y la batería.",
+      rapido: "Llegás antes y gastás más batería.",
+      economico: "Gastás menos plata en recargas.",
     },
     legs: {
       label: "Tramo del viaje",
       out: "Ida",
       back: "Vuelta",
       leg: (n: number) => `Tramo ${n}`,
-      summary: (time: string, recharges: string, cost: string) => `Ida y vuelta: ${time} · ${recharges} · ${cost}`,
-      summaryStops: (time: string, recharges: string, cost: string) => `Viaje completo: ${time} · ${recharges} · ${cost}`,
+      summary: (time: string, recharges: string, cost: string) =>
+        `Ida y vuelta: ${time} · ${recharges} · ${cost}`,
+      summaryStops: (time: string, recharges: string, cost: string) =>
+        `Viaje completo: ${time} · ${recharges} · ${cost}`,
       outN: (n: number) => `Ida ${n}`,
       backN: (n: number) => `Vuelta ${n}`,
       recharges: (n: number) => (n === 1 ? "1 recarga" : `${n} recargas`),
@@ -44,14 +47,13 @@ export const map = {
     ownConsumption: (cons: string) =>
       `Calculado con ${cons} kWh/100 km, el consumo que pusiste para este viaje.`,
     weather: {
-      line: (wind: string, temp: string, change: string) =>
-        `Clima en la ruta: ${wind} · ${temp}. ${change}`,
-      headwind: (kmh: string) => `viento en contra de ${kmh} km/h`,
-      tailwind: (kmh: string) => `viento a favor de ${kmh} km/h`,
-      calm: "casi sin viento",
+      line: (wind: string, temp: string) => `${wind}, ${temp}.`,
+      headwind: (kmh: string) => `Viento en contra de ${kmh} km/h`,
+      tailwind: (kmh: string) => `Viento a favor de ${kmh} km/h`,
+      calm: "Casi sin viento",
       temp: (c: string) => `${c} °C`,
-      more: (pct: string) => `Calculado con ${pct} % más de consumo.`,
-      less: (pct: string) => `Calculado con ${pct} % menos de consumo.`,
+      more: (pct: string) => `Suma ${pct} % de consumo.`,
+      less: (pct: string) => `Baja ${pct} % el consumo.`,
       same: "No cambia el consumo.",
       source: "Pronóstico de Open-Meteo",
     },
@@ -64,20 +66,16 @@ export const map = {
         " Tampoco alcanza para llegar hasta un cargador después de llegar: revisá si vas a poder cargar antes.",
     },
     destinationCharger: {
-      distance: (km: string) => `a ${km} km en línea recta del destino`,
+      distance: (km: string) => `A ${km} km en línea recta.`,
       tooFar: "Está lejos como para contar con él: fijate si vas a poder cargar antes de llegar.",
-    },
-    cost: {
-      tollsNoAmount: "sin monto conocido",
-      tollsPartialAmount: (amount: string) => `${amount} y otros sin monto conocido`,
     },
     stopCard: {
       occupationValue: (price: string, min: number) => `$ ${price}/min pasados ${min} min`,
       // Operador con franja horaria (UMT) y la llegada cae en la franja cara.
       horarioCaroValue: (barato: string) =>
-        `A esta hora sale más caro — $ ${barato}/kWh en otra franja`,
+        `A esta hora sale más caro: $ ${barato}/kWh en otra franja`,
       backupValue: (name: string, km: number, tooFar: boolean, porRuta = false) =>
-        `${name} a ${km} km${porRuta ? " por ruta" : ""}${tooFar ? " — sin respaldo cerca" : ""}`,
+        `${name} a ${km} km${porRuta ? " por ruta" : ""}${tooFar ? ". No hay otro cerca" : ""}`,
       // Un texto por código de aviso de la API (breakdown.recargas_avisos). Los
       // reportes de fallas son de usuarios, no un dato de UTE: se dice así.
       avisos: {
@@ -118,27 +116,26 @@ export const map = {
     tabTrip: "Viaje",
     tabStations: "Estaciones",
     sheetPlan: "Planificá tu viaje",
-    sheetSummary: (from: string, to: string, time: string) => `${from} → ${to} · ${time}`,
+    sheetSummary: (from: string, to: string, time: string) => `${from} a ${to}, ${time}`,
     plan: {
       chargeHelp: {
-        none: "Cambia con cuánta batería necesitás llegar.",
-        yes: "Podés llegar con menos batería, porque cargás allá.",
         no: "Te mostramos el cargador más cercano al destino y llegás con margen.",
       },
       vehicle: "Vehículo",
       changeVehicle: "Cambiar de vehículo",
-      vehicleSub: (kwh: string, km: string) => `${kwh} kWh · ${km} km de autonomía`,
+      change: "Cambiar",
+      continue: "Continuar",
+      howToEnable: "Cómo activarla",
+      noLocation: "No pudimos ver tu ubicación.",
       batteryAtStart: "Batería al salir",
-      range: (km: string) => `≈ ${km} km de autonomía`,
+      range: (km: string) => `Unos ${km} km de autonomía`,
       levels: { high: "Alta", mid: "Media", low: "Baja" },
-      less: "Bajar 5 %",
-      more: "Subir 5 %",
       tripConsumption: {
-        open: "Usar otro consumo para este viaje",
+        open: "Cambiar consumo",
         label: "Consumo para este viaje",
-        help: (carCons: string) =>
-          `Solo para este cálculo: el auto sigue con ${carCons} kWh/100 km. Sirve si vas cargado, con el aire prendido o por ruta a más velocidad.`,
-        invalid: "Poné el consumo en kWh cada 100 km, entre 1 y 500 (ej. 20).",
+        help: (carCons: string) => `Tu auto usa ${carCons}. Con otro consumo no sumamos el clima.`,
+        invalid: "Poné un número entre 1 y 500, por ejemplo 20.",
+        check: "Revisá el consumo",
         useCars: "Usar el del auto",
       },
       noVehicleTitle: "Todavía no cargaste ningún auto",
@@ -150,25 +147,27 @@ export const map = {
     },
     stations: {
       search: "Buscar por nombre o ciudad",
-      filters: { all: "Todas", fast: "Rápidas · 50 kW o más", ute: "UTE", priv: "Privadas" },
-      count: (n: number) =>
-        `${n} ${n === 1 ? "estación" : "estaciones"} · red de UTE y operadores privados`,
-      privateTag: "Privada",
+      filters: { all: "Todas", fast: "Rápidas", ute: "UTE", priv: "Privadas" },
+      count: (n: number) => `${n} ${n === 1 ? "estación" : "estaciones"}`,
+      countFast: "de 50 kW o más",
       noMatch: (q: string) => `No hay estaciones que coincidan con «${q}».`,
       noMatchFilter: "No hay estaciones con ese filtro.",
       loadFailedTitle: "No pudimos cargar las estaciones",
       loadFailedBody: "Podés seguir planificando el viaje. Probá de nuevo en unos segundos.",
       loading: "Cargando estaciones…",
       back: "Estaciones",
-      maxPower: "potencia máx.",
-      connectors: "conectores",
+      maxPower: "kW de potencia máxima",
+      connectors: (n: number) => (n === 1 ? "1 conector" : `${n} conectores`),
+      connectorsTitle: "Conectores",
+      info: "Datos de la estación",
       rating: "calificación",
       note: "Nota",
       reportTitle: "Reportar estado",
       reportQuestion: "¿Cómo está ahora?",
       reportFirst: "Todavía no hay reportes. Sé el primero.",
       // 6 h: STATION_STATUS_REPORT_TTL_HOURS del backend.
-      reportHelp: "Lo reporta quien estuvo ahí, aparte del estado oficial. Cada reporte se ve durante 6 h.",
+      reportHelp:
+        "Lo reporta quien estuvo ahí, aparte del estado oficial. Cada reporte se ve durante 6 h.",
       sendReport: "Enviar reporte",
       reportThanks: "Gracias. Ya lo ven los demás.",
       reviews: "Reseñas",
@@ -177,26 +176,43 @@ export const map = {
       noReviewsBody: "Contá cómo te fue y ayudá al próximo.",
     },
     trip: {
-      yourTrip: "Tu viaje",
+      title: (from: string, to: string) => `${from} a ${to}`,
       edit: "Editar",
       arriveWith: "Llegás con",
       noWeather:
         "La estimación no tiene en cuenta el clima: con viento en contra o mucho frío vas a gastar más que esto.",
-      tone: { ok: "Con margen", low: "Margen bajo", crit: "Crítico" },
       advice: {
-        ok: "Llegás con batería de sobra para moverte allá.",
+        ok: "Te sobra batería para moverte allá.",
         low: "Llegás con poco margen. Manejá a 90 km/h o menos para no quedarte corto.",
         crit: "Llegás casi sin batería. Salí con más carga o elegí «Lo antes posible» para sumar una parada.",
       },
-      time: "Tiempo estimado",
-      cost: "Costo estimado",
-      timeParts: { driving: "Manejo", traffic: "Tráfico", charging: "Carga" },
-      costParts: {
-        home: "Energía en casa",
-        energy: "Energía",
-        recharges: "Recargas",
-        tolls: "Peajes",
+      time: "Tiempo",
+      cost: "Costo",
+      // El desglose va en una sola línea: «6 h 14 min manejando y 40 min cargando».
+      timeParts: {
+        driving: (time: string) => `${time} manejando`,
+        traffic: (time: string) => `${time} de tráfico`,
+        charging: (time: string) => `${time} cargando`,
       },
+      costParts: {
+        home: (cost: string) => `${cost} en casa`,
+        energy: (cost: string) => `${cost} de energía`,
+        recharges: (cost: string) => `${cost} de recarga`,
+        tolls: (cost: string, n: number) => `${cost} de ${n === 1 ? "un peaje" : `${n} peajes`}`,
+        tollsUnknown: "peajes sin monto conocido",
+        tollsPartial: "otros peajes sin monto conocido",
+      },
+      and: "y",
+      departWith: (pct: string) => `Salís con ${pct} %`,
+      arriveWithPct: (pct: string) => `Llegás con ${pct} %`,
+      moreData: "Más datos del viaje",
+      stopMore: "Cómo llegar y más datos",
+      seeStation: "Ver estación",
+      destinationReachable: "Te alcanza la batería para llegar.",
+      radars: (n: number) => `Radares en el camino (${n})`,
+      radarKm: (km: string) => `A unos ${km} km de la salida`,
+      radarMax: (kmh: number) => `Máxima ${kmh} km/h`,
+      radarNoMax: "Sin dato de la velocidad máxima",
       withoutTariff: (n: number) => `${n} ${n === 1 ? "recarga" : "recargas"} sin tarifario`,
       // Viajes a Argentina o Brasil: el total sigue en pesos y se muestra también allá.
       otherCurrency: { ARS: "En pesos argentinos", BRL: "En reales" } as Record<string, string>,
@@ -206,24 +222,23 @@ export const map = {
       abroadSource: "Fuente",
       abroadUnverified: "Sin verificar",
       distance: "Distancia",
-      avgSpeed: "Vel. promedio",
+      avgSpeed: "Velocidad promedio",
       batteryUsed: "Batería usada",
-      stops: "Paradas",
       tolls: "Peajes",
       noTolls: "Sin peajes",
-      destinationCharger: "Cargador más cercano al destino",
-      stopsTitle: (n: number) => (n ? `Paradas de carga · ${n}` : "Paradas de carga"),
-      stopAdd: "Cargás",
-      stopTime: "Tiempo",
-      stopCost: "Costo",
+      destinationCharger: (to: string | null) =>
+        `Cargador más cercano ${to ? `a ${to}` : "al destino"}`,
+      routeTitle: "Recorrido",
+      stopAdd: "batería",
+      stopTime: "cargando",
+      stopCost: "recarga",
       noRate: "Sin tarifa",
-      charger: "Cargador",
       notice: "Ojo",
-      fee: "Ocupación",
+      fee: "Si seguís enchufado",
       hora: "Horario",
-      backup: "Respaldo",
+      backup: "Si no funciona",
       nearby: "Cerca a pie",
-      noStops: "No necesitás parar a cargar en este viaje.",
+      noStops: "No necesitás parar a cargar.",
       noRouteTitle: "No encontramos una ruta",
       noRouteBody: (pct: number) =>
         `Con ${pct} % de batería al salir no hay una combinación de cargadores que te lleve hasta el destino.`,
@@ -341,8 +356,8 @@ export const map = {
     reciente: "recién",
   },
   routeAutocomplete: {
-    originLabel: "Origen",
-    destinationLabel: "Destino",
+    originLabel: "Desde",
+    destinationLabel: "Hasta",
     roleLabel: (role: "origin" | "destination"): string =>
       role === "origin" ? "origen" : "destino",
     searching: "Buscando...",
@@ -350,6 +365,7 @@ export const map = {
     kindDepartment: "Departamento",
     kindCity: "Ciudad",
     kindStreet: "Calle",
+    kindAddress: "Dirección",
     departmentHint: (capital: string) => `Vas a ${capital}, la capital`,
     capitalOf: (departamento: string) => `Capital de ${departamento}`,
     streetHint: "Cruce de calles",
@@ -365,7 +381,8 @@ export const map = {
       ` (a ${km} km de la calle más cercana del grafo cubierto -- puede no ser precisa)`,
     addressSearchError: "No se pudo buscar esa dirección.",
     keepTyping: "Seguí escribiendo para buscar...",
-    searchAsAddress: (label: string) => `Buscar «${label}» como dirección completa`,
+    searchAsAddress: "Buscar como dirección completa",
+    suggestions: "Sugerencias",
     clearRole: (roleLabel: string) => `Borrar el ${roleLabel}`,
     stopLabel: (n: number) => `Parada ${n}`,
     stopPlaceholder: "Una parada en el camino",
@@ -390,26 +407,24 @@ export const map = {
     genericError: "No se pudo obtener tu ubicación.",
     unsupportedBrowser: "Este navegador no puede darnos tu ubicación.",
     grantPermissionHint: "Si el navegador te pregunta, elegí «Permitir».",
-    found: (meters: number) => `Te encontramos · precisión ${meters} m`,
+    found: (meters: number) => `Te encontramos, con ${meters} m de margen.`,
     noGpsFallback: "No hay GPS: buscando tu ubicación aproximada por Wi-Fi...",
   },
   routeInput: {
-    originPlaceholder: "¿Desde dónde salís?",
+    originPlaceholder: "¿De dónde salís?",
     destinationPlaceholder: "¿A dónde vas?",
     chargerAtDestination: {
-      legend: "¿Tenés dónde cargar en el destino?",
+      legend: (destino: string | null) => `¿Tenés dónde cargar en ${destino ?? "el destino"}?`,
       yes: "Sí, tengo",
       no: "No tengo",
     },
     routeMode: {
-      legend: "¿Cómo priorizamos el viaje?",
+      legend: "¿Cómo querés viajar?",
       eficiente: "Más eficiente",
       rapido: "Lo antes posible",
       economico: "Económico",
     },
     roundTrip: {
-      legend: "¿Solo ida o ida y vuelta?",
-      oneWay: "Solo ida",
       roundTrip: "Ida y vuelta",
       help: "Calculamos también la vuelta, saliendo con la batería con la que llegues.",
     },
@@ -417,12 +432,11 @@ export const map = {
     locatingYou: "Buscando tu ubicación...",
     swapPoints: "Invertir origen y destino",
     stops: {
-      legend: "Paradas en el camino",
-      add: "Agregar una parada",
-      help: "Pasás por ellas en este orden, entre el origen y el destino. Cada tramo se calcula con la batería con la que llegaste al anterior.",
+      add: "Agregar parada",
       full: (max: number) => `Ya usaste las ${max} paradas que entran en un viaje.`,
       roundTripLimit: (max: number) => `Con ida y vuelta entran hasta ${max} paradas.`,
-      tooManyForRoundTrip: (max: number) => `Con más de ${max} paradas no se puede calcular la vuelta: quitá alguna.`,
+      tooManyForRoundTrip: (max: number) =>
+        `Con más de ${max} paradas no se puede calcular la vuelta: quitá alguna.`,
     },
   },
   nextStep: {
@@ -430,7 +444,7 @@ export const map = {
     chooseDestination: "Ahora elegí a dónde vas.",
     samePoint: "El origen y el destino están demasiado cerca: alejá uno de los dos.",
     loadingVehicles: "Esperá un momento, estamos cargando tus vehículos.",
-    addVehicle: "Agregá un auto acá abajo para poder calcular el viaje.",
+    addVehicle: "Agregá un auto para poder calcular el viaje.",
     answerCharger: "Para calcular la ruta, contanos si tenés dónde cargar al llegar.",
     fillStops: "Elegí las paradas que agregaste, o quitalas.",
     readyToCalculate: "Ya está todo: tocá «Calcular ruta».",
@@ -442,7 +456,7 @@ export const map = {
     addVehicle: "Agregar un auto",
   },
   stationDetail: {
-    goHere: "Ir hasta acá desde mi ubicación",
+    goHere: "Ir desde mi ubicación",
     locatingYou: "Buscando tu ubicación...",
   },
   stationDetailRows: {
@@ -460,7 +474,6 @@ export const map = {
   // propósito: cuando la fuente no dice nada, o dice algo que no sabemos
   // traducir, el chip directamente no se dibuja (ver StationStatusChip).
   stationPicos: {
-    titulo: "Picos",
     pico: (n: number) => `Pico ${n}`,
     estado: {
       disponible: "Libre",
@@ -469,14 +482,15 @@ export const map = {
       desconocido: "Sin lectura",
     },
     // «5 de 8 libres»: el total de la estación y el de cada tipo de conector.
-    libresDe: (libres: number, total: number) => `${libres} de ${total} ${total === 1 ? "libre" : "libres"}`,
+    libresDe: (libres: number, total: number) =>
+      `${libres} de ${total} ${total === 1 ? "libre" : "libres"}`,
     // Cota inferior: la API ve el cambio cuando lee, no cuando pasó.
     haceMin: (minutos: number) => `hace al menos ${minutos} min`,
     haceHoras: (horas: number) => `hace al menos ${horas} h`,
     reciente: "hace menos de 1 min",
     verTodos: (n: number) => `Ver los ${n} picos`,
     verMenos: "Mostrar menos",
-    fuente: (fuente: string, cuando: string) => `Fuente: ${fuente} · actualizado ${cuando}.`,
+    fuente: (fuente: string, cuando: string) => `Fuente: ${fuente}, actualizado ${cuando}.`,
     nota: "«Hace al menos»: contamos desde que vimos el cambio.",
   },
   stationStatus: {
@@ -528,13 +542,14 @@ export const map = {
       stop: (n: number) => `Parada ${n}`,
     },
     routeLayers: {
-      tollAmount: (amount: string) => `Peaje: ${amount}`,
-      tollUnknownAmount: "Tramo con peaje (monto exacto no disponible)",
-      radarLabel: (name: string) => `Radar: ${name}`,
-      radarWithSpeed: (name: string, maxspeed: number) => `Radar: ${name} (máx. ${maxspeed} km/h)`,
+      tollAmount: (amount: string) => `Peaje, ${amount}`,
+      tollUnknownAmount: "Sin dato del monto",
+      toll: "Peaje",
+      radar: "Radar",
     },
     stationsLayer: {
-      detailInMenu: "Detalle completo y reseñas en el menú.",
+      chargeStop: (n: string) => `Parada de carga ${n}`,
+      legend: (source: string) => `Estado según ${source}`,
       abroadUnverified: "Sin verificar",
     },
   },

@@ -1,136 +1,52 @@
-/* ---- Origen y destino: una sola tarjeta con dos filas ---- */
+/* Planificar: tres pasos que se despliegan (ver PlanView.tsx). Sin tarjetas: lo
+   que separa un bloque del otro es el aire. */
 
-/* Grilla: columna 1 las viñetas, columna 2 los campos (RouteAutocompleteField
-   pone ahí sus filas y sus mensajes), columna 3 el botón de invertir.
-   position: relative porque la lista de sugerencias se ubica contra esto. */
+/* ---- Desde y hasta: una sola tarjeta ---- */
+
+/* position: relative porque la lista de sugerencias y el botón de invertir se
+   ubican contra esto. */
 .odCard {
   position: relative;
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) 44px;
-  grid-template-rows: 52px 52px auto auto;
-  column-gap: var(--space-2);
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  z-index: 3;
+  flex: none;
+  border: 1px solid var(--border-control);
   border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-  border: 1px solid var(--border);
-}
-
-.originMark,
-.destMark {
-  grid-column: 1;
-  align-self: center;
-  justify-self: center;
-}
-
-/* Círculo de origen y rombo de destino: las mismas dos formas que en el mapa,
-   para que cuál es cuál no dependa solo del color. */
-.originMark {
-  grid-row: 1;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--point-origin);
-  box-shadow:
-    0 0 0 3px var(--bg-sunken),
-    0 0 0 4.5px var(--border-strong);
-}
-
-.destMark {
-  grid-row: 2;
-  width: 11px;
-  height: 11px;
-  border-radius: 2px;
-  background: var(--point-dest);
-  transform: rotate(45deg);
-}
-
-/* Punteado que une las dos viñetas. */
-.connector {
-  position: absolute;
-  left: 21.5px;
-  top: 40px;
-  height: 28px;
-  border-left: 1.6px dashed var(--border-strong);
-  pointer-events: none;
-}
-
-/* Paradas intermedias: una tarjeta por parada, con su número, debajo de la de origen y destino. */
-.stops {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.stopCard {
-  position: relative;
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  column-gap: var(--space-2);
-  padding: 0 var(--space-2) 0 var(--space-3);
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-  border: 1px solid var(--border);
-}
-
-.stopMark {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: center;
-  justify-self: center;
-  width: 20px;
-  height: 20px;
-  margin-left: -2px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1.5px solid var(--point-dest);
   background: var(--bg-panel);
-  color: var(--text);
-  font: 700 var(--font-size-2xs)/1 var(--font-body);
-}
-
-.swapCell {
-  grid-column: 3;
-  grid-row: 1 / span 2;
-  display: grid;
-  place-items: center;
 }
 
 .swap {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--border-control);
-  background: var(--bg-panel);
-  color: var(--text-muted);
+  position: absolute;
+  top: 50%;
+  right: 14px;
   display: grid;
   place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--text);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .swap:hover {
     border-color: var(--text-muted);
-    color: var(--text);
   }
 }
 
 .swap:disabled {
-  opacity: 0.45;
+  border-color: var(--border);
+  color: var(--text-faint);
   cursor: default;
 }
 
-/* ---- Usar mi ubicación + paso siguiente ---- */
-
-.locateRow {
+.acciones {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-}
-
-.locateRow > button {
-  padding: 0 var(--space-4) 0 var(--space-3);
+  gap: 0 24px;
+  margin-top: 8px;
 }
 
 .locateResult {
@@ -138,420 +54,493 @@
   align-items: center;
   gap: var(--space-1);
   margin: 0;
-  font: 400 var(--font-size-sm)/1.4 var(--font-body);
-  color: var(--text-muted);
-  text-wrap: pretty;
-}
-
-.step {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 2px 0;
   font: 400 var(--font-size-base)/1.45 var(--font-body);
   color: var(--text-muted);
-  text-wrap: pretty;
 }
 
-.stepDone {
-  color: var(--text);
-  font-weight: 500;
-}
-
-.stepNum,
-.stepCheck {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-
-.stepNum {
-  border: 1.6px dashed var(--border-strong);
-  font: 600 var(--font-size-2xs)/1 var(--font-display);
-  color: var(--text-muted);
-}
-
-.stepCheck {
-  background: var(--brand);
-  color: var(--on-brand);
-}
-
-/* Sin contestar la pregunta del cargador no hay ningún botón en pantalla, y en gris
-   esto no se leía como lo que falta: quien conoce la app se trabó ahí. */
-.stepWaiting {
-  color: var(--text);
-  font-weight: 500;
-}
-
-.stepWaiting .stepNum {
-  border: 1.6px solid var(--brand);
-  color: var(--brand-text);
-}
-
-/* ---- Preguntas ---- */
-
-.questions {
+.avisoUbicacion {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  margin: 2px 0 0;
+  font: 400 var(--font-size-base)/1.45 var(--font-body);
+  color: var(--warn-text);
 }
 
-/* La pregunta de la que depende "Calcular ruta" (ver stepWaiting). */
-.questions [data-pending] [role="radiogroup"] {
-  border-color: var(--brand);
-  box-shadow: 0 0 0 1px var(--brand);
+.avisoUbicacion button {
+  margin: -12px 0;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  font: 600 var(--font-size-base)/1.45 var(--font-body);
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* ---- Vehículo ---- */
+/* ---- El auto y la batería ---- */
 
-.vehicle {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+.bloque {
+  margin-top: 28px;
 }
 
-.emptyText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.vehicleCard {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* Reset de la regla global de label (base.css: block, 12px, gris). */
-.vehicleRow {
+.auto {
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  min-height: 64px;
-  margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--border);
-  font-size: inherit;
-  color: var(--text);
-  cursor: pointer;
+  gap: 14px;
+  min-height: 48px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .vehicleRow:hover {
-    background: var(--overlay-hover);
-  }
-}
-
-/* El <select> es invisible: el foco del teclado se marca en la fila. */
-.vehicleRow:has(.vehicleSelect:focus-visible) {
-  outline: 2px solid var(--brand);
-  outline-offset: -2px;
-}
-
-.vehicleText {
-  flex: 1;
-  min-width: 0;
+.sinAuto {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  gap: 14px;
 }
 
-.vehicleName {
-  font: 500 var(--font-size-md)/1.25 var(--font-body);
-}
-
-.vehicleSub {
-  font: 400 var(--font-size-sm)/1.3 var(--font-body);
-  color: var(--text-muted);
-}
-
-.vehicleChevron {
+.autoIcono {
+  flex: none;
   display: grid;
-  place-items: center;
-  color: var(--text-muted);
+  color: var(--brand-text);
 }
 
-.vehicleSelect {
+.autoTexto {
+  min-width: 0;
+}
+
+.autoNombre {
+  display: block;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: 600 var(--font-size-xl)/1.15 var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.autoCambiar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  font: 600 var(--font-size-md)/1.2 var(--font-body);
+  color: var(--brand-text);
+}
+
+.autoSelect {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  padding: 0;
   opacity: 0;
   cursor: pointer;
-  border: 0;
+  /* 16px: por debajo, iOS agranda la página al tocarlo. */
+  font-size: 16px;
 }
 
-.battery {
-  padding: var(--space-4);
+.auto:has(.autoSelect:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--radius-xs);
+}
+
+.bateria {
+  --nivel: var(--positive);
+  --nivel-texto: var(--positive-text);
   display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin-top: 18px;
 }
 
-.batteryHead {
+.high {
+  --nivel: var(--positive);
+}
+
+.mid {
+  --nivel: var(--warning);
+  --nivel-texto: var(--warning-text);
+}
+
+.low {
+  --nivel: var(--danger);
+  --nivel-texto: var(--danger-text);
+}
+
+.bateriaRotulo {
+  margin: 0;
+  font: 400 var(--font-size-md)/1.45 var(--font-body);
+  color: var(--text-muted);
+}
+
+.nivel {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  color: var(--nivel-texto);
+  transition: color 0.18s ease;
+}
+
+.nivelNombre {
+  font: 600 var(--font-size-lg)/1 var(--font-body);
+}
+
+.nivelCifra {
+  font: 600 var(--font-size-3xl)/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.barra {
+  /* El relleno llega al centro del botón, que no recorre la barra de punta a
+     punta sino descontando su propio ancho. */
+  --corte: calc(14px + (100% - 28px) * var(--lleno));
+  appearance: none;
+  width: 100%;
+  height: 40px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.barra::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: linear-gradient(90deg, var(--nivel) var(--corte), var(--border-strong) 0);
+}
+
+.barra::-moz-range-track {
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: linear-gradient(90deg, var(--nivel) var(--corte), var(--border-strong) 0);
+}
+
+.barra::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -10px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--border-control),
+    0 2px 6px rgba(0, 0, 0, 0.33);
+}
+
+.barra::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--border-control),
+    0 2px 6px rgba(0, 0, 0, 0.33);
+}
+
+.autonomia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  min-height: 44px;
+}
+
+.consumo {
+  margin-top: 6px;
+}
+
+.consumoCabeza {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
-  font: 600 var(--font-size-sm)/1.3 var(--font-body);
-  color: var(--text-muted);
+  gap: 12px;
+  padding-bottom: 6px;
 }
 
-.batteryHead label {
-  margin: 0;
-  font: inherit;
-  color: inherit;
-}
-
-.batteryControl {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.stepBtn {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid var(--border-control);
-  background: var(--bg-panel);
-  color: var(--text);
-  display: grid;
-  place-items: center;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .stepBtn:hover {
-    border-color: var(--text-muted);
-  }
-}
-
-.stepBtn:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.batteryCenter {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  min-width: 0;
-}
-
-.batteryNumber {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  font-variant-numeric: tabular-nums;
-}
-
-/* La cifra grande ES el campo: se puede tipear el valor exacto (37) además de
-   usar los botones de 5 en 5. Sin caja ni flechitas del navegador. */
-.batteryInput {
-  width: 2.6ch;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-xs);
-  background: transparent;
-  font: 500 var(--font-size-5xl)/44px var(--font-display);
-  letter-spacing: -0.02em;
-  text-align: right;
-  color: var(--text);
-  appearance: textfield;
-  -moz-appearance: textfield;
-}
-
-.batteryInput::-webkit-outer-spin-button,
-.batteryInput::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .batteryInput:hover {
-    border-color: transparent;
-  }
-}
-
-@media (max-width: 640px) {
-  .batteryInput {
-    font-size: var(--font-size-4xl);
-  }
-}
-
-.batteryUnit {
-  margin-left: 2px;
-  font: 500 var(--font-size-xl)/1 var(--font-display);
-  color: var(--text-muted);
-}
-
-.batteryRange {
-  font: 400 var(--font-size-sm)/1.3 var(--font-body);
-  color: var(--text-muted);
-  text-align: center;
-}
-
-/* Consumo propio del viaje: plegado detrás de un link, debajo de la batería.
-   Separado con la misma línea que la fila del vehículo. */
-.consumption {
-  padding: var(--space-3) var(--space-4) var(--space-4);
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.consumption .batteryHead {
-  align-self: stretch;
-}
-
-.consumptionField {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.consumptionInput {
-  width: 8ch;
-  min-height: 44px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-  color: var(--text);
-  font: 500 var(--font-size-lead)/1 var(--font-body);
-  font-variant-numeric: tabular-nums;
-}
-
-.consumptionInput:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 1px;
-}
-
-.consumptionInput[aria-invalid] {
-  border-color: var(--danger);
-}
-
-.consumptionUnit {
-  font: 400 var(--font-size-base)/1 var(--font-body);
-  color: var(--text-muted);
-}
-
-/* ---- Pie ---- */
-
-.footNote {
-  margin: 0;
-  font: 400 var(--font-size-sm)/1.4 var(--font-body);
-  color: var(--text-muted);
-  text-align: center;
-}
-
-/* Lo que impide calcular (un consumo propio que no sirve), al lado del botón
-   apagado: el mismo cuerpo que footNote, en el color de error. */
-.footNoteError {
-  color: var(--danger-text);
-}
-
-.slowNote {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-  margin: 0;
-  font: 500 var(--font-size-sm)/1.4 var(--font-body);
-  color: var(--warn-text);
-  text-wrap: pretty;
-}
-
-.slowNote > svg {
+.consumoCabeza button {
   flex: none;
-  margin-top: 1px;
 }
 
-/* Modos de viaje como lista con su explicación (sistema: «Opción de modo»).
-   Seleccionado = fondo brand-soft + borde brand + radio lleno: no depende
-   solo del color. */
-.modeList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.modeOption {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  width: 100%;
-  padding: var(--space-3);
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  background: transparent;
+.consumoRotulo {
+  margin: 0;
+  font: 600 var(--font-size-md)/1.3 var(--font-body);
   color: var(--text);
-  text-align: left;
-  cursor: pointer;
-  /* Incluye transform: la regla global button:active escala a 0.98, y sin
-     esto la escala saltaba en vez de animarse. */
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Solo con mouse: en una pantalla táctil el hover queda pegado después
-   del toque. */
-@media (hover: hover) and (pointer: fine) {
-  .modeOption:hover {
-    background: var(--hover);
-  }
+.consumoCampo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin-bottom: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-panel);
+  font: 400 var(--font-size-md)/1 var(--font-body);
+  color: var(--text-muted);
 }
 
-.modeOption[aria-checked="true"] {
-  background: var(--brand-soft);
-  border-color: var(--brand);
-}
-
-.modeOption:focus-visible {
+.consumoCampo:focus-within {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-.modeRadio {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  border: 2px solid var(--border-control);
-  border-radius: var(--radius-round);
+.consumoCampo:has([aria-invalid="true"]) {
+  border-color: var(--danger);
+  outline-color: var(--danger);
 }
 
-.modeOption[aria-checked="true"] .modeRadio {
-  border-color: var(--brand);
-  background: radial-gradient(circle, var(--on-brand) 0 3px, var(--brand) 3.5px);
-}
-
-.modeText {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.consumoCampo input {
+  flex: 1;
   min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 600 22px/1.2 var(--font-display);
+  letter-spacing: -0.02em;
 }
 
-.modeTitle {
-  font-weight: 600;
-  font-size: var(--font-size-md);
-  line-height: 22px;
-}
-
-.modeHelp {
+.consumoCampo input::placeholder {
   color: var(--text-muted);
-  font-size: var(--font-size-sm);
-  line-height: 18px;
+  opacity: 0.75;
+}
+
+/* ---- Pasos ---- */
+
+/* grid-template-rows y no height: se anima hasta el alto del contenido sin
+   medirlo. El margen negativo deja lugar para el borde de foco, que si no lo
+   recorta el overflow. */
+.paso {
+  flex: none;
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-inline: -6px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.26s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.2s ease,
+    visibility 0s 0.26s;
+}
+
+.paso > div {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 6px;
+}
+
+.pasoAbierto {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paso {
+    transition: opacity 0.2s ease;
+  }
+}
+
+.pregunta {
+  min-width: 0;
+  margin: 36px 0 0;
+  padding: 0 0 2px;
+  border: 0;
+  scroll-margin-block: 12px;
+}
+
+.titulo {
+  margin-bottom: 12px;
+  padding: 0;
+  font: 600 var(--font-size-lead)/1.3 var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+/* Recibe el foco al abrirse el paso para que el lector lo anuncie, no porque se
+   pueda usar: el borde confundiría. */
+.titulo:focus {
+  outline: none;
+}
+
+/* El radio nativo queda encima de su fila, invisible: conserva las flechas del
+   teclado y el anuncio del lector. */
+.radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.modo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 20px;
+  gap: 0 14px;
+  align-items: center;
+  min-height: 62px;
+  margin: 0;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--border);
+  color: var(--text);
+}
+
+.modo > svg {
+  color: var(--text-muted);
+}
+
+.modoNombre {
+  display: block;
+  font: 600 var(--font-size-lg)/1.3 var(--font-body);
+}
+
+.modoAyuda {
+  display: block;
+  font: 400 var(--font-size-base)/1.35 var(--font-body);
+  color: var(--text-muted);
+}
+
+.modoMarca {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-control);
+  border-radius: 50%;
+}
+
+.modo:has(+ .modo :checked) {
+  border-bottom-color: transparent;
+}
+
+.modo:has(:checked) {
+  border-color: var(--brand);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--brand) 13%, transparent);
+}
+
+.modo:has(:checked) > svg,
+.modo:has(:checked) .modoNombre {
+  color: var(--brand-text);
+}
+
+.modo:has(:checked) .modoAyuda {
+  color: var(--text);
+}
+
+.modo:has(:checked) .modoMarca {
+  border: 6px solid var(--brand);
+}
+
+.modo:has(:focus-visible),
+.opcion:has(:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.siNo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.siNo + p:not(:empty) {
+  margin-top: 10px;
+}
+
+.opcion {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  margin: 0;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  font: 600 var(--font-size-md)/1.2 var(--font-body);
+  color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .opcion:hover {
+    border-color: var(--text-muted);
+  }
+
+  .modo:not(:has(:checked)):hover > svg {
+    color: var(--text);
+  }
+}
+
+.opcion:has(:checked),
+.opcion:has(:checked):hover {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
+  color: var(--brand-text);
+}
+
+.vuelta {
+  min-height: 52px;
+  margin-top: 22px;
+}
+
+/* ---- Pie ---- */
+
+.nota {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font: 400 var(--font-size-base)/1.4 var(--font-body);
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+@media (max-width: 1099.98px) {
+  .acciones {
+    gap: 0 16px;
+  }
+
+  .modo {
+    gap: 0 10px;
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 860px) {
+  .acciones {
+    margin-top: 4px;
+  }
+
+  .bloque {
+    margin-top: 20px;
+  }
+
+  .bateria {
+    margin-top: 12px;
+  }
+
+  .nivelCifra {
+    font-size: var(--font-size-section);
+  }
+
+  .pregunta {
+    margin-top: 26px;
+  }
 }

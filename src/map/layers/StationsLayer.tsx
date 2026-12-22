@@ -2,17 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Marker, Popup, useMapEvents } from "react-leaflet";
 import { getStations, type NodeId, type Station } from "../../api/graph";
-import { stationSummariesQuery } from "../stationSummariesQuery";
 import { useTranslation } from "../../i18n/LanguageProvider";
 import { esPrivada } from "../esPrivada";
 import { AUTO_LOCATE_ZOOM } from "../mapConstants";
-import { RatingSummary } from "../RatingSummary";
-import { stationIcon } from "../markerIcons";
+import { chargeStopIcon, stationIcon } from "../markerIcons";
 import { useMapStore } from "../mapStore";
 import { matchesStationFilter } from "../stationFilter";
-import { StationStatusChip } from "../StationStatusChip";
 import { useStationStatus } from "../useStationStatus";
-import styles from "./StationPopup.module.css";
+import { Cartel, CARTEL, CartelEstacion } from "./Cartel";
 
 const STATION_MARKER_ZOOM = 16;
 
@@ -73,10 +70,10 @@ function useStationsInView(stations: Station[] | undefined): Set<NodeId> {
  */
 export function StationsLayer() {
   const { t } = useTranslation();
+  const sl = t.map.layers.stationsLayer;
   // staleTime: Infinity -- catalogo estatico, ver el comentario en
   // useMapLoaders.ts (misma key).
   const query = useQuery({ queryKey: ["stations"], queryFn: getStations, staleTime: Infinity });
-  const summariesQuery = useQuery(stationSummariesQuery);
   const { datos: estadoEnVivo, estadoDe } = useStationStatus();
   const setStations = useMapStore((s) => s.setStations);
   const selectedStationId = useMapStore((s) => s.selectedStationId);
@@ -147,6 +144,17 @@ export function StationsLayer() {
     );
   }, [lastResult, query.data]);
 
+  // Qué número lleva cada estación en la lista del viaje. Puede tener dos.
+  const numerosDe = useMemo(() => {
+    const m = new Map<NodeId, number[]>();
+    if (!lastResult) return m;
+    const primary = lastResult.astar.found
+      ? lastResult.astar
+      : (lastResult.dijkstra ?? lastResult.astar);
+    primary.recharges.forEach((rc, i) => m.set(rc.node_id, [...(m.get(rc.node_id) ?? []), i + 1]));
+    return m;
+  }, [lastResult]);
+
   if (!query.data || (visibleIds.size === 0 && paradasDeAfuera.length === 0)) return null;
 
   return (
@@ -155,22 +163,22 @@ export function StationsLayer() {
         <Marker
           key={`afuera-${p.node_id}-${picking ? "picking" : "idle"}`}
           position={[p.lat, p.lon]}
-          icon={stationIcon(true)}
+          icon={chargeStopIcon(numerosDe.get(p.node_id) ?? [])}
+          title={p.nombre}
           opacity={picking ? 0.3 : 1}
           interactive={!picking}
+          zIndexOffset={450}
         >
-          <Popup minWidth={200} maxWidth={260}>
-            <div className={styles.teaser}>
-              <b className={styles.teaserName}>{p.nombre}</b>
+          <Popup {...CARTEL}>
+            <Cartel titulo={p.nombre}>
+              <p>{sl.chargeStop((numerosDe.get(p.node_id) ?? []).join(", "))}</p>
               {p.afuera && (
-                <div className={styles.teaserMeta}>
-                  <span>{p.afuera.atribucion ?? p.afuera.fuente}</span>
-                  {!p.afuera.verificada && (
-                    <span>{t.map.layers.stationsLayer.abroadUnverified}</span>
-                  )}
-                </div>
+                <p>
+                  {p.afuera.atribucion ?? p.afuera.fuente}
+                  {!p.afuera.verificada && `. ${sl.abroadUnverified}`}
+                </p>
               )}
-            </div>
+            </Cartel>
           </Popup>
         </Marker>
       ))}
@@ -186,7 +194,13 @@ export function StationsLayer() {
             // comiéndose el toque destinado al mapa.
             key={`${st.node_id}-${picking ? "picking" : "idle"}`}
             position={[st.lat, st.lon]}
-            icon={stationIcon(esPrivada(st.operador), estadoDe(st.node_id)?.estado ?? null)}
+            icon={
+              numerosDe.has(st.node_id)
+                ? chargeStopIcon(numerosDe.get(st.node_id)!)
+                : stationIcon(esPrivada(st.operador), estadoDe(st.node_id)?.estado ?? null)
+            }
+            title={st.nombre}
+            zIndexOffset={numerosDe.has(st.node_id) ? 450 : 0}
             // Mientras se está marcando origen/destino, las ~200 chinchetas de
             // carga son estorbo puro: tapan la calle que la persona quiere
             // tocar y se llevan el click. Se atenúan (no se ocultan: siguen
@@ -222,22 +236,14 @@ export function StationsLayer() {
               },
             }}
           >
-            <Popup minWidth={200} maxWidth={260}>
-              <div className={styles.teaser}>
-                <b className={styles.teaserName}>{st.nombre}</b>
-                <RatingSummary summary={summariesQuery.data?.[String(st.node_id)]} size={12} />
-                <div className={styles.teaserMeta}>
-                  <span className="mono-num">{st.potencia_kw} kW</span>
-                  <span>{st.operador}</span>
-                </div>
-                <StationStatusChip
-                  estado={estadoDe(st.node_id)}
-                  actualizado={estadoEnVivo?.actualizado ?? null}
-                  fuente={estadoEnVivo?.fuente ?? ""}
-                />
-                <div className={styles.teaserAddress}>{st.direccion}</div>
-                <div className={styles.teaserHint}>{t.map.layers.stationsLayer.detailInMenu}</div>
-              </div>
+            <Popup {...CARTEL}>
+              <CartelEstacion
+                estacion={st}
+                parada={numerosDe.get(st.node_id)}
+                estado={estadoDe(st.node_id)}
+                actualizado={estadoEnVivo?.actualizado ?? null}
+                fuente={estadoEnVivo?.fuente ?? ""}
+              />
             </Popup>
           </Marker>
         ))}

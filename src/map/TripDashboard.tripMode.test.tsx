@@ -62,11 +62,10 @@ function renderDashboard(r: CompareRoutesResult) {
 afterEach(() => useMapStore.setState({ lastResult: null }));
 
 describe("Datos del viaje -- tipo de viaje", () => {
-  it("dice con qué prioridad se calculó la ruta y qué significó", () => {
+  it("dice con qué prioridad se calculó la ruta", () => {
     renderDashboard(resultado("economico"));
 
     expect(screen.getByText("Económico")).toBeInTheDocument();
-    expect(screen.getByText("Prioriza gastar menos plata en las recargas.")).toBeInTheDocument();
   });
 
   it("sin modo (replay del historial) no inventa uno", () => {
@@ -101,7 +100,9 @@ describe("Datos del viaje -- tipo de viaje", () => {
     } as unknown as CompareRoutesResultV2;
 
     expect(toCompareRoutesResult(v2, "A", "B").conector).toBe("gbt");
-    expect(toCompareRoutesResult({ ...v2, conector: undefined }, "A", "B").conector).toBeUndefined();
+    expect(
+      toCompareRoutesResult({ ...v2, conector: undefined }, "A", "B").conector
+    ).toBeUndefined();
   });
 
   // Mismo motivo que el conector: el aviso de "sin ruta" lee el resultado adaptado.
@@ -142,8 +143,8 @@ describe("Datos del viaje -- consumo propio", () => {
     ).toBeInTheDocument();
     // 10 kWh del desglose a 0,125 kWh/km son 80 km. Con el del auto (0,2)
     // se mostrarían 50.
-    expect(screen.getByText("80")).toBeInTheDocument();
-    expect(screen.queryByText("50")).toBeNull();
+    expect(screen.getByText("80 km")).toBeInTheDocument();
+    expect(screen.queryByText("50 km")).toBeNull();
   });
 
   it("sin consumo propio no agrega la línea", () => {
@@ -151,7 +152,7 @@ describe("Datos del viaje -- consumo propio", () => {
     renderDashboard(resultado("eficiente"));
 
     expect(screen.queryByText(/el consumo que pusiste/)).toBeNull();
-    expect(screen.getByText("50")).toBeInTheDocument();
+    expect(screen.getByText("50 km")).toBeInTheDocument();
   });
 
   const CLIMA = {
@@ -176,14 +177,30 @@ describe("Datos del viaje -- consumo propio", () => {
     renderDashboard({ ...resultado("eficiente"), clima: CLIMA });
 
     expect(screen.getByTestId("clima-en-ruta")).toHaveTextContent(
-      "Clima en la ruta: viento en contra de 22 km/h · 12 °C. Calculado con 25 % más de consumo."
+      "Viento en contra de 22 km/h, 12 °C.Suma 25 % de consumo."
     );
     expect(screen.getByRole("link", { name: "Pronóstico de Open-Meteo" })).toHaveAttribute(
       "href",
       "https://open-meteo.com/"
     );
     // 10 kWh del desglose a 0,25 kWh/km son 40 km (con el del auto, 50).
-    expect(screen.getByText("40")).toBeInTheDocument();
+    expect(screen.getByText("40 km")).toBeInTheDocument();
+  });
+
+  it("«el número es sin viento» aparece solo cuando de verdad no se tuvo en cuenta el clima", () => {
+    const SIN_CLIMA = /no tiene en cuenta el clima/;
+    useMapStore.setState({ vehicles: [AUTO], selectedVehicleId: AUTO.id });
+    const con = renderDashboard({ ...resultado("eficiente"), clima: CLIMA });
+    expect(screen.queryByText(SIN_CLIMA)).toBeNull();
+    con.unmount();
+
+    // El consumo que puso la persona ya incluye el clima que tuvo.
+    const propio = renderDashboard({ ...resultado("eficiente"), consumo_propio_kwh_km: 0.125 });
+    expect(screen.queryByText(SIN_CLIMA)).toBeNull();
+    propio.unmount();
+
+    renderDashboard({ ...resultado("eficiente"), clima: { aplicado: false, motivo: "sin_datos" } });
+    expect(screen.getByText(SIN_CLIMA)).toBeInTheDocument();
   });
 
   it("viento de cola y clima no aplicado", () => {
@@ -193,12 +210,12 @@ describe("Datos del viaje -- consumo propio", () => {
       clima: { ...CLIMA, viento_frente_kmh: -18, total_pct: -5, consumo_kwh_km: 0.19 },
     });
     expect(screen.getByTestId("clima-en-ruta")).toHaveTextContent(
-      "viento a favor de 18 km/h · 12 °C. Calculado con 5 % menos de consumo."
+      "Viento a favor de 18 km/h, 12 °C.Baja 5 % el consumo."
     );
     unmount();
     renderDashboard({ ...resultado("eficiente"), clima: { aplicado: false, motivo: "sin_datos" } });
     expect(screen.queryByTestId("clima-en-ruta")).toBeNull();
-    expect(screen.getByText("50")).toBeInTheDocument();
+    expect(screen.getByText("50 km")).toBeInTheDocument();
   });
 });
 
@@ -219,7 +236,11 @@ describe("Datos del viaje -- ida y vuelta", () => {
     payload: { plan_id: "p1", origin_name: "Montevideo", destination_name: "Punta del Este" },
   };
   const vuelta = {
-    result: { ...resultado("eficiente"), origin: { name: "Punta del Este" }, destination: { name: "Montevideo" } },
+    result: {
+      ...resultado("eficiente"),
+      origin: { name: "Punta del Este" },
+      destination: { name: "Montevideo" },
+    },
     payload: { plan_id: "p2", origin_name: "Punta del Este", destination_name: "Montevideo" },
   };
 
@@ -234,7 +255,13 @@ describe("Datos del viaje -- ida y vuelta", () => {
   }
 
   afterEach(() =>
-    useMapStore.setState({ lastResult: null, lastRoutePayload: null, tramos: null, resumenViaje: null, idaYVuelta: false })
+    useMapStore.setState({
+      lastResult: null,
+      lastRoutePayload: null,
+      tramos: null,
+      resumenViaje: null,
+      idaYVuelta: false,
+    })
   );
 
   it("muestra Ida y Vuelta, arranca en la ida y resume el viaje entero", () => {
@@ -244,18 +271,20 @@ describe("Datos del viaje -- ida y vuelta", () => {
     expect(screen.getByRole("radio", { name: "Ida" })).toHaveAttribute("aria-checked", "true");
     expect(screen.getByRole("radio", { name: "Vuelta" })).toHaveAttribute("aria-checked", "false");
     expect(screen.getByText(/Ida y vuelta: 5 h 10 min · 2 recargas · /)).toBeInTheDocument();
-    expect(screen.getByText("Cada viaje se inicia por separado: al llegar, pasá al siguiente.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Cada viaje se inicia por separado: al llegar, pasá al siguiente.")
+    ).toBeInTheDocument();
   });
 
   it("pasar a la Vuelta muestra el tramo de vuelta, con el origen y el destino al revés", () => {
     const { container } = renderViaje();
     const titulo = () => container.querySelector("h2")!.textContent ?? "";
-    expect(titulo()).toMatch(/^Montevideo\s*→\s*Punta del Este/);
+    expect(titulo()).toMatch(/^Montevideo a Punta del Este$/);
 
     fireEvent.click(screen.getByRole("radio", { name: "Vuelta" }));
 
     expect(screen.getByRole("radio", { name: "Vuelta" })).toHaveAttribute("aria-checked", "true");
-    expect(titulo()).toMatch(/^Punta del Este\s*→\s*Montevideo/);
+    expect(titulo()).toMatch(/^Punta del Este a Montevideo$/);
     // Lo que se inicia ahora es el plan de la vuelta.
     expect(useMapStore.getState().lastRoutePayload?.plan_id).toBe("p2");
   });
@@ -313,7 +342,11 @@ describe("Datos del viaje -- paradas intermedias", () => {
     bateria_llegada_pct: 15,
   });
   const tramo = (i: number) => ({
-    result: { ...resultado("eficiente"), origin: { name: `P${i}` }, destination: { name: `P${i + 1}` } },
+    result: {
+      ...resultado("eficiente"),
+      origin: { name: `P${i}` },
+      destination: { name: `P${i + 1}` },
+    },
     payload: { plan_id: `p${i}`, origin_name: `P${i}`, destination_name: `P${i + 1}` },
   });
   const PARADA = { key: 1, point: { name: "Durazno", lat: -33.38, lon: -56.52 }, revision: 0 };
@@ -342,7 +375,11 @@ describe("Datos del viaje -- paradas intermedias", () => {
     useMapStore.setState({ paradas: [PARADA], idaYVuelta: false });
     renderViaje([tramo(1), tramo(2), tramo(3)], 3);
 
-    expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual(["Tramo 1", "Tramo 2", "Tramo 3"]);
+    expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual([
+      "Tramo 1",
+      "Tramo 2",
+      "Tramo 3",
+    ]);
     expect(screen.getByText(/Viaje completo: 7 h 0 min · 3 recargas · /)).toBeInTheDocument();
   });
 
@@ -350,14 +387,23 @@ describe("Datos del viaje -- paradas intermedias", () => {
     useMapStore.setState({ paradas: [PARADA], idaYVuelta: true });
     renderViaje([tramo(1), tramo(2), tramo(3), tramo(4)], 4);
 
-    expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual(["Ida 1", "Ida 2", "Vuelta 1", "Vuelta 2"]);
+    expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual([
+      "Ida 1",
+      "Ida 2",
+      "Vuelta 1",
+      "Vuelta 2",
+    ]);
   });
 
   it("si un tramo no tuvo ruta, los que volvieron conservan su nombre dentro del viaje pedido", () => {
     useMapStore.setState({ paradas: [PARADA], idaYVuelta: true });
     renderViaje([tramo(1), tramo(2), tramo(3)], 4);
 
-    expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual(["Ida 1", "Ida 2", "Vuelta 1"]);
+    expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual([
+      "Ida 1",
+      "Ida 2",
+      "Vuelta 1",
+    ]);
   });
 
   it("pasar de tramo muestra el tramo con su origen y destino", () => {
@@ -366,7 +412,7 @@ describe("Datos del viaje -- paradas intermedias", () => {
 
     fireEvent.click(screen.getByRole("radio", { name: "Tramo 2" }));
 
-    expect(container.querySelector("h2")!.textContent).toMatch(/^P2\s*→\s*P3/);
+    expect(container.querySelector("h2")!.textContent).toMatch(/^P2 a P3$/);
     expect(useMapStore.getState().lastRoutePayload?.plan_id).toBe("p2");
   });
 });
@@ -419,7 +465,10 @@ describe("Datos del viaje -- el viaje unido", () => {
 
   it("con ida y vuelta y una parada son Ida y Vuelta (sin números) y el resumen es el del viaje completo", () => {
     useMapStore.setState({ paradas: [PARADA], idaYVuelta: true });
-    renderViaje([viaje(1, "Montevideo", "Rivera"), viaje(2, "Rivera", "Montevideo")], { ...RESUMEN, tramos_pedidos: 4 });
+    renderViaje([viaje(1, "Montevideo", "Rivera"), viaje(2, "Rivera", "Montevideo")], {
+      ...RESUMEN,
+      tramos_pedidos: 4,
+    });
 
     expect(screen.getAllByRole("radio").map((r) => r.textContent)).toEqual(["Ida", "Vuelta"]);
     expect(screen.getByText(/Ida y vuelta: 7 h 0 min · 3 recargas · /)).toBeInTheDocument();
@@ -427,7 +476,11 @@ describe("Datos del viaje -- el viaje unido", () => {
 
   it("si faltó un tramo, un viaje solo igual avisa que no se pudo calcular completo", () => {
     useMapStore.setState({ paradas: [PARADA], idaYVuelta: false });
-    renderViaje([viaje(1, "Montevideo", "Durazno")], { ...RESUMEN, completo: false, tramos_calculados: 1 });
+    renderViaje([viaje(1, "Montevideo", "Durazno")], {
+      ...RESUMEN,
+      completo: false,
+      tramos_calculados: 1,
+    });
 
     expect(screen.getByText(/No pudimos calcular el viaje completo/)).toBeInTheDocument();
     expect(screen.queryByRole("radiogroup", { name: "Tramo del viaje" })).toBeNull();

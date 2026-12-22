@@ -4,9 +4,8 @@ import { stationSummariesQuery } from "./stationSummariesQuery";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { Regalo } from "../season/NavidadDecor";
 import { normalizeForSearch } from "../shared/geo";
-import { esPrivada } from "./esPrivada";
 import { useMapStore } from "./mapStore";
-import { IconAlert, IconBolt, IconRetry, IconSearch, STAR_PATH } from "./panelIcons";
+import { IconAlert, IconRetry, IconSearch, STAR_PATH } from "./panelIcons";
 import ui from "./panel.module.css";
 import styles from "./StationsList.module.css";
 import { matchesStationFilter } from "./stationFilter";
@@ -84,7 +83,6 @@ export function StationsList({ loadFailed, onRetry }: StationsListProps) {
         </label>
         <div className={styles.filters}>
           {(["all", "fast", "ute", "priv"] as const).map((f) => (
-            // El botón mide 44 de alto (área de toque); la píldora que se ve, 36.
             <button
               key={f}
               type="button"
@@ -92,19 +90,21 @@ export function StationsList({ loadFailed, onRetry }: StationsListProps) {
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
             >
-              <span className={styles.filterPill}>{sp.filters[f]}</span>
+              {sp.filters[f]}
             </button>
           ))}
         </div>
         <p className={styles.count}>
-          {stations.length === 0 ? sp.loading : sp.count(shown.length)}
+          {stations.length === 0
+            ? sp.loading
+            : `${sp.count(shown.length)}${filter === "fast" ? ` ${sp.countFast}` : ""}`}
         </p>
       </div>
 
       <ul className={styles.list}>
         {shown.map((st) => {
           const summary = summariesQuery.data?.[String(st.node_id)];
-          const sub = [st.departamento, st.operador].filter(Boolean).join(" · ");
+          const sub = [st.departamento, st.operador].filter(Boolean).join(", ");
           return (
             <li key={st.node_id}>
               <button
@@ -115,19 +115,9 @@ export function StationsList({ loadFailed, onRetry }: StationsListProps) {
                   leafletMap?.setView([st.lat, st.lon], 16);
                 }}
               >
-                <span className={styles.rowIcon}>
-                  <IconBolt />
-                </span>
                 <span className={styles.rowText}>
                   <span className={styles.rowName}>{st.nombre}</span>
-                  <span className={styles.rowSub}>
-                    <span>{sub}</span>
-                    {/* Solo se marca el privado: UTE es la mayoría de la red y
-                        etiquetarla en cada fila sería ruido. */}
-                    {esPrivada(st.operador) && (
-                      <span className={styles.privTag}>{sp.privateTag}</span>
-                    )}
-                  </span>
+                  <span className={styles.rowSub}>{sub}</span>
                 </span>
                 <span className={styles.rowMeta}>
                   <span className={styles.kw}>

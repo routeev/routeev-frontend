@@ -9,7 +9,7 @@ import { LiveTripMarker } from "./layers/LiveTripMarker";
 import { OriginDestinationMarkers } from "./layers/OriginDestinationMarkers";
 import { RouteLayers } from "./layers/RouteLayers";
 import { StationsLayer } from "./layers/StationsLayer";
-import { AUTO_LOCATE_ZOOM } from "./mapConstants";
+import { AUTO_LOCATE_ZOOM, ENCUADRE } from "./mapConstants";
 import { myLocationIcon } from "./markerIcons";
 import { getCurrentPositionWithFallback } from "./useGeolocation";
 import { useMapStore } from "./mapStore";
@@ -71,7 +71,7 @@ function refitToRoute(map: L.Map) {
   const result = useMapStore.getState().lastResult;
   if (!result?.astar.found) return;
   const bounds = L.polyline(result.astar.route_coords).getBounds();
-  map.fitBounds(bounds, { padding: [40, 40], animate: false });
+  map.fitBounds(bounds, { ...ENCUADRE, animate: false });
 }
 
 interface CaptureMapProps {
@@ -167,7 +167,9 @@ function CaptureMap({ onLocateFail }: CaptureMapProps) {
         // preguntar) -- el candado en la barra de direcciones es el unico
         // lugar para revertirla.
         const reason =
-          err.code === err.PERMISSION_DENIED ? mc.reasonPermissionDenied : mc.reasonUnableToDetermine;
+          err.code === err.PERMISSION_DENIED
+            ? mc.reasonPermissionDenied
+            : mc.reasonUnableToDetermine;
         onLocateFailRef.current(mc.locateFailed(reason));
       }
     );

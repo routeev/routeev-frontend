@@ -16,35 +16,48 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
+  padding: 20px 17px 32px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 1099.98px) {
+  .body {
+    padding-inline: 22px 11px;
+  }
+}
+
+@media (max-width: 860px) {
+  .body {
+    padding: 16px 20px 28px;
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+  }
 }
 
 .foot {
   flex: none;
   /* --panel-foot-pad lo pone la hoja inferior del celular, para sumar el
      área segura de abajo (la barra de gestos del sistema). */
-  padding: var(--space-3) var(--space-4) var(--panel-foot-pad, var(--space-4));
+  padding: 14px 28px var(--panel-foot-pad, 18px);
   border-top: 1px solid var(--border);
-  background: var(--bg-panel);
+  background: var(--bg);
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: 10px;
 }
 
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+@media (max-width: 1099.98px) {
+  .foot {
+    padding-inline: 22px;
+  }
 }
 
-.sectionHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+@media (max-width: 860px) {
+  .foot {
+    padding: 10px 20px var(--panel-foot-pad, 12px);
+  }
 }
 
 .sectionTitle {
@@ -55,33 +68,12 @@
 
 .muted {
   margin: 0;
-  font: 400 var(--font-size-sm)/1.45 var(--font-body);
+  font: 400 var(--font-size-base)/1.45 var(--font-body);
   color: var(--text-muted);
   text-wrap: pretty;
 }
 
 /* ---- Superficies ---- */
-
-.card {
-  border-radius: var(--radius-control);
-  background: var(--bg-sunken);
-  border: 1px solid var(--border);
-}
-
-.cardPadded {
-  composes: card;
-  padding: var(--space-4);
-}
-
-.dashedCard {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-control);
-  border: 1.5px dashed var(--border-strong);
-}
 
 .cardTitle {
   margin: 0;
@@ -89,16 +81,45 @@
   color: var(--text);
 }
 
-.iconBox {
+/* ---- Plegado (<details>) ---- */
+
+.fold {
+  border-top: 1px solid var(--border);
+}
+
+.fold:last-of-type {
+  border-bottom: 1px solid var(--border);
+}
+
+.fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  font: 600 var(--font-size-lg)/1.3 var(--font-body);
+  color: var(--text);
+  list-style: none;
+  cursor: pointer;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold > summary > svg {
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-control);
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+  transition: transform 0.16s ease;
+}
+
+.fold[open] > summary > svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold > summary > svg {
+    transition: none;
+  }
 }
 
 /* ---- Control segmentado (radiogroup y pestañas) ---- */
@@ -144,23 +165,11 @@
   font-weight: 600;
 }
 
-.question {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.questionLabel {
-  margin: 0;
-  font: 600 var(--font-size-base)/1.3 var(--font-body);
-  color: var(--text);
-}
-
 /* ---- Botones ---- */
 
 .btnPrimary {
   width: 100%;
-  min-height: 56px;
+  min-height: 50px;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-control);
   border: 0;
@@ -187,6 +196,14 @@
   background: var(--bg-fill);
   color: var(--text);
   cursor: progress;
+}
+
+/* Todavía falta algo. aria-disabled y no disabled: se puede tocar, y ahí dice
+   qué falta (ver PlanView.tsx). */
+.btnPrimary[aria-disabled="true"],
+.btnPrimary[aria-disabled="true"]:hover {
+  background: var(--border);
+  color: var(--text-muted);
 }
 
 .btnOutline {
@@ -229,25 +246,6 @@
   font-size: var(--font-size-md);
 }
 
-.btnAccentOutline {
-  composes: btnOutline;
-  min-height: 48px;
-  padding: 0 var(--space-5);
-  border-radius: var(--radius-control);
-  border-color: var(--brand);
-  color: var(--brand-text);
-  font-size: var(--font-size-md);
-  font-weight: 600;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btnAccentOutline:hover {
-    border-color: var(--brand);
-    background: var(--brand-soft);
-    color: var(--brand-text);
-  }
-}
-
 .btnDanger {
   width: 100%;
   min-height: 56px;
@@ -274,14 +272,14 @@
 .linkAction {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: 7px;
   min-height: 44px;
-  padding: 0 var(--space-3);
+  padding: 0 10px;
   margin: 0 -10px;
   border: 0;
   border-radius: var(--radius-control);
   background: transparent;
-  font: 500 var(--font-size-base)/1 var(--font-body);
+  font: 600 var(--font-size-md)/1.2 var(--font-body);
   color: var(--brand-text);
   text-decoration: none;
 }
@@ -292,6 +290,13 @@
     background: var(--overlay-hover);
     color: var(--brand-text);
   }
+}
+
+.linkAction:disabled,
+.linkAction:disabled:hover {
+  background: transparent;
+  color: var(--text-muted);
+  cursor: default;
 }
 
 .spinner {
@@ -410,24 +415,11 @@
 
 /* ---- Cifras ---- */
 
-.metrics3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-  font-variant-numeric: tabular-nums;
-}
-
 .metric {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-}
-
-.metricValue {
-  font: 500 var(--font-size-2xl)/1.2 var(--font-display);
-  color: var(--text);
-  white-space: nowrap;
 }
 
 /* La unidad al lado de la cifra: más chica y en gris, misma línea base. */

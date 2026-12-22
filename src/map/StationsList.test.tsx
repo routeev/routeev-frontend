@@ -57,12 +57,11 @@ describe("StationsList", () => {
     useMapStore.setState({ stations: STATIONS, selectedStationId: null, stationFilter: "all" });
   });
 
-  it("lista todas y marca solo las privadas", () => {
+  it("lista todas y dice cuántas hay", () => {
     renderList();
 
     expect(nombres()).toHaveLength(3);
-    expect(screen.getByText("3 estaciones · red de UTE y operadores privados")).toBeInTheDocument();
-    expect(screen.getAllByText("Privada")).toHaveLength(1);
+    expect(screen.getByText("3 estaciones")).toBeInTheDocument();
   });
 
   it("filtra por rápidas, UTE y privadas", () => {
@@ -70,6 +69,7 @@ describe("StationsList", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /rápidas/i }));
     expect(nombres()).toEqual([expect.stringContaining("Paso de los Toros")]);
+    expect(screen.getByText("1 estación de 50 kW o más")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Privadas" }));
     expect(nombres()).toEqual([expect.stringContaining("Península")]);

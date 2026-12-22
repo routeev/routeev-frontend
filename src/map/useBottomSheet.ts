@@ -6,13 +6,16 @@ export type SheetPosition = "min" | "mid" | "full";
 const MIN_PX = 48;
 /** Arriba del todo deja ver una franja del mapa, para que se entienda que sigue ahí. */
 const FULL_GAP_PX = 8;
-const MID_RATIO = 0.6;
+/** Alto de la posición del medio si la vista no pide otro (ver setMidRatio). */
+const MID_RATIO = 0.58;
 /** Menos que esto entre pointerdown y pointerup es un toque, no un arrastre. */
 const DRAG_THRESHOLD_PX = 4;
 
 export interface BottomSheet {
   position: SheetPosition;
   setPosition: (p: SheetPosition) => void;
+  /** Qué parte del alto ocupa la posición del medio: cada vista pide la suya. */
+  setMidRatio: (ratio: number) => void;
   /** Alto que se dibuja ahora, siguiendo al dedo mientras se arrastra. */
   height: number;
   /** Alto de la posición en la que quedó. El mapa se acomoda a esto y no al
@@ -31,7 +34,7 @@ export interface BottomSheet {
  * en el handle que alterna entre mín y medio.
  *
  * Mide el contenedor (el área debajo de la barra superior) con un
- * ResizeObserver: "60 % del alto" tiene que seguir siéndolo cuando el teclado
+ * ResizeObserver: "71 % del alto" tiene que seguir siéndolo cuando el teclado
  * del celular o la barra de direcciones del navegador cambian el alto.
  */
 export function useBottomSheet(
@@ -40,6 +43,7 @@ export function useBottomSheet(
 ): BottomSheet {
   const [containerH, setContainerH] = useState(0);
   const [position, setPosition] = useState<SheetPosition>("mid");
+  const [midRatio, setMidRatio] = useState(MID_RATIO);
   const [dragH, setDragH] = useState<number | null>(null);
   // Un arrastre termina con un pointerup que el navegador además entrega como
   // click sobre el mismo handle: sin esto, soltar después de arrastrar también
@@ -61,7 +65,7 @@ export function useBottomSheet(
 
   const heights: Record<SheetPosition, number> = {
     min: MIN_PX,
-    mid: Math.max(MIN_PX, Math.round(containerH * MID_RATIO)),
+    mid: Math.max(MIN_PX, Math.round(containerH * midRatio)),
     full: Math.max(MIN_PX, containerH - FULL_GAP_PX),
   };
 
@@ -112,6 +116,7 @@ export function useBottomSheet(
   return {
     position,
     setPosition,
+    setMidRatio,
     height: dragH ?? heights[position],
     snappedHeight: heights[position],
     dragging: dragH != null,

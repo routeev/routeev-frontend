@@ -45,7 +45,7 @@ function renderPicos(estado: EstadoDeEstacion | null) {
   return render(
     <LanguageProvider>
       <StationPicos estado={estado} actualizado="2026-12-17T15:59:00Z" fuente="EVE Manager" />
-    </LanguageProvider>,
+    </LanguageProvider>
   );
 }
 
@@ -57,10 +57,13 @@ describe("StationPicos", () => {
   it("cada pico dice su conector, si es AC o DC y lleva el dibujo del enchufe", () => {
     const { container } = renderPicos({
       ...PIRIAPOLIS,
-      picos: [pico(1, "disponible", 1), { ...pico(2, "disponible", 1), tipo: "Tipo 2", potencia_kw: 22 }],
+      picos: [
+        pico(1, "disponible", 1),
+        { ...pico(2, "disponible", 1), tipo: "Tipo 2", potencia_kw: 22 },
+      ],
     });
-    expect(screen.getByText("CCS2 · DC · 60 kW")).toBeInTheDocument();
-    expect(screen.getByText("Tipo 2 · AC · 22 kW")).toBeInTheDocument();
+    expect(screen.getByText("Pico 1, DC, 60 kW")).toBeInTheDocument();
+    expect(screen.getByText("Pico 2, AC, 22 kW")).toBeInTheDocument();
     expect(container.querySelector('[data-conector="ccs2"]')).not.toBeNull();
     expect(container.querySelector('[data-conector="tipo2"]')).not.toBeNull();
   });
@@ -80,7 +83,7 @@ describe("StationPicos", () => {
     vi.setSystemTime(AHORA);
     renderPicos(PIRIAPOLIS);
 
-    expect(screen.getByRole("heading", { name: "Picos" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "4 de 8 libres" })).toBeInTheDocument();
     const cerrada = screen.getAllByRole("listitem").map((li) => li.textContent);
     expect(cerrada).toHaveLength(4);
     expect(cerrada.every((t) => t?.includes("Libre"))).toBe(true);
@@ -108,15 +111,18 @@ describe("StationPicos", () => {
 
   it("con un solo tipo de conector no repite el total por conector", () => {
     renderPicos(PIRIAPOLIS);
-    expect(screen.queryByText("CCS2")).not.toBeInTheDocument();
+    // «CCS2» está en cada fila; lo que no va es un segundo total.
+    expect(screen.getAllByText(/ de \d libres$/)).toHaveLength(1);
   });
 
   it("con dos tipos de conector dice los libres de cada uno", () => {
-    const picos = PIRIAPOLIS.picos!.map((p) => (p.n === 2 || p.n === 8 ? { ...p, tipo: "GB/T" } : p));
+    const picos = PIRIAPOLIS.picos!.map((p) =>
+      p.n === 2 || p.n === 8 ? { ...p, tipo: "GB/T" } : p
+    );
     renderPicos({ ...PIRIAPOLIS, picos });
-    expect(screen.getByText("CCS2")).toBeInTheDocument();
+    expect(screen.getAllByText("CCS2").length).toBeGreaterThan(0);
     expect(screen.getByText("3 de 6 libres")).toBeInTheDocument();
-    expect(screen.getByText("GB/T")).toBeInTheDocument();
+    expect(screen.getAllByText("GB/T").length).toBeGreaterThan(0);
     expect(screen.getByText("1 de 2 libres")).toBeInTheDocument();
   });
 
@@ -136,7 +142,11 @@ describe("StationPicos", () => {
 
 describe("porConector", () => {
   it("el tipo con más picos primero", () => {
-    const r = porConector([pico(1, "disponible", 1), { ...pico(2, "ocupado", 1), tipo: "GB/T" }, pico(3, "ocupado", 1)]);
+    const r = porConector([
+      pico(1, "disponible", 1),
+      { ...pico(2, "ocupado", 1), tipo: "GB/T" },
+      pico(3, "ocupado", 1),
+    ]);
     expect(r).toEqual([
       { tipo: "CCS2", libres: 1, total: 2 },
       { tipo: "GB/T", libres: 0, total: 1 },

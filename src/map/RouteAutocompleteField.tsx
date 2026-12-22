@@ -7,11 +7,20 @@ import { normalizeForSearch } from "../shared/geo";
 import { useDebouncedValue } from "../shared/useDebouncedValue";
 import { sugerirLugares, type SugerenciaLugar } from "./lugares";
 import { useMapStore, type SearchableNode } from "./mapStore";
-import { IconClose, IconCrosshair, IconPin, IconSearch } from "./panelIcons";
+import {
+  IconCity,
+  IconClose,
+  IconCrosshair,
+  IconDepartment,
+  IconPin,
+  IconSearch,
+  IconStreet,
+} from "./panelIcons";
 import { fromNode, type RoutePoint } from "./routePoint";
 import styles from "./RouteAutocompleteField.module.css";
 
-type Item = SugerenciaLugar | { type: "node"; node: SearchableNode } | { type: "geocode"; label: string };
+type Item =
+  SugerenciaLugar | { type: "node"; node: SearchableNode } | { type: "geocode"; label: string };
 
 // Total de sugerencias, sin contar "buscar como dirección": los lugares
 // (departamentos y ciudades) van primero y las calles completan el resto.
@@ -42,13 +51,12 @@ interface RouteAutocompleteFieldProps {
 }
 
 /**
- * Una fila del bloque origen/destino de "Planificar" (ver PlanView): el campo
- * con autocompletado, borrar y la chincheta para marcar en el mapa.
+ * Una fila del bloque Desde/Hasta de "Planificar" (ver PlanView): la viñeta, el
+ * rótulo a la vista, el campo con autocompletado y un solo botón: la chincheta
+ * para marcar en el mapa mientras está vacío, la «x» cuando ya tiene un lugar.
  *
- * Devuelve dos piezas sueltas (la fila y, si hay, el mensaje de resultado)
- * para que la tarjeta que las contiene las ubique en su grilla: la viñeta de
- * la izquierda y el botón de invertir son de la tarjeta, no de cada campo.
- * La lista de sugerencias se posiciona contra esa tarjeta, así cae debajo
+ * Si hay un mensaje (lo que encontró la búsqueda de una dirección) va debajo de
+ * la fila. El botón de invertir es de la tarjeta, no de cada campo. La lista de sugerencias se posiciona contra esa tarjeta, así cae debajo
  * del bloque entero y ocupa todo su ancho.
  */
 export function RouteAutocompleteField({
@@ -94,6 +102,7 @@ export function RouteAutocompleteField({
   const [result, setResult] = useState<{ text: string; kind: "warn" | "error" | "" } | null>(null);
   const [busy, setBusy] = useState(false);
   const blurTimeout = useRef<number | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Si el punto se fija por una vía externa al propio input -- click en el
   // mapa (ClickToPick), "usar mi ubicación", o un replay de historial -- hay
@@ -136,7 +145,11 @@ export function RouteAutocompleteField({
   const debouncedEditingText = useDebouncedValue(editingText, 120);
   // Misma queryKey en los dos campos (origen y destino): se pide una sola vez.
   // No cambia mientras la API corre, de ahí staleTime: Infinity.
-  const localidadesQ = useQuery({ queryKey: ["localidades"], queryFn: getLocalidades, staleTime: Infinity });
+  const localidadesQ = useQuery({
+    queryKey: ["localidades"],
+    queryFn: getLocalidades,
+    staleTime: Infinity,
+  });
   const localidades = localidadesQ.data?.localidades;
   const items = useMemo<Item[]>(() => {
     const q = (debouncedEditingText ?? "").trim();
@@ -169,7 +182,12 @@ export function RouteAutocompleteField({
       if (res.node === null) {
         // Argentina o Brasil (viajes por los corredores): no hay cruce del grafo de
         // Uruguay, se usa la coordenada que encontró la API.
-        chooseNode({ id: `geocode-${res.lat},${res.lon}`, name: res.matched_address, lat: res.lat, lon: res.lon });
+        chooseNode({
+          id: `geocode-${res.lat},${res.lon}`,
+          name: res.matched_address,
+          lat: res.lat,
+          lon: res.lon,
+        });
         setResult({ text: ra.addressFoundAbroad(res.matched_address, res.pais ?? ""), kind: "" });
         return;
       }
@@ -182,20 +200,49 @@ export function RouteAutocompleteField({
       }
       setResult({ text: msg, kind });
     } catch (err) {
-      setResult({ text: err instanceof Error ? err.message : ra.addressSearchError, kind: "error" });
+      setResult({
+        text: err instanceof Error ? err.message : ra.addressSearchError,
+        kind: "error",
+      });
     } finally {
       setBusy(false);
     }
   }
 
+  // Elegido un extremo, el foco pasa al que falta. Con los dos puestos, en el
+  // celular se suelta el campo para que se cierre el teclado, que tapa el resto.
+  function siguienteCampo() {
+    const s = useMapStore.getState();
+    const falta =
+      role === "origin" && s.destinationNode == null
+        ? "destination"
+        : role === "destination" && s.originNode == null
+          ? "origin"
+          : null;
+    if (falta) document.getElementById(`${falta}-input`)?.focus();
+    else if (window.matchMedia?.("(pointer: coarse)").matches)
+      document.getElementById(`${role}-input`)?.blur();
+  }
+
   function chooseItem(item: Item | undefined) {
     if (!item) return;
+    chooseValue(item);
+    // Buscar una dirección tarda y puede fallar: el foco se queda donde está.
+    if (item.type !== "geocode") siguienteCampo();
+  }
+
+  function chooseValue(item: Item) {
     if (item.type === "node") chooseNode(item.node);
     else if (item.type === "geocode") void chooseGeocode(item.label);
     else if (item.type === "departamento") {
       // Un departamento no es un punto: se usa su capital, y se avisa.
       const { capital } = item;
-      chooseNode({ id: `depto-${item.departamento}`, name: ra.departmentValue(item.departamento), lat: capital.lat, lon: capital.lon });
+      chooseNode({
+        id: `depto-${item.departamento}`,
+        name: ra.departmentValue(item.departamento),
+        lat: capital.lat,
+        lon: capital.lon,
+      });
       setResult({ text: ra.departmentChosen(capital.nombre), kind: "" });
     } else {
       const { localidad } = item;
@@ -216,39 +263,34 @@ export function RouteAutocompleteField({
   }
 
   function itemContent(item: Item) {
-    if (item.type === "geocode") {
-      return (
-        <>
-          <span className={styles.itemIcon}>
-            <IconSearch />
-          </span>
-          {ra.searchAsAddress(item.label)}
-        </>
-      );
-    }
-    const [titulo, tipo, detalle, clase] =
-      item.type === "departamento"
-        ? [item.departamento, ra.kindDepartment, ra.departmentHint(item.capital.nombre), styles.kindDepartment]
-        : item.type === "localidad"
+    const [titulo, tipo, detalle, icono] =
+      item.type === "geocode"
+        ? [item.label, ra.kindAddress, ra.searchAsAddress, <IconSearch size={22} />]
+        : item.type === "departamento"
           ? [
-              item.localidad.nombre,
-              ra.kindCity,
-              item.localidad.es_capital ? ra.capitalOf(item.localidad.departamento) : item.localidad.departamento,
-              styles.kindCity,
+              item.departamento,
+              ra.kindDepartment,
+              ra.departmentHint(item.capital.nombre),
+              <IconDepartment />,
             ]
-          : [item.node.name, ra.kindStreet, ra.streetHint, styles.kindStreet];
+          : item.type === "localidad"
+            ? [
+                item.localidad.nombre,
+                ra.kindCity,
+                item.localidad.es_capital
+                  ? ra.capitalOf(item.localidad.departamento)
+                  : item.localidad.departamento,
+                <IconCity />,
+              ]
+            : [item.node.name, ra.kindStreet, ra.streetHint, <IconStreet />];
     return (
       <>
-        <span className={styles.itemIcon}>
-          <IconPin />
-        </span>
+        <span className={styles.itemIcon}>{icono}</span>
         <span className={styles.itemBody}>
-          <span className={styles.itemMain}>
-            <span className={styles.itemTitle}>{titulo}</span>
-            <span className={[styles.kind, clase].join(" ")}>{tipo}</span>
-          </span>
+          <span className={styles.itemTitle}>{titulo}</span>
           <span className={styles.itemDetail}>{detalle}</span>
         </span>
+        <span className={styles.kind}>{tipo}</span>
       </>
     );
   }
@@ -257,20 +299,26 @@ export function RouteAutocompleteField({
   const etiqueta = role === "stop" ? ra.stopLabel(index + 1) : ra.roleLabel(role);
   const idBase = role === "stop" ? `stop-${slotKey}` : role;
   const listId = `${idBase}-suggestions`;
+  // Mientras se está marcando en el mapa el botón es la mira, aunque ya haya un
+  // lugar puesto: es la forma de cancelar.
+  const conBorrar = role === "stop" || (node != null && !isPicking);
   const clearTitle = role === "stop" ? ra.removeStop(index + 1) : ra.clearRole(etiqueta);
 
   return (
     <>
-      <div
-        className={[
-          styles.row,
-          role === "origin" ? styles.rowOrigin : role === "destination" ? styles.rowDest : "",
-        ].join(" ")}
-      >
-        <label className="sr-only" htmlFor={`${idBase}-input`}>
-          {role === "origin" ? ra.originLabel : role === "destination" ? ra.destinationLabel : etiqueta}
+      <div className={[styles.row, styles[role]].join(" ")}>
+        <span className={styles.mark} aria-hidden="true">
+          {role === "stop" ? index + 1 : null}
+        </span>
+        <label className={styles.label} htmlFor={`${idBase}-input`}>
+          {role === "origin"
+            ? ra.originLabel
+            : role === "destination"
+              ? ra.destinationLabel
+              : etiqueta}
         </label>
         <input
+          ref={inputRef}
           id={`${idBase}-input`}
           className={styles.input}
           type="text"
@@ -313,7 +361,7 @@ export function RouteAutocompleteField({
           }}
         />
         {open && (
-          <ul className={styles.list} id={listId} role="listbox">
+          <ul className={styles.list} id={listId} role="listbox" aria-label={ra.suggestions}>
             {items.length === 0 ? (
               <li className={[styles.item, styles.itemEmpty].join(" ")}>{ra.keepTyping}</li>
             ) : (
@@ -322,11 +370,7 @@ export function RouteAutocompleteField({
                   key={itemKey(item)}
                   role="option"
                   aria-selected={i === activeIndex}
-                  className={[
-                    styles.item,
-                    item.type === "geocode" ? styles.itemGeocode : "",
-                    i === activeIndex ? styles.itemActive : "",
-                  ].join(" ")}
+                  className={[styles.item, i === activeIndex ? styles.itemActive : ""].join(" ")}
                   onMouseDown={(e) => {
                     e.preventDefault();
                     if (blurTimeout.current) window.clearTimeout(blurTimeout.current);
@@ -339,8 +383,13 @@ export function RouteAutocompleteField({
             )}
           </ul>
         )}
-        {(node || role === "stop") && (
-          <button type="button" className={styles.iconBtn} title={clearTitle} onClick={() => clearNode()}>
+        {conBorrar && (
+          <button
+            type="button"
+            className={styles.iconBtn}
+            title={clearTitle}
+            onClick={() => clearNode()}
+          >
             <IconClose size={16} />
             <span className="sr-only">{clearTitle}</span>
           </button>
@@ -348,7 +397,7 @@ export function RouteAutocompleteField({
         {/* El estado apretado cambia de forma (chincheta -> mira) y de texto,
             no solo de color: tiene que leerse igual con daltonismo o con el
             brillo al mínimo. */}
-        {onPickTarget && (
+        {onPickTarget && !conBorrar && (
           <button
             type="button"
             className={[styles.iconBtn, isPicking ? styles.pinActive : ""].join(" ")}
@@ -357,15 +406,17 @@ export function RouteAutocompleteField({
             onClick={onPickTarget}
           >
             {isPicking ? <IconCrosshair /> : <IconPin />}
-            <span className="sr-only">{isPicking ? ra.pickOnMapActiveSr(etiqueta) : ra.pickOnMap(etiqueta)}</span>
+            <span className="sr-only">
+              {isPicking ? ra.pickOnMapActiveSr(etiqueta) : ra.pickOnMap(etiqueta)}
+            </span>
           </button>
         )}
       </div>
       {result && (
         <p
+          role="status"
           className={[
             styles.result,
-            role === "origin" ? styles.resultOrigin : role === "destination" ? styles.resultDest : "",
             result.kind === "warn" ? styles.resultWarn : "",
             result.kind === "error" ? styles.resultError : "",
           ].join(" ")}

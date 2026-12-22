@@ -16,6 +16,7 @@ export function Switch({
   onChange,
   label,
   help,
+  disabled,
   className,
 }: {
   checked: boolean;
@@ -23,6 +24,7 @@ export function Switch({
   label: ReactNode;
   /** Una línea debajo del título, opcional. */
   help?: ReactNode;
+  disabled?: boolean;
   className?: string;
 }) {
   return (
@@ -30,6 +32,7 @@ export function Switch({
       type="button"
       role="switch"
       aria-checked={checked}
+      disabled={disabled}
       className={[styles.row, className].filter(Boolean).join(" ")}
       onClick={() => onChange(!checked)}
     >
