@@ -24,6 +24,7 @@ export function useModelPhoto(
 ) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [fetchedPhoto, setFetchedPhoto] = useState<PhotoLookup | null>(null);
+  const [brokenUrl, setBrokenUrl] = useState<string>();
 
   useEffect(() => {
     if (precached || !nombre) return;
@@ -37,9 +38,12 @@ export function useModelPhoto(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nombre, eager, precached?.url]);
 
-  const photo: PhotoLookup | null = precached
+  const resolved: PhotoLookup | null = precached
     ? { encontrada: true, url: precached.url, credito: precached.credito }
     : fetchedPhoto;
 
-  return { ref, photo };
+  // Si el archivo no carga, es lo mismo que no tener foto: nunca el ícono roto.
+  const photo = brokenUrl && resolved?.url === brokenUrl ? { encontrada: false } : resolved;
+
+  return { ref, photo, onPhotoError: () => setBrokenUrl(resolved?.url) };
 }

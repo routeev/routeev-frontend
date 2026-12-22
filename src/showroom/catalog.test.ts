@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ShowroomModel } from "../api/showroom";
-import {
-  brandHref,
-  buildCatalog,
-  featuredBrands,
-  searchCatalog,
-  slugify,
-  sortLines,
-} from "./catalog";
+import { brandHref, buildCatalog, metricScale, searchCatalog, slugify, sortLines } from "./catalog";
 
 function model(
   overrides: Partial<ShowroomModel> & Pick<ShowroomModel, "id" | "marca" | "modelo">
@@ -125,10 +118,22 @@ describe("buildCatalog", () => {
   });
 });
 
-describe("featuredBrands", () => {
-  it("solo las que tienen el mínimo de modelos, de más a menos", () => {
-    const catalog = buildCatalog(MODELS);
-    expect(featuredBrands(catalog, 2).map((b) => b.name)).toEqual(["BYD"]);
+describe("metricScale", () => {
+  const lines = buildCatalog(MODELS).brandBySlug.get("byd")!.lines;
+  const withRange = (km: number) =>
+    buildCatalog([model({ id: "x", marca: "X", modelo: "X", autonomia_aprox_km: km })]).brands[0]!
+      .lines;
+
+  it("redondea para arriba en pasos parejos y entra el que más da", () => {
+    const { max, step } = metricScale(lines, "range");
+    expect(max % step).toBe(0);
+    expect(max).toBeGreaterThanOrEqual(Math.max(...lines.map((l) => l.maxRange)));
+    expect(metricScale(withRange(491), "range")).toEqual({ step: 100, max: 500 });
+  });
+
+  it("con autos muy distintos agranda el paso en vez de amontonar números", () => {
+    expect(metricScale(withRange(971), "range")).toEqual({ step: 200, max: 1000 });
+    expect(metricScale(withRange(85), "range")).toEqual({ step: 100, max: 100 });
   });
 });
 

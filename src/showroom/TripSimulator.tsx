@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useState, type FormEvent, type KeyboardEvent } from "react";
+import { lazy, Suspense, useMemo, useState, type CSSProperties, type FormEvent } from "react";
 import { ApiError } from "../api/client";
 import {
   showroomDestinos,
@@ -8,19 +8,26 @@ import {
   type ShowroomModel,
 } from "../api/showroom";
 import { useTranslation } from "../i18n/LanguageProvider";
-import { IconMinus, IconPlus, IconRetry, IconSwap } from "../map/panelIcons";
+import { IconRetry, IconSwap } from "../map/panelIcons";
+import { Switch } from "../shared/Switch";
 import type { CatalogLine } from "./catalog";
 import { useFormat } from "./format";
 import { SimulationResult } from "./SimulationResult";
 import { cargarSimulationMap } from "./simulationMapLoader";
+import { armarTramos } from "./simulationTimeline";
+import { SimulatorMap } from "./SimulatorMap";
 import { IconInfo, IconXCircle } from "./showroomIcons";
-import { uruguayPoints } from "./uruguayPoints";
 import styles from "./TripSimulator.module.css";
 import ui from "./ui.module.css";
 
+// Ver simulationMapLoader.ts: el mapa (leaflet + maplibre) baja recién acá, no
+// con la página del showroom. "Calcular viaje" arranca esa descarga en paralelo
+// al cálculo del servidor.
+const SimulationMap = lazy(() => cargarSimulationMap().then((m) => ({ default: m.SimulationMap })));
+
 const BATTERY_MIN = 10;
 const BATTERY_MAX = 100;
-const BATTERY_STEP = 10;
+const BATTERY_STEP = 5;
 
 interface Run {
   modelId: string;
@@ -112,271 +119,213 @@ export function TripSimulator({ line, model }: TripSimulatorProps) {
     simulate.mutate(current);
   }
 
-  const bump = (delta: number) =>
-    setBattery((b) => Math.min(BATTERY_MAX, Math.max(BATTERY_MIN, b + delta)));
-  function onBatteryKey(e: KeyboardEvent<HTMLDivElement>) {
-    const delta =
-      e.key === "ArrowUp" || e.key === "ArrowRight"
-        ? BATTERY_STEP
-        : e.key === "ArrowDown" || e.key === "ArrowLeft"
-          ? -BATTERY_STEP
-          : 0;
-    if (e.key === "Home") setBattery(BATTERY_MIN);
-    else if (e.key === "End") setBattery(BATTERY_MAX);
-    else if (!delta) return;
-    else bump(delta);
-    e.preventDefault();
-  }
-
   const lastRun = simulate.variables;
   const result = simulate.isSuccess ? simulate.data.resultados[0] : undefined;
+  const tramos = useMemo(() => (result?.llega ? armarTramos(result) : []), [result]);
+  const hasRoute = tramos.length > 0 && tramos.every((tramo) => tramo.coords.length > 1);
+  const simulatedKwh =
+    line.versions.find((v) => v.id === lastRun?.modelId)?.bateria_kwh ?? model.bateria_kwh;
   const stale = Boolean(result && lastRun && !sameRun(lastRun, current));
   const cityOf = (id: string | undefined) => cities.find((d) => d.id === id);
   const rateLimited = simulate.error instanceof ApiError && simulate.error.status === 429;
 
   return (
-    <div className={styles.grid}>
-      <form className={styles.form} onSubmit={calculate} noValidate>
-        <div className={styles.od}>
-          <div className={styles.odRow}>
-            <span className={styles.odOrigin} aria-hidden="true" />
-            <span className={styles.odField}>
-              <label htmlFor="sim-from" className={styles.odLabel}>
-                {tf.from}
-              </label>
-              <select
-                id="sim-from"
-                className={styles.odSelect}
-                value={origin}
-                disabled={!cities.length}
-                onChange={(e) => setOriginPick(e.target.value)}
-              >
-                {cities.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {cityLabel(d)}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </div>
-          <span className={styles.odLine} aria-hidden="true" />
-          <div className={styles.odRow}>
-            <span className={styles.odDest} aria-hidden="true" />
-            <span className={styles.odField}>
-              <label htmlFor="sim-to" className={styles.odLabel}>
-                {tf.to}
-              </label>
-              <select
-                id="sim-to"
-                className={styles.odSelect}
-                value={destination}
-                disabled={!cities.length}
-                onChange={(e) => setDestinationPick(e.target.value)}
-              >
-                {cities.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {cityLabel(d)}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </div>
-          <button
-            type="button"
-            className={styles.swap}
-            aria-label={tf.swap}
-            disabled={!cities.length}
-            onClick={() => {
-              setOriginPick(destination);
-              setDestinationPick(origin);
-            }}
-          >
-            <IconSwap />
-          </button>
-        </div>
-        {destinos.isError && (
-          <p role="alert" className={styles.fieldError}>
-            {tf.citiesError}
+    <>
+      <div className={styles.grid}>
+        <form className={styles.form} onSubmit={calculate} noValidate>
+          <div className={styles.trip}>
+            <CitySelect
+              id="sim-from"
+              label={tf.from}
+              dot={styles.origin}
+              cities={cities}
+              value={origin}
+              onChange={setOriginPick}
+            />
+            <CitySelect
+              id="sim-to"
+              label={tf.to}
+              dot={styles.destination}
+              cities={cities}
+              value={destination}
+              onChange={setDestinationPick}
+            />
             <button
               type="button"
-              className={styles.inlineRetry}
-              onClick={() => void destinos.refetch()}
+              aria-label={tf.swap}
+              disabled={!cities.length}
+              onClick={() => {
+                setOriginPick(destination);
+                setDestinationPick(origin);
+              }}
             >
-              <IconRetry size={16} />
-              {tr.retry}
-            </button>
-          </p>
-        )}
-
-        <div className={styles.battery}>
-          <div className={styles.batteryHead}>
-            <span id="batt-l" className={styles.batteryLabel}>
-              {tf.battery}
-            </span>
-            <span className={styles.car}>
-              {line.brand} {line.name} · {f.n(model.bateria_kwh, 1)} kWh
-            </span>
-          </div>
-          <div className={styles.stepper}>
-            <button
-              type="button"
-              className={styles.stepButton}
-              aria-label={tf.less}
-              disabled={battery <= BATTERY_MIN}
-              onClick={() => bump(-BATTERY_STEP)}
-            >
-              <IconMinus />
-            </button>
-            <div
-              role="spinbutton"
-              tabIndex={0}
-              aria-labelledby="batt-l"
-              aria-valuemin={BATTERY_MIN}
-              aria-valuemax={BATTERY_MAX}
-              aria-valuenow={battery}
-              aria-valuetext={`${battery} %`}
-              className={styles.batteryValue}
-              onKeyDown={onBatteryKey}
-            >
-              <span className={styles.batteryPct}>
-                {battery}
-                <span className={ui.unit}>%</span>
-              </span>
-              <span className={styles.batteryKm}>
-                ≈ {f.n(Math.round((model.autonomia_aprox_km * battery) / 100))} km
-              </span>
-            </div>
-            <button
-              type="button"
-              className={styles.stepButton}
-              aria-label={tf.more}
-              disabled={battery >= BATTERY_MAX}
-              onClick={() => bump(BATTERY_STEP)}
-            >
-              <IconPlus size={18} />
+              <IconSwap size={20} />
             </button>
           </div>
-          <div className={styles.track} aria-hidden="true">
-            <div className={styles.fill} style={{ transform: `scaleX(${battery / 100})` }} />
-          </div>
-        </div>
-
-        <button
-          type="button"
-          role="switch"
-          aria-checked={roundTrip}
-          className={styles.roundTrip}
-          onClick={() => setRoundTrip((v) => !v)}
-        >
-          <span className={styles.roundTripText}>
-            <span className={styles.roundTripTitle}>{tf.roundTrip}</span>
-            <span className={styles.roundTripHelp}>{tf.roundTripHelp}</span>
-          </span>
-          <span className={styles.switchTrack} aria-hidden="true">
-            <span className={styles.switchKnob} />
-          </span>
-        </button>
-
-        <div className={styles.submitBlock}>
-          <button
-            type="submit"
-            className={styles.submit}
-            disabled={simulate.isPending || !cities.length}
-            aria-busy={simulate.isPending}
-          >
-            {simulate.isPending && <span className={[ui.spinner, ui.spinnerOnAccent].join(" ")} />}
-            {simulate.isPending ? tf.calculating : result ? tf.recalculate : tf.calculate}
-          </button>
-          {sameCity && (
+          {destinos.isError && (
             <p role="alert" className={styles.fieldError}>
-              {tf.sameCity}
-            </p>
-          )}
-          <span className={styles.limit}>{tf.limit}</span>
-        </div>
-      </form>
-
-      <div className={styles.output} aria-live="polite">
-        {simulate.isIdle && (
-          <div className={styles.idle}>
-            <UruguayOutline className={styles.idleMap} />
-            <p className={styles.idleText}>{tr.idle}</p>
-          </div>
-        )}
-
-        {simulate.isPending && (
-          <div role="status" className={styles.pending}>
-            <div className={styles.pendingMap}>
-              <UruguayOutline className={styles.pendingOutline} filled />
-              <div className={styles.pendingCard}>
-                <span className={[ui.spinner, styles.pendingSpinner].join(" ")} />
-                <span className={styles.pendingText}>
-                  <span className={styles.pendingTitle}>{tr.calculatingTitle}</span>
-                  <span className={styles.pendingBody}>{tr.calculatingBody}</span>
-                </span>
-              </div>
-            </div>
-            <div className={styles.pendingFigures} aria-hidden="true">
-              {[0, 1, 2, 3].map((i) => (
-                <div key={i} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {simulate.isError && (
-          <div role="alert" className={styles.error}>
-            <span className={styles.errorTitle}>
-              <IconXCircle />
-              {tr.errorTitle}
-            </span>
-            <p className={styles.errorBody}>{rateLimited ? tr.rateLimited : tr.errorBody}</p>
-            {!rateLimited && (
-              <button type="button" className={styles.errorRetry} onClick={() => calculate()}>
+              {tf.citiesError}
+              <button type="button" onClick={() => void destinos.refetch()}>
                 <IconRetry size={16} />
                 {tr.retry}
               </button>
-            )}
-          </div>
-        )}
+            </p>
+          )}
 
+          <div className={styles.battery}>
+            <p>
+              <label htmlFor="sim-battery">{tf.battery}</label>
+              <output htmlFor="sim-battery">
+                <small>≈ {f.n(Math.round((model.autonomia_aprox_km * battery) / 100))} km</small>{" "}
+                {battery} %
+              </output>
+            </p>
+            <input
+              id="sim-battery"
+              type="range"
+              min={BATTERY_MIN}
+              max={BATTERY_MAX}
+              step={BATTERY_STEP}
+              value={battery}
+              aria-valuetext={`${battery} %`}
+              style={
+                {
+                  "--filled": `${((battery - BATTERY_MIN) / (BATTERY_MAX - BATTERY_MIN)) * 100}%`,
+                } as CSSProperties
+              }
+              onChange={(e) => setBattery(Number(e.target.value))}
+            />
+          </div>
+
+          <Switch
+            checked={roundTrip}
+            onChange={setRoundTrip}
+            label={tf.roundTrip}
+            className={ui.switch}
+          />
+
+          <div className={styles.submit}>
+            <button
+              type="submit"
+              className={ui.btnPrimary}
+              disabled={simulate.isPending || !cities.length}
+              aria-busy={simulate.isPending}
+            >
+              {simulate.isPending && (
+                <span className={[ui.spinner, ui.spinnerOnAccent].join(" ")} />
+              )}
+              {simulate.isPending ? tf.calculating : result ? tf.recalculate : tf.calculate}
+            </button>
+            {sameCity && (
+              <p role="alert" className={styles.fieldError}>
+                {tf.sameCity}
+              </p>
+            )}
+            <small>{tf.limit}</small>
+          </div>
+        </form>
+
+        <div className={styles.map}>
+          {result && lastRun && hasRoute ? (
+            <figure
+              aria-label={tr.mapAria(
+                cityOf(lastRun.origin)?.nombre ?? "",
+                cityOf(lastRun.destination)?.nombre ?? "",
+                result.paradas.length
+              )}
+            >
+              <Suspense fallback={<div className={styles.mapLoading} aria-hidden="true" />}>
+                <SimulationMap
+                  // Cada cálculo monta su propio mapa: encuadre y animación arrancan de cero.
+                  key={simulate.submittedAt}
+                  tramosInfo={tramos}
+                  capacidadKwh={simulatedKwh}
+                  bateriaInicialPct={lastRun.battery}
+                  tiempoTotalMin={result.tiempo_total_min}
+                />
+              </Suspense>
+            </figure>
+          ) : (
+            <SimulatorMap from={cityOf(origin)} to={cityOf(destination)} />
+          )}
+
+          {simulate.isPending && (
+            <div role="status" className={styles.notice}>
+              <span className={ui.spinner} />
+              <p>
+                <b>{tr.calculatingTitle}</b>
+                {tr.calculatingBody}
+              </p>
+            </div>
+          )}
+
+          {simulate.isError && (
+            <div role="alert" className={[styles.notice, styles.error].join(" ")}>
+              <IconXCircle />
+              <p>
+                <b>{tr.errorTitle}</b>
+                {rateLimited ? tr.rateLimited : tr.errorBody}
+              </p>
+              {!rateLimited && (
+                <button type="button" onClick={() => calculate()}>
+                  <IconRetry size={16} />
+                  {tr.retry}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div aria-live="polite">
         {result && lastRun && (
-          <>
+          <div className={styles.result}>
             {stale && (
-              <span className={styles.stale}>
+              <p className={styles.stale}>
                 <IconInfo />
                 {tr.stale}
-              </span>
+              </p>
             )}
             <SimulationResult
-              // Cada cálculo monta su propio mapa: encuadre y animación arrancan de cero.
-              key={simulate.submittedAt}
               result={result}
-              batteryKwh={
-                line.versions.find((v) => v.id === lastRun.modelId)?.bateria_kwh ??
-                model.bateria_kwh
-              }
+              tramos={tramos}
               startBattery={lastRun.battery}
               from={cityOf(lastRun.origin)?.nombre ?? ""}
               to={cityOf(lastRun.destination)?.nombre ?? ""}
             />
-          </>
+          </div>
         )}
       </div>
-    </div>
+    </>
   );
 }
 
-function UruguayOutline({ className, filled = false }: { className?: string; filled?: boolean }) {
+interface CitySelectProps {
+  id: string;
+  label: string;
+  dot: string | undefined;
+  cities: Destino[];
+  value: string;
+  onChange: (id: string) => void;
+}
+
+function CitySelect({ id, label, dot, cities, value, onChange }: CitySelectProps) {
   return (
-    <svg viewBox="20 260 760 640" className={className} aria-hidden="true" focusable="false">
-      <polygon
-        points={uruguayPoints}
-        fill={filled ? "var(--bg-panel)" : "none"}
-        stroke="var(--border)"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <div className={styles.city}>
+      <span className={dot} aria-hidden="true" />
+      <label htmlFor={id}>{label}</label>
+      <select
+        id={id}
+        value={value}
+        disabled={!cities.length}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        {cities.map((d) => (
+          <option key={d.id} value={d.id}>
+            {cityLabel(d)}
+          </option>
+        ))}
+      </select>
+    </div>
   );
 }

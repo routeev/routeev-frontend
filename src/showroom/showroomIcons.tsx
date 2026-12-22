@@ -32,14 +32,6 @@ export function IconSpark({ size = 12 }: IconProps) {
   );
 }
 
-export function IconExternal({ size = 12 }: IconProps) {
-  return (
-    <svg {...svgProps(size, 1.8)}>
-      <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-    </svg>
-  );
-}
-
 export function IconChevronLeft({ size = 20 }: IconProps) {
   return (
     <svg {...svgProps(size)}>

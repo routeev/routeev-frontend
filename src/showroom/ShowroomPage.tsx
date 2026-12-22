@@ -5,10 +5,10 @@ import { getToken } from "../api/session";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { SiteFooter } from "../site/SiteFooter";
 import { SiteHeader } from "../site/SiteHeader";
+import { BackBar } from "./BackBar";
 import { IndexBody, IndexHero } from "./BrandIndex";
 import { BrandPage } from "./BrandPage";
 import { linePath, type Catalog, type CatalogBrand, type CatalogLine } from "./catalog";
-import { CrumbBar, type Crumb } from "./CrumbBar";
 import { makeFormat } from "./format";
 import { ModelPage } from "./ModelPage";
 import { SearchResults } from "./SearchResults";
@@ -65,9 +65,11 @@ export function ShowroomPage() {
   if (!catalog) {
     content = isError ? <CatalogError onRetry={() => void refetch()} /> : <CatalogLoading />;
   } else {
-    const crumbs: Crumb[] = [{ label: "Showroom", to: "/showroom" }];
-    if (brand) crumbs.push({ label: brand.name, to: `/showroom/${brand.slug}` });
-    if (line) crumbs.push({ label: line.name, to: linePath(line) });
+    // Desde la ficha se vuelve a la marca; desde una marca (o si no existe), a todas.
+    const back =
+      view === "model" && brand
+        ? { to: `/showroom/${brand.slug}`, label: brand.name }
+        : { to: "/showroom", label: t.showroom.backToBrands };
 
     content = (
       <>
@@ -79,7 +81,7 @@ export function ShowroomPage() {
             inputRef={heroInputRef}
           />
         ) : (
-          <CrumbBar crumbs={crumbs} query={query} onQueryChange={setQuery} />
+          <BackBar {...back} query={query} onQueryChange={setQuery} />
         )}
         {searching ? (
           <SearchResults
@@ -92,7 +94,7 @@ export function ShowroomPage() {
           <IndexBody catalog={catalog} />
         ) : view === "brand" ? (
           brand ? (
-            <BrandPage catalog={catalog} brand={brand} />
+            <BrandPage key={brand.slug} brand={brand} />
           ) : (
             <NotFound title={t.showroom.brand.notFoundTitle} body={t.showroom.brand.notFoundBody} />
           )

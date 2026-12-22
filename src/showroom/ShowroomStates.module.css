@@ -8,74 +8,34 @@
   min-height: 100vh;
   width: var(--content-w);
   margin: 0 auto;
-  padding: var(--space-12) 0 0;
-}
-
-.skeleton {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-}
-
-.skEyebrow,
-.skTitle,
-.skLine,
-.skCardName,
-.skCardSub {
-  border-radius: var(--radius-xs);
-  background: var(--bg-fill);
-}
-
-.skEyebrow {
-  width: 160px;
-  height: 14px;
+  padding: clamp(48px, 8vw, 104px) 0 0;
 }
 
 .skTitle {
-  width: min(560px, 90%);
-  height: 44px;
-  border-radius: var(--radius-control);
-}
-
-.skLine {
-  width: min(420px, 70%);
-  height: 16px;
+  width: min(720px, 86%);
+  height: clamp(94px, 17.6vw, 258px);
+  margin-bottom: clamp(32px, 4vw, 52px);
+  border-radius: var(--radius-dialog);
   background: var(--bg-panel);
 }
 
 .skSearch {
-  max-width: 640px;
-  height: 56px;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-dialog);
+  height: clamp(64px, 7vw, 88px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
 }
 
 .skGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: 0 32px;
+  margin-top: clamp(56px, 8vw, 112px);
 }
 
-.skCard {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 104px;
-  padding: var(--space-5);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-dialog);
-  background: var(--bg-panel);
-}
-
-.skCardName {
-  width: 55%;
-  height: 18px;
-}
-
-.skCardSub {
-  width: 35%;
-  height: 12px;
+.skGrid div {
+  height: 45px;
+  border-bottom: 1px solid var(--border);
 }
 
 .slow {
@@ -87,11 +47,9 @@
 }
 
 .center {
-  display: flex;
-  justify-content: center;
   width: var(--content-w);
   margin: 0 auto;
-  padding: 72px 0 var(--space-6);
+  padding: clamp(48px, 8vw, 104px) 0 0;
 }
 
 .errorCard,
@@ -99,41 +57,26 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-4);
-  width: 100%;
-  max-width: 520px;
-  padding: 28px;
-  border-radius: var(--radius-dialog);
-  background: var(--bg-panel);
-}
-
-.errorCard {
-  border: 1px solid var(--danger-line);
-}
-
-.notFoundCard {
-  border: 1px solid var(--border);
+  gap: 24px;
 }
 
 .errorIcon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-control);
-  background: var(--danger-soft);
+  display: flex;
   color: var(--danger-text);
 }
 
 .cardTitle {
+  max-width: 16ch;
   margin: 0;
-  font: 600 var(--font-size-2xl)/1.2 var(--font-display);
-  letter-spacing: -0.02em;
+  font: 600 clamp(40px, 7vw, 96px) / 0.98 var(--font-display);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .cardBody {
+  max-width: 34em;
   margin: 0;
-  font-size: var(--font-size-md);
+  font-size: 18px;
   line-height: 1.5;
   color: var(--text-muted);
   text-wrap: pretty;
@@ -152,24 +95,15 @@
 
 @media (max-width: 899.98px) {
   .loading {
-    padding-top: 28px;
+    padding-top: 40px;
+  }
+
+  .skTitle {
+    height: min(27.4vw, 188px);
   }
 
   .skGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
-  }
-
-  .skCard {
-    height: 76px;
-    padding: var(--space-3) var(--space-4);
-  }
-
-  .skCard:nth-child(n + 7) {
-    display: none;
-  }
-
-  .center {
-    padding-top: var(--space-10);
+    gap: 0 20px;
   }
 }

@@ -18,28 +18,19 @@ export const showroom = {
     notFoundTitle: "No está en el catálogo — Showroom RouteEV",
   },
   index: {
-    eyebrow: "Showroom eléctrico",
-    title: "Buscá tu auto eléctrico y mirá sus números de verdad.",
-    intro: (brands: number) =>
-      `modelos de ${brands} marcas, con autonomía real, cuánto tarda en cargar y cuánto sale en pesos. Sin cuenta.`,
+    title: "Buscá tu auto\neléctrico.",
+    intro: (models: string, brands: number) =>
+      `${models} modelos de ${brands} marcas, con su autonomía real, cuánto tardan en cargar y cuánto salen en pesos.`,
+    examples: "Por ejemplo:",
     searchLabel: "Buscar en el catálogo",
-    searchPlaceholder: "Marca, modelo o como se lo conoce acá",
+    searchPlaceholder: "Marca o modelo",
     searchPlaceholderShort: "Buscar marca o modelo",
     clearSearch: "Borrar búsqueda",
-    searchHint: "Por ejemplo: Dolphin, Kwid, Yuan Plus o Audi.",
-    featuredTitle: "Las que más modelos tienen",
-    featuredNote: "Las demás, de la A a la Z más abajo.",
-    azTitle: (n: number) => `Las ${n} marcas, de la A a la Z`,
-    lettersLabel: "Ir a la letra",
-    letterAria: (letter: string) => `Marcas con ${letter}`,
-    directNote: "Las marcas con un solo modelo van directo a su ficha.",
-    models: (n: number) => (n === 1 ? "modelo" : "modelos"),
+    allTitle: (n: number) => `Las ${n} marcas`,
+    models: (n: number) => (n === 1 ? "1 modelo" : `${n} modelos`),
     versions: (n: number) => (n === 1 ? "1 versión" : `${n} versiones`),
   },
-  crumbs: {
-    label: "Estás en",
-    allBrands: "Todas las marcas",
-  },
+  backToBrands: "Todas las marcas",
   search: {
     title: (q: string) => `Resultados para «${q}»`,
     count: (n: number) => (n === 1 ? "1 modelo" : `${n} modelos`),
@@ -61,15 +52,10 @@ export const showroom = {
   },
   brand: {
     summary: (models: number, versions: number) =>
-      `${models} ${models === 1 ? "modelo" : "modelos"} · ${versions} ${versions === 1 ? "versión" : "versiones"}`,
-    switchBrand: "Cambiar de marca",
-    filterBrands: "Filtrar marcas",
-    noBrands: "Ninguna marca con ese nombre.",
+      `${models} ${models === 1 ? "modelo" : "modelos"}, ${versions} ${versions === 1 ? "versión" : "versiones"}`,
     sortLabel: "Ordenar por",
     sorts: { range: "Autonomía", battery: "Batería", charging: "Carga", consumption: "Consumo" },
     fastOnly: "Solo carga rápida (50 kW o más)",
-    fastHelp:
-      "Es un dato del auto, no del viaje: deja los que aceptan cargadores rápidos de corriente continua (DC). No cambia el recorrido ni las estaciones.",
     count: (shown: number, total: number) =>
       shown === total
         ? `${shown} ${shown === 1 ? "modelo" : "modelos"}`
@@ -82,67 +68,62 @@ export const showroom = {
   },
   card: {
     ai: "IA",
-    noPhoto: "Sin foto",
     local: (name: string) => `Acá: ${name}`,
-    realRange: "autonomía real",
-    range: "Autonomía",
-    aria: (name: string, km: string) => `${name}, ${km} km de autonomía real`,
+    units: { range: "km", battery: "kWh", charging: "kW", consumption: "kWh/100 km" },
+    aria: {
+      range: (name: string, value: string) => `${name}, ${value} km de autonomía real`,
+      battery: (name: string, value: string) => `${name}, batería de ${value} kWh`,
+      charging: (name: string, value: string) => `${name}, carga máxima de ${value} kW`,
+      consumption: (name: string, value: string) => `${name}, ${value} kWh cada 100 km`,
+    },
   },
   model: {
     photo: "Foto",
     noPhoto: "No encontramos una foto con licencia libre de este auto.",
     alsoKnown: (names: string) => `Acá también se lo conoce como ${names}.`,
-    versionsTitle: (n: number) => `Viene en ${n} versiones · elegí la tuya`,
+    versionsTitle: "Elegí tu versión",
     baseVersion: "Base",
-    statRange: "Autonomía real",
+    realRange: "km de autonomía real",
     statBattery: "Batería",
-    statConsumption: "Consumo",
+    statConsumption: "Consumo cada 100 km",
     statCharge: "Carga máxima",
     maker: (km: string) => `Fabricante: ${km} km`,
     realNote: "La autonomía real la calculamos con el consumo en ruta: no es la del folleto.",
-    cost100: "Cada 100 km",
+    cost100: "Costo cada 100 km",
     costFull: "Cargar la batería entera",
     costNote: (price: string) => `A precio de casa: $U ${price} el kWh.`,
-    ctaSimulate: "Simular un viaje con este auto",
     ctaApp: "Usar este auto en la app",
-    source: "Fuente: catálogo RouteEV",
-    sourceAi: "Fuente: catálogo RouteEV · identificado con IA",
+    sourceAi: "Este auto lo identificamos con IA: revisá las cifras.",
     metricsLoading: "Cargando los costos y la carga…",
     metricsError: "No pudimos cargar los costos y los tiempos de carga de este auto.",
     retry: "Reintentar",
-    imesiTitle: "IMESI 2027",
     listPrice: "Precio de lista",
-    imesiEstimated: (pct: number) => `IMESI estimado (${pct} %)`,
+    imesiEstimated: (pct: number) =>
+      pct ? `IMESI 2027 estimado (${pct} %)` : "IMESI 2027 estimado",
     imesiExempt: "Exento",
     imesiNote: (date: string) =>
-      `Es una referencia: se calcula sobre el precio de lista, no sobre lo que pagás. Precio verificado el ${date}.`,
-    chargeTitle: (from: number, to: number) => `Cargar del ${from} % al ${to} %`,
-    chargeGain: (km: string) => `+${km} km de autonomía`,
-    chargeBody:
-      "En las potencias que existen en la red uruguaya. Cerca del 80 % la carga se hace más lenta: ahí conviene seguir viaje.",
-    colStation: "Estación",
-    colDelivers: "Le entrega",
-    colTakes: "Tarda",
-    colCosts: "Cuesta",
-    stations: (n: string) => `${n} estaciones`,
-    tariffsHead: (operator: string, year: string) => `Pliego ${operator} ${year}`,
-    tariffDc: (kwh: string, base: string) => `DC: $U ${kwh} el kWh + $U ${base} por conexión`,
-    tariffAc: (kwh: string, base: string) => `AC: $U ${kwh} el kWh + $U ${base}`,
-    tariffHome: (kwh: string) => `En casa: $U ${kwh} el kWh`,
+      `El IMESI es una referencia: se calcula sobre el precio de lista, no sobre lo que pagás. Precio verificado el ${date}.`,
+    chargeTitle: (from: number, to: number) => `Del ${from} % al ${to} %`,
+    chargeBody: (km: string) =>
+      `Sumás ${km} km. Tarda y sale distinto según la estación: estas son las potencias que hay en la red uruguaya.`,
+    chargeNote: "Cerca del 80 % la carga se hace más lenta: ahí conviene seguir viaje.",
+    stations: (n: number, formatted: string) =>
+      n === 1 ? "1 estación" : `${formatted} estaciones`,
+    takes: (kw: string) => `el auto toma ${kw} kW`,
+    tariffsHead: (operator: string, year: string) => `Pliego ${operator} ${year}.`,
+    tariffDc: (kwh: string, base: string) => `DC: $U ${kwh} el kWh + $U ${base} por conexión.`,
+    tariffAc: (kwh: string, base: string) => `AC: $U ${kwh} el kWh + $U ${base} por conexión.`,
     notFoundTitle: "No encontramos ese modelo.",
     notFoundBody: "Puede que haya cambiado de nombre o que ya no esté en el catálogo.",
   },
   simulationForm: {
     title: "¿Llegás con este auto?",
-    body: "Calculamos el viaje sobre el mapa vial real, tramo a tramo, y sumamos las paradas de carga que hagan falta.",
     from: "Desde",
     to: "Hasta",
     swap: "Invertir origen y destino",
     battery: "Batería al salir",
-    less: "Menos batería",
-    more: "Más batería",
-    roundTrip: "Ida y vuelta",
-    roundTripHelp: "Sin cargar en el destino.",
+    roundTrip: "Ida y vuelta, sin cargar en el destino",
+    mapAria: (from: string, to: string) => `Mapa de Uruguay con ${from} y ${to}`,
     calculate: "Calcular viaje",
     recalculate: "Volver a calcular",
     calculating: "Calculando…",
@@ -151,7 +132,6 @@ export const showroom = {
     citiesError: "No pudimos cargar las ciudades.",
   },
   simulationResult: {
-    idle: "Elegí destino y batería, y tocá «Calcular viaje».",
     calculatingTitle: "Calculando la ruta tramo a tramo…",
     calculatingBody: "Si el servidor estaba dormido, la primera puede tardar hasta un minuto.",
     errorTitle: "No pudimos calcular el viaje.",
@@ -159,54 +139,53 @@ export const showroom = {
     rateLimited: "Llegaste al tope de 10 simulaciones por hora. Probá de nuevo más tarde.",
     retry: "Reintentar",
     stale: "Cambiaste datos: esto es del cálculo anterior.",
-    arriveWith: "Llegás con",
-    verdict: "Resultado",
+    arriveWith: (to: string) => `Llegás a ${to} con`,
+    returnWith: (from: string) => `Volvés a ${from} con`,
     tone: { ok: "Con margen", low: "Margen bajo", crit: "Margen crítico" },
     message: {
-      ok: "Llegás con batería de sobra para moverte allá.",
-      low: "Llegás con poco margen. Manejá a 90 km/h o menos para no quedarte corto.",
-      crit: "Llegás casi sin batería. Salí con más carga o sumá una parada.",
+      ok: "Te sobra batería para moverte allá.",
+      low: "Manejá a 90 km/h o menos para no quedarte corto.",
+      crit: "Salí con más carga o sumá una parada.",
     },
-    noTag: "No llega",
+    messageBack: {
+      ok: "La batería te alcanza de sobra para ir y volver.",
+      low: "Manejá a 90 km/h o menos para no quedarte corto.",
+      crit: "Salí con más carga o sumá una parada.",
+    },
     noTitle: "No llega",
     noBody: (battery: number, to: string) =>
       `Saliendo con ${battery} %, este auto no llega a ${to}, ni parando a cargar en las estaciones del camino.`,
-    noWhy: "Salí con más batería o elegí un destino más cerca.",
-    sr: {
-      ok: (to: string, pct: string) => `Llega a ${to} con ${pct} %, con margen.`,
-      low: (to: string, pct: string) => `Llega a ${to} con ${pct} %, margen bajo.`,
-      crit: (to: string, pct: string) => `Llega a ${to} con ${pct} %, margen crítico.`,
-      no: (to: string) => `No llega a ${to}.`,
-    },
+    noWhy: (full: boolean): string =>
+      full ? "Elegí un destino más cerca." : "Salí con más batería o elegí un destino más cerca.",
     distance: "Distancia",
     time: "Tiempo",
-    batteryArrival: "Batería al llegar",
     cost: "Costo",
-    timeTitle: "El tiempo",
-    driving: "Manejando",
-    traffic: "Demoras por tráfico",
-    charging: "Cargando",
-    total: "Total",
-    moneyTitle: "La plata",
-    homeEnergy: "Energía de casa",
-    energy: "Energía",
-    recharges: (n: number) => `Recargas (${n})`,
-    tolls: (n: number | null) => (n ? `Peajes (${n})` : "Peajes"),
+    driving: (time: string) => `${time} manejando`,
+    traffic: (time: string) => `${time} de demoras por tráfico`,
+    charging: (time: string) => `${time} cargando`,
+    homeEnergy: (cost: string) => `${cost} de energía de casa`,
+    energy: (cost: string) => `${cost} de energía`,
+    recharges: (cost: string, n: number) => `${cost} de ${n === 1 ? "recarga" : `${n} recargas`}`,
+    tolls: (cost: string, n: number | null) =>
+      `${cost} de ${n === 1 ? "1 peaje" : n ? `${n} peajes` : "peajes"}`,
     noTariff: (n: number) =>
-      `+ ${n} ${n === 1 ? "recarga" : "recargas"} en un operador que no publica su tarifa: no ${n === 1 ? "está" : "están"} en el total`,
-    legsTitle: "Tramos",
-    outbound: "Ida",
-    return: "Vuelta",
-    stopsTitle: (n: number) => (n === 1 ? "1 parada de carga" : `${n} paradas de carga`),
+      n === 1
+        ? "Falta sumar 1 recarga en un operador que no publica su tarifa"
+        : `Falta sumar ${n} recargas en operadores que no publican su tarifa`,
+    outbound: (to: string) => `Ida a ${to}`,
+    return: (from: string) => `Vuelta a ${from}`,
+    stops: (n: number) => (n === 0 ? "sin paradas" : n === 1 ? "1 parada" : `${n} paradas`),
+    stopAt: (name: string, leg: "ida" | "vuelta" | null) =>
+      leg === "ida"
+        ? `A la ida parás en ${name}`
+        : leg === "vuelta"
+          ? `A la vuelta parás en ${name}`
+          : `Parás en ${name}`,
     noStops: "Llegás de una, sin parar a cargar en el camino.",
-    stripAria: (from: string, to: string, n: number) =>
-      `Ruta de ${from} a ${to} con ${n} ${n === 1 ? "parada" : "paradas"} de carga`,
     mapAria: (from: string, to: string, n: number) =>
       `Mapa del viaje de ${from} a ${to}, ${n} ${n === 1 ? "parada" : "paradas"} de carga`,
-    minutes: (m: string) => `${m} min`,
     powerLimited: (effective: string, nominal: string) =>
       `${effective} kW (la estación da ${nominal})`,
-    tariffChip: (mode: string) => `Tarifa ${mode}`,
   },
   simulationMap: {
     zoomIn: "Acercar",
@@ -238,11 +217,10 @@ export const showroom = {
   footerNote:
     "Datos de catálogo aproximados de fabricante. Fotos de Wikimedia Commons, con su autor y licencia en cada ficha.",
   tarifaTexto: {
-    noPublicada: "Tarifa del operador no publicada — costo no incluido en el total",
-    linea: (encabezado: string, precioKwh: string, conexion: string) =>
-      `${encabezado}: $ ${precioKwh}/kWh + ${conexion} de conexión`,
-    tarifaLabel: "Tarifa",
-    ocupacionSufijo: (tolerancia: number, precioMin: string) =>
-      ` · pasados ${tolerancia} min sin cargar: $ ${precioMin}/min`,
+    noPublicada: "El operador no publica su tarifa",
+    precio: (precioKwh: string, conexion: string) =>
+      `$U ${precioKwh} el kWh + $U ${conexion} por conexión`,
+    ocupacion: (tolerancia: number, precioMin: string) =>
+      `Si te quedás enchufado sin cargar, pasados ${tolerancia} min cobran $U ${precioMin} por minuto.`,
   },
 };

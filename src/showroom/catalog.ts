@@ -36,6 +36,7 @@ export interface CatalogLine {
   maxCharge: number;
   /** kWh/100 km de la versión más eficiente. */
   minConsumption: number;
+  maxConsumption: number;
   /** Marca + modelo + nombres locales + cada versión, sin tildes ni mayúsculas. */
   haystack: string;
   /** Contra qué se mide el "empieza con" del orden de los resultados. */
@@ -136,6 +137,7 @@ export function buildCatalog(models: ShowroomModel[]): Catalog {
     const ranges = versions.map((v) => v.autonomia_aprox_km);
     const batteries = versions.map((v) => v.bateria_kwh);
     const charges = versions.map((v) => v.potencia_carga_kw);
+    const consumptions = versions.map((v) => v.consumo_kwh_km * 100);
     const line: CatalogLine = {
       slug,
       brandSlug,
@@ -152,7 +154,8 @@ export function buildCatalog(models: ShowroomModel[]): Catalog {
       maxBattery: Math.max(...batteries),
       minCharge: Math.min(...charges),
       maxCharge: Math.max(...charges),
-      minConsumption: Math.min(...versions.map((v) => v.consumo_kwh_km * 100)),
+      minConsumption: Math.min(...consumptions),
+      maxConsumption: Math.max(...consumptions),
       haystack: normalizeForSearch(
         [
           brand.name,
@@ -183,13 +186,6 @@ export function buildCatalog(models: ShowroomModel[]): Catalog {
   };
 }
 
-/** Las marcas grandes, a un clic desde el índice: 8 modelos o más, de más a menos. */
-export function featuredBrands(catalog: Catalog, minLines = 8): CatalogBrand[] {
-  return catalog.brands
-    .filter((b) => b.lines.length >= minLines)
-    .sort((a, b) => b.lines.length - a.lines.length || a.name.localeCompare(b.name, "es"));
-}
-
 export type SortKey = "range" | "battery" | "charging" | "consumption";
 
 const SORTS: Record<SortKey, (a: CatalogLine, b: CatalogLine) => number> = {
@@ -202,6 +198,35 @@ const SORTS: Record<SortKey, (a: CatalogLine, b: CatalogLine) => number> = {
 
 export function sortLines(lines: readonly CatalogLine[], key: SortKey): CatalogLine[] {
   return [...lines].sort((a, b) => SORTS[key](a, b) || a.name.localeCompare(b.name, "es"));
+}
+
+/** De la versión que menos a la que más, en las unidades en que se muestra. */
+export function metricOf(line: CatalogLine, key: SortKey): [low: number, high: number] {
+  switch (key) {
+    case "range":
+      return [line.minRange, line.maxRange];
+    case "battery":
+      return [line.minBattery, line.maxBattery];
+    case "charging":
+      return [line.minCharge, line.maxCharge];
+    case "consumption":
+      return [line.minConsumption, line.maxConsumption];
+  }
+}
+
+const SCALE_STEPS: Record<SortKey, number> = {
+  range: 100,
+  battery: 20,
+  charging: 50,
+  consumption: 5,
+};
+
+/** Hasta dónde va el eje para que entren todos, en pasos redondos y no más de 6. */
+export function metricScale(lines: readonly CatalogLine[], key: SortKey) {
+  const top = Math.max(0, ...lines.map((line) => metricOf(line, key)[1]));
+  let step = SCALE_STEPS[key];
+  while (top > step * 6) step *= 2;
+  return { step, max: Math.max(1, Math.ceil(top / step)) * step };
 }
 
 /** Carga rápida: acepta 50 kW o más en un cargador DC (alguna de sus versiones). */

@@ -4,7 +4,7 @@
   gap: var(--space-5);
   width: var(--content-w);
   margin: 0 auto;
-  padding-top: var(--space-8);
+  padding-top: clamp(28px, 4vw, 52px);
 }
 
 .head {
@@ -17,12 +17,13 @@
 
 .title {
   margin: 0;
-  font: 600 var(--font-size-section)/1.15 var(--font-display);
-  letter-spacing: -0.02em;
+  font: 600 clamp(30px, 3.4vw, 46px) / 1.05 var(--font-display);
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
 }
 
 .count {
-  font-size: var(--font-size-base);
+  font-size: 18px;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
 }

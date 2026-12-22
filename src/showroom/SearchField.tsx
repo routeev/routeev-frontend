@@ -7,7 +7,7 @@ interface SearchFieldProps {
   id: string;
   value: string;
   onChange: (value: string) => void;
-  /** "hero": el grande del índice. "bar": el de la barra de la miga de pan. */
+  /** "hero": el grande del índice. "bar": el de la barra de la página de una marca y de la ficha. */
   size: "hero" | "bar";
   inputRef?: Ref<HTMLInputElement>;
 }
@@ -24,7 +24,7 @@ export function SearchField({ id, value, onChange, size, inputRef }: SearchField
         {ti.searchLabel}
       </label>
       <span className={styles.icon} aria-hidden="true">
-        <IconSearch size={hero ? 20 : 18} />
+        <IconSearch size={hero ? 24 : 20} />
       </span>
       <input
         ref={inputRef}
@@ -51,7 +51,7 @@ export function SearchField({ id, value, onChange, size, inputRef }: SearchField
           aria-label={ti.clearSearch}
           onClick={() => onChange("")}
         >
-          <IconClose size={hero ? 18 : 16} />
+          <IconClose size={hero ? 22 : 18} />
         </button>
       )}
     </div>
