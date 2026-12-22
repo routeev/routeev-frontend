@@ -3,6 +3,7 @@ import { createBrowserRouter, Outlet, ScrollRestoration } from "react-router-dom
 import { GuestOnlyRoute } from "./auth/GuestOnlyRoute";
 import { ProtectedRoute } from "./auth/ProtectedRoute";
 import {
+  DeleteAccountPage,
   LandingPage,
   LoginPage,
   MapPage,
@@ -61,6 +62,9 @@ export const router = createBrowserRouter([
       { path: "/showroom/:marca?/:linea?", element: withFallback(<ShowroomPage />) },
       { path: "/privacidad", element: withFallback(<PrivacyPage />) },
       { path: "/terminos", element: withFallback(<TermsPage />) },
+      // Es la URL del formulario de Seguridad de los datos de Google Play: si
+      // cambia o deja de responder 200, Google rechaza las actualizaciones.
+      { path: "/eliminar-cuenta", element: withFallback(<DeleteAccountPage />) },
       { path: "/bienvenida", element: withFallback(<WelcomePage />) },
       // Cualquier otra dirección: sin esto caía en el errorElement y mostraba
       // «Algo salió mal», como si fuera una falla de la app.
