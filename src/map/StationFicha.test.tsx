@@ -37,13 +37,13 @@ describe("Precio en la ficha", () => {
 
   it("un rango relevado se dice aproximado", () => {
     ver([precio({ aproximada: true, uyu_kwh_min: 18.3, uyu_kwh_max: 23.85 })]);
-    expect(screen.getByText("Precio aproximado")).toBeInTheDocument();
-    expect(screen.getByText("$ 18,30 a $ 23,85 por kWh")).toBeInTheDocument();
+    expect(screen.getByText("Aproximado")).toBeInTheDocument();
+    expect(screen.getByText("≈ $ 18,30 a $ 23,85 por kWh")).toBeInTheDocument();
   });
 
-  it("sin tarifa no parece gratis", () => {
-    ver([]);
-    expect(screen.getByText("Sin tarifa conocida.")).toBeInTheDocument();
+  it("sin tarifa conocida no muestra nada, ni el título", () => {
+    const { container } = ver([]);
+    expect(container).toBeEmptyDOMElement();
   });
 });
 

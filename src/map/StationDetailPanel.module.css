@@ -155,6 +155,7 @@
 }
 
 .extra {
+  text-wrap: balance;
   display: block;
   font: 400 var(--font-size-base)/1.45 var(--font-body);
   color: var(--text-muted);

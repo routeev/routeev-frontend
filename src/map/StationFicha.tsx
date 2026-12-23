@@ -16,40 +16,39 @@ export function StationPrecio({ precios }: { precios: PrecioEstacion[] }) {
       maximumFractionDigits: 2,
     });
 
+  // Vacío es «sin tarifa conocida»: no se dibuja nada, y nunca se dice «gratis».
+  if (precios.length === 0) return null;
+
   return (
     <section className={styles.section}>
       <h3 className={ui.sectionTitle}>{p.title}</h3>
-      {precios.length === 0 ? (
-        <p className={ui.muted}>{p.unknown}</p>
-      ) : (
-        <dl className={styles.info}>
-          {precios.map((fila) => {
-            const hayRango = fila.uyu_kwh_max > fila.uyu_kwh_min;
-            const extras = [
-              fila.por_horario && p.byHour,
-              fila.cargo_base_uyu > 0 && p.base(plata(fila.cargo_base_uyu)),
-              fila.ocupacion_uyu_min != null && p.idle(plata(fila.ocupacion_uyu_min)),
-              fila.estacionamiento_uyu_min != null &&
-                p.parking(plata(fila.estacionamiento_uyu_min)),
-            ].filter((x): x is string => typeof x === "string");
-            return (
-              <div key={fila.modalidad ?? "unica"}>
-                <dt>
-                  {fila.aproximada ? p.approx : fila.modalidad ? p.mode[fila.modalidad] : p.energy}
-                </dt>
-                <dd>
-                  {p.perKwh(plata(fila.uyu_kwh_min), hayRango ? plata(fila.uyu_kwh_max) : null)}
-                  {extras.map((x) => (
-                    <small key={x} className={styles.extra}>
-                      {x}
-                    </small>
-                  ))}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
-      )}
+      <dl className={styles.info}>
+        {precios.map((fila) => {
+          const hayRango = fila.uyu_kwh_max > fila.uyu_kwh_min;
+          const extras = [
+            fila.por_horario && p.byHour,
+            fila.cargo_base_uyu > 0 && p.base(plata(fila.cargo_base_uyu)),
+            fila.ocupacion_uyu_min != null && p.idle(plata(fila.ocupacion_uyu_min)),
+            fila.estacionamiento_uyu_min != null && p.parking(plata(fila.estacionamiento_uyu_min)),
+          ].filter((x): x is string => typeof x === "string");
+          return (
+            <div key={fila.modalidad ?? "unica"}>
+              <dt>
+                {fila.aproximada ? p.approx : fila.modalidad ? p.mode[fila.modalidad] : p.energy}
+              </dt>
+              <dd>
+                {fila.aproximada && "≈ "}
+                {p.perKwh(plata(fila.uyu_kwh_min), hayRango ? plata(fila.uyu_kwh_max) : null)}
+                {extras.map((x) => (
+                  <small key={x} className={styles.extra}>
+                    {x}
+                  </small>
+                ))}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
     </section>
   );
 }
