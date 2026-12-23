@@ -6,6 +6,7 @@ import { AUTO_LOCATE_ZOOM } from "./mapConstants";
 import { corriente, formaConector } from "./conectores";
 import { ConnectorIcon } from "./connectorIcons";
 import { IconAlert, IconBack, IconNavigate, IconPlug } from "./panelIcons";
+import { StationCerca, StationPrecio } from "./StationFicha";
 import { StationPhotos } from "./StationPhotos";
 import { StationPicos } from "./StationPicos";
 import { StationReviews } from "./StationReviews";
@@ -13,6 +14,7 @@ import { StationStatusChip } from "./StationStatusChip";
 import { StationStatusReport } from "./StationStatusReport";
 import { useMapStore } from "./mapStore";
 import { useGoToStation } from "./useGoToStation";
+import { useStationFicha } from "./useStationFicha";
 import { useStationStatus } from "./useStationStatus";
 import ui from "./panel.module.css";
 import styles from "./StationDetailPanel.module.css";
@@ -41,6 +43,7 @@ export function StationDetailPanel({ onCalculate, onGoTo }: StationDetailPanelPr
   const myPosition = useMapStore((s) => s.myPosition);
   const { datos: estadoEnVivo, estadoDe } = useStationStatus();
   const summariesQuery = useQuery(stationSummariesQuery);
+  const ficha = useStationFicha(selectedStationId);
 
   const station = stations.find((s) => s.node_id === selectedStationId);
   if (!station) return null;
@@ -131,6 +134,10 @@ export function StationDetailPanel({ onCalculate, onGoTo }: StationDetailPanelPr
             {t.map.tripDashboard.stopCard.avisos.sin_cable}
           </p>
         )}
+
+        {ficha && <StationPrecio precios={ficha.precios} />}
+
+        {ficha && <StationCerca key={station.node_id} cerca={ficha.cerca} />}
 
         <section className={styles.section}>
           <h3 className={ui.sectionTitle}>{sp.info}</h3>

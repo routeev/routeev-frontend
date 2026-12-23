@@ -154,6 +154,31 @@
   text-underline-offset: 3px;
 }
 
+.extra {
+  display: block;
+  font: 400 var(--font-size-base)/1.45 var(--font-body);
+  color: var(--text-muted);
+}
+
+/* Acá lo que importa es el nombre del lugar: va él en negrita y no el dato. */
+.info .near dt {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.info .near dd {
+  flex: none;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.nearMore {
+  margin-top: 4px;
+}
+
 .stores {
   display: flex;
   justify-content: flex-end;

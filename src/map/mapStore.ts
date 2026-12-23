@@ -52,6 +52,8 @@ interface MapState {
   // Filtro de la pestaña "Estaciones" (todas / rápidas / UTE / privadas). Vive
   // acá y no en StationsList para que el mapa dibuje lo mismo que la lista.
   stationFilter: StationFilter;
+  /** Solo las estaciones donde puede cargar el auto elegido. Se suma al filtro de arriba. */
+  soloMiAuto: boolean;
 
   vehicles: Vehicle[];
   vehiclesLoaded: boolean;
@@ -154,6 +156,7 @@ interface MapState {
   setStations: (stations: Station[]) => void;
   selectStation: (id: NodeId | null) => void;
   setStationFilter: (filter: StationFilter) => void;
+  setSoloMiAuto: (solo: boolean) => void;
 
   setVehicles: (vehicles: Vehicle[]) => void;
   addVehicle: (vehicle: Vehicle) => void;
@@ -227,6 +230,7 @@ export const useMapStore = create<MapState>((set, get) => ({
   stations: [],
   selectedStationId: null,
   stationFilter: "all",
+  soloMiAuto: false,
 
   vehicles: [],
   vehiclesLoaded: false,
@@ -260,6 +264,7 @@ export const useMapStore = create<MapState>((set, get) => ({
   setStations: (stations) => set({ stations }),
   selectStation: (id) => set({ selectedStationId: id }),
   setStationFilter: (filter) => set({ stationFilter: filter }),
+  setSoloMiAuto: (solo) => set({ soloMiAuto: solo }),
 
   setVehicles: (vehicles) =>
     set(() => ({

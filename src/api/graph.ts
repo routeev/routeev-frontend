@@ -69,6 +69,39 @@ export interface GeocodeResult {
   pais?: "AR" | "BR";
 }
 
+/**
+ * Lo que sale cargar en una estación, por modalidad. `modalidad` null: el
+ * operador cobra igual en AC y en DC. `aproximada`: es un valor relevado, no un
+ * tarifario publicado, y hay que decirlo.
+ */
+export interface PrecioEstacion {
+  modalidad: "AC" | "DC" | null;
+  uyu_kwh_min: number;
+  uyu_kwh_max: number;
+  cargo_base_uyu: number;
+  aproximada: boolean;
+  por_horario: boolean;
+  ocupacion_uyu_min: number | null;
+  ocupacion_tolerancia_min: number | null;
+  estacionamiento_uyu_min: number | null;
+}
+
+export interface ComercioCerca {
+  nombre: string;
+  categoria: "cafe_kiosco" | "bano" | "farmacia" | "comida_rapida" | "comida" | "compras";
+  dist_m: number;
+}
+
+/** `precios` vacío es "sin tarifa conocida", NO "gratis". */
+export interface FichaEstacion {
+  precios: PrecioEstacion[];
+  cerca: ComercioCerca[];
+}
+
+export function getStationFicha(nodeId: NodeId): Promise<FichaEstacion> {
+  return apiFetch<FichaEstacion>(`/api/graph/stations/${encodeURIComponent(nodeId)}/ficha`);
+}
+
 export function getStations(): Promise<Station[]> {
   return apiFetch<Station[]>("/api/graph/stations");
 }

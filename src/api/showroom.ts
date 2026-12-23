@@ -94,6 +94,11 @@ export interface TarifaRecarga {
   tarifa_por_horario?: boolean;
   tarifa_en_franja_cara?: boolean;
   tarifa_franja_min_uyu_kwh?: number | null;
+  // Operadores sin tarifario publicado: el costo sale del punto medio de un
+  // rango relevado. Hay que mostrarlo como aproximado.
+  tarifa_aproximada?: boolean;
+  tarifa_uyu_kwh_min?: number | null;
+  tarifa_uyu_kwh_max?: number | null;
 }
 
 export interface ChargeCurveRow {

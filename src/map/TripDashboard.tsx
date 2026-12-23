@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Clima } from "../api/route";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { consumoTexto } from "../profile/numbers";
@@ -28,6 +28,7 @@ import {
   IconRoundTrip,
   IconWind,
 } from "./panelIcons";
+import { horaDeLlegada, llegadasAParadas } from "./llegadas";
 import { radaresEnRuta, verEnElMapa } from "./radares";
 import { TripStop } from "./TripStop";
 import { getRadarVibrationEnabled, setRadarVibrationEnabled } from "./radarAlertPrefs";
@@ -72,6 +73,13 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
   const autoElegido = useMapStore(selectedVehicle);
   // Lazy init: lee localStorage una sola vez al montar, no en cada render.
   const [radarVibrationEnabled, setRadarVibrationEnabledState] = useState(getRadarVibrationEnabled);
+
+  // Las horas de llegada cuentan desde ahora: con el panel abierto un rato, se corren.
+  const [ahora, setAhora] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setAhora(new Date()), 60_000);
+    return () => clearInterval(id);
+  }, []);
 
   // Antes del return temprano: los hooks van siempre en el mismo orden.
   const { datos: estadoEnVivo, estadoDe } = useStationStatus();
@@ -201,6 +209,15 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
     tramoMirado > 0
       ? (tramos?.[tramoMirado - 1]?.result.bateria?.llegada_pct ?? null)
       : startBatteryPct;
+  const llegadas =
+    vehicle && salidaPct != null
+      ? llegadasAParadas(primary, batteryPctToKwh(vehicle, salidaPct), vehicle.battery_capacity_kwh)
+      : null;
+  // Las horas suponen salir ahora. En marcha ya no es cierto, y la vuelta sale
+  // cuando la persona quiera: ahí se dice solo la batería.
+  const salida = !live.active && tramoMirado <= 0 ? ahora : null;
+  const aLas = (minutos: number) =>
+    salida ? pt.atTime(horaDeLlegada(salida, minutos, locale)) : "";
   const origenCorto = nombreCorto(result.origin) ?? result.origin.name;
   const destinoCorto = nombreCorto(result.destination) ?? result.destination.name;
   // Con el viaje unido, lo que se elige es la ida o la vuelta; sin él (una API anterior), cada tramo.
@@ -477,7 +494,11 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                 <li>
                   <span className={styles.markOrigin} aria-hidden="true" />
                   <h3 className={styles.stepName}>{origenCorto}</h3>
-                  {salidaPct != null && <p className={ui.muted}>{pt.departWith(num(salidaPct))}</p>}
+                  {salidaPct != null && (
+                    <p className={ui.muted}>
+                      {(salida ? pt.leavingNow : pt.departWith)(num(salidaPct))}
+                    </p>
+                  )}
                   {primary.recharges.length === 0 && <p className={ui.muted}>{pt.noStops}</p>}
                 </li>
                 {primary.recharges.map((rc, i) => (
@@ -493,13 +514,21 @@ export function TripDashboard({ liveTrip }: TripDashboardProps) {
                     actualizado={estadoEnVivo?.actualizado ?? null}
                     fuente={estadoEnVivo?.fuente ?? ""}
                     num={num}
+                    llegada={
+                      llegadas?.[i]
+                        ? pt.arriveWithPct(num(llegadas[i].batteryPct)) + aLas(llegadas[i].minutos)
+                        : null
+                    }
                   />
                 ))}
                 <li>
                   <span className={styles.markDest} aria-hidden="true" />
                   <h3 className={styles.stepName}>{destinoCorto}</h3>
                   {arrivalPct != null && (
-                    <p className={ui.muted}>{pt.arriveWithPct(num(arrivalPct))}</p>
+                    <p className={ui.muted}>
+                      {pt.arriveWithPct(num(arrivalPct))}
+                      {summary && aLas(summary.timeMin)}
+                    </p>
                   )}
                 </li>
               </ol>
