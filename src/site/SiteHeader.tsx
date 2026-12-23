@@ -5,7 +5,6 @@ import { IconCarScreen, IconHelp, IconMenuTwo, IconSteps, IconTrip } from "../la
 import { IconUser } from "../landing/landingIcons";
 import { IconCar, IconClose } from "../map/panelIcons";
 import { Gorro, Guirnalda } from "../season/NavidadDecor";
-import { SeasonSwitch } from "../season/SeasonSwitch";
 import { useMediaQuery } from "../shared/useMediaQuery";
 import { AccountMenu, MenuAccount, ThemeSeg } from "./HeaderAccount";
 import styles from "./SiteHeader.module.css";
@@ -214,7 +213,6 @@ export function SiteHeader({ loggedIn, page }: SiteHeaderProps) {
           )}
 
           <div className={styles.actions}>
-            {page !== "home" && <SeasonSwitch />}
             <LanguageSwitch />
             {withAccount ? (
               <>
@@ -232,10 +230,6 @@ export function SiteHeader({ loggedIn, page }: SiteHeaderProps) {
               </>
             )}
           </div>
-
-          {/* En el celular .actions no se ve (pasa al menú): el interruptor de
-              temporada va suelto, al lado del botón del menú. */}
-          {page !== "home" && <SeasonSwitch className={styles.seasonMobile} />}
 
           <button
             ref={toggleRef}

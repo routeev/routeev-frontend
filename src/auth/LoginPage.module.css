@@ -651,16 +651,6 @@
   }
 }
 
-/* El interruptor de temporada, en su propio renglón. */
-.footer > .footerSeason {
-  flex-basis: 100%;
-  justify-content: center;
-}
-
-.footerSeason:empty {
-  display: none;
-}
-
 .footer .footerIcon {
   justify-content: center;
   width: 44px;

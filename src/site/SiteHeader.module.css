@@ -177,8 +177,7 @@
   }
 }
 
-.toggle,
-.seasonMobile {
+.toggle {
   display: none;
 }
 
@@ -440,11 +439,6 @@
     display: none;
   }
 
-  .seasonMobile {
-    display: inline-flex;
-    margin-left: auto;
-  }
-
   .toggle {
     display: grid;
     flex: none;
@@ -456,9 +450,5 @@
     border: 0;
     background: none;
     color: var(--text);
-  }
-
-  .seasonMobile + .toggle {
-    margin-left: 0;
   }
 }
