@@ -180,14 +180,13 @@ export const map = {
     price: {
       title: "Price",
       energy: "Energy",
-      approx: "Approximate price",
+      approx: "Approximate",
       mode: { DC: "Fast charging (DC)", AC: "Slow charging (AC)" },
       perKwh: (min: string, max: string | null) => `$ ${min}${max ? ` to $ ${max}` : ""} per kWh`,
       byHour: "depending on the time of day",
       base: (price: string) => `plus $ ${price} to connect`,
       idle: (price: string) => `$ ${price}/min if you overstay`,
       parking: (price: string) => `$ ${price}/min for parking`,
-      unknown: "No known rate.",
     },
     trip: {
       title: (from: string, to: string) => `${from} to ${to}`,

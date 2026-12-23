@@ -183,14 +183,13 @@ export const map = {
     price: {
       title: "Precio",
       energy: "Energía",
-      approx: "Precio aproximado",
+      approx: "Aproximado",
       mode: { DC: "Carga rápida (DC)", AC: "Carga lenta (AC)" },
       perKwh: (min: string, max: string | null) => `$ ${min}${max ? ` a $ ${max}` : ""} por kWh`,
       byHour: "según la hora",
       base: (price: string) => `más $ ${price} por conectarte`,
       idle: (price: string) => `$ ${price}/min si te quedás de más`,
       parking: (price: string) => `$ ${price}/min de estacionamiento`,
-      unknown: "Sin tarifa conocida.",
     },
     trip: {
       title: (from: string, to: string) => `${from} a ${to}`,
