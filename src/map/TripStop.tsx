@@ -32,6 +32,8 @@ interface TripStopProps {
   actualizado: string | null;
   fuente: string;
   num: (n: number, decimals?: number) => string;
+  /** «Llegás con 18 %, a las 14:20»; null si no se puede saber. */
+  llegada: string | null;
 }
 
 /**
@@ -50,6 +52,7 @@ export function TripStop({
   actualizado,
   fuente,
   num,
+  llegada,
 }: TripStopProps) {
   const { t } = useTranslation();
   const td = t.map.tripDashboard;
@@ -97,6 +100,13 @@ export function TripStop({
           tarifa.ocupacion_tolerancia_min
         )
       : null;
+  // Operadores sin tarifario publicado: el costo sale de un rango relevado.
+  const min = tarifa?.tarifa_uyu_kwh_min;
+  const max = tarifa?.tarifa_uyu_kwh_max;
+  const precioAproximado =
+    tarifa?.tarifa_aproximada && min != null && max != null
+      ? t.map.panel.price.perKwh(precioUnitario(min), max > min ? precioUnitario(max) : null)
+      : null;
   const franjaCara =
     tarifa?.tarifa_en_franja_cara && tarifa.tarifa_franja_min_uyu_kwh != null
       ? td.stopCard.horarioCaroValue(precioUnitario(tarifa.tarifa_franja_min_uyu_kwh))
@@ -108,6 +118,7 @@ export function TripStop({
         {i + 1}
       </span>
       <h3 className={styles.stepName}>{rc.station_name}</h3>
+      {llegada && <p className={styles.stopArrival}>{llegada}</p>}
       {detalle && (
         <p className={ui.muted}>
           {detalle.direccion ? `${detalle.direccion}. ` : ""}
@@ -146,7 +157,11 @@ export function TripStop({
         </div>
         <div>
           <dt>{pt.stopCost}</dt>
-          <dd>{tarifa?.costo_uyu != null ? formatUyu(tarifa.costo_uyu) : pt.noRate}</dd>
+          <dd>
+            {tarifa?.costo_uyu != null
+              ? `${tarifa.tarifa_aproximada ? "≈ " : ""}${formatUyu(tarifa.costo_uyu)}`
+              : pt.noRate}
+          </dd>
         </div>
       </dl>
 
@@ -163,7 +178,12 @@ export function TripStop({
       )}
 
       {/* lat/lon opcionales: un replay del historial anterior a la v2 no los trae. */}
-      {(hayUbicacion || ocupacion || franjaCara || respaldo || pois.length > 0) && (
+      {(hayUbicacion ||
+        ocupacion ||
+        precioAproximado ||
+        franjaCara ||
+        respaldo ||
+        pois.length > 0) && (
         <details className={ui.fold}>
           <summary>
             {pt.stopMore}
@@ -194,6 +214,12 @@ export function TripStop({
                     <ComoLlegar lat={respaldo.lat} lon={respaldo.lon} nombre={respaldo.nombre} />
                   </span>
                 </dd>
+              </div>
+            )}
+            {precioAproximado && (
+              <div>
+                <dt>{t.map.panel.price.approx}</dt>
+                <dd>{precioAproximado}</dd>
               </div>
             )}
             {/* Ocupación: informativa (corre si te quedás enchufado sin cargar),

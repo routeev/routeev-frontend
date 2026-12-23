@@ -1,14 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { stationSummariesQuery } from "./stationSummariesQuery";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { Regalo } from "../season/NavidadDecor";
-import { normalizeForSearch } from "../shared/geo";
-import { useMapStore } from "./mapStore";
+import { haversineKm, normalizeForSearch } from "../shared/geo";
+import { Switch } from "../shared/Switch";
+import { timeAgo } from "../shared/timeAgo";
+import { selectedVehicle, useMapStore } from "./mapStore";
 import { IconAlert, IconRetry, IconSearch, STAR_PATH } from "./panelIcons";
 import ui from "./panel.module.css";
 import styles from "./StationsList.module.css";
+import { libresDeEstacion } from "./picos";
 import { matchesStationFilter } from "./stationFilter";
+import { useStationStatus } from "./useStationStatus";
 
 interface StationsListProps {
   loadFailed: boolean;
@@ -31,6 +35,19 @@ export function StationsList({ loadFailed, onRetry }: StationsListProps) {
   const filter = useMapStore((s) => s.stationFilter);
   const setFilter = useMapStore((s) => s.setStationFilter);
   const [search, setSearch] = useState("");
+  const auto = useMapStore(selectedVehicle);
+  const soloMiAuto = useMapStore((s) => s.soloMiAuto);
+  const setSoloMiAuto = useMapStore((s) => s.setSoloMiAuto);
+  const myPosition = useMapStore((s) => s.myPosition);
+  const { datos: enVivo, estadoDe } = useStationStatus();
+
+  // Con la ubicación, de la más cerca a la más lejos; sin ella, el orden de siempre.
+  const ordenadas = useMemo(() => {
+    if (!myPosition) return stations.map((s) => ({ s, km: null }));
+    return stations
+      .map((s) => ({ s, km: haversineKm(myPosition[0], myPosition[1], s.lat, s.lon) }))
+      .sort((a, b) => a.km - b.km);
+  }, [stations, myPosition]);
 
   if (loadFailed) {
     return (
@@ -55,17 +72,25 @@ export function StationsList({ loadFailed, onRetry }: StationsListProps) {
   }
 
   const q = normalizeForSearch(search.trim());
-  const shown = stations.filter((s) => {
-    if (!matchesStationFilter(s, filter)) return false;
+  const shown = ordenadas.filter(({ s }) => {
+    if (!matchesStationFilter(s, filter, soloMiAuto ? auto : null)) return false;
     return (
       !q || normalizeForSearch(`${s.nombre} ${s.departamento ?? ""} ${s.direccion}`).includes(q)
     );
   });
-  const rating = (n: number) =>
+  const conDecimales = (n: number, d: number) =>
     n.toLocaleString(lang === "es" ? "es-UY" : "en-US", {
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1,
+      minimumFractionDigits: d,
+      maximumFractionDigits: d,
     });
+  const sc = t.map.stationStatus;
+  const cuando = enVivo?.actualizado
+    ? timeAgo(enVivo.actualizado, {
+        haceMin: sc.hace,
+        haceHoras: (h) => sc.hace(h * 60),
+        reciente: sc.reciente,
+      })
+    : sc.reciente;
 
   return (
     <div className={styles.wrap}>
@@ -94,17 +119,41 @@ export function StationsList({ loadFailed, onRetry }: StationsListProps) {
             </button>
           ))}
         </div>
+        {auto && (
+          <Switch
+            className={styles.myCar}
+            checked={soloMiAuto}
+            onChange={setSoloMiAuto}
+            label={sp.worksWithMyCar}
+          />
+        )}
         <p className={styles.count}>
           {stations.length === 0
             ? sp.loading
             : `${sp.count(shown.length)}${filter === "fast" ? ` ${sp.countFast}` : ""}`}
+          {stations.length > 0 && myPosition && `, ${sp.byDistance}`}
+          {/* El estado es de un tercero y de un momento: se dice una vez, acá. */}
+          {stations.length > 0 && enVivo && (
+            <span className={styles.source}>{sp.statusSource(enVivo.fuente, cuando)}</span>
+          )}
         </p>
       </div>
 
       <ul className={styles.list}>
-        {shown.map((st) => {
+        {shown.map(({ s: st, km }) => {
           const summary = summariesQuery.data?.[String(st.node_id)];
           const sub = [st.departamento, st.operador].filter(Boolean).join(", ");
+          const estado = estadoDe(st.node_id);
+          const picos = libresDeEstacion(estado);
+          // Sin picos, el estado general; sin dato (o «desconocido»), nada.
+          const vivo = picos
+            ? {
+                texto: t.map.stationPicos.libresDe(picos.libres, picos.total),
+                hay: picos.libres > 0,
+              }
+            : estado && !estado.picos?.length && estado.estado !== "desconocido"
+              ? { texto: sc.estado[estado.estado], hay: estado.estado === "disponible" }
+              : null;
           return (
             <li key={st.node_id}>
               <button
@@ -118,6 +167,14 @@ export function StationsList({ loadFailed, onRetry }: StationsListProps) {
                 <span className={styles.rowText}>
                   <span className={styles.rowName}>{st.nombre}</span>
                   <span className={styles.rowSub}>{sub}</span>
+                  {(vivo || km != null) && (
+                    <span className={styles.rowLive}>
+                      {vivo && (
+                        <span className={vivo.hay ? styles.free : styles.busy}>{vivo.texto}</span>
+                      )}
+                      {km != null && <span>{sp.away(conDecimales(km, km < 10 ? 1 : 0))}</span>}
+                    </span>
+                  )}
                 </span>
                 <span className={styles.rowMeta}>
                   <span className={styles.kw}>
@@ -135,7 +192,7 @@ export function StationsList({ loadFailed, onRetry }: StationsListProps) {
                       >
                         <path d={STAR_PATH} />
                       </svg>
-                      {rating(summary.avg_rating)} ({summary.count})
+                      {conDecimales(summary.avg_rating, 1)} ({summary.count})
                     </span>
                   )}
                 </span>

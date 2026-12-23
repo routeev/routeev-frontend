@@ -6,7 +6,7 @@ import { useTranslation } from "../../i18n/LanguageProvider";
 import { esPrivada } from "../esPrivada";
 import { AUTO_LOCATE_ZOOM } from "../mapConstants";
 import { chargeStopIcon, stationIcon } from "../markerIcons";
-import { useMapStore } from "../mapStore";
+import { selectedVehicle, useMapStore } from "../mapStore";
 import { matchesStationFilter } from "../stationFilter";
 import { useStationStatus } from "../useStationStatus";
 import { Cartel, CARTEL, CartelEstacion } from "./Cartel";
@@ -82,6 +82,7 @@ export function StationsLayer() {
   const lastResult = useMapStore((s) => s.lastResult);
   const picking = useMapStore((s) => s.picking);
   const stationFilter = useMapStore((s) => s.stationFilter);
+  const miAuto = useMapStore((s) => (s.soloMiAuto ? selectedVehicle(s) : null));
 
   useEffect(() => {
     if (query.data) setStations(query.data);
@@ -112,13 +113,15 @@ export function StationsLayer() {
     // descartan y dejar el mapa con menos de las que corresponden.
     const filtered = query.data
       ? query.data
-          .filter((st) => inViewIds.has(st.node_id) && matchesStationFilter(st, stationFilter))
+          .filter(
+            (st) => inViewIds.has(st.node_id) && matchesStationFilter(st, stationFilter, miAuto)
+          )
           .map((st) => st.node_id)
       : [];
     const ids = new Set<NodeId>(filtered.slice(0, MAX_STATIONS_SIN_RUTA));
     if (selectedStationId != null) ids.add(selectedStationId);
     return ids;
-  }, [inViewIds, lastResult, selectedStationId, stationFilter, query.data]);
+  }, [inViewIds, lastResult, selectedStationId, stationFilter, miAuto, query.data]);
 
   // Paradas del plan que no estan en el catalogo de estaciones (las de Argentina y
   // Brasil de un viaje regional: getStations trae solo las de Uruguay). Sin esto el

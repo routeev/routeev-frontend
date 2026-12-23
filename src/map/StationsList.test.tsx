@@ -1,13 +1,22 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { Station } from "../api/graph";
+import type { EstadoDeEstacion, Station } from "../api/graph";
+import type { Vehicle } from "../api/vehicles";
 import { LanguageProvider } from "../i18n/LanguageProvider";
 import { useMapStore } from "./mapStore";
 import { StationsList } from "./StationsList";
 
 vi.mock("../api/stationReviews", () => ({
   listStationReviewSummaries: vi.fn(() => Promise.resolve({})),
+}));
+
+let estados: Record<string, Partial<EstadoDeEstacion>> = {};
+vi.mock("./useStationStatus", () => ({
+  useStationStatus: () => ({
+    datos: Object.keys(estados).length ? { fuente: "EVE", actualizado: null, estados } : null,
+    estadoDe: (id: string) => estados[id] ?? null,
+  }),
 }));
 
 const st = (
@@ -54,7 +63,16 @@ const nombres = () =>
 describe("StationsList", () => {
   beforeEach(() => {
     localStorage.clear();
-    useMapStore.setState({ stations: STATIONS, selectedStationId: null, stationFilter: "all" });
+    estados = {};
+    useMapStore.setState({
+      stations: STATIONS,
+      selectedStationId: null,
+      stationFilter: "all",
+      soloMiAuto: false,
+      myPosition: null,
+      vehicles: [],
+      selectedVehicleId: null,
+    });
   });
 
   it("lista todas y dice cuántas hay", () => {
@@ -104,6 +122,55 @@ describe("StationsList", () => {
     fireEvent.click(screen.getByRole("button", { name: /Estación Península/ }));
 
     expect(useMapStore.getState().selectedStationId).toBe("b");
+  });
+
+  it("con la ubicación, ordena por cercanía y dice a cuánto está", () => {
+    useMapStore.setState({
+      stations: STATIONS.map((s, i) => ({ ...s, lat: -34 + (2 - i) * 0.1 })),
+      myPosition: [-34, -56],
+    });
+    renderList();
+
+    expect(nombres()[0]).toMatch(/Artigas.*a 0,0 km/);
+    expect(nombres()[1]).toMatch(/Península.*a 11 km/);
+    expect(screen.getByText(/en línea recta/)).toBeInTheDocument();
+  });
+
+  it("dice cuántos hay libres, y nada donde no hay dato", () => {
+    const pico = (n: number, estado: string) => ({ n, tipo: "CCS2", potencia_kw: 60, estado });
+    estados = {
+      a: { estado: "disponible", picos: [pico(1, "disponible"), pico(2, "ocupado")] as never },
+      // Ninguno libre pero uno sin lectura: «0 de 2» sería mentira.
+      b: { estado: "ocupado", picos: [pico(1, "ocupado"), pico(2, "desconocido")] as never },
+      c: { estado: "desconocido" },
+    };
+    renderList();
+
+    expect(nombres()[0]).toContain("1 de 2 libres");
+    expect(nombres()[1]).not.toMatch(/libre/);
+    expect(nombres()[2]).not.toMatch(/libre|Disponible/);
+    expect(screen.getByText(/Libres según EVE/)).toBeInTheDocument();
+  });
+
+  it("puede dejar solo las que sirven para el auto elegido", () => {
+    const con = (s: Station, tipo: string) => ({
+      ...s,
+      conectores: [{ tipo, potencia_kw: 60, cantidad: 1 }],
+    });
+    useMapStore.setState({
+      stations: [con(STATIONS[0]!, "CCS2"), con(STATIONS[1]!, "GB/T")],
+      vehicles: [{ id: 1, conector: "gbt" } as Vehicle],
+      selectedVehicleId: 1,
+    });
+    renderList();
+
+    fireEvent.click(screen.getByRole("switch", { name: /sirven para mi auto/i }));
+    expect(nombres()).toEqual([expect.stringContaining("Península")]);
+  });
+
+  it("sin auto no ofrece ese filtro", () => {
+    renderList();
+    expect(screen.queryByRole("switch")).toBeNull();
   });
 
   it("si no cargaron, lo dice y deja reintentar", () => {

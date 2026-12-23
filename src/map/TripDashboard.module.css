@@ -441,6 +441,12 @@
 
 /* Cifra arriba y rótulo abajo, aunque el orden del documento sea el de una
    lista de definiciones (rótulo, dato). */
+.stopArrival {
+  margin: 2px 0 4px;
+  font: 600 var(--font-size-md)/1.45 var(--font-body);
+  color: var(--text);
+}
+
 .stopNumbers {
   display: flex;
   flex-wrap: wrap;

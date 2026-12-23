@@ -107,6 +107,14 @@
   color: var(--text-muted);
 }
 
+.source {
+  display: block;
+}
+
+.myCar {
+  margin-top: 2px;
+}
+
 /* ---- Lista ---- */
 
 .list {
@@ -173,6 +181,46 @@
 .rowSub {
   font: 400 var(--font-size-base)/1.4 var(--font-body);
   color: var(--text-muted);
+}
+
+.rowLive {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 2px;
+  font: 400 var(--font-size-base)/1.4 var(--font-body);
+  color: var(--text-muted);
+}
+
+.free,
+.busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Lleno hay lugar, hueco no hay: no depende solo del color. */
+.free::before,
+.busy::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--positive);
+  border-radius: 50%;
+  background: var(--positive);
+}
+
+.busy {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.busy::before {
+  border-color: var(--text-muted);
+  background: transparent;
 }
 
 .rowMeta {
