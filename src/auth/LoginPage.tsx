@@ -15,7 +15,6 @@ import { ApiError } from "../api/client";
 import { setSession } from "../api/session";
 import { useTranslation } from "../i18n/LanguageProvider";
 import { IconInstagram } from "../landing/landingIcons";
-import { SeasonSwitch } from "../season/SeasonSwitch";
 import { LanguageSwitch, SiteLogo } from "../site/SiteHeader";
 import {
   IconAlert,
@@ -539,9 +538,6 @@ export function LoginPage() {
         </div>
 
         <footer className={styles.footer}>
-          <div className={styles.footerSeason}>
-            <SeasonSwitch withLabel />
-          </div>
           <span>© {new Date().getFullYear()} RouteEV</span>
           <Link to="/privacidad">{a.footer.privacy}</Link>
           <Link to="/terminos">{a.footer.terms}</Link>

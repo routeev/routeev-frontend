@@ -1,10 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 // ?raw y no node:fs a proposito: `npm run build` corre `tsc -b` sobre los tests
 // tambien, y este proyecto no tiene @types/node (ni hace falta) -- importar
 // node:fs/node:path o usar __dirname rompe el BUILD DE PRODUCCION, no solo el
 // test. Asi lo carga Vite, que es quien lo resuelve igual en test y en build.
 import html from "../../index.html?raw";
-import { NAVIDAD, SEASON_OFF_KEY } from "../season/season";
+import { NAVIDAD, readSeason } from "../season/season";
 
 // El index.html no lo revisa nadie: no pasa por TypeScript, ni por ESLint, y
 // Vite lo sirve tal cual esté (un comentario mal cerrado no es un error de
@@ -42,19 +42,40 @@ describe("index.html", () => {
     expect(inline.some((s) => s.textContent?.includes("routeev_theme"))).toBe(true);
   });
 
-  // Las fechas y la clave de la temporada están en dos lugares: el script
-  // inline (que decide antes del primer paint) y src/season/season.ts. Si se
-  // desincronizan, el script puede prender el disfraz cuando el interruptor ya
-  // lo apagó (o al revés), o mentir sobre cuándo termina.
-  it("el script de la temporada usa las mismas fechas y clave que season.ts", () => {
+  // Las fechas de la temporada están en dos lugares: el script inline (que
+  // decide antes del primer paint) y src/season/season.ts. Acá se corre el
+  // script de verdad en los bordes de la ventana.
+  describe("la temporada", () => {
     const script = Array.from(doc.querySelectorAll("script:not([src])"))
       .map((s) => s.textContent ?? "")
-      .find((t) => t.includes("data-season"));
-    expect(script).toBeDefined();
-    const fechas = [...script!.matchAll(/Date\.parse\("([^"]+)"\)/g)].map((m) => Date.parse(m[1]!));
-    expect(fechas).toEqual([NAVIDAD.start, NAVIDAD.end]);
-    expect(script).toContain(`"${SEASON_OFF_KEY}"`);
-    expect(script).toContain(`"${NAVIDAD.edition}"`);
+      .find((t) => t.includes("data-season"))!;
+
+    function abrirEl(cuando: number) {
+      vi.useFakeTimers({ toFake: ["Date"] });
+      vi.setSystemTime(cuando);
+      document.documentElement.removeAttribute("data-season");
+      new Function(script)();
+      return readSeason();
+    }
+
+    afterEach(() => {
+      vi.useRealTimers();
+      document.documentElement.removeAttribute("data-season");
+      window.localStorage.clear();
+    });
+
+    it("está puesta del 15/12 hasta el final del 26/12, hora de Montevideo", () => {
+      expect(abrirEl(NAVIDAD.start - 1)).toBeNull();
+      expect(abrirEl(NAVIDAD.start)).toBe("navidad");
+      expect(abrirEl(Date.parse("2026-12-26T23:59:59-03:00"))).toBe("navidad");
+      expect(abrirEl(NAVIDAD.end)).toBeNull();
+      expect(NAVIDAD.end).toBe(Date.parse("2026-12-27T00:00:00-03:00"));
+    });
+
+    it("también para quien la había apagado cuando existía el interruptor", () => {
+      window.localStorage.setItem("routeev_season_off", "navidad-2026");
+      expect(abrirEl(Date.parse("2026-12-24T12:00:00-03:00"))).toBe("navidad");
+    });
   });
 
   // Un comentario sin cerrar deja texto suelto en el <head>; el parser cierra

@@ -98,26 +98,6 @@ export function PinoArt({ className, size }: { className?: string; size: number 
   );
 }
 
-/** Pino chiquito para el interruptor: solo la silueta y la estrella, se lee a 20px. */
-export function PinoIconArt({ className, size }: { className?: string; size: number }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M12 5 7 11h3l-4.5 6h13L14 11h3z" fill={VERDE} />
-      <rect x="10.8" y="17" width="2.4" height="4" rx="0.6" fill="var(--border-strong)" />
-      <path d="M12 1.2l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill={LUZ} />
-      <circle cx="10" cy="10.5" r="1.1" fill={VIOLETA} />
-      <circle cx="14" cy="14.5" r="1.1" fill={LUZ} />
-    </svg>
-  );
-}
-
 /** Regalo con moño violeta y un rayo: el vacío de una BÚSQUEDA (estaciones filtradas). */
 export function RegaloArt({ className, width }: { className?: string; width: number }) {
   return (
