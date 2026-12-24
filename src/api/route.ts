@@ -124,6 +124,16 @@ export interface Recharge {
   lon?: number;
   /** Solo en una parada de Argentina o Brasil. */
   afuera?: FuenteDeAfuera;
+  /**
+   * Con qué carga ESTE auto en la parada, que puede no ser lo principal de la
+   * estación. Ausente en los viajes guardados antes del 23/12/2026.
+   */
+  en_uso?: {
+    /** null: el conector no se conoce. */
+    conector: string | null;
+    /** Lo máximo que recibe el auto. null: la estación no informa su potencia. */
+    potencia_kw: number | null;
+  };
 }
 
 export interface RouteResult {
@@ -297,6 +307,10 @@ export interface ParadaV2 {
   operador: string | null;
   potencia_kw: number | null;
   conectores: unknown;
+  /** El conector con el que carga este auto. Ausente en una API anterior al 23/12/2026. */
+  conector_en_uso?: string | null;
+  /** Los kW máximos que recibe este auto ahí; `potencia_kw` es la de la estación. */
+  potencia_en_uso_kw?: number | null;
   lat: number;
   lon: number;
   added_kwh: number;
@@ -468,6 +482,16 @@ export function toCompareRoutesResult(
     station_name: p.nombre,
     lat: p.lat,
     lon: p.lon,
+    ...(p.potencia_en_uso_kw != null
+      ? {
+          en_uso: {
+            conector: p.conector_en_uso ?? null,
+            // Sin la potencia de la estación, la API manda la máxima del auto:
+            // no es lo que va a recibir ahí, así que no se muestra.
+            potencia_kw: p.potencia_kw != null ? p.potencia_en_uso_kw : null,
+          },
+        }
+      : {}),
     ...(p.pais
       ? {
           afuera: {
