@@ -90,6 +90,23 @@ export function TripStop({
     (codigo): codigo is keyof typeof td.stopCard.avisos => codigo in td.stopCard.avisos
   );
 
+  // Lo que usa este auto, no lo principal de la estación: un GB/T sin adaptador
+  // puede cargar a 7 kW por Tipo 2 donde hay un CCS2 de 60. Los viajes viejos no
+  // lo traen y siguen con los datos de la estación.
+  const enUso = rc.en_uso;
+  const carga = enUso
+    ? [
+        enUso.potencia_kw != null &&
+          `${num(enUso.potencia_kw, Number.isInteger(enUso.potencia_kw) ? 0 : 1)} kW`,
+        enUso.conector,
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : detalle
+      ? `${detalle.potencia_kw} kW, ${detalle.tipo_conector}`
+      : "";
+  const lugar = [detalle?.direccion, carga].filter(Boolean).join(". ");
+
   const hayUbicacion = rc.lat != null && rc.lon != null;
   const ocupacion =
     tarifa?.tarifa_conocida &&
@@ -119,12 +136,7 @@ export function TripStop({
       </span>
       <h3 className={styles.stepName}>{rc.station_name}</h3>
       {llegada && <p className={styles.stopArrival}>{llegada}</p>}
-      {detalle && (
-        <p className={ui.muted}>
-          {detalle.direccion ? `${detalle.direccion}. ` : ""}
-          {detalle.potencia_kw} kW, {detalle.tipo_conector}
-        </p>
-      )}
+      {lugar && <p className={ui.muted}>{lugar}</p>}
       {/* Estación de Argentina o Brasil: la fuente se muestra siempre (Open
           Charge Map pide atribución visible) y se dice que nadie la verificó. */}
       {rc.afuera && (
