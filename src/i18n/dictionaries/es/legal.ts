@@ -51,6 +51,7 @@ export const legal = {
     mobileTracking: {
       heading: "Si usás el seguimiento de viaje",
       body: "En la web, RouteEV usa tu ubicación mientras el viaje está activo y tenés la pestaña del navegador abierta, para calcular tu progreso y la batería restante. Esa ubicación se procesa en tu teléfono y no se envía a nuestros servidores salvo que guardes el viaje. Si bloqueás la pantalla o el navegador pasa a segundo plano, el seguimiento se corta: es una limitación del navegador, no algo que RouteEV controle. En la web y en las aplicaciones, podés revocar el permiso de ubicación desde los ajustes del navegador o del teléfono en cualquier momento.",
+      apps: "En las aplicaciones de iOS y Android, el seguimiento empieza cuando iniciás un viaje y termina cuando llegás o lo cancelás. Si el permiso de ubicación lo permite, sigue con la pantalla bloqueada o con otra aplicación adelante. El recorrido de tu GPS se procesa en el teléfono: no se envía a nuestros servidores ni queda guardado. Si durante el viaje cambiás de ruta, mandamos tu posición para calcular la nueva. Al terminar, el viaje se guarda en tu historial con el origen, el destino, la distancia, las paradas de carga, la energía, el costo y la línea de la ruta calculada hasta donde llegaste.",
       carplay:
         "Si usás la guía de CarPlay, la app manda tu posición a nuestros servidores cuando empieza la guía y cada vez que recalcula el camino. La usamos solo para armar la ruta y no la guardamos.",
     },

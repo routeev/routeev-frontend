@@ -51,6 +51,7 @@ export const legal = {
     mobileTracking: {
       heading: "If you use trip tracking",
       body: "On the web, RouteEV uses your location while the trip is active and the browser tab is open, to calculate your progress and remaining battery. That location is processed on your phone and isn't sent to our servers unless you save the trip. If you lock the screen or the browser goes to the background, tracking stops: that's a browser limitation, not something RouteEV controls. On the web and in the apps, you can revoke location permission from your browser or phone settings at any time.",
+      apps: "In the iOS and Android apps, tracking starts when you start a trip and ends when you arrive or cancel it. If the location permission allows it, tracking continues while the screen is locked or another app is in front. Your GPS track is processed on your phone: it isn't sent to our servers or stored. If you change routes during the trip, we send your position to calculate the new one. When the trip ends, it is saved in your history with the origin, destination, distance, charging stops, energy, cost, and the line of the calculated route up to where you got.",
       carplay:
         "If you use CarPlay guidance, the app sends your position to our servers when guidance starts and each time it recalculates the route. We use it only to build the route and we don't store it.",
     },
