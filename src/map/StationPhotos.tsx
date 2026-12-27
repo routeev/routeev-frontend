@@ -1,11 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   deleteStationPhoto,
-  getStationPhotos,
   reportStationPhoto,
-  stationPhotoBlobUrl,
   uploadStationPhoto,
   type StationPhoto,
   type StationPhotoReportReason,
@@ -14,7 +12,7 @@ import { useTranslation } from "../i18n/LanguageProvider";
 import { formatDate } from "../shared/format";
 import { resizePhotoForUpload } from "../shared/resizePhoto";
 import { IconBack, IconCamera, IconClose } from "./panelIcons";
-import { stationPhotosQueryKey } from "./stationPhotosQuery";
+import { stationPhotosQueryKey, usePhotoUrl, useStationPhotos } from "./stationPhotosQuery";
 import ui from "./panel.module.css";
 import styles from "./StationPhotos.module.css";
 
@@ -27,38 +25,29 @@ const REASONS: StationPhotoReportReason[] = [
   "otro",
 ];
 
-/**
- * La imagen de una foto como blob URL (se sirve con login). Cacheada por
- * ruta: una foto nunca cambia de contenido (si se borra, la próxima tiene
- * otra ruta), así que no se vuelve a bajar al entrar y salir de la ficha.
- */
-function usePhotoUrl(path: string) {
-  const { data } = useQuery({
-    queryKey: ["stationPhotoFile", path],
-    queryFn: () => stationPhotoBlobUrl(path),
-    staleTime: Infinity,
-  });
-  return data ?? null;
-}
+/** Cuántas se ven sin abrir el visor: una grande y dos al costado. */
+const VISIBLES = 3;
 
 interface StationPhotosProps {
   nodeId: string;
+  /** Arriba van las fotos, si hay. Abajo, la invitación a subir la primera, si no hay. */
+  lugar: "arriba" | "abajo";
 }
 
 /**
- * Galería de la estación, arriba en su ficha: la foto de la calle de
- * Mapillary (con su crédito, obligatorio por la licencia), las que sube la
- * comunidad y las de las reseñas. Tocar una la abre en grande; desde ahí se
- * borra una propia o se reporta una ajena.
+ * Fotos de la estación: las que sube la comunidad, las de las reseñas y la de
+ * la calle de Mapillary (con su crédito en el visor, obligatorio por la
+ * licencia). Abren la ficha, porque es con lo que se reconoce el lugar. Tocar
+ * una la muestra en grande; desde ahí se borra una propia o se reporta una ajena.
+ *
+ * La mayoría de las estaciones todavía no tiene ninguna: ahí arriba no se
+ * dibuja nada y la invitación a subir queda más abajo, sin correr los datos.
  */
-export function StationPhotos({ nodeId }: StationPhotosProps) {
+export function StationPhotos({ nodeId, lugar }: StationPhotosProps) {
   const { t } = useTranslation();
   const sp = t.map.stationPhotos;
   const queryClient = useQueryClient();
-  const query = useQuery({
-    queryKey: stationPhotosQueryKey(nodeId),
-    queryFn: ({ signal }) => getStationPhotos(nodeId, signal),
-  });
+  const query = useStationPhotos(nodeId);
   const [open, setOpen] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -69,6 +58,11 @@ export function StationPhotos({ nodeId }: StationPhotosProps) {
     onError: (err) => setError(err instanceof Error ? err.message : sp.uploadError),
   });
 
+  const fotos = query.data?.fotos ?? [];
+  const puedeSubir = query.data?.puede_subir ?? 0;
+
+  if (fotos.length > 0 !== (lugar === "arriba")) return null;
+
   if (query.isError) {
     return (
       <p role="alert" className={ui.alertDanger}>
@@ -76,9 +70,6 @@ export function StationPhotos({ nodeId }: StationPhotosProps) {
       </p>
     );
   }
-
-  const fotos = query.data?.fotos ?? [];
-  const puedeSubir = query.data?.puede_subir ?? 0;
 
   const addInput = (
     <input
@@ -94,48 +85,39 @@ export function StationPhotos({ nodeId }: StationPhotosProps) {
       }}
     />
   );
-  const addContent = (
-    <>
-      {upload.isPending ? (
-        <span className={ui.spinner} aria-hidden="true" />
-      ) : (
-        <IconCamera size={18} />
-      )}
-      <span className={styles.addLabel}>{upload.isPending ? sp.adding : sp.add}</span>
-    </>
+  const addIcon = upload.isPending ? (
+    <span className={ui.spinner} aria-hidden="true" />
+  ) : (
+    <IconCamera size={18} />
   );
+  const sinCupo = puedeSubir === 0 || upload.isPending;
+  const visibles = fotos.slice(0, VISIBLES);
+  const ocultas = fotos.length - visibles.length;
 
   return (
     <section className={styles.wrap} aria-label={sp.title}>
       {fotos.length > 0 ? (
-        <>
-          <div className={styles.head}>
-            <h3 className={ui.sectionTitle}>{sp.title}</h3>
-            {/* Arriba y no al final de la tira: con varias fotos, el final
-                queda fuera de la vista y nadie lo encuentra. */}
-            <label
-              className={[ui.btnOutline, styles.addBtn].join(" ")}
-              aria-disabled={puedeSubir === 0 || upload.isPending}
-            >
-              {addContent}
-              {addInput}
-            </label>
-          </div>
-          <div className={styles.strip}>
-            {fotos.map((foto, i) => (
-              <Thumb
-                key={foto.id}
-                foto={foto}
-                label={sp.open(i + 1, fotos.length)}
-                onOpen={() => setOpen(i)}
-              />
-            ))}
-          </div>
-        </>
+        <div className={styles.mosaic} data-count={visibles.length}>
+          {visibles.map((foto, i) => (
+            <Thumb
+              key={foto.id}
+              foto={foto}
+              label={sp.open(i + 1, fotos.length)}
+              more={i === VISIBLES - 1 ? ocultas : 0}
+              onOpen={() => setOpen(i)}
+            />
+          ))}
+          <label className={styles.addRound} aria-disabled={sinCupo} title={sp.add}>
+            {addIcon}
+            <span className="sr-only">{upload.isPending ? sp.adding : sp.add}</span>
+            {addInput}
+          </label>
+        </div>
       ) : (
         query.data && (
-          <label className={styles.addTile} aria-disabled={puedeSubir === 0 || upload.isPending}>
-            {addContent}
+          <label className={styles.addTile} aria-disabled={sinCupo}>
+            {addIcon}
+            <span className={styles.addLabel}>{upload.isPending ? sp.adding : sp.add}</span>
             <span className={styles.addHint}>{sp.emptyHint}</span>
             {addInput}
           </label>
@@ -165,7 +147,15 @@ export function StationPhotos({ nodeId }: StationPhotosProps) {
   );
 }
 
-function Thumb({ foto, label, onOpen }: { foto: StationPhoto; label: string; onOpen: () => void }) {
+interface ThumbProps {
+  foto: StationPhoto;
+  label: string;
+  /** Cuántas fotos más hay detrás de esta, la última que se ve. */
+  more: number;
+  onOpen: () => void;
+}
+
+function Thumb({ foto, label, more, onOpen }: ThumbProps) {
   const url = usePhotoUrl(foto.url);
   return (
     <button type="button" className={styles.thumb} onClick={onOpen} aria-label={label}>
@@ -173,6 +163,11 @@ function Thumb({ foto, label, onOpen }: { foto: StationPhoto; label: string; onO
         <img src={url} alt="" className={styles.thumbImg} />
       ) : (
         <span className={styles.thumbLoading} />
+      )}
+      {more > 0 && (
+        <span className={styles.more} aria-hidden="true">
+          +{more}
+        </span>
       )}
     </button>
   );

@@ -78,6 +78,8 @@ export function StationDetailPanel({ onCalculate, onGoTo }: StationDetailPanelPr
           <IconBack />
           {sp.back}
         </button>
+        {/* Reconocer el lugar al llegar. Sin fotos no ocupa lugar. */}
+        <StationPhotos nodeId={String(station.node_id)} lugar="arriba" />
         <h2 className={styles.title}>{station.nombre}</h2>
         <p className={styles.subtitle}>
           {subtitle}
@@ -191,9 +193,8 @@ export function StationDetailPanel({ onCalculate, onGoTo }: StationDetailPanelPr
           </dl>
         </section>
 
-        {/* Reconocer el lugar al llegar (ver StationPhotos). */}
         <div className={styles.section}>
-          <StationPhotos nodeId={String(station.node_id)} />
+          <StationPhotos nodeId={String(station.node_id)} lugar="abajo" />
         </div>
         <div className={styles.section}>
           <StationStatusReport nodeId={String(station.node_id)} />

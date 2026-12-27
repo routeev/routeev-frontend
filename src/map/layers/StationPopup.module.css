@@ -41,6 +41,27 @@
   font: 400 var(--font-size-base)/1.45 var(--font-body);
 }
 
+/* De borde a borde del cartel: los márgenes negativos son los del contenido. */
+.foto {
+  display: block;
+  width: calc(100% + 32px);
+  height: 112px;
+  margin: -14px -16px 12px;
+  border-radius: 7px 7px 0 0;
+  object-fit: cover;
+}
+
+/* La cruz de cerrar queda sobre la foto. */
+@media (min-width: 860.02px) {
+  .popup:has(.foto) :global(.leaflet-popup-close-button) {
+    top: 6px;
+    right: 6px;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.62);
+    color: #fff !important;
+  }
+}
+
 .cartel p {
   margin: 0;
   color: var(--text-muted);
@@ -91,6 +112,20 @@
 @media (max-width: 860px) {
   .popup :global(.leaflet-popup-content) {
     margin: 11px 13px;
+  }
+
+  /* Queda poco mapa a la vista: la foto va chica, al lado del nombre. */
+  .foto {
+    float: left;
+    width: 52px;
+    height: 52px;
+    margin: 0 11px 0 0;
+    border-radius: 6px;
+  }
+
+  .foto ~ .estado {
+    clear: left;
+    padding-top: 8px;
   }
 
   .estado {

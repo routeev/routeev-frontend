@@ -1,9 +1,12 @@
-import type { ReactNode } from "react";
+import L from "leaflet";
+import { useEffect, type ReactNode } from "react";
+import { useMap } from "react-leaflet";
 import type { EstadoDeEstacion, Station } from "../../api/graph";
 import { useTranslation } from "../../i18n/LanguageProvider";
 import { corriente } from "../conectores";
 import { ConnectorIcon } from "../connectorIcons";
 import { StationStatusChip } from "../StationStatusChip";
+import { usePhotoUrl, useStationPhotos } from "../stationPhotosQuery";
 import styles from "./StationPopup.module.css";
 
 /** Props comunes de los <Popup> del mapa: mismo ancho y mismo estilo para todos. */
@@ -11,13 +14,43 @@ import styles from "./StationPopup.module.css";
 export const CARTEL = { minWidth: 180, maxWidth: 236, className: styles.popup };
 
 /** Lo que se lee al tocar un pin: el nombre y dos o tres datos. */
-export function Cartel({ titulo, children }: { titulo: string; children?: ReactNode }) {
+export function Cartel({
+  titulo,
+  foto,
+  children,
+}: {
+  titulo: string;
+  foto?: ReactNode;
+  children?: ReactNode;
+}) {
   return (
     <div className={styles.cartel}>
+      {foto}
       <b className={styles.titulo}>{titulo}</b>
       {children}
     </div>
   );
+}
+
+/**
+ * La primera foto subida de la estación, arriba del cartel. Sin fotos no se
+ * dibuja nada. La de la calle no va: su licencia pide mostrar el autor, y acá
+ * no hay lugar (en la ficha se ve en el visor).
+ */
+export function CartelFoto({ nodeId }: { nodeId: string }) {
+  const foto = useStationPhotos(nodeId).data?.fotos.find((f) => f.credito == null);
+  return foto ? <Foto path={foto.url} /> : null;
+}
+
+function Foto({ path }: { path: string }) {
+  const map = useMap();
+  const url = usePhotoUrl(path);
+  // La foto llega con el cartel ya abierto: Leaflet tiene que volver a medirlo
+  // para que no quede cortado contra el borde del mapa.
+  useEffect(() => {
+    if (url) map.eachLayer((l) => l instanceof L.Popup && l.update());
+  }, [url, map]);
+  return url ? <img src={url} alt="" className={styles.foto} /> : null;
 }
 
 /**
@@ -52,7 +85,7 @@ export function CartelEstacion({
   ];
 
   return (
-    <Cartel titulo={estacion.nombre}>
+    <Cartel titulo={estacion.nombre} foto={<CartelFoto nodeId={String(estacion.node_id)} />}>
       {parada && <p>{t.map.layers.stationsLayer.chargeStop(parada.join(", "))}</p>}
       <p>
         {estacion.operador}, {estacion.potencia_kw} kW
