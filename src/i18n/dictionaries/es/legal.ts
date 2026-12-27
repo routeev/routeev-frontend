@@ -4,7 +4,7 @@ export const legal = {
     pageTitle: "Política de Privacidad",
     metaDescription:
       "Qué datos recoge RouteEV, para qué los usa, con qué proveedores los comparte, cuánto los conserva y cómo ejercer tus derechos según la Ley 18.331 de Uruguay.",
-    lastUpdated: "Última actualización: 18 de diciembre de 2026",
+    lastUpdated: "Última actualización: 27 de diciembre de 2026",
     summary:
       "RouteEV te pide lo mínimo para que la aplicación funcione, no vende tus datos a nadie y no te muestra publicidad. Podés usar el showroom y calcular un viaje entero sin crear una cuenta.",
     responsible: {
@@ -51,6 +51,8 @@ export const legal = {
     mobileTracking: {
       heading: "Si usás el seguimiento de viaje",
       body: "En la web, RouteEV usa tu ubicación mientras el viaje está activo y tenés la pestaña del navegador abierta, para calcular tu progreso y la batería restante. Esa ubicación se procesa en tu teléfono y no se envía a nuestros servidores salvo que guardes el viaje. Si bloqueás la pantalla o el navegador pasa a segundo plano, el seguimiento se corta: es una limitación del navegador, no algo que RouteEV controle. En la web y en las aplicaciones, podés revocar el permiso de ubicación desde los ajustes del navegador o del teléfono en cualquier momento.",
+      carplay:
+        "Si usás la guía de CarPlay, la app manda tu posición a nuestros servidores cuando empieza la guía y cada vez que recalcula el camino. La usamos solo para armar la ruta y no la guardamos.",
     },
     usage: {
       heading: "Para qué usamos los datos",

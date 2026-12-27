@@ -59,6 +59,7 @@ export function PrivacyPage() {
               <p>{p.google.body}</p>
               <h3>{p.mobileTracking.heading}</h3>
               <p>{p.mobileTracking.body}</p>
+              <p>{p.mobileTracking.carplay}</p>
             </>
           ),
         },
