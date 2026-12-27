@@ -42,7 +42,8 @@ function renderGaleria() {
   return render(
     <QueryClientProvider client={qc}>
       <LanguageProvider>
-        <StationPhotos nodeId="station_x" />
+        <StationPhotos nodeId="station_x" lugar="arriba" />
+        <StationPhotos nodeId="station_x" lugar="abajo" />
       </LanguageProvider>
     </QueryClientProvider>
   );
@@ -55,6 +56,28 @@ describe("StationPhotos", () => {
     vi.mocked(api.getStationPhotos).mockResolvedValue(galeria([]));
     renderGaleria();
     expect(await screen.findByText(/Todavía no hay fotos/)).toBeTruthy();
+  });
+
+  it("primero las que subió la gente, y dice cuántas quedan sin ver", async () => {
+    vi.mocked(api.getStationPhotos).mockResolvedValue(
+      galeria([
+        foto({ id: "m-9", tipo: "mapillary", url: "/calle", foto_id: null }),
+        foto({ id: "u-1", url: "/a" }),
+        foto({ id: "u-2", url: "/b" }),
+        foto({ id: "u-3", url: "/c" }),
+      ])
+    );
+    const { container } = renderGaleria();
+    expect(await screen.findByText("+1")).toBeTruthy();
+    await waitFor(() =>
+      expect([...container.querySelectorAll("img")].map((i) => i.getAttribute("src"))).toEqual([
+        "blob:/a",
+        "blob:/b",
+        "blob:/c",
+      ])
+    );
+    // Con fotos, la invitación de abajo no se repite.
+    expect(screen.queryByText(/Todavía no hay fotos/)).toBeNull();
   });
 
   it("muestra una miniatura por foto", async () => {

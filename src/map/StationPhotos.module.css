@@ -4,44 +4,82 @@
   gap: var(--space-2);
 }
 
-/* Tira horizontal: con muchas fotos se desliza con el dedo, y cada foto
-   encaja al borde (scroll-snap). */
-.strip {
-  display: flex;
-  gap: var(--space-2);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  padding-bottom: 2px;
+/* Una foto a lo ancho; con dos o más, la primera grande y las otras al costado. */
+.mosaic {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  height: 184px;
+  border-radius: var(--radius-control);
+  overflow: hidden;
 }
 
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+.wrap:has(.mosaic) {
+  margin-bottom: 18px;
 }
 
-.addBtn {
-  cursor: pointer;
+.mosaic[data-count="2"] {
+  grid-template-columns: 2fr 1fr;
 }
 
-.addBtn[aria-disabled="true"] {
-  opacity: 0.55;
-  cursor: not-allowed;
+.mosaic[data-count="3"] {
+  grid-template: 1fr 1fr / 2fr 1fr;
+}
+
+.mosaic[data-count="3"] .thumb:first-child {
+  grid-row: span 2;
+}
+
+@media (max-width: 860px) {
+  .mosaic {
+    height: 148px;
+  }
 }
 
 .thumb {
-  flex: 0 0 auto;
-  width: 168px;
-  height: 120px;
-  border-radius: var(--radius-control);
-  scroll-snap-align: start;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 0;
   background: var(--bg-sunken);
-  overflow: hidden;
   cursor: zoom-in;
+}
+
+/* Hacia adentro: el mosaico recorta lo que sobresale. */
+.thumb:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -4px;
+}
+
+/* Sobre una foto, los colores no siguen al tema. */
+.more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.55);
+  font: 600 var(--font-size-lg)/1 var(--font-body);
+  color: #fff;
+}
+
+.addRound {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-round);
+  background: rgb(0 0 0 / 0.62);
+  color: #fff;
+  cursor: pointer;
+}
+
+.addRound[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .thumbImg {
