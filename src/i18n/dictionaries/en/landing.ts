@@ -163,7 +163,7 @@ export const landing = {
       {
         question: "Can I see if a charger is free?",
         answer:
-          "Yes, with your account, at almost every station. It’s third-party data and it changes fast: if you depend on that charge, have a backup.",
+          "Yes, with your account, where the data is available. It’s third-party data and it changes fast: if you depend on that charge, have a backup.",
       },
       {
         question: "How is the cost calculated?",

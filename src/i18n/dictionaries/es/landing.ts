@@ -163,7 +163,7 @@ export const landing = {
       {
         question: "¿Veo si un cargador está libre?",
         answer:
-          "Sí, con tu cuenta, en casi todas las estaciones. Es un dato de terceros y cambia rápido: si dependés de esa carga, tené una alternativa.",
+          "Sí, con tu cuenta, donde el dato esté disponible. Es un dato de terceros y cambia rápido: si dependés de esa carga, tené una alternativa.",
       },
       {
         question: "¿Cómo se calcula el costo?",

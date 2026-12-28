@@ -83,6 +83,15 @@ describe("LandingPage", () => {
     }
   });
 
+  it("el estado de los cargadores se promete solo donde el dato está disponible", () => {
+    renderLanding();
+    const faq = screen.getByRole("region", { name: "Dudas" });
+    expect(
+      within(faq).getByText(/con tu cuenta, donde el dato esté disponible/)
+    ).toBeInTheDocument();
+    expect(within(faq).queryByText(/en casi todas las estaciones/)).toBeNull();
+  });
+
   it("sin sesión: calcular el viaje en el showroom y entrar", () => {
     renderLanding();
     const plan = screen.getAllByRole("link", { name: "Calcular mi viaje" });
